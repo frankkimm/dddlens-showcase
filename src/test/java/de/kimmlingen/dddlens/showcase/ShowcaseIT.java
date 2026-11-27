@@ -320,6 +320,18 @@ class ShowcaseIT {
     }
 
     /**
+     * The short name of a repository for the table: owner and name of a GitHub repository, with the branch after
+     * {@code @} when the address names one; any other address unchanged.
+     *
+     * @param url the address of the repository
+     * @return the label of its link
+     */
+    private static String repositoryLabel(final String url) {
+        final String github = "https://github.com/";
+        return url.startsWith(github) ? url.substring(github.length()).replace("/tree/", "@") : url;
+    }
+
+    /**
      * The table of the outcomes in Markdown.
      *
      * @param outcomes the outcomes of the run
@@ -336,7 +348,8 @@ class ShowcaseIT {
         for (final Outcome outcome : outcomes) {
             final String name = gallery && outcome.gallery() && outcome.documented()
                 ? "[" + outcome.name() + "](" + outcome.name() + "/index.html)" : outcome.name();
-            out.append("| " + name + " | " + outcome.set() + " | <" + outcome.url() + "> | `"
+            out.append("| " + name + " | " + outcome.set() + " | [" + repositoryLabel(outcome.url()) + "]("
+                + outcome.url() + ") | `"
                 + outcome.commit().substring(0, 12) + "` | " + outcome.profile()
                 + (outcome.expectedProfile().isEmpty() ? "" : " (" + outcome.expectedProfile() + ")") + " | "
                 + outcome.typesInScope() + " | " + String.format(Locale.ROOT, "%.1f %%", outcome.share() * 100)

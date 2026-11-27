@@ -3,8 +3,21 @@
 
 @import "{{ site.theme }}";
 
-// The overview of the public examples is a wide table: the page takes the width of the window instead of the
-// 1012 px of the theme, so that it scrolls only in narrow windows.
-.container-lg {
+// The overview of the public examples is a wide table: a page with a table takes the width of the window instead of
+// the 1012 px of the theme (pages of text keep it), the table is set smaller, and links and commits may break
+// anywhere. So the table fits from about 1350 px on and scrolls by itself, not the page, in narrower windows and on
+// phones; words are never cut.
+.container-lg:has(table) {
   max-width: none;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
+.markdown-body table td a,
+.markdown-body table td code {
+  overflow-wrap: anywhere;
 }
