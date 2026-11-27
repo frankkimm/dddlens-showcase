@@ -114,7 +114,7 @@ class ShowcaseIT {
                 expectations.get(name), applications.get(name).get("repository").get("commit").asText()));
         }
         final List<String> dirty = dirtyCopies();
-        Files.writeString(OUTPUT.resolve("result.md"), "# Showcase\n\n" + version() + "\n\n" + table(outcomes)
+        Files.writeString(OUTPUT.resolve("result.md"), "# Showcase\n\n" + version() + "\n\n" + table(outcomes, false)
             + (dirty.isEmpty() ? "" : "\nCopies with changes: " + dirty + "\n"), StandardCharsets.UTF_8);
         // The entry page written by a workspace run would name only one application; this one names all.
         Files.writeString(OUTPUT.resolve("index.html"), overview(outcomes), StandardCharsets.UTF_8);
@@ -319,14 +319,24 @@ class ShowcaseIT {
         return dirty;
     }
 
-    private static String table(final List<Outcome> outcomes) {
+    /**
+     * The table of the outcomes in Markdown.
+     *
+     * @param outcomes the outcomes of the run
+     * @param gallery  whether the table is the overview of the gallery: then the name of an application in the gallery
+     *                 links to its diagram page there
+     * @return the table
+     */
+    private static String table(final List<Outcome> outcomes, final boolean gallery) {
         final StringBuilder out = new StringBuilder();
         out.append("| Application | Set | Repository | Commit | Profile (expected) | Types in scope | With role |"
             + " Expected roles | Interfaces | Channels | Database | Contexts | Expected system | Use cases"
             + " | Expected use cases | Time | Status |\n");
         out.append("|---|---|---|---|---|---:|---:|---|---:|---:|---|---|---|---:|---|---:|---|\n");
         for (final Outcome outcome : outcomes) {
-            out.append("| " + outcome.name() + " | " + outcome.set() + " | " + outcome.url() + " | `"
+            final String name = gallery && outcome.gallery() && outcome.documented()
+                ? "[" + outcome.name() + "](" + outcome.name() + "/index.html)" : outcome.name();
+            out.append("| " + name + " | " + outcome.set() + " | <" + outcome.url() + "> | `"
                 + outcome.commit().substring(0, 12) + "` | " + outcome.profile()
                 + (outcome.expectedProfile().isEmpty() ? "" : " (" + outcome.expectedProfile() + ")") + " | "
                 + outcome.typesInScope() + " | " + String.format(Locale.ROOT, "%.1f %%", outcome.share() * 100)
@@ -384,7 +394,7 @@ class ShowcaseIT {
             Files.writeString(GALLERY.resolve("README.md"), "# Public examples\n\n"
                 + "Public DDD and hexagonal repositories, fetched by dddlens at the commit named here and documented"
                 + " from their sources without a build, with the configuration dddlens proposed (" + version()
-                + ").\nApplications with an open licence link to their diagrams and reports.\n\n" + table(outcomes),
+                + ").\nApplications with an open licence link to their diagrams and reports.\n\n" + table(outcomes, true),
                 StandardCharsets.UTF_8);
         }
         for (final Outcome outcome : outcomes) {

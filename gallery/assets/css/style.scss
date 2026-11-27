@@ -1,0 +1,10 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+// The overview of the public examples is a wide table: the page takes the width of the window instead of the
+// 1012 px of the theme, so that it scrolls only in narrow windows.
+.container-lg {
+  max-width: none;
+}
