@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System – report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>System – report</h1>
+<h2>Summary</h2>
+<p>1 application(s), 1 external system(s), 0 connection(s), 0 relationship(s), 0 error(s), 0 warning(s), 6 note(s)</p>
+<h2>Diagrams</h2>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<h3>System – components</h3>
+<div class="figure">
+<a href="system-components.plantuml.svg" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"><img src="system-components.plantuml.svg" alt="System – components" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"></a>
+<p><a href="system-components.puml">PlantUML</a> · <a href="system-components.html">interactive (nomnoml)</a></p>
+</div>
+<h3>System – context map</h3>
+<div class="figure">
+<a href="system-context-map.plantuml.svg" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"><img src="system-context-map.plantuml.svg" alt="System – context map" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"></a>
+<p><a href="system-context-map.puml">PlantUML</a> · <a href="system-context-map.html">interactive (nomnoml)</a></p>
+</div>
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+<h2>Participants</h2>
+<table>
+<tr><th>Name</th><th>Kind</th><th>Status</th><th>Bounded contexts</th><th>offers</th><th>uses</th></tr>
+<tr><td>petclinic</td><td>application</td><td>analysed</td><td>petclinic</td><td><ul><li>org.springframework.samples.petclinic.owner.OwnerController</li><li>org.springframework.samples.petclinic.owner.PetController</li><li>org.springframework.samples.petclinic.owner.VisitController</li><li>org.springframework.samples.petclinic.system.CrashController</li><li>org.springframework.samples.petclinic.system.WelcomeController</li><li>org.springframework.samples.petclinic.vet.VetController</li></ul></td><td></td></tr>
+<tr><td>petclinic database</td><td>database</td><td>found in the code: JPA, Spring Data</td><td></td><td></td><td></td></tr>
+</table>
+<h2>Offered HTTP interfaces</h2>
+<table>
+<tr><th>application</th><th>Adapter</th><th>Kind</th><th>Endpoints</th></tr>
+<tr><td>petclinic</td><td>org.springframework.samples.petclinic.owner.OwnerController</td><td>web</td><td><ul><li>GET /owners/new (web)</li><li>POST /owners/new (web)</li><li>GET /owners/find (web)</li><li>GET /owners (web)</li><li>GET /owners/{ownerId}/edit (web)</li><li>POST /owners/{ownerId}/edit (web)</li><li>GET /owners/{ownerId} (web)</li></ul></td></tr>
+<tr><td>petclinic</td><td>org.springframework.samples.petclinic.owner.PetController</td><td>web</td><td><ul><li>GET /owners/{ownerId}/pets/new (web)</li><li>POST /owners/{ownerId}/pets/new (web)</li><li>GET /owners/{ownerId}/pets/{petId}/edit (web)</li><li>POST /owners/{ownerId}/pets/{petId}/edit (web)</li></ul></td></tr>
+<tr><td>petclinic</td><td>org.springframework.samples.petclinic.owner.VisitController</td><td>web</td><td><ul><li>GET /owners/{ownerId}/pets/{petId}/visits/new (web)</li><li>POST /owners/{ownerId}/pets/{petId}/visits/new (web)</li></ul></td></tr>
+<tr><td>petclinic</td><td>org.springframework.samples.petclinic.system.CrashController</td><td>web</td><td><ul><li>GET /oups (web)</li></ul></td></tr>
+<tr><td>petclinic</td><td>org.springframework.samples.petclinic.system.WelcomeController</td><td>web</td><td><ul><li>GET / (web)</li></ul></td></tr>
+<tr><td>petclinic</td><td>org.springframework.samples.petclinic.vet.VetController</td><td>rest</td><td><ul><li>GET /vets.html (web)</li><li>GET /vets</li></ul></td></tr>
+</table>
+<h2>Databases</h2>
+<table>
+<tr><th>application</th><th>Name</th><th>Access</th><th>Evidence</th></tr>
+<tr><td>petclinic</td><td>petclinic database</td><td>JPA, Spring Data</td><td>Owner, OwnerRepository, Pet, PetType, PetTypeRepository, VetRepository</td></tr>
+</table>
+<h2>Connections</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Source</th></tr>
+</table>
+<h2>Relationships of the context map</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Kind</th><th>Origin</th><th>Evidence</th><th>overridden</th></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>application</th><th>Subject</th><th>Message</th></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic</td><td>org.springframework.samples.petclinic.owner.OwnerController</td><td>petclinic offers org.springframework.samples.petclinic.owner.OwnerController, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic</td><td>org.springframework.samples.petclinic.owner.PetController</td><td>petclinic offers org.springframework.samples.petclinic.owner.PetController, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic</td><td>org.springframework.samples.petclinic.owner.VisitController</td><td>petclinic offers org.springframework.samples.petclinic.owner.VisitController, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic</td><td>org.springframework.samples.petclinic.system.CrashController</td><td>petclinic offers org.springframework.samples.petclinic.system.CrashController, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic</td><td>org.springframework.samples.petclinic.system.WelcomeController</td><td>petclinic offers org.springframework.samples.petclinic.system.WelcomeController, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic</td><td>org.springframework.samples.petclinic.vet.VetController</td><td>petclinic offers org.springframework.samples.petclinic.vet.VetController, but no relation of the system reaches it</td></tr>
+</table>
+
+</body>
+</html>

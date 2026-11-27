@@ -1,0 +1,23 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "ecommerce" as p1 #D5E8D4
+interface "PaymentController" as i1
+p1 -- i1
+interface "CartController (web)" as i2
+p1 -- i2
+interface "CatalogController (web)" as i3
+p1 -- i3
+interface "OrderController (web)" as i4
+p1 -- i4
+interface "DeliveryController" as i5
+p1 -- i5
+interface "WarehouseController" as i6
+p1 -- i6
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+| (web) — web user interface, delivers HTML pages |
+endlegend
+@enduml

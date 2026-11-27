@@ -1,0 +1,38 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.application: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<application> analysed application]
+[<partner> partner system]
+[<database> database (found in the code: kind of access on the connection)]
+|
+-> derived from the code
+message channel: sender -> channel -> receiver
+]
+[<partner> ExternalRoutingService]
+[<application> cargotracker]
+[cargotracker] - [<lollipop> BookingServiceFacade]
+[cargotracker] - [<lollipop> RealtimeCargoTrackingService]
+[cargotracker] - [<lollipop> HandlingReportService]
+[<database> cargotracker database]
+[cargotracker] ExternalRoutingService -> [ExternalRoutingService]
+[cargotracker] JPA -> [cargotracker database]
+[<pipe> java:app/jms/CargoHandledQueue]
+[cargotracker] -> [<pipe> java:app/jms/CargoHandledQueue]
+[<pipe> java:app/jms/CargoHandledQueue] -> [cargotracker]
+[<pipe> java:app/jms/DeliveredCargoQueue]
+[cargotracker] -> [<pipe> java:app/jms/DeliveredCargoQueue]
+[<pipe> java:app/jms/DeliveredCargoQueue] -> [cargotracker]
+[<pipe> java:app/jms/HandlingEventRegistrationAttemptQueue]
+[cargotracker] -> [<pipe> java:app/jms/HandlingEventRegistrationAttemptQueue]
+[<pipe> java:app/jms/HandlingEventRegistrationAttemptQueue] -> [cargotracker]
+[<pipe> java:app/jms/MisdirectedCargoQueue]
+[cargotracker] -> [<pipe> java:app/jms/MisdirectedCargoQueue]
+[<pipe> java:app/jms/MisdirectedCargoQueue] -> [cargotracker]
+[<pipe> java:app/jms/RejectedRegistrationAttemptsQueue]
+[<pipe> java:app/jms/RejectedRegistrationAttemptsQueue] -> [cargotracker]

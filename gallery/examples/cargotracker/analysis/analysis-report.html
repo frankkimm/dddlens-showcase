@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of cargotracker</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Analysis of cargotracker</h1>
+<p><a href="../index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th></th><th></th></tr>
+<tr><td>Application</td><td>cargotracker 3.1-SNAPSHOT</td></tr>
+<tr><td>dddlens</td><td>0.1.0</td></tr>
+<tr><td>Status</td><td>partial</td></tr>
+<tr><td>Profile</td><td>layered (determined)</td></tr>
+<tr><td>Base package</td><td><code>org.eclipse.cargotracker</code></td></tr>
+<tr><td>Types in scope</td><td>49</td></tr>
+<tr><td>with a role from the proposal</td><td>34</td></tr>
+<tr><td>with a role from the code</td><td>0</td></tr>
+<tr><td>without a role (open)</td><td>15</td></tr>
+<tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
+</table>
+<h2>Profiles</h2>
+<table>
+<tr><th>Profile</th><th>Score</th><th>Coverage</th><th>Characteristics</th></tr>
+<tr><td>layered</td><td>0.36</td><td>0.36</td><td>persistence entities (mandatory, fulfilled): 7 types with a persistence annotation&lt;br&gt;no own domain layer (mandatory, fulfilled): the entities serve as domain model&lt;br&gt;repositories (mandatory, fulfilled): 8 repositories</td></tr>
+<tr><td>hexagonal</td><td>0.00</td><td>0.61</td><td>framework-free domain (mandatory, not fulfilled): 32 types in domain.. with framework references&lt;br&gt;aggregate (mandatory, fulfilled): 1 domain types with an identity held by no other&lt;br&gt;ports (mandatory, fulfilled): 2 port interfaces outside the adapters</td></tr>
+<tr><td>hexagonal-application</td><td>0.00</td><td>0.66</td><td>ports in both directions (mandatory, not fulfilled): 0 inbound and 2 outbound ports&lt;br&gt;adapters (mandatory, fulfilled): 13 types in the adapter packages&lt;br&gt;no aggregate (mandatory, not fulfilled): 1 domain types with an identity held by no other</td></tr>
+</table>
+<p>Reason: No profile reaches 0.60 with a lead of 0.05; the best one applies, but only candidates with high confidence were taken over.</p>
+<h2>Rules</h2>
+<table>
+<tr><th>Id</th><th>Pattern</th><th>Role</th><th>Priority</th><th>Matches</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td><code>values</code></td><td><code>domain.model.cargo.. class</code></td><td>VALUE_OBJECT</td><td>0</td><td>7: Cargo, Delivery, HandlingActivity, Itinerary, Leg, RouteSpecification, TrackingId</td><td>high</td><td>ANNOTATION Embeddable</td></tr>
+<tr><td><code>services</code></td><td><code>application.. *Service</code></td><td>APPLICATION_SERVICE</td><td>0</td><td>6: BookingService, CargoInspectionService, HandlingEventService, DefaultBookingService, DefaultCargoInspectionService, DefaultHandlingEventService</td><td>high</td><td></td></tr>
+<tr><td><code>primary-adapters</code></td><td><code>interfaces.. class *Service</code></td><td>PRIMARY_ADAPTER</td><td>0</td><td>2: RealtimeCargoTrackingService, HandlingReportService</td><td>high</td><td>ANNOTATION inbound interface; TYPE_KIND class</td></tr>
+</table>
+<h2>Single assignments</h2>
+<table>
+<tr><th>Class</th><th>Role</th><th>Details</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.Cargo</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SIGNATURE stored by (CargoRepository)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.CargoRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Cargo</code></td><td>high</td><td>SIGNATURE stores (Cargo); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.Leg</code></td><td>ENTITY</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; DEPENDENCY owned (Itinerary)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.handling.HandlingEvent</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SIGNATURE stored by (HandlingEventRepository)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory</code></td><td>DOMAIN_SERVICE</td><td></td><td>high</td><td>SIGNATURE creates (HandlingEvent); NAME_SUFFIX Factory; TYPE_KIND class</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository</code></td><td>REPOSITORY</td><td><code>aggregate: HandlingEvent</code></td><td>high</td><td>SIGNATURE stores (HandlingEvent); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.location.Location</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SIGNATURE stored by (LocationRepository)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.location.LocationRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Location</code></td><td>high</td><td>SIGNATURE stores (Location); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.location.UnLocode</code></td><td>VALUE_OBJECT</td><td></td><td>high</td><td>ANNOTATION Embeddable; SIGNATURE embedded in (Location)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.CarrierMovement</code></td><td>ENTITY</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; DEPENDENCY owned (Schedule)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.Schedule</code></td><td>VALUE_OBJECT</td><td></td><td>high</td><td>ANNOTATION Embeddable; SIGNATURE embedded in (Voyage)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.Voyage</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SIGNATURE stored by (VoyageRepository)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.VoyageNumber</code></td><td>VALUE_OBJECT</td><td></td><td>high</td><td>ANNOTATION Embeddable; SIGNATURE embedded in (Voyage)</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.VoyageRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Voyage</code></td><td>high</td><td>SIGNATURE stores (Voyage); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.service.RoutingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>high</td><td>SIGNATURE implemented by (ExternalRoutingService); TYPE_KIND interface</td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Cargo</code></td><td>high</td><td>SIGNATURE stores (Cargo); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository</code></td><td>REPOSITORY</td><td><code>aggregate: HandlingEvent</code></td><td>high</td><td>SIGNATURE stores (HandlingEvent); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Location</code></td><td>high</td><td>SIGNATURE stores (Location); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Voyage</code></td><td>high</td><td>SIGNATURE stores (Voyage); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>high</td><td>DEPENDENCY uses repositories; TYPE_KIND class</td></tr>
+<tr><td><code>org.eclipse.cargotracker.interfaces.booking.facade.internal.DefaultBookingServiceFacade</code></td><td>APPLICATION_SERVICE</td><td></td><td>high</td><td>DEPENDENCY uses repositories; TYPE_KIND class</td></tr>
+</table>
+<h2>Scope and adapters</h2>
+<ul>
+<li>Scope: <code>application..</code>, <code>domain..</code>, <code>infrastructure..</code>, <code>interfaces..</code></li>
+<li>Roles inherited by implementations: no</li>
+<li>Adapter section: <code>in.package: interfaces..</code></li>
+<li>Ignored packages:</li>
+</ul>
+<table>
+<tr><th>Pattern</th><th>Types</th><th>Confidence</th><th>Reason</th></tr>
+<tr><td><code>application.util..</code></td><td>4</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+<tr><td><code>domain.shared..</code></td><td>5</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+<tr><td><code>infrastructure.messaging.jms..</code></td><td>6</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+<tr><td><code>interfaces.booking.facade.dto..</code></td><td>6</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+<tr><td><code>interfaces.booking.facade.internal.assembler..</code></td><td>5</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+<tr><td><code>interfaces.booking.web..</code></td><td>9</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+<tr><td><code>interfaces.handling.file..</code></td><td>7</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+<tr><td><code>interfaces.tracking.web..</code></td><td>3</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+</table>
+<h2>Partitioning</h2>
+<p>No bounded contexts proposed: cut by layers first</p>
+<h2>Open</h2>
+<p>Types without a role:</p>
+<ul>
+<li><code>org.eclipse.cargotracker.application.ApplicationEvents</code></li>
+<li><code>org.eclipse.cargotracker.domain.model.handling.HandlingHistory</code></li>
+<li><code>org.eclipse.cargotracker.domain.model.location.SampleLocations</code></li>
+<li><code>org.eclipse.cargotracker.domain.model.voyage.SampleVoyages</code></li>
+<li><code>org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated</code></li>
+<li><code>org.eclipse.cargotracker.infrastructure.logging.LoggerProducer</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.Coordinates</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.CoordinatesFactory</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.FacesConfiguration</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.booking.sse.LocationViewAdapter</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingViewAdapter</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger</code></li>
+<li><code>org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport</code></li>
+</ul>
+<p>Findings of the self-check:</p>
+<ul>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.application.ApplicationEvents has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.domain.model.handling.HandlingHistory has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.domain.model.location.SampleLocations has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.domain.model.voyage.SampleVoyages has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.infrastructure.logging.LoggerProducer has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.Coordinates has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.CoordinatesFactory has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.FacesConfiguration has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.booking.sse.LocationViewAdapter has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingViewAdapter has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger has no role.</li>
+<li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport has no role.</li>
+</ul>
+<h2>Deviations</h2>
+<p>Agreement with the existing configuration: 100.0 % (99 of 99 types).</p>
+<h2>Next steps</h2>
+<ul>
+<li>Check the rules and single assignments marked uncertain and the open types.</li>
+<li>Topic diagrams and flows (diagrams.topics, diagrams.aggregateFlows) are not proposed.</li>
+<li>Groups of outbound adapters (adapters.out.groups) are not proposed.</li>
+<li>Title and language of the output (output.title, output.language) are not proposed.</li>
+<li>Read and write relations (readsFrom, writesTo, projectionOf) are proposed only where the code shows them.</li>
+</ul>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/eclipse-ee4j/cargotracker @ <code>4d26b8fd59a7f0bac6e42d5d19a8cd1b379353b5</code></li>
+<li>103 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+</ul>
+
+</body>
+</html>

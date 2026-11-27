@@ -1,0 +1,469 @@
+<svg version="1.1" baseProfile="full" width="3444.0" height="1067.0" viewBox="0 0 3444 1067" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;E&gt; Entity]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;DS&gt; DomainService]
+	[&lt;R&gt; Repository]
+	]
+	[&lt;LGS&gt; Layers |
+	d — Domain
+	app — Application
+	infrastructure — infrastructure
+	]
+	[&lt;LGS&gt; Modules |
+	dc — dddsample-core
+	]
+	]
+	// !!! se.citerus.dddsample.application.impl.BookingServiceImpl !!!
+	[&lt;AS&gt; ⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt; |
+	+ void assignCargoToRoute(Itinerary, TrackingId)
+	+ TrackingId bookNewCargo(UnLocode, UnLocode, Instant)
+	+ void changeDestination(TrackingId, UnLocode)
+	+ List&lt;Itinerary&gt; requestPossibleRoutesForCargo(TrackingId)
+	]
+	// !!! se.citerus.dddsample.domain.model.handling.HandlingEventFactory !!!
+	[&lt;DS&gt; ⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt; |
+	+ HandlingEvent createHandlingEvent(Instant, Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+	]
+	// !!! se.citerus.dddsample.application.impl.HandlingEventServiceImpl !!!
+	[&lt;AS&gt; ⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt; |
+	+ void registerHandlingEvent(Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+	]
+	// !!! se.citerus.dddsample.infrastructure.routing.ExternalRoutingService !!!
+	[&lt;AS&gt; ⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt; |
+	+ List&lt;Itinerary&gt; fetchRoutesForSpecification(RouteSpecification)
+	]
+	// !!! se.citerus.dddsample.domain.model.voyage.VoyageRepository !!!
+	[&lt;R&gt; ⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt; |
+	+ Voyage find(VoyageNumber)
+	+ void store(Voyage)
+	]
+	// !!! se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA !!!
+	[&lt;R&gt; ⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt; |
+	+ Voyage find(VoyageNumber)
+	+ Voyage findByVoyageNumber(String)
+	+ void store(Voyage)
+	]
+	[&lt;AF&gt; Voyage &lt;&lt;Aggregate&gt;&gt;|
+	// !!! se.citerus.dddsample.domain.model.voyage.Voyage !!!
+	[&lt;AR&gt; ⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt; |
+	id: long
+	voyageNumber: String
+	carrierMovements: List&lt;CarrierMovement&gt;
+	|
+	+ boolean sameIdentityAs(Voyage)
+	+ Schedule schedule()
+	]
+	// !!! se.citerus.dddsample.domain.model.voyage.CarrierMovement !!!
+	[&lt;E&gt; ⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt; |
+	id: long
+	arrivalLocation: Location
+	departureLocation: Location
+	arrivalTime: Instant
+	departureTime: Instant
+	|
+	+ boolean sameValueAs(CarrierMovement)
+	]
+	[&lt;AR&gt;⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; carrierMovements 0..*] - [&lt;E&gt;⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;]
+	]
+	[&lt;AS&gt;⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;AS&gt;⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;DS&gt;⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;]
+	[&lt;DS&gt;⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;]  -&gt; [&lt;R&gt;⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;AS&gt;⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;R&gt;⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; Voyage &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; Voyage &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;]  --:&gt; [&lt;R&gt;⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="1067.0" width="3444.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M2594.5 160.5 L2594.5 228 L2594.5 257.8333333333333 L2594.5 257.8 " fill="none"></path>
+					<path d="M2589.2 251.2 L2594.5 257.8 L2599.8 251.2 L2594.5 264.5 Z"></path>
+					<path d="M1823.5 136.0 L1823.5 228 L1823.5 257.8333333333333 L1823.5 257.8 " fill="none"></path>
+					<path d="M1818.2 251.2 L1823.5 257.8 L1828.8 251.2 L1823.5 264.5 Z"></path>
+					<path d="M1823.5 328.5 L1823.5 365 L2406.8534291353308 410.39715401831364 L2406.9 410.4 " fill="none"></path>
+					<path d="M2399.8 415.2 L2406.9 410.4 L2400.6 404.6 L2413.5 410.9 Z"></path>
+					<path d="M2594.5 328.5 L2594.5 365 L2594.5 378.3333333333333 L2594.5 378.3 " fill="none"></path>
+					<path d="M2589.2 371.7 L2594.5 378.3 L2599.8 371.7 L2594.5 385.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2594.5 465.0 L2594.5 485 L2658.520918080322 548.6131415320399 L2658.5 548.6 " fill="none"></path>
+					</g>
+					<path d="M2650.0 547.7 L2658.5 548.6 L2657.6 540.1 L2663.3 553.3 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M3158.2 345.0 L3164 365 L3164 425 L3164 425 L3164 485 L3164 485 L3080.1410484007183 562.6708864685456 L3080.1 562.7 " fill="none"></path>
+					</g>
+					<path d="M3081.4 554.2 L3080.1 562.7 L3088.7 562.1 L3075.3 567.2 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2963.6 345.0 L2889.25 365 L2788.5653817714724 385.4955965859598 L2788.6 385.5 " fill="none"></path>
+					</g>
+					<path d="M2787.5 380.3 L2788.6 385.5 L2789.6 390.7 L2775.5 388.2 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1386.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1386.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="685.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="809.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L809.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="396.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Entity">
+														<g fill="#88AAFF" stroke="#33322E" data-name="Entity">
+															<rect x="175.0" y="0.0" height="32.0" width="60.0" data-name="Entity"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Entity" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Entity" data-compartment="0">
+																<text x="22.0" y="14.1" stroke="none" text-anchor="middle" data-name="Entity" data-compartment="0">Entity</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="275.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(275, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="DomainService">
+														<g fill="#E0E0E0" stroke="#33322E" data-name="DomainService">
+															<rect x="477.0" y="0.0" height="32.0" width="135.0" data-name="DomainService"></rect>
+														</g>
+														<g transform="translate(477, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainService" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="DomainService" data-compartment="0">DomainService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="652.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(652, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="849.0" y="11.5" height="97.0" width="252.0" data-name="Layers"></rect>
+											<path d="M849.0 43.5 L1101.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(849, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(849, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">d — Domain</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">infrastructure — infrastructure</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="1141.0" y="28.0" height="64.0" width="189.0" data-name="Modules"></rect>
+											<path d="M1141.0 60.0 L1330.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(1141, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="86.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(1141, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">dc — dddsample-core</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="2344.0" y="47.5" height="113.0" width="501.0" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M2344.0 79.5 L2845.0 79.5" fill="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2344, 47.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="242.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2344, 79.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ void assignCargoToRoute(Itinerary, TrackingId)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ TrackingId bookNewCargo(UnLocode, UnLocode, Instant)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ void changeDestination(TrackingId, UnLocode)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ List&lt;Itinerary&gt; requestPossibleRoutesForCargo(TrackingId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;">
+						<g fill="#E0E0E0" stroke="#33322E" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;">
+							<rect x="1358.0" y="264.5" height="64.0" width="931.0" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;"></rect>
+							<path d="M1358.0 296.5 L2289.0 296.5" fill="none" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1358, 264.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;" data-compartment="0">
+								<text x="457.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;" data-compartment="0">⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1358, 296.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦d:dc⟧ HandlingEventFactory &lt;&lt;DomainService&gt;&gt;" data-compartment="1">+ HandlingEvent createHandlingEvent(Instant, Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1426.0" y="72.0" height="64.0" width="795.0" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1426.0 104.0 L2221.0 104.0" fill="none" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1426, 72)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="389.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1426, 104)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:dc⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ void registerHandlingEvent(Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="2329.0" y="264.5" height="64.0" width="531.0" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M2329.0 296.5 L2860.0 296.5" fill="none" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2329, 264.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="257.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2329, 296.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦d:dc⟧ RoutingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ List&lt;Itinerary&gt; fetchRoutesForSpecification(RouteSpecification)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="2413.5" y="385.0" height="80.0" width="362.0" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M2413.5 417.0 L2775.5 417.0" fill="none" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2413.5, 385)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="173.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2413.5, 417)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ Voyage find(VoyageNumber)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦d:dc⟧ VoyageRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ void store(Voyage)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;">
+							<rect x="2900.0" y="248.0" height="97.0" width="488.0" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M2900.0 280.0 L3388.0 280.0" fill="none" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2900, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="236.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2900, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ Voyage find(VoyageNumber)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ Voyage findByVoyageNumber(String)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦infrastructure:dc⟧ VoyageRepositoryJPA &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ void store(Voyage)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Voyage &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="2663.3" y="505.0" height="506.0" width="412.0" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M2663.3 537.0 L2858.3 537.0 L2874.3 521.0 L2874.3 505.0" fill="none" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2663.25, 505)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">Voyage &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2663.25, 537)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<path d="M178.0 163.7 L178 165 L178 185 L178.0 185.0 " fill="none" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M183.3 154.3 L178.0 163.7 L172.7 154.3 L178.0 145.0 Z" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M178.0 217.0 L178 237 L178 257 L178.0 257.0 " fill="none" data-name="Voyage &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="2.0" y="0.0" height="145.0" width="352.0" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M2.0 32.0 L354.0 32.0" fill="none" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;"></path>
+											<path d="M2.0 97.0 L354.0 97.0" fill="none" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(2, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="168.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(2, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: long</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">voyageNumber: String</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">carrierMovements: List&lt;CarrierMovement&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(2, 97)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ boolean sameIdentityAs(Voyage)</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦d:dc⟧ Voyage &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ Schedule schedule()</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;">
+										<g fill="#88AAFF" stroke="#33322E" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;">
+											<rect x="0.0" y="257.0" height="161.0" width="356.0" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;"></rect>
+											<path d="M0.0 289.0 L356.0 289.0" fill="none" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;"></path>
+											<path d="M0.0 386.0 L356.0 386.0" fill="none" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 257)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+												<text x="170.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="0">⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 289)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="1">id: long</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="1">arrivalLocation: Location</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="1">departureLocation: Location</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="1">arrivalTime: Instant</text>
+												<text x="0.0" y="78.9" stroke="none" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="1">departureTime: Instant</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 386)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦d:dc⟧ CarrierMovement &lt;&lt;Entity&gt;&gt;" data-compartment="2">+ boolean sameValueAs(CarrierMovement)</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="carrierMovements 0..*">
+										
+										<g transform="translate(83, 185)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="carrierMovements 0..*" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="carrierMovements 0..*" data-compartment="0">
+												<text x="87.0" y="14.1" stroke="none" text-anchor="middle" data-name="carrierMovements 0..*" data-compartment="0">carrierMovements 0..*</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

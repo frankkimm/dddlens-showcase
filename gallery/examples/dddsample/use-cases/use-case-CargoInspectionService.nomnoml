@@ -1,0 +1,85 @@
+// versions: dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.PP:fill=#D5E8D4 bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<R> Repository]
+[<PP> PrimaryPort]
+[<AD> Adapter]
+[<TB> Table]
+[<ND> open]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+]
+[<LGS> Modules |
+dc — dddsample-core
+]
+]
+[<AF> Use case <<Layer>>|
+[<PP> ⟦app:dc⟧ CargoInspectionService <<PrimaryPort>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦app:dc⟧ ApplicationEvents <<ApplicationService>> ]
+[<AS> ⟦app:dc⟧ CargoInspectionServiceImpl <<ApplicationService>> ]
+[<AS> ⟦infrastructure:dc⟧ JmsApplicationEventsImpl <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<AR> ⟦d:dc⟧ Cargo <<AggregateRoot>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<R> ⟦d:dc⟧ CargoRepository <<Repository>> ]
+[<R> ⟦d:dc⟧ HandlingEventRepository <<Repository>> ]
+]
+[<AF> Outbound adapters <<Layer>>|
+[<AD> ⟦infrastructure:dc⟧ CargoRepositoryJPA <<Adapter>> ]
+[<AD> ⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Adapter>> ]
+]
+[<AF> Endpoints <<Layer>>|
+[<TB> cargo (W) <<Table>> ]
+[<TB> handlingevent (R) <<Table>> ]
+]
+[<ND> open: CargoInspectionService – no inbound adapter <<open>> ]
+[<PP>⟦app:dc⟧ CargoInspectionService <<PrimaryPort>>]  --> [<ND>open: CargoInspectionService – no inbound adapter <<open>>]
+[<AS>⟦app:dc⟧ ApplicationEvents <<ApplicationService>>]  -> [<AS>⟦infrastructure:dc⟧ JmsApplicationEventsImpl <<ApplicationService>>]
+[<PP>⟦app:dc⟧ CargoInspectionService <<PrimaryPort>>]  -> [<AS>⟦app:dc⟧ CargoInspectionServiceImpl <<ApplicationService>>]
+[<AS>⟦app:dc⟧ CargoInspectionServiceImpl <<ApplicationService>>]  -> [<AS>⟦app:dc⟧ ApplicationEvents <<ApplicationService>>]
+[<AS>⟦app:dc⟧ CargoInspectionServiceImpl <<ApplicationService>>]  -> [<AR>⟦d:dc⟧ Cargo <<AggregateRoot>>]
+[<AS>⟦app:dc⟧ CargoInspectionServiceImpl <<ApplicationService>>]  -> [<R>⟦d:dc⟧ CargoRepository <<Repository>>]
+[<AS>⟦app:dc⟧ CargoInspectionServiceImpl <<ApplicationService>>]  -> [<R>⟦d:dc⟧ HandlingEventRepository <<Repository>>]
+[<R>⟦d:dc⟧ CargoRepository <<Repository>>]  -> [<AD>⟦infrastructure:dc⟧ CargoRepositoryJPA <<Adapter>>]
+[<R>⟦d:dc⟧ HandlingEventRepository <<Repository>>]  -> [<AD>⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Adapter>>]
+[<AS>⟦infrastructure:dc⟧ JmsApplicationEventsImpl <<ApplicationService>>]  -> [<AR>⟦d:dc⟧ Cargo <<AggregateRoot>>]
+[<AD>⟦infrastructure:dc⟧ CargoRepositoryJPA <<Adapter>>]  -> [<TB>cargo (W) <<Table>>]
+[<AD>⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Adapter>>]  -> [<TB>handlingevent (R) <<Table>>]

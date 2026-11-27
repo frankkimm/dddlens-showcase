@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+title System – context map
+rectangle "ExternalRoutingService" <<partner>> as p1 #EAEAEA
+rectangle "cargotracker" <<bounded context>> as p2 #D5E8D4
+p2 "D" --> "U" p1
+legend top left
+|= Legend |
+|<#D5E8D4> Bounded context (application) |
+|<#EAEAEA> partner system |
+| U — upstream (is used) |
+| D — downstream (uses) |
+endlegend
+@enduml

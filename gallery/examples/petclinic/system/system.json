@@ -1,0 +1,264 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "petclinic",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "petclinic",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [
+        {
+          "interface": "org.springframework.samples.petclinic.owner.OwnerController",
+          "adapter": "org.springframework.samples.petclinic.owner.OwnerController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "initCreationForm",
+              "http": {
+                "method": "GET",
+                "path": "/owners/new",
+                "page": true
+              }
+            },
+            {
+              "name": "processCreationForm",
+              "http": {
+                "method": "POST",
+                "path": "/owners/new",
+                "page": true
+              }
+            },
+            {
+              "name": "initFindForm",
+              "http": {
+                "method": "GET",
+                "path": "/owners/find",
+                "page": true
+              }
+            },
+            {
+              "name": "processFindForm",
+              "http": {
+                "method": "GET",
+                "path": "/owners",
+                "page": true
+              }
+            },
+            {
+              "name": "initUpdateOwnerForm",
+              "http": {
+                "method": "GET",
+                "path": "/owners/{ownerId}/edit",
+                "page": true
+              }
+            },
+            {
+              "name": "processUpdateOwnerForm",
+              "http": {
+                "method": "POST",
+                "path": "/owners/{ownerId}/edit",
+                "page": true
+              }
+            },
+            {
+              "name": "showOwner",
+              "http": {
+                "method": "GET",
+                "path": "/owners/{ownerId}",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.springframework.samples.petclinic.owner.PetController",
+          "adapter": "org.springframework.samples.petclinic.owner.PetController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "initCreationForm",
+              "http": {
+                "method": "GET",
+                "path": "/owners/{ownerId}/pets/new",
+                "page": true
+              }
+            },
+            {
+              "name": "processCreationForm",
+              "http": {
+                "method": "POST",
+                "path": "/owners/{ownerId}/pets/new",
+                "page": true
+              }
+            },
+            {
+              "name": "initUpdateForm",
+              "http": {
+                "method": "GET",
+                "path": "/owners/{ownerId}/pets/{petId}/edit",
+                "page": true
+              }
+            },
+            {
+              "name": "processUpdateForm",
+              "http": {
+                "method": "POST",
+                "path": "/owners/{ownerId}/pets/{petId}/edit",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.springframework.samples.petclinic.owner.VisitController",
+          "adapter": "org.springframework.samples.petclinic.owner.VisitController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "initNewVisitForm",
+              "http": {
+                "method": "GET",
+                "path": "/owners/{ownerId}/pets/{petId}/visits/new",
+                "page": true
+              }
+            },
+            {
+              "name": "processNewVisitForm",
+              "http": {
+                "method": "POST",
+                "path": "/owners/{ownerId}/pets/{petId}/visits/new",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.springframework.samples.petclinic.system.CrashController",
+          "adapter": "org.springframework.samples.petclinic.system.CrashController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "triggerException",
+              "http": {
+                "method": "GET",
+                "path": "/oups",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.springframework.samples.petclinic.system.WelcomeController",
+          "adapter": "org.springframework.samples.petclinic.system.WelcomeController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "welcome",
+              "http": {
+                "method": "GET",
+                "path": "/",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.springframework.samples.petclinic.vet.VetController",
+          "adapter": "org.springframework.samples.petclinic.vet.VetController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "showVetList",
+              "http": {
+                "method": "GET",
+                "path": "/vets.html",
+                "page": true
+              }
+            },
+            {
+              "name": "showResourcesVetList",
+              "http": {
+                "method": "GET",
+                "path": "/vets"
+              }
+            }
+          ]
+        }
+      ],
+      "clients": [],
+      "database": {
+        "name": "petclinic database",
+        "access": [
+          "jpa",
+          "spring-data"
+        ],
+        "evidence": [
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeRepository",
+          "org.springframework.samples.petclinic.vet.VetRepository"
+        ]
+      }
+    },
+    {
+      "name": "petclinic database",
+      "type": "external",
+      "kind": "database",
+      "description": "found in the code: JPA, Spring Data"
+    }
+  ],
+  "interfaceRelations": [],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "petclinic",
+      "subject": "org.springframework.samples.petclinic.owner.OwnerController",
+      "message": "petclinic offers org.springframework.samples.petclinic.owner.OwnerController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "petclinic",
+      "subject": "org.springframework.samples.petclinic.owner.PetController",
+      "message": "petclinic offers org.springframework.samples.petclinic.owner.PetController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "petclinic",
+      "subject": "org.springframework.samples.petclinic.owner.VisitController",
+      "message": "petclinic offers org.springframework.samples.petclinic.owner.VisitController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "petclinic",
+      "subject": "org.springframework.samples.petclinic.system.CrashController",
+      "message": "petclinic offers org.springframework.samples.petclinic.system.CrashController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "petclinic",
+      "subject": "org.springframework.samples.petclinic.system.WelcomeController",
+      "message": "petclinic offers org.springframework.samples.petclinic.system.WelcomeController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "petclinic",
+      "subject": "org.springframework.samples.petclinic.vet.VetController",
+      "message": "petclinic offers org.springframework.samples.petclinic.vet.VetController, but no relation of the system reaches it"
+    }
+  ]
+}

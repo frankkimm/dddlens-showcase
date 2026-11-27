@@ -1,0 +1,114 @@
+// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<VO> ValueObject]
+[<AS> ApplicationService]
+[<DS> DomainService]
+[<R> Repository]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+interfaces — interfaces
+]
+[<LGS> Modules |
+car — cargotracker
+]
+]
+// !!! org.eclipse.cargotracker.application.internal.DefaultBookingService !!!
+[<AS> ⟦app:car⟧ BookingService <<ApplicationService>> |
++ void assignCargoToRoute(Itinerary, TrackingId)
++ TrackingId bookNewCargo(UnLocode, UnLocode, LocalDate)
++ void changeDeadline(TrackingId, LocalDate)
++ void changeDestination(TrackingId, UnLocode)
++ List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
+]
+// !!! org.eclipse.cargotracker.interfaces.booking.facade.internal.DefaultBookingServiceFacade !!!
+[<AS> ⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>> |
++ void assignCargoToRoute(String, RouteCandidate)
++ String bookNewCargo(String, String, LocalDate)
++ void changeDeadline(String, LocalDate)
++ void changeDestination(String, String)
++ List<CargoRoute> listAllCargos()
++ List<String> listAllTrackingIds()
++ List<Location> listShippingLocations()
++ CargoRoute loadCargoForRouting(String)
++ CargoStatus loadCargoForTracking(String)
++ List<RouteCandidate> requestPossibleRoutesForCargo(String)
+]
+// !!! org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory !!!
+[<DS> ⟦d:car⟧ HandlingEventFactory <<DomainService>> |
++ HandlingEvent createHandlingEvent(LocalDateTime, LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+]
+// !!! org.eclipse.cargotracker.application.internal.DefaultHandlingEventService !!!
+[<AS> ⟦app:car⟧ HandlingEventService <<ApplicationService>> |
++ void registerHandlingEvent(LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+]
+// !!! org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository !!!
+[<R> ⟦infrastructure:car⟧ JpaLocationRepository <<Repository>> |
++ Location find(UnLocode)
++ List<Location> findAll()
+]
+// !!! org.eclipse.cargotracker.domain.model.location.LocationRepository !!!
+[<R> ⟦d:car⟧ LocationRepository <<Repository>> |
++ Location find(UnLocode)
++ List<Location> findAll()
+]
+// !!! org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService !!!
+[<AS> ⟦d:car⟧ RoutingService <<ApplicationService>> |
++ List<Itinerary> fetchRoutesForSpecification(RouteSpecification)
+]
+[<AF> Location <<Aggregate>>|
+// !!! org.eclipse.cargotracker.domain.model.location.Location !!!
+[<AR> Location <<AggregateRoot>> |
+id: Long
+unLocode: UnLocode
+name: String
+|
++ boolean sameIdentityAs(Location)
+]
+// !!! org.eclipse.cargotracker.domain.model.location.UnLocode !!!
+[<VO> ⟦d:car⟧ UnLocode <<ValueObject>> |
+unlocode: String
+|
++ String getIdString()
+]
+[<AR>Location <<AggregateRoot>>]  +-[<label> unLocode] - [<VO>⟦d:car⟧ UnLocode <<ValueObject>>]
+]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  -> [<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]
+[<AS>⟦app:car⟧ HandlingEventService <<ApplicationService>>]  -> [<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<AS>⟦app:car⟧ BookingService <<ApplicationService>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]  --[<label> <<calls>> Location.getUnLocode, UnLocode.getIdString] --> [<AF> Location <<Aggregate>>]
+[<R>⟦d:car⟧ LocationRepository <<Repository>>]  --> [<AF> Location <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaLocationRepository <<Repository>>]  --> [<AF> Location <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaLocationRepository <<Repository>>]  --:> [<R>⟦d:car⟧ LocationRepository <<Repository>>]

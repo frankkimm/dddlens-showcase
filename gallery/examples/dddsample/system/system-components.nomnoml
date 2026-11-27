@@ -1,0 +1,23 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.application: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<application> analysed application]
+[<database> database (found in the code: kind of access on the connection)]
+|
+(web) — web user interface, delivers HTML pages
+]
+[<application> dddsample]
+[dddsample] - [<lollipop> BookingServiceFacade]
+[dddsample] - [<lollipop> CargoAdminController (web)]
+[dddsample] - [<lollipop> HandlingReportService]
+[dddsample] - [<lollipop> HandlingReportServiceImpl]
+[dddsample] - [<lollipop> CargoTrackingController (web)]
+[dddsample] - [<lollipop> CargoTrackingRestService]
+[<database> dddsample database]
+[dddsample] JPA, Spring Data -> [dddsample database]

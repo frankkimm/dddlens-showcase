@@ -1,0 +1,837 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.1.0"
+  },
+  "application": {
+    "name": "cargotracker",
+    "version": "3.1-SNAPSHOT"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 103,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/eclipse-ee4j/cargotracker",
+      "requested": "4d26b8fd59a7f0bac6e42d5d19a8cd1b379353b5",
+      "commit": "4d26b8fd59a7f0bac6e42d5d19a8cd1b379353b5"
+    }
+  },
+  "status": "partial",
+  "basePackage": "org.eclipse.cargotracker",
+  "profile": {
+    "selected": "layered",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "layered",
+      "score": 0.357,
+      "coverage": 0.357,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "7 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "8 repositories"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0.614,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "32 types in domain.. with framework references"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "1 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "2 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0.661,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 2 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "13 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "1 domain types with an identity held by no other"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "application..",
+      "domain..",
+      "infrastructure..",
+      "interfaces.."
+    ],
+    "ignorePackages": [
+      {
+        "pattern": "application.util..",
+        "types": 4,
+        "confidence": "low",
+        "reason": "no type with a role"
+      },
+      {
+        "pattern": "domain.shared..",
+        "types": 5,
+        "confidence": "low",
+        "reason": "no type with a role"
+      },
+      {
+        "pattern": "infrastructure.messaging.jms..",
+        "types": 6,
+        "confidence": "low",
+        "reason": "no type with a role"
+      },
+      {
+        "pattern": "interfaces.booking.facade.dto..",
+        "types": 6,
+        "confidence": "low",
+        "reason": "no type with a role"
+      },
+      {
+        "pattern": "interfaces.booking.facade.internal.assembler..",
+        "types": 5,
+        "confidence": "low",
+        "reason": "no type with a role"
+      },
+      {
+        "pattern": "interfaces.booking.web..",
+        "types": 9,
+        "confidence": "low",
+        "reason": "no type with a role"
+      },
+      {
+        "pattern": "interfaces.handling.file..",
+        "types": 7,
+        "confidence": "low",
+        "reason": "no type with a role"
+      },
+      {
+        "pattern": "interfaces.tracking.web..",
+        "types": 3,
+        "confidence": "low",
+        "reason": "no type with a role"
+      }
+    ],
+    "inheritRoleToSubtypes": false,
+    "adapters": {
+      "apiModelPackage": null,
+      "inPackage": "interfaces..",
+      "outPackage": null,
+      "portPackage": null,
+      "liquibaseChangelogs": null
+    }
+  },
+  "rules": [
+    {
+      "id": "values",
+      "package": "domain.model.cargo..",
+      "kind": "class",
+      "nameSuffix": null,
+      "supertype": null,
+      "roles": [
+        "VALUE_OBJECT"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+        "org.eclipse.cargotracker.domain.model.cargo.Delivery",
+        "org.eclipse.cargotracker.domain.model.cargo.HandlingActivity",
+        "org.eclipse.cargotracker.domain.model.cargo.Itinerary",
+        "org.eclipse.cargotracker.domain.model.cargo.Leg",
+        "org.eclipse.cargotracker.domain.model.cargo.RouteSpecification",
+        "org.eclipse.cargotracker.domain.model.cargo.TrackingId"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Embeddable"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "package": "application..",
+      "kind": null,
+      "nameSuffix": "Service",
+      "supertype": null,
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "org.eclipse.cargotracker.application.BookingService",
+        "org.eclipse.cargotracker.application.CargoInspectionService",
+        "org.eclipse.cargotracker.application.HandlingEventService",
+        "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+        "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+        "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "primary-adapters",
+      "package": "interfaces..",
+      "kind": "class",
+      "nameSuffix": "Service",
+      "supertype": null,
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingService",
+        "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReportService"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "class": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "CargoRepository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Cargo"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.cargo.Leg",
+      "roles": [
+        "ENTITY"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "owned",
+          "detail": "Itinerary"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "HandlingEventRepository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+      "roles": [
+        "DOMAIN_SERVICE"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "creates",
+          "detail": "HandlingEvent"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Factory"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "HandlingEvent"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.location.Location",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "LocationRepository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.eclipse.cargotracker.domain.model.location.Location"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Location"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.location.UnLocode",
+      "roles": [
+        "VALUE_OBJECT"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Embeddable"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "embedded in",
+          "detail": "Location"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.voyage.CarrierMovement",
+      "roles": [
+        "ENTITY"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "owned",
+          "detail": "Schedule"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.voyage.Schedule",
+      "roles": [
+        "VALUE_OBJECT"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Embeddable"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "embedded in",
+          "detail": "Voyage"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.voyage.Voyage",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "VoyageRepository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.voyage.VoyageNumber",
+      "roles": [
+        "VALUE_OBJECT"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Embeddable"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "embedded in",
+          "detail": "Voyage"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.eclipse.cargotracker.domain.model.voyage.Voyage"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Voyage"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.domain.service.RoutingService",
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "implemented by",
+          "detail": "ExternalRoutingService"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Cargo"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "HandlingEvent"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.eclipse.cargotracker.domain.model.location.Location"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Location"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.eclipse.cargotracker.domain.model.voyage.Voyage"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Voyage"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "DEPENDENCY",
+          "value": "uses repositories"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "class": "org.eclipse.cargotracker.interfaces.booking.facade.internal.DefaultBookingServiceFacade",
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "DEPENDENCY",
+          "value": "uses repositories"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    }
+  ],
+  "open": [
+    "org.eclipse.cargotracker.application.ApplicationEvents",
+    "org.eclipse.cargotracker.domain.model.handling.HandlingHistory",
+    "org.eclipse.cargotracker.domain.model.location.SampleLocations",
+    "org.eclipse.cargotracker.domain.model.voyage.SampleVoyages",
+    "org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated",
+    "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer",
+    "org.eclipse.cargotracker.interfaces.Coordinates",
+    "org.eclipse.cargotracker.interfaces.CoordinatesFactory",
+    "org.eclipse.cargotracker.interfaces.FacesConfiguration",
+    "org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade",
+    "org.eclipse.cargotracker.interfaces.booking.sse.LocationViewAdapter",
+    "org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingViewAdapter",
+    "org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt",
+    "org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger",
+    "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport"
+  ],
+  "typesInScope": 49,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.application.ApplicationEvents",
+      "arguments": [
+        "org.eclipse.cargotracker.application.ApplicationEvents"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.domain.model.handling.HandlingHistory",
+      "arguments": [
+        "org.eclipse.cargotracker.domain.model.handling.HandlingHistory"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.domain.model.location.SampleLocations",
+      "arguments": [
+        "org.eclipse.cargotracker.domain.model.location.SampleLocations"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.domain.model.voyage.SampleVoyages",
+      "arguments": [
+        "org.eclipse.cargotracker.domain.model.voyage.SampleVoyages"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated",
+      "arguments": [
+        "org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer",
+      "arguments": [
+        "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.Coordinates",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.Coordinates"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.CoordinatesFactory",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.CoordinatesFactory"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.FacesConfiguration",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.FacesConfiguration"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.booking.sse.LocationViewAdapter",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.booking.sse.LocationViewAdapter"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingViewAdapter",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingViewAdapter"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport",
+      "arguments": [
+        "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport"
+      ]
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 99,
+    "matching": 99,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

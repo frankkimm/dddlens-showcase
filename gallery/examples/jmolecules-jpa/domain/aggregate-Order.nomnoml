@@ -1,0 +1,56 @@
+// versions: jmolecules-jpa 1.0.0-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<R> Repository]
+]
+[<LGS> Layers |
+order — order
+]
+[<LGS> Modules |
+jesdj — jmolecules-example-spring-data-jpa
+]
+]
+// !!! org.jmolecules.examples.jpa.order.Orders !!!
+[<R> ⟦order:jesdj⟧ Orders <<Repository>> |
++ Order save(Order)
+]
+[<AF> Order <<Aggregate>>|
+// !!! org.jmolecules.examples.jpa.order.Order !!!
+[<AR> ⟦order:jesdj⟧ Order <<AggregateRoot>> |
+id: Order.OrderId
+lineItems: List<LineItem>
+customer: Association<Customer, Customer.CustomerId>
+]
+// !!! org.jmolecules.examples.jpa.order.LineItem !!!
+[<E> ⟦order:jesdj⟧ LineItem <<Entity>> |
+id: LineItem.LineItemId
+]
+[<AR>⟦order:jesdj⟧ Order <<AggregateRoot>>]  +-[<label> lineItems 0..*] - [<E>⟦order:jesdj⟧ LineItem <<Entity>>]
+]
+[<R>⟦order:jesdj⟧ Orders <<Repository>>]  --> [<AF> Order <<Aggregate>>]

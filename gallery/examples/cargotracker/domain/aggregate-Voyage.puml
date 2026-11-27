@@ -1,0 +1,124 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Voyage
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Voyage" as F_Voyage <<Aggregate>> {
+  class "⟦d:car⟧ Voyage" as C_Voyage__Voyage <<AggregateRoot>> {
+    {field} id: Long
+    {field} voyageNumber: VoyageNumber
+    {field} schedule: Schedule
+    --
+    {method} +boolean sameIdentityAs(Voyage)
+  }
+  class "⟦d:car⟧ CarrierMovement" as C_Voyage__CarrierMovement <<Entity>> {
+    {field} id: Long
+    {field} departureLocation: Location
+    {field} arrivalLocation: Location
+    {field} departureTime: LocalDateTime
+    {field} arrivalTime: LocalDateTime
+  }
+  class "⟦d:car⟧ Schedule" as C_Voyage__Schedule <<ValueObject>> {
+    {field} carrierMovements: List<CarrierMovement>
+  }
+  class "⟦d:car⟧ VoyageNumber" as C_Voyage__VoyageNumber <<ValueObject>> {
+    {field} number: String
+    --
+    {method} +String getIdString()
+  }
+  C_Voyage__Voyage *-- C_Voyage__VoyageNumber : voyageNumber
+  C_Voyage__Voyage *-- C_Voyage__Schedule : schedule
+  C_Voyage__Schedule *-- C_Voyage__CarrierMovement : carrierMovements 0..*
+}
+class "⟦app:car⟧ BookingService" as C_BookingService <<ApplicationService>> {
+  {field} + void assignCargoToRoute(Itinerary, TrackingId)
+  {field} + TrackingId bookNewCargo(UnLocode, UnLocode, LocalDate)
+  {field} + void changeDeadline(TrackingId, LocalDate)
+  {field} + void changeDestination(TrackingId, UnLocode)
+  {field} + List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
+}
+class "⟦interfaces:car⟧ DefaultBookingServiceFacade" as C_DefaultBookingServiceFacade <<ApplicationService>> {
+  {field} + void assignCargoToRoute(String, RouteCandidate)
+  {field} + String bookNewCargo(String, String, LocalDate)
+  {field} + void changeDeadline(String, LocalDate)
+  {field} + void changeDestination(String, String)
+  {field} + List<CargoRoute> listAllCargos()
+  {field} + List<String> listAllTrackingIds()
+  {field} + List<Location> listShippingLocations()
+  {field} + CargoRoute loadCargoForRouting(String)
+  {field} + CargoStatus loadCargoForTracking(String)
+  {field} + List<RouteCandidate> requestPossibleRoutesForCargo(String)
+}
+class "⟦d:car⟧ HandlingEventFactory" as C_HandlingEventFactory <<DomainService>> {
+  {field} + HandlingEvent createHandlingEvent(LocalDateTime, LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦app:car⟧ HandlingEventService" as C_HandlingEventService <<ApplicationService>> {
+  {field} + void registerHandlingEvent(LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦infrastructure:car⟧ JpaVoyageRepository" as C_JpaVoyageRepository <<Repository>> {
+  {field} + Voyage find(VoyageNumber)
+  {field} + List<Voyage> findAll()
+}
+class "⟦d:car⟧ RoutingService" as C_RoutingService <<ApplicationService>> {
+  {field} + List<Itinerary> fetchRoutesForSpecification(RouteSpecification)
+}
+class "⟦d:car⟧ VoyageRepository" as C_VoyageRepository <<Repository>> {
+  {field} + Voyage find(VoyageNumber)
+  {field} + List<Voyage> findAll()
+}
+C_BookingService --> C_RoutingService
+C_HandlingEventService --> C_HandlingEventFactory
+C_HandlingEventFactory --> C_VoyageRepository
+C_RoutingService --> C_VoyageRepository
+C_DefaultBookingServiceFacade --> C_BookingService
+C_DefaultBookingServiceFacade --> C_VoyageRepository
+C_VoyageRepository ..> C_Voyage__Voyage
+C_JpaVoyageRepository ..> C_Voyage__Voyage
+C_JpaVoyageRepository ..|> C_VoyageRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | car — cargotracker |
+|<#88AAFF> Entity | app — Application |  |
+|<#FFFFCC> ValueObject | infrastructure — infrastructure |  |
+|<#EEE8D5> ApplicationService | interfaces — interfaces |  |
+|<#E0E0E0> DomainService |  |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+@enduml

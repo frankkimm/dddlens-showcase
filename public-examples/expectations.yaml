@@ -1,0 +1,258 @@
+# What the acceptance of the public examples expects per application of dddlens-workspace.yaml.
+# set: core (required) or extension (measured); gallery: diagrams and reports in gallery/examples/ (open licence only);
+# aggregates and entities: simple names that must have exactly this role, taken from the documentation of each
+# project, not from a run of dddlens. knownLimit: a limit of the recognition; the aggregates are reported, not checked.
+# The share of types with a role is reported as a guide, not checked.
+# system: interfaces taken from the code of each project, not from a run of dddlens: offered controllers and resources
+# with their kind (rest, web, java-api) and some endpoints, used clients with their target (null: unknown), message
+# channels (name null: only known at run time) and the kinds of database access ([]: none). contexts: the bounded
+# contexts the analysis should propose ([]: none). systemKnownLimit: a limit of the recognition of the system; the
+# deviations are reported, not checked.
+# useCases: use cases taken from the code of each project: entry (simple name) must have a view; reads: aggregates it
+# reaches; writes: aggregates it writes; tables: tables it reaches. useCasesKnownLimit: a limit of the recognition; the
+# deviations are reported, not checked.
+# modules: the layer of each Maven module (DOMAIN, APPLICATION, INBOUND_ADAPTER, OUTBOUND_ADAPTER, CONFIGURATION, MIXED,
+# UNDETERMINED); only for projects of several modules.
+version: 1
+applications:
+  dddsample:
+    set: core
+    url: https://github.com/citerus/dddsample-core
+    license: MIT
+    gallery: true
+    profile: layered
+    aggregates: [Cargo, HandlingEvent, Location, Voyage]
+    # Controllers in interfaces.booking.web, interfaces.tracking, interfaces.handling.ws and interfaces.tracking.ws;
+    # JmsOperations.send in infrastructure.messaging.jms.JmsApplicationEventsImpl to destinations injected as beans
+    # (names only in InfrastructureMessagingJmsConfig); receivers are MessageListener beans of that configuration, not
+    # annotated listeners. JPA mapping with Spring Data (persistence.jpa.CargoRepositoryJPA).
+    system:
+      offered:
+        - { adapter: CargoAdminController, kind: web, endpoints: ["ANY /admin/registration", "POST /admin/register"] }
+        - { adapter: CargoTrackingController, kind: web, endpoints: ["GET /track"] }
+        - { adapter: HandlingReportServiceImpl, kind: rest, endpoints: ["POST /handlingReport"] }
+        - { adapter: CargoTrackingRestService, kind: rest, endpoints: ["GET /api/track/{trackingId}"] }
+      channels:
+        - { name: null, technology: jms, direction: out }
+      database: [jpa, spring-data]
+    # Cut by layers first (application, domain, infrastructure, interfaces).
+    contexts: []
+    # BookingServiceImpl.bookNewCargo stores the new cargo (cargoRepository.store) and looks up the locations.
+    useCases:
+      - { entry: BookingService, writes: [Cargo], reads: [Location], tables: [cargo, location] }
+  cargotracker:
+    set: core
+    url: https://github.com/eclipse-ee4j/cargotracker
+    license: MIT
+    gallery: true
+    profile: layered
+    aggregates: [Cargo, HandlingEvent, Location, Voyage]
+    # Resources of Jakarta REST without interface: interfaces.booking.sse.RealtimeCargoTrackingService,
+    # interfaces.handling.rest.HandlingReportService. The bundled routing service org.eclipse.pathfinder lies outside
+    # the base package org.eclipse.cargotracker and is not analysed.
+    # infrastructure.routing.ExternalRoutingService calls the pathfinder with an address injected by @Resource.
+    # Message driven beans in infrastructure.messaging.jms with destinationLookup; JmsApplicationEvents sends to queues
+    # injected with @Resource(lookup). JPA entities.
+    system:
+      offered:
+        - { adapter: RealtimeCargoTrackingService, kind: rest, endpoints: ["GET /cargo"] }
+        - { adapter: HandlingReportService, kind: rest, endpoints: ["POST /handling/reports"] }
+      used:
+        - { name: ExternalRoutingService, target: null }
+      channels:
+        - { name: java:app/jms/CargoHandledQueue, technology: jms, direction: in }
+        - { name: java:app/jms/DeliveredCargoQueue, technology: jms, direction: in }
+        - { name: java:app/jms/HandlingEventRegistrationAttemptQueue, technology: jms, direction: in }
+        - { name: java:app/jms/MisdirectedCargoQueue, technology: jms, direction: in }
+        - { name: java:app/jms/RejectedRegistrationAttemptsQueue, technology: jms, direction: in }
+        - { name: java:app/jms/CargoHandledQueue, technology: jms, direction: out }
+        - { name: java:app/jms/HandlingEventRegistrationAttemptQueue, technology: jms, direction: out }
+      database: [jpa]
+    # Cut by layers first below org.eclipse.cargotracker; the pathfinder is a separate system bundled for the demo.
+    contexts: []
+    # DefaultBookingService.bookNewCargo stores the new cargo and looks up origin and destination.
+    useCases:
+      - { entry: BookingService, writes: [Cargo], reads: [Location], tables: [cargo, location] }
+  library:
+    set: core
+    url: https://github.com/ddd-by-examples/library
+    license: MIT
+    gallery: true
+    profile: hexagonal
+    aggregates: [Patron, Book]
+    knownLimit: >-
+      Book is an interface with one class per state (AvailableBook, BookOnHold, CheckedOutBook) and Patron holds
+      its identity in a nested value; dddlens recognises neither as aggregate. Reported, not checked.
+    # lending.patronprofile.web.PatronProfileController (class and methods package-private); Spring Data JDBC
+    # repositories (CrudRepository) and JdbcTemplate; no messaging between systems (Spring events only).
+    system:
+      offered:
+        - { adapter: PatronProfileController, kind: rest, endpoints: ["GET /profiles/{patronId}",
+            "POST /profiles/{patronId}/holds"] }
+      database: [spring-data]
+    # The documentation names lending and catalogue as bounded contexts.
+    contexts: [catalogue, lending]
+    # PlacingOnHold loads the patron and publishes its events through Patrons.publish.
+    useCasesKnownLimit: the proposal gives Patron the role of a domain service, not of an aggregate
+    useCases:
+      - { entry: PlacingOnHold, reads: [Patron] }
+    systemKnownLimit: >-
+      catalogue is a flat package without layer packages of its own; only lending meets the rule, so no bounded
+      contexts are proposed. Reported, not checked.
+  hexagonal-shop:
+    set: core
+    url: https://github.com/SvenWoltmann/hexagonal-architecture-java
+    license: none
+    gallery: false
+    profile: hexagonal
+    aggregates: [Cart, Product]
+    # One resource of Jakarta REST per use case in adapter.in.rest; JPA in adapter.out.persistence.jpa.
+    system:
+      offered:
+        - { adapter: AddToCartController, kind: rest, endpoints: ["POST /carts/{customerId}/line-items"] }
+        - { adapter: EmptyCartController, kind: rest, endpoints: ["DELETE /carts/{customerId}"] }
+        - { adapter: GetCartController, kind: rest, endpoints: ["GET /carts/{customerId}"] }
+        - { adapter: FindProductsController, kind: rest, endpoints: ["GET /products"] }
+      database: [jpa]
+    # Maven modules: model, application, one module with both kinds of adapters, and the wiring without roles.
+    modules: { model: DOMAIN, application: APPLICATION, adapter: MIXED, bootstrap: UNDETERMINED }
+    contexts: []
+    # AddToCartService loads the product and saves the cart (CartRepository.save; JPA entity of table Cart).
+    useCases:
+      - { entry: AddToCartUseCase, writes: [Cart], reads: [Product], tables: [Cart] }
+  petclinic:
+    set: core
+    url: https://github.com/spring-projects/spring-petclinic
+    license: Apache-2.0
+    gallery: true
+    profile: layered
+    aggregates: [Owner, Vet, PetType]
+    entities: [Pet, Visit]
+    # Spring MVC controllers delivering Thymeleaf pages; VetController also answers /vets with data (@ResponseBody).
+    # JPA entities with Spring Data repositories.
+    system:
+      offered:
+        - { adapter: OwnerController, kind: web, endpoints: ["GET /owners/new", "GET /owners/find"] }
+        - { adapter: PetController, kind: web, endpoints: ["GET /owners/{ownerId}/pets/new"] }
+        - { adapter: VisitController, kind: web, endpoints: ["GET /owners/{ownerId}/pets/{petId}/visits/new"] }
+        - { adapter: CrashController, kind: web, endpoints: ["GET /oups"] }
+        - { adapter: WelcomeController, kind: web, endpoints: ["GET /"] }
+        - { adapter: VetController, kind: rest, endpoints: ["GET /vets", "GET /vets.html"] }
+      database: [jpa, spring-data]
+    # One bounded context; owner and vet are parts of one model.
+    contexts: []
+    # The controllers call the repositories directly; there is no use case or application service.
+    useCases: []
+  jmolecules-jpa:
+    set: core
+    url: https://github.com/xmolecules/jmolecules-examples
+    license: Apache-2.0
+    gallery: true
+    aggregates: [Order, Customer]
+    # No web layer; the JPA mapping and the Spring Data repositories are derived from the jMolecules types at build
+    # time, the code itself carries neither JPA annotations nor Spring Data supertypes.
+    system:
+      database: []
+    # customer and order are two aggregates of one model.
+    contexts: []
+    # CustomerManagement is the only service, a handler of domain events.
+    useCasesKnownLimit: the proposal gives CustomerManagement the role of a domain service, so it is no use case
+    useCases:
+      - { entry: CustomerManagement }
+  jpetstore:
+    set: extension
+    url: https://github.com/mybatis/jpetstore-6
+    license: Apache-2.0
+    gallery: true
+    # Spring MVC controllers delivering pages in web.controllers; MyBatis mappers declared in XML (mapper/*.xml).
+    system:
+      offered:
+        - { adapter: AccountController, kind: web, endpoints: ["POST /account/signon", "GET /account/signoff"] }
+        - { adapter: CartController, kind: web, endpoints: ["GET /cart/addItem"] }
+        - { adapter: CatalogController, kind: web, endpoints: ["GET /catalog/viewCategory"] }
+        - { adapter: OrderController, kind: web, endpoints: ["GET /order/list"] }
+        - { adapter: RootController, kind: web, endpoints: ["GET /"] }
+      database: [mybatis]
+    contexts: []
+    # OrderService.insertOrder works through MyBatis mappers; the project has no aggregates.
+    useCasesKnownLimit: the services get no role from the proposal, so there is no use case
+    useCases:
+      - { entry: OrderService }
+  restbucks:
+    set: extension
+    url: https://github.com/odrotbohm/spring-restbucks
+    license: none
+    gallery: false
+    # dashboard.Dashboard (@RestController) and payment.web.PaymentController (@Controller answering with
+    # ResponseEntity; paths from constants of PaymentLinks); orders are exposed by Spring Data REST (not in scope).
+    # Spring Data repositories.
+    system:
+      offered:
+        - { adapter: Dashboard, kind: rest, endpoints: ["GET /statistics"] }
+        - { adapter: PaymentController, kind: rest, endpoints: ["PUT /orders/{id}/payment", "GET /orders/{id}/receipt"] }
+      database: [spring-data]
+    # One bounded context organised in modules.
+    contexts: []
+    # PaymentServiceImpl.pay marks the order paid (orders.markPaid) and saves the payment.
+    useCasesKnownLimit: the proposal gives PaymentService the role of a domain service, so it is no use case
+    useCases:
+      - { entry: PaymentService, reads: [Order] }
+    systemKnownLimit: >-
+      The modules order and payment have packages web and config of their own, so the rule proposes them as bounded
+      contexts. Reported, not checked.
+  ddd-leaven:
+    set: extension
+    url: https://github.com/BottegaIT/ddd-leaven-v2
+    license: unknown
+    gallery: false
+    # shipping.webui.ShipmentsListController delivers pages; JPA entities with repositories of the own support layer.
+    system:
+      offered:
+        - { adapter: ShipmentsListController, kind: web, endpoints: ["ANY /shipping/shipment/list",
+            "POST /shipping/shipment/send"] }
+      database: [jpa]
+    # The documentation names crm, sales and shipping as bounded contexts.
+    contexts: [crm, sales, shipping]
+    # OrderingServiceImpl.confirm saves purchase, payment, reservation and client.
+    useCases:
+      - { entry: OrderingService, writes: [Reservation, Purchase, Payment, Client] }
+    systemKnownLimit: >-
+      The rule also proposes system, a package with layer packages of its own that holds the infrastructure of the
+      shop, not a bounded context. Reported, not checked.
+  ecommerce:
+    set: extension
+    url: https://github.com/ttulka/ddd-example-ecommerce
+    license: MIT
+    gallery: true
+    # REST controllers of billing, shipping and warehouse; pages of the portal; plain JDBC (JdbcTemplate), which is
+    # not one of the recognised kinds of access; Spring events inside the application only.
+    system:
+      offered:
+        - { adapter: PaymentController, kind: rest, endpoints: ["GET /payment"] }
+        - { adapter: DeliveryController, kind: rest, endpoints: ["GET /delivery", "GET /delivery/order/{orderId}"] }
+        - { adapter: WarehouseController, kind: rest, endpoints: ["GET /warehouse/stock/{productId}"] }
+        - { adapter: CartController, kind: web, endpoints: ["GET /cart"] }
+        - { adapter: CatalogController, kind: web, endpoints: ["GET /"] }
+        - { adapter: OrderController, kind: web, endpoints: ["GET /order"] }
+      database: []
+    # The documentation names sales, shipping, billing and warehouse as services (bounded contexts); portal is the UI.
+    contexts: [billing, sales, shipping, warehouse]
+    # PlaceOrder, implemented with JdbcTemplate (PlaceOrderJdbc).
+    useCasesKnownLimit: PlaceOrder gets no role from the proposal, so there is no use case
+    useCases:
+      - { entry: PlaceOrder }
+    systemKnownLimit: >-
+      The rule also proposes portal, the web user interface that brings the services together, because it has a web
+      package, and misses sales, whose packages below cart, catalog and order are named jdbc, no layer name.
+      Reported, not checked.
+  ecommerce-modulith:
+    set: extension
+    url: https://github.com/ttulka/ddd-example-ecommerce/tree/modulith
+    license: MIT
+    gallery: false
+    # Maven modules cut by subject in two levels: an aggregating module per subject (catalog-modules, order-modules,
+    # payment-modules …) with modules named after their layer below it (catalog-domain, catalog-jdbc,
+    # catalog-spring-boot-starter). The proposal comes from the aggregating modules; common-modules, used by all of
+    # them, is the shared kernel. portal-modules (use-cases and web) is proposed too: the web user interface that
+    # brings the services together, not a bounded context of the documentation, a known limit of the rule.
+    contexts: [cart, catalog, common, delivery, dispatching, order, payment, portal, warehouse]

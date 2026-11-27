@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.1.0"
+  },
+  "application": {
+    "name": "jmolecules-jpa",
+    "version": "1.0.0-SNAPSHOT"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 8,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "lombok": {
+      "mode": "agent",
+      "version": "1.18.34"
+    },
+    "repository": {
+      "url": "https://github.com/xmolecules/jmolecules-examples",
+      "requested": "54035665cb14df6619c2a6dc9ef56a68889f7973",
+      "commit": "54035665cb14df6619c2a6dc9ef56a68889f7973"
+    }
+  },
+  "status": "partial",
+  "basePackage": "org.jmolecules.examples.jpa",
+  "profile": {
+    "selected": "hexagonal",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 1,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "13 types in customer.., order.. with framework references"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "2 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "2 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 1,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 2 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "2 domain types with an identity held by no other"
+        }
+      ]
+    },
+    {
+      "name": "layered",
+      "score": 0,
+      "coverage": 1,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 repositories"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "customer..",
+      "order.."
+    ],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": null
+  },
+  "rules": [],
+  "classes": [],
+  "open": [],
+  "typesInScope": 13,
+  "codeRoles": 13,
+  "findings": [],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 13,
+    "matching": 13,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

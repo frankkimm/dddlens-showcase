@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>DOMAIN_EVENT</td><td style="text-align: right">6</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">52</td></tr>
+<tr><td>INFO</td><td style="text-align: right">0</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th><th>Bounded context</th></tr>
+<tr><td><code>com.ttulka.ecommerce.billing.payment.PaymentCollected</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_CLASS classes[billing.payment.PaymentCollected]</td><td></td><td>billing (package com.ttulka.ecommerce.billing..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.sales.order.OrderPlaced</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_CLASS classes[sales.order.OrderPlaced]</td><td></td><td>–</td></tr>
+<tr><td><code>com.ttulka.ecommerce.shipping.delivery.DeliveryPrepared</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td><td>shipping (package com.ttulka.ecommerce.shipping..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.shipping.dispatching.DeliveryDispatched</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td><td>shipping (package com.ttulka.ecommerce.shipping..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.warehouse.GoodsFetched</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events-2 (priority 0)</td><td></td><td>warehouse (package com.ttulka.ecommerce.warehouse..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.warehouse.GoodsMissed</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events-2 (priority 0)</td><td></td><td>warehouse (package com.ttulka.ecommerce.warehouse..)</td></tr>
+</table>
+<h2>Bounded contexts</h2>
+<h3>billing</h3>
+<ul>
+<li>Aggregates: –</li>
+<li>Use cases: –</li>
+<li>1 type(s)</li>
+</ul>
+<h3>portal</h3>
+<ul>
+<li>Aggregates: –</li>
+<li>Use cases: –</li>
+<li>0 type(s)</li>
+</ul>
+<h3>shipping</h3>
+<ul>
+<li>Aggregates: –</li>
+<li>Use cases: –</li>
+<li>2 type(s)</li>
+</ul>
+<h3>warehouse</h3>
+<ul>
+<li>Aggregates: –</li>
+<li>Use cases: –</li>
+<li>2 type(s)</li>
+</ul>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.CollectPayment has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.FindPayments has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.PaymentId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payments has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.ReferenceId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.FindOrders has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.Order has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.OrderId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceOrder has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.item.OrderItem has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.item.ProductId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Address has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfo has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfos has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DispatchDelivery has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.FindDeliveries has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.OrderId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Person has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Place has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.PrepareDelivery has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.Dispatching has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.OrderId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.listeners.DispatchingListeners has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.Amount has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.FetchGoods has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.InStock has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.OrderId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.ProductId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.RemoveFetchedGoods has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.ToFetch has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.Warehouse has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.warehouse.rest.WarehouseController has no role.</td></tr>
+<tr><td>WARNING</td><td>PARTITION_MISSING</td><td>DDDLENS-119 com.ttulka.ecommerce.sales.order.OrderPlaced belongs to no part.</td></tr>
+<tr><td>WARNING</td><td>PARTITION_EMPTY</td><td>DDDLENS-124 Part portal contains no type.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/ttulka/ddd-example-ecommerce @ <code>b48268eacfb2940d4d1237cfae09acea3bcc779e</code></li>
+<li>120 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+<li>Lombok 1.18.30: generated members through its agent</li>
+</ul>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>com.ttulka.ecommerce.shipping.delivery.jdbc.FindDeliveriesJdbc#toDelivery</code></li>
+</ul>
+
+</body>
+</html>

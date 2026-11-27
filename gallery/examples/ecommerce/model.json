@@ -1,0 +1,1381 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.1.0"
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "com.ttulka.ecommerce",
+    "version": "1.0-SNAPSHOT",
+    "scope": [
+      "billing..",
+      "sales..",
+      "shipping..",
+      "warehouse.."
+    ],
+    "ignoredPackages": [
+      "billing.payment.jdbc..",
+      "sales.cart..",
+      "sales.catalog..",
+      "sales.order.jdbc..",
+      "shipping.delivery.jdbc..",
+      "shipping.dispatching.jdbc..",
+      "warehouse.jdbc.."
+    ],
+    "revision": {
+      "commit": "b48268eacfb2940d4d1237cfae09acea3bcc779e",
+      "dirty": false
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 120,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [
+      "com.ttulka.ecommerce.shipping.delivery.jdbc.FindDeliveriesJdbc#toDelivery"
+    ],
+    "unresolvedDependencies": [],
+    "lombok": {
+      "mode": "agent",
+      "version": "1.18.30"
+    },
+    "repository": {
+      "url": "https://github.com/ttulka/ddd-example-ecommerce",
+      "requested": "b48268eacfb2940d4d1237cfae09acea3bcc779e",
+      "commit": "b48268eacfb2940d4d1237cfae09acea3bcc779e"
+    }
+  },
+  "types": [
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.CollectPayment",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.FindPayments",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.Payment",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.PaymentCollected",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[billing.payment.PaymentCollected]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "partition": {
+        "name": "billing",
+        "basis": "PACKAGE"
+      },
+      "fields": {
+        "when": "java.time.Instant",
+        "referenceId": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.PaymentId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.Payments",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.ReferenceId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "collectPayment": "com.ttulka.ecommerce.billing.payment.CollectPayment"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.billing.payment.rest.PaymentController",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "billing",
+          "abbreviation": "billing"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "findPayments": "com.ttulka.ecommerce.billing.payment.FindPayments"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.FindOrders",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.Order",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.OrderId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.OrderPlaced",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[sales.order.OrderPlaced]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "when": "java.time.Instant",
+        "orderId": "java.lang.String",
+        "items": "java.lang.Integer",
+        "total": "java.lang.Float"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.PlaceOrder",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.PlaceableOrder",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.item.OrderItem",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "productId": "com.ttulka.ecommerce.sales.order.item.ProductId",
+        "quantity": "com.ttulka.ecommerce.common.primitives.Quantity"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.sales.order.item.ProductId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "sales",
+          "abbreviation": "sales"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.Address",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "person": "com.ttulka.ecommerce.shipping.delivery.Person",
+        "place": "com.ttulka.ecommerce.shipping.delivery.Place"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.Delivery",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.DeliveryId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.DeliveryInfo",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "deliveryId": "com.ttulka.ecommerce.shipping.delivery.DeliveryId",
+        "orderId": "com.ttulka.ecommerce.shipping.delivery.OrderId"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.DeliveryInfos",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.DeliveryPrepared",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "partition": {
+        "name": "shipping",
+        "basis": "PACKAGE"
+      },
+      "fields": {
+        "when": "java.time.Instant",
+        "orderId": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.DispatchDelivery",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.FindDeliveries",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.OrderId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.Person",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "name": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.Place",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "place": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.PrepareDelivery",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "dispatchDelivery": "com.ttulka.ecommerce.shipping.delivery.DispatchDelivery"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "findDeliveries": "com.ttulka.ecommerce.shipping.delivery.FindDeliveries"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.dispatching.DeliveryDispatched",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "partition": {
+        "name": "shipping",
+        "basis": "PACKAGE"
+      },
+      "fields": {
+        "when": "java.time.Instant",
+        "orderId": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.dispatching.Dispatching",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.dispatching.OrderId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.shipping.dispatching.listeners.DispatchingListeners",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "shipping",
+          "abbreviation": "shipping"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "saga": "com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.Amount",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "amount": "int"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.FetchGoods",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.GoodsFetched",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events-2",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "partition": {
+        "name": "warehouse",
+        "basis": "PACKAGE"
+      },
+      "fields": {
+        "when": "java.time.Instant",
+        "orderId": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.GoodsMissed",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events-2",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "partition": {
+        "name": "warehouse",
+        "basis": "PACKAGE"
+      },
+      "fields": {
+        "when": "java.time.Instant",
+        "productCode": "java.lang.String",
+        "amount": "java.lang.Integer"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.InStock",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "amount": "com.ttulka.ecommerce.warehouse.Amount"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.OrderId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.ProductId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.RemoveFetchedGoods",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.ToFetch",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "productId": "com.ttulka.ecommerce.warehouse.ProductId",
+        "amount": "com.ttulka.ecommerce.warehouse.Amount"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.Warehouse",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "removeFetchedGoods": "com.ttulka.ecommerce.warehouse.RemoveFetchedGoods"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "fetchGoods": "com.ttulka.ecommerce.warehouse.FetchGoods"
+      }
+    },
+    {
+      "name": "com.ttulka.ecommerce.warehouse.rest.WarehouseController",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "warehouse",
+          "abbreviation": "warehouse"
+        },
+        "module": "ddd-example-ecommerce"
+      },
+      "fields": {
+        "warehouse": "com.ttulka.ecommerce.warehouse.Warehouse"
+      }
+    }
+  ],
+  "relations": [],
+  "findings": [
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.CollectPayment",
+      "message": "com.ttulka.ecommerce.billing.payment.CollectPayment has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.FindPayments",
+      "message": "com.ttulka.ecommerce.billing.payment.FindPayments has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.Payment",
+      "message": "com.ttulka.ecommerce.billing.payment.Payment has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException",
+      "message": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException",
+      "message": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException",
+      "message": "com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.PaymentId",
+      "message": "com.ttulka.ecommerce.billing.payment.PaymentId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.Payments",
+      "message": "com.ttulka.ecommerce.billing.payment.Payments has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.ReferenceId",
+      "message": "com.ttulka.ecommerce.billing.payment.ReferenceId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener",
+      "message": "com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.billing.payment.rest.PaymentController",
+      "message": "com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.FindOrders",
+      "message": "com.ttulka.ecommerce.sales.order.FindOrders has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.Order",
+      "message": "com.ttulka.ecommerce.sales.order.Order has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException",
+      "message": "com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.OrderId",
+      "message": "com.ttulka.ecommerce.sales.order.OrderId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.PlaceOrder",
+      "message": "com.ttulka.ecommerce.sales.order.PlaceOrder has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.PlaceableOrder",
+      "message": "com.ttulka.ecommerce.sales.order.PlaceableOrder has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException",
+      "message": "com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.item.OrderItem",
+      "message": "com.ttulka.ecommerce.sales.order.item.OrderItem has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.item.ProductId",
+      "message": "com.ttulka.ecommerce.sales.order.item.ProductId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.Address",
+      "message": "com.ttulka.ecommerce.shipping.delivery.Address has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.Delivery",
+      "message": "com.ttulka.ecommerce.shipping.delivery.Delivery has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException",
+      "message": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException",
+      "message": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.DeliveryId",
+      "message": "com.ttulka.ecommerce.shipping.delivery.DeliveryId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.DeliveryInfo",
+      "message": "com.ttulka.ecommerce.shipping.delivery.DeliveryInfo has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.DeliveryInfos",
+      "message": "com.ttulka.ecommerce.shipping.delivery.DeliveryInfos has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.DispatchDelivery",
+      "message": "com.ttulka.ecommerce.shipping.delivery.DispatchDelivery has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.FindDeliveries",
+      "message": "com.ttulka.ecommerce.shipping.delivery.FindDeliveries has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.OrderId",
+      "message": "com.ttulka.ecommerce.shipping.delivery.OrderId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.Person",
+      "message": "com.ttulka.ecommerce.shipping.delivery.Person has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.Place",
+      "message": "com.ttulka.ecommerce.shipping.delivery.Place has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.PrepareDelivery",
+      "message": "com.ttulka.ecommerce.shipping.delivery.PrepareDelivery has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener",
+      "message": "com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController",
+      "message": "com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.dispatching.Dispatching",
+      "message": "com.ttulka.ecommerce.shipping.dispatching.Dispatching has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga",
+      "message": "com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.dispatching.OrderId",
+      "message": "com.ttulka.ecommerce.shipping.dispatching.OrderId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.shipping.dispatching.listeners.DispatchingListeners",
+      "message": "com.ttulka.ecommerce.shipping.dispatching.listeners.DispatchingListeners has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.Amount",
+      "message": "com.ttulka.ecommerce.warehouse.Amount has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.FetchGoods",
+      "message": "com.ttulka.ecommerce.warehouse.FetchGoods has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.InStock",
+      "message": "com.ttulka.ecommerce.warehouse.InStock has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.OrderId",
+      "message": "com.ttulka.ecommerce.warehouse.OrderId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.ProductId",
+      "message": "com.ttulka.ecommerce.warehouse.ProductId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.RemoveFetchedGoods",
+      "message": "com.ttulka.ecommerce.warehouse.RemoveFetchedGoods has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.ToFetch",
+      "message": "com.ttulka.ecommerce.warehouse.ToFetch has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.Warehouse",
+      "message": "com.ttulka.ecommerce.warehouse.Warehouse has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener",
+      "message": "com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener",
+      "message": "com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.warehouse.rest.WarehouseController",
+      "message": "com.ttulka.ecommerce.warehouse.rest.WarehouseController has no role."
+    },
+    {
+      "category": "PARTITION_MISSING",
+      "code": "DDDLENS-119",
+      "severity": "WARNING",
+      "type": "com.ttulka.ecommerce.sales.order.OrderPlaced",
+      "message": "com.ttulka.ecommerce.sales.order.OrderPlaced belongs to no part."
+    },
+    {
+      "category": "PARTITION_EMPTY",
+      "code": "DDDLENS-124",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Part portal contains no type."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "com.ttulka.ecommerce.billing.payment.rest.PaymentController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "com.ttulka.ecommerce.portal.web.CartController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "com.ttulka.ecommerce.portal.web.CatalogController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "com.ttulka.ecommerce.portal.web.OrderController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "com.ttulka.ecommerce.warehouse.rest.WarehouseController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "partitionKind": "bounded-context",
+  "partitions": [
+    {
+      "name": "billing",
+      "kind": "REGULAR",
+      "abbreviation": "bil",
+      "types": 1,
+      "relations": []
+    },
+    {
+      "name": "portal",
+      "kind": "REGULAR",
+      "abbreviation": "por",
+      "types": 0,
+      "relations": []
+    },
+    {
+      "name": "shipping",
+      "kind": "REGULAR",
+      "abbreviation": "shi",
+      "types": 2,
+      "relations": []
+    },
+    {
+      "name": "warehouse",
+      "kind": "REGULAR",
+      "abbreviation": "war",
+      "types": 2,
+      "relations": []
+    }
+  ],
+  "diagrams": [
+    {
+      "kind": "DOMAIN_MODEL",
+      "id": "overview",
+      "title": "Domain model",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    }
+  ]
+}

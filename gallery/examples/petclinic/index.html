@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>petclinic – diagrams</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  h3 { font-size: 14px; margin-top: 24px; }
+  a { color: #0b5cad; }
+  .switch label { margin-right: 12px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+</style>
+</head>
+<body>
+<h1>petclinic – diagrams</h1>
+<p>petclinic 4.0.0-SNAPSHOT · dddlens 0.1.0</p>
+<p><a href="report.html">Assignment report</a></p>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<ul>
+<li><a href="#domain-model">Domain model</a>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#aggregate-owner">Aggregate Owner</a></li>
+<li><a href="#aggregate-pettype">Aggregate PetType</a></li>
+<li><a href="#aggregate-vet">Aggregate Vet</a></li>
+</ul></li>
+</ul>
+<h2 id="domain-model">Domain model</h2>
+<h3 id="overview">Overview</h3>
+<div class="figure">
+<a href="domain/overview.plantuml.svg" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"><img src="domain/overview.plantuml.svg" alt="Overview" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"></a>
+<p><a href="domain/overview.puml">PlantUML</a> · <a href="domain/overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-owner">Aggregate Owner</h3>
+<div class="figure">
+<a href="domain/aggregate-Owner.plantuml.svg" data-default="domain/aggregate-Owner.plantuml.svg" data-alternative="domain/aggregate-Owner.svg"><img src="domain/aggregate-Owner.plantuml.svg" alt="Aggregate Owner" data-default="domain/aggregate-Owner.plantuml.svg" data-alternative="domain/aggregate-Owner.svg"></a>
+<p><a href="domain/aggregate-Owner.puml">PlantUML</a> · <a href="domain/aggregate-Owner.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-pettype">Aggregate PetType</h3>
+<div class="figure">
+<a href="domain/aggregate-PetType.plantuml.svg" data-default="domain/aggregate-PetType.plantuml.svg" data-alternative="domain/aggregate-PetType.svg"><img src="domain/aggregate-PetType.plantuml.svg" alt="Aggregate PetType" data-default="domain/aggregate-PetType.plantuml.svg" data-alternative="domain/aggregate-PetType.svg"></a>
+<p><a href="domain/aggregate-PetType.puml">PlantUML</a> · <a href="domain/aggregate-PetType.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-vet">Aggregate Vet</h3>
+<div class="figure">
+<a href="domain/aggregate-Vet.plantuml.svg" data-default="domain/aggregate-Vet.plantuml.svg" data-alternative="domain/aggregate-Vet.svg"><img src="domain/aggregate-Vet.plantuml.svg" alt="Aggregate Vet" data-default="domain/aggregate-Vet.plantuml.svg" data-alternative="domain/aggregate-Vet.svg"></a>
+<p><a href="domain/aggregate-Vet.puml">PlantUML</a> · <a href="domain/aggregate-Vet.html">interactive (nomnoml)</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+</body>
+</html>

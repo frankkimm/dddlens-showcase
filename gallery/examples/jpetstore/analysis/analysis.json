@@ -1,0 +1,231 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.1.0"
+  },
+  "application": {
+    "name": "jpetstore",
+    "version": "6.4.1-SNAPSHOT"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 25,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/mybatis/jpetstore-6",
+      "requested": "c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23",
+      "commit": "c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23"
+    }
+  },
+  "status": "partial",
+  "basePackage": "org.mybatis.jpetstore",
+  "profile": {
+    "selected": "hexagonal-application",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "hexagonal-application",
+      "score": 0.037,
+      "coverage": 0.111,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 0 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "0 domain types with an identity held by no other"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0.111,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "9 types in domain.. without framework references"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "layered",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "a framework-free domain package exists"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 repositories"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "domain.."
+    ],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": null
+  },
+  "rules": [],
+  "classes": [
+    {
+      "class": "org.mybatis.jpetstore.domain.Cart",
+      "roles": [
+        "DOMAIN_SERVICE"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "no state"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        },
+        {
+          "kind": "PACKAGE",
+          "value": "domain.."
+        }
+      ]
+    }
+  ],
+  "open": [
+    "org.mybatis.jpetstore.domain.Account",
+    "org.mybatis.jpetstore.domain.CartItem",
+    "org.mybatis.jpetstore.domain.Category",
+    "org.mybatis.jpetstore.domain.Item",
+    "org.mybatis.jpetstore.domain.LineItem",
+    "org.mybatis.jpetstore.domain.Order",
+    "org.mybatis.jpetstore.domain.Product",
+    "org.mybatis.jpetstore.domain.Sequence"
+  ],
+  "typesInScope": 9,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Account",
+      "arguments": [
+        "org.mybatis.jpetstore.domain.Account"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.CartItem",
+      "arguments": [
+        "org.mybatis.jpetstore.domain.CartItem"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Category",
+      "arguments": [
+        "org.mybatis.jpetstore.domain.Category"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Item",
+      "arguments": [
+        "org.mybatis.jpetstore.domain.Item"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.LineItem",
+      "arguments": [
+        "org.mybatis.jpetstore.domain.LineItem"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Order",
+      "arguments": [
+        "org.mybatis.jpetstore.domain.Order"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Product",
+      "arguments": [
+        "org.mybatis.jpetstore.domain.Product"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Sequence",
+      "arguments": [
+        "org.mybatis.jpetstore.domain.Sequence"
+      ]
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 9,
+    "matching": 9,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">4</td></tr>
+<tr><td>ENTITY</td><td style="text-align: right">2</td></tr>
+<tr><td>VALUE_OBJECT</td><td style="text-align: right">8</td></tr>
+<tr><td>REPOSITORY</td><td style="text-align: right">8</td></tr>
+<tr><td>DOMAIN_SERVICE</td><td style="text-align: right">1</td></tr>
+<tr><td>APPLICATION_SERVICE</td><td style="text-align: right">9</td></tr>
+<tr><td>PRIMARY_ADAPTER</td><td style="text-align: right">2</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">15</td></tr>
+<tr><td>INFO</td><td style="text-align: right">3</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>org.eclipse.cargotracker.application.BookingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE services (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.application.CargoInspectionService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE services (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.application.HandlingEventService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE services (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.application.internal.DefaultBookingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE services (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE services (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.application.internal.DefaultHandlingEventService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE services (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.Cargo</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.model.cargo.Cargo]</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.CargoRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[domain.model.cargo.CargoRepository]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.Delivery</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.HandlingActivity</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.Itinerary</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.Leg</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[domain.model.cargo.Leg]</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.RouteSpecification</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.cargo.TrackingId</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.handling.HandlingEvent</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.model.handling.HandlingEvent]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[domain.model.handling.HandlingEventFactory]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[domain.model.handling.HandlingEventRepository]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.location.Location</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.model.location.Location]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.location.LocationRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[domain.model.location.LocationRepository]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.location.UnLocode</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_CLASS classes[domain.model.location.UnLocode]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.CarrierMovement</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[domain.model.voyage.CarrierMovement]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.Schedule</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_CLASS classes[domain.model.voyage.Schedule]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.Voyage</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.model.voyage.Voyage]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.VoyageNumber</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_CLASS classes[domain.model.voyage.VoyageNumber]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.model.voyage.VoyageRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[domain.model.voyage.VoyageRepository]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.domain.service.RoutingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[domain.service.RoutingService]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[infrastructure.persistence.jpa.JpaCargoRepository]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[infrastructure.persistence.jpa.JpaHandlingEventRepository]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[infrastructure.persistence.jpa.JpaLocationRepository]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[infrastructure.persistence.jpa.JpaVoyageRepository]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[infrastructure.routing.ExternalRoutingService]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.interfaces.booking.facade.internal.DefaultBookingServiceFacade</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[interfaces.booking.facade.internal.DefaultBookingServiceFacade]</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingService</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.eclipse.cargotracker.interfaces.handling.rest.HandlingReportService</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+</table>
+<h2>Use cases</h2>
+<p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
+<table>
+<tr><th>Use case</th><th>Kind</th><th>Input</th><th>Callers</th><th>Parts</th><th>Aggregates</th><th>Endpoints</th><th>Open ends</th></tr>
+<tr><td>BookingService</td><td>WRITE</td><td></td><td>DefaultBookingServiceFacade</td><td></td><td>Cargo (W), Location (R), Voyage (R)</td><td>table <code>cargo</code> (W), table <code>location</code> (R), table <code>voyage</code> (R)</td><td>TransitEdge (unassigned type), TransitPath (unassigned type)</td></tr>
+<tr><td>CargoInspectionService</td><td>WRITE</td><td></td><td>CargoHandledConsumer</td><td></td><td>Cargo (W), HandlingEvent (R)</td><td>table <code>cargo</code> (W), table <code>handlingevent</code> (R)</td><td></td></tr>
+<tr><td>HandlingEventService</td><td>WRITE</td><td></td><td>HandlingEventRegistrationAttemptConsumer</td><td></td><td>Cargo (R), HandlingEvent (W), Location (R), Voyage (R)</td><td>table <code>cargo</code> (R), table <code>handlingevent</code> (W), table <code>location</code> (R), table <code>voyage</code> (R)</td><td></td></tr>
+<tr><td>CargoHandledConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td>Cargo (W), HandlingEvent (R)</td><td>table <code>cargo</code> (W), table <code>handlingevent</code> (R)</td><td></td></tr>
+<tr><td>DeliveredCargoConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>HandlingEventRegistrationAttemptConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td>Cargo (R), HandlingEvent (W), Location (R), Voyage (R)</td><td>table <code>cargo</code> (R), table <code>handlingevent</code> (W), table <code>location</code> (R), table <code>voyage</code> (R)</td><td>HandlingEventRegistrationAttempt (unassigned type)</td></tr>
+<tr><td>MisdirectedCargoConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>RejectedRegistrationAttemptsConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<h3>Use cases per table</h3>
+<table>
+<tr><th>Endpoint</th><th>Use cases</th></tr>
+<tr><td><code>cargo</code></td><td>BookingService, CargoHandledConsumer, CargoInspectionService, HandlingEventRegistrationAttemptConsumer, HandlingEventService</td></tr>
+<tr><td><code>handlingevent</code></td><td>CargoHandledConsumer, CargoInspectionService, HandlingEventRegistrationAttemptConsumer, HandlingEventService</td></tr>
+<tr><td><code>location</code></td><td>BookingService, HandlingEventRegistrationAttemptConsumer, HandlingEventService</td></tr>
+<tr><td><code>voyage</code></td><td>BookingService, HandlingEventRegistrationAttemptConsumer, HandlingEventService</td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.application.ApplicationEvents has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.domain.model.handling.HandlingHistory has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.domain.model.location.SampleLocations has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.domain.model.voyage.SampleVoyages has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.infrastructure.logging.LoggerProducer has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.Coordinates has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.CoordinatesFactory has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.FacesConfiguration has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.booking.sse.LocationViewAdapter has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingViewAdapter has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport has no role.</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case BookingService: the chain ends at TransitEdge (unassigned type).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case BookingService: the chain ends at TransitPath (unassigned type).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case HandlingEventRegistrationAttemptConsumer: the chain ends at HandlingEventRegistrationAttempt (unassigned type).</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/eclipse-ee4j/cargotracker @ <code>4d26b8fd59a7f0bac6e42d5d19a8cd1b379353b5</code></li>
+<li>103 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+</ul>
+
+</body>
+</html>

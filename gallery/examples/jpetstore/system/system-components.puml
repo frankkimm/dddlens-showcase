@@ -1,0 +1,24 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "jpetstore" as p1 #D5E8D4
+interface "AccountController (web)" as i1
+p1 -- i1
+interface "CartController (web)" as i2
+p1 -- i2
+interface "CatalogController (web)" as i3
+p1 -- i3
+interface "OrderController (web)" as i4
+p1 -- i4
+interface "RootController (web)" as i5
+p1 -- i5
+database "jpetstore database" as p2 #FFF2CC
+p1 --> p2 : MyBatis
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+|<#FFF2CC> database (found in the code: kind of access on the connection) |
+| (web) — web user interface, delivers HTML pages |
+endlegend
+@enduml

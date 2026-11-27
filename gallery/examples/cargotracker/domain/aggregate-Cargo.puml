@@ -1,0 +1,179 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Cargo
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Cargo" as F_Cargo <<Aggregate>> {
+  class "⟦d:car⟧ Cargo" as C_Cargo__Cargo <<AggregateRoot>> {
+    {field} id: Long
+    {field} trackingId: TrackingId
+    {field} origin: Location
+    {field} routeSpecification: RouteSpecification
+    {field} itinerary: Itinerary
+    {field} delivery: Delivery
+    --
+    {method} +void assignToRoute(Itinerary)
+    {method} +void deriveDeliveryProgress(HandlingHistory)
+    {method} +void setOrigin(Location)
+    {method} +void specifyNewRoute(RouteSpecification)
+  }
+  class "⟦d:car⟧ Delivery" as C_Cargo__Delivery <<ValueObject>> {
+    {field} transportStatus: TransportStatus
+    {field} lastKnownLocation: Location
+    {field} currentVoyage: Voyage
+    {field} misdirected: boolean
+    {field} eta: LocalDateTime
+    {field} nextExpectedActivity: HandlingActivity
+    {field} isUnloadedAtDestination: boolean
+    {field} routingStatus: RoutingStatus
+    {field} calculatedAt: LocalDateTime
+    {field} lastEvent: HandlingEvent
+    --
+    {method} +LocalDateTime getEstimatedTimeOfArrival()
+    {method} +void setCalculatedAt(LocalDateTime)
+    {method} +void setLastEvent(HandlingEvent)
+    {method} +void setLastKnownLocation(Location)
+    {method} +void setMisdirected(boolean)
+    {method} +void setRoutingStatus(RoutingStatus)
+    {method} +void setTransportStatus(TransportStatus)
+    {method} +void setUnloadedAtDestination(boolean)
+  }
+  class "⟦d:car⟧ HandlingActivity" as C_Cargo__HandlingActivity <<ValueObject>> {
+    {field} type: HandlingEvent.Type
+    {field} location: Location
+    {field} voyage: Voyage
+    --
+    {method} +boolean isEmpty()
+  }
+  class "⟦d:car⟧ Itinerary" as C_Cargo__Itinerary <<ValueObject>> {
+    {field} legs: List<Leg>
+    --
+    {method} +boolean isExpected(HandlingEvent)
+  }
+  class "Leg" as C_Cargo__Leg <<Entity>> {
+    {field} id: Long
+    {field} voyage: Voyage
+    {field} loadLocation: Location
+    {field} unloadLocation: Location
+    {field} loadTime: LocalDateTime
+    {field} unloadTime: LocalDateTime
+  }
+  class "⟦d:car⟧ RouteSpecification" as C_Cargo__RouteSpecification <<ValueObject>> {
+    {field} origin: Location
+    {field} destination: Location
+    {field} arrivalDeadline: LocalDate
+    --
+    {method} +boolean isSatisfiedBy(Itinerary)
+  }
+  class "⟦d:car⟧ TrackingId" as C_Cargo__TrackingId <<ValueObject>> {
+    {field} id: String
+    --
+    {method} +String getIdString()
+  }
+  C_Cargo__Cargo *-- C_Cargo__TrackingId : trackingId
+  C_Cargo__Cargo *-- C_Cargo__RouteSpecification : routeSpecification
+  C_Cargo__Cargo *-- C_Cargo__Itinerary : itinerary
+  C_Cargo__Cargo *-- C_Cargo__Delivery : delivery
+  C_Cargo__Delivery *-- C_Cargo__HandlingActivity : nextExpectedActivity
+  C_Cargo__Itinerary *-- C_Cargo__Leg : legs 0..*
+}
+class "⟦app:car⟧ BookingService" as C_BookingService <<ApplicationService>> {
+  {field} + void assignCargoToRoute(Itinerary, TrackingId)
+  {field} + TrackingId bookNewCargo(UnLocode, UnLocode, LocalDate)
+  {field} + void changeDeadline(TrackingId, LocalDate)
+  {field} + void changeDestination(TrackingId, UnLocode)
+  {field} + List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
+}
+class "⟦app:car⟧ CargoInspectionService" as C_CargoInspectionService <<ApplicationService>> {
+  {field} + void inspectCargo(TrackingId)
+}
+class "⟦d:car⟧ CargoRepository" as C_CargoRepository <<Repository>> {
+  {field} + Cargo find(TrackingId)
+  {field} + List<Cargo> findAll()
+  {field} + TrackingId nextTrackingId()
+  {field} + void store(Cargo)
+}
+class "⟦interfaces:car⟧ DefaultBookingServiceFacade" as C_DefaultBookingServiceFacade <<ApplicationService>> {
+  {field} + void assignCargoToRoute(String, RouteCandidate)
+  {field} + String bookNewCargo(String, String, LocalDate)
+  {field} + void changeDeadline(String, LocalDate)
+  {field} + void changeDestination(String, String)
+  {field} + List<CargoRoute> listAllCargos()
+  {field} + List<String> listAllTrackingIds()
+  {field} + List<Location> listShippingLocations()
+  {field} + CargoRoute loadCargoForRouting(String)
+  {field} + CargoStatus loadCargoForTracking(String)
+  {field} + List<RouteCandidate> requestPossibleRoutesForCargo(String)
+}
+class "⟦d:car⟧ HandlingEventFactory" as C_HandlingEventFactory <<DomainService>> {
+  {field} + HandlingEvent createHandlingEvent(LocalDateTime, LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦app:car⟧ HandlingEventService" as C_HandlingEventService <<ApplicationService>> {
+  {field} + void registerHandlingEvent(LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦infrastructure:car⟧ JpaCargoRepository" as C_JpaCargoRepository <<Repository>> {
+  {field} + Cargo find(TrackingId)
+  {field} + List<Cargo> findAll()
+  {field} + TrackingId nextTrackingId()
+  {field} + void store(Cargo)
+}
+C_BookingService --> C_CargoRepository
+C_CargoInspectionService --> C_CargoRepository
+C_HandlingEventService --> C_HandlingEventFactory
+C_HandlingEventFactory --> C_CargoRepository
+C_DefaultBookingServiceFacade --> C_BookingService
+C_DefaultBookingServiceFacade --> C_CargoRepository
+C_BookingService ..> C_Cargo__Cargo : «calls» Cargo.assignToRoute, Cargo.getOrigin, Cargo.getRouteSpecification, …
+C_CargoInspectionService ..> C_Cargo__Cargo : «calls» Cargo.deriveDeliveryProgress, Cargo.getDelivery, Delivery.isMisdirected, …
+C_JpaCargoRepository ..> C_Cargo__Cargo : «calls» Cargo.getItinerary, Itinerary.getLegs
+C_DefaultBookingServiceFacade ..> C_Cargo__Cargo : «calls» Cargo.getTrackingId, TrackingId.getIdString
+C_CargoRepository ..> C_Cargo__Cargo
+C_JpaCargoRepository ..> C_Cargo__Cargo
+C_JpaCargoRepository ..|> C_CargoRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | car — cargotracker |
+|<#88AAFF> Entity | app — Application |  |
+|<#FFFFCC> ValueObject | infrastructure — infrastructure |  |
+|<#EEE8D5> ApplicationService | interfaces — interfaces |  |
+|<#E0E0E0> DomainService |  |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+@enduml

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggregate Voyage</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Aggregate Voyage</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">cargotracker 3.1-SNAPSHOT · dddlens 0.1.0</footer>
+<script type="text/plain" id="source">// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<VO> ValueObject]
+[<AS> ApplicationService]
+[<DS> DomainService]
+[<R> Repository]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+interfaces — interfaces
+]
+[<LGS> Modules |
+car — cargotracker
+]
+]
+// !!! org.eclipse.cargotracker.application.internal.DefaultBookingService !!!
+[<AS> ⟦app:car⟧ BookingService <<ApplicationService>> |
++ void assignCargoToRoute(Itinerary, TrackingId)
++ TrackingId bookNewCargo(UnLocode, UnLocode, LocalDate)
++ void changeDeadline(TrackingId, LocalDate)
++ void changeDestination(TrackingId, UnLocode)
++ List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
+]
+// !!! org.eclipse.cargotracker.interfaces.booking.facade.internal.DefaultBookingServiceFacade !!!
+[<AS> ⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>> |
++ void assignCargoToRoute(String, RouteCandidate)
++ String bookNewCargo(String, String, LocalDate)
++ void changeDeadline(String, LocalDate)
++ void changeDestination(String, String)
++ List<CargoRoute> listAllCargos()
++ List<String> listAllTrackingIds()
++ List<Location> listShippingLocations()
++ CargoRoute loadCargoForRouting(String)
++ CargoStatus loadCargoForTracking(String)
++ List<RouteCandidate> requestPossibleRoutesForCargo(String)
+]
+// !!! org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory !!!
+[<DS> ⟦d:car⟧ HandlingEventFactory <<DomainService>> |
++ HandlingEvent createHandlingEvent(LocalDateTime, LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+]
+// !!! org.eclipse.cargotracker.application.internal.DefaultHandlingEventService !!!
+[<AS> ⟦app:car⟧ HandlingEventService <<ApplicationService>> |
++ void registerHandlingEvent(LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+]
+// !!! org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository !!!
+[<R> ⟦infrastructure:car⟧ JpaVoyageRepository <<Repository>> |
++ Voyage find(VoyageNumber)
++ List<Voyage> findAll()
+]
+// !!! org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService !!!
+[<AS> ⟦d:car⟧ RoutingService <<ApplicationService>> |
++ List<Itinerary> fetchRoutesForSpecification(RouteSpecification)
+]
+// !!! org.eclipse.cargotracker.domain.model.voyage.VoyageRepository !!!
+[<R> ⟦d:car⟧ VoyageRepository <<Repository>> |
++ Voyage find(VoyageNumber)
++ List<Voyage> findAll()
+]
+[<AF> Voyage <<Aggregate>>|
+// !!! org.eclipse.cargotracker.domain.model.voyage.Voyage !!!
+[<AR> ⟦d:car⟧ Voyage <<AggregateRoot>> |
+id: Long
+voyageNumber: VoyageNumber
+schedule: Schedule
+|
++ boolean sameIdentityAs(Voyage)
+]
+// !!! org.eclipse.cargotracker.domain.model.voyage.CarrierMovement !!!
+[<E> ⟦d:car⟧ CarrierMovement <<Entity>> |
+id: Long
+departureLocation: Location
+arrivalLocation: Location
+departureTime: LocalDateTime
+arrivalTime: LocalDateTime
+]
+// !!! org.eclipse.cargotracker.domain.model.voyage.Schedule !!!
+[<VO> ⟦d:car⟧ Schedule <<ValueObject>> |
+carrierMovements: List<CarrierMovement>
+]
+// !!! org.eclipse.cargotracker.domain.model.voyage.VoyageNumber !!!
+[<VO> ⟦d:car⟧ VoyageNumber <<ValueObject>> |
+number: String
+|
++ String getIdString()
+]
+[<AR>⟦d:car⟧ Voyage <<AggregateRoot>>]  +-[<label> voyageNumber] - [<VO>⟦d:car⟧ VoyageNumber <<ValueObject>>]
+[<AR>⟦d:car⟧ Voyage <<AggregateRoot>>]  +-[<label> schedule] - [<VO>⟦d:car⟧ Schedule <<ValueObject>>]
+[<VO>⟦d:car⟧ Schedule <<ValueObject>>]  +-[<label> carrierMovements 0..*] - [<E>⟦d:car⟧ CarrierMovement <<Entity>>]
+]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  -> [<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]
+[<AS>⟦app:car⟧ HandlingEventService <<ApplicationService>>]  -> [<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+[<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<AS>⟦app:car⟧ BookingService <<ApplicationService>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+[<R>⟦d:car⟧ VoyageRepository <<Repository>>]  --> [<AF> Voyage <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaVoyageRepository <<Repository>>]  --> [<AF> Voyage <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaVoyageRepository <<Repository>>]  --:> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+</script>
+<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>

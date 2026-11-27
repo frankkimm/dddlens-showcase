@@ -1,0 +1,238 @@
+<svg version="1.1" baseProfile="full" width="1851.0" height="544.0" viewBox="0 0 1851 544" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: library 0.0.1-SNAPSHOT · dddlens 0.1.0
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;DS&gt; DomainService]
+	]
+	[&lt;LGS&gt; Layers |
+	lending — lending
+	]
+	[&lt;LGS&gt; Modules |
+	lib — library
+	]
+	]
+	// !!! io.pillopl.library.lending.patron.model.Patron !!!
+	[&lt;DS&gt; ⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt; |
+	+ Either&lt;PatronEvent.BookHoldCancelingFailed, PatronEvent.BookHoldCanceled&gt; cancelHold(BookOnHold)
+	+ Either&lt;PatronEvent.BookCheckingOutFailed, PatronEvent.BookCheckedOut&gt; checkOut(BookOnHold, CheckoutDuration)
+	+ int numberOfHolds()
+	+ Either&lt;PatronEvent.BookHoldFailed, PatronEvent.BookPlacedOnHoldEvents&gt; placeOnHold(AvailableBook, HoldDuration)
+	+ Either&lt;PatronEvent.BookHoldFailed, PatronEvent.BookPlacedOnHoldEvents&gt; placeOnHold(AvailableBook)
+	]
+	[&lt;AF&gt; PatronInformation &lt;&lt;Aggregate&gt;&gt;|
+	// !!! io.pillopl.library.lending.patron.model.PatronInformation !!!
+	[&lt;AR&gt; ⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt; |
+	patronId: PatronId
+	type: PatronType
+	]
+	]
+	[&lt;DS&gt;⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; PatronInformation.isRegular] --&gt; [&lt;AF&gt; PatronInformation &lt;&lt;Aggregate&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="544.0" width="1851.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M1302.0 168.5 L1302 228 L1302 248 L1302.0 248.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1302.0 280.0 L1302 300 L1302 313.3333333333333 L1302.0 313.3 " fill="none"></path>
+					</g>
+					<path d="M1296.7 306.7 L1302.0 313.3 L1307.3 306.7 L1302.0 320.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="769.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L769.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="376.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="366.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L366.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="175.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="DomainService">
+														<g fill="#E0E0E0" stroke="#33322E" data-name="DomainService">
+															<rect x="175.0" y="0.0" height="32.0" width="135.0" data-name="DomainService"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainService" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="DomainService" data-compartment="0">DomainService</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="406.0" y="28.0" height="64.0" width="158.0" data-name="Layers"></rect>
+											<path d="M406.0 60.0 L564.0 60.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(406, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="71.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(406, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">lending — lending</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="604.0" y="28.0" height="64.0" width="109.0" data-name="Modules"></rect>
+											<path d="M604.0 60.0 L713.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(604, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="46.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(604, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">lib — library</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;">
+						<g fill="#E0E0E0" stroke="#33322E" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;">
+							<rect x="809.0" y="39.5" height="129.0" width="986.0" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;"></rect>
+							<path d="M809.0 71.5 L1795.0 71.5" fill="none" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(809, 39.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="0">
+								<text x="485.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="0">⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(809, 71.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="1">+ Either&lt;PatronEvent.BookHoldCancelingFailed, PatronEvent.BookHoldCanceled&gt; cancelHold(BookOnHold)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="1">+ Either&lt;PatronEvent.BookCheckingOutFailed, PatronEvent.BookCheckedOut&gt; checkOut(BookOnHold, CheckoutDuration)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="1">+ int numberOfHolds()</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="1">+ Either&lt;PatronEvent.BookHoldFailed, PatronEvent.BookPlacedOnHoldEvents&gt; placeOnHold(AvailableBook, HoldDuration)</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦lending:lib⟧ Patron &lt;&lt;DomainService&gt;&gt;" data-compartment="1">+ Either&lt;PatronEvent.BookHoldFailed, PatronEvent.BookPlacedOnHoldEvents&gt; placeOnHold(AvailableBook)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="1054.5" y="320.0" height="168.0" width="495.0" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M1054.5 352.0 L1330.5 352.0 L1346.5 336.0 L1346.5 320.0" fill="none" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1054.5, 320)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">PatronInformation &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1054.5, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="PatronInformation &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<g data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="80.0" width="439.0" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L439.0 32.0" fill="none" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="211.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">patronId: PatronId</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦lending:lib⟧ PatronInformation &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">type: PatronType</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; PatronInformation.isRegular">
+						
+						<g transform="translate(1143, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; PatronInformation.isRegular" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; PatronInformation.isRegular" data-compartment="0">
+								<text x="151.0" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; PatronInformation.isRegular" data-compartment="0">&lt;&lt;calls&gt;&gt; PatronInformation.isRegular</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

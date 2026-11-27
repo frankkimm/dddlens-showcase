@@ -1,0 +1,493 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.1.0"
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "org.jmolecules.examples.jpa",
+    "version": "1.0.0-SNAPSHOT",
+    "scope": [
+      "customer..",
+      "order.."
+    ],
+    "ignoredPackages": [],
+    "revision": {
+      "commit": "54035665cb14df6619c2a6dc9ef56a68889f7973",
+      "dirty": false
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 8,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "lombok": {
+      "mode": "agent",
+      "version": "1.18.34"
+    },
+    "repository": {
+      "url": "https://github.com/xmolecules/jmolecules-examples",
+      "requested": "54035665cb14df6619c2a6dc9ef56a68889f7973",
+      "commit": "54035665cb14df6619c2a6dc9ef56a68889f7973"
+    }
+  },
+  "types": [
+    {
+      "name": "org.jmolecules.examples.jpa.customer.Address",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "ENTITY",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "Entity",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "customer",
+          "abbreviation": "customer"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "id": "org.jmolecules.examples.jpa.customer.Address$AddressId",
+        "street": "java.lang.String",
+        "city": "java.lang.String",
+        "zipCode": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.customer.Address$AddressId",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "Identifier",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "customer",
+          "abbreviation": "customer"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "id": "java.util.UUID"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.customer.Customer",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "AggregateRoot",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "customer",
+          "abbreviation": "customer"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "id": "org.jmolecules.examples.jpa.customer.Customer$CustomerId",
+        "name": "org.jmolecules.examples.jpa.customer.Customer$Name",
+        "addresses": "org.jmolecules.examples.jpa.customer.Address"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.customer.Customer$CustomerId",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "Identifier",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "customer",
+          "abbreviation": "customer"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "id": "java.util.UUID"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.customer.Customer$Name",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "ValueObject",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "customer",
+          "abbreviation": "customer"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "firstname": "java.lang.String",
+        "lastname": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.customer.CustomerManagement",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "@Service",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "customer",
+          "abbreviation": "customer"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "eventReceived": "boolean"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.customer.CustomerManagement$SampleEvent",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "DomainEvent",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "customer",
+          "abbreviation": "customer"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.customer.Customers",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "Repository",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.jmolecules.examples.jpa.customer.Customer"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "customer",
+          "abbreviation": "customer"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.order.LineItem",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "ENTITY",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "Entity",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "order",
+          "abbreviation": "order"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "id": "org.jmolecules.examples.jpa.order.LineItem$LineItemId"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.order.LineItem$LineItemId",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "Identifier",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "order",
+          "abbreviation": "order"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "id": "java.util.UUID"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.order.Order",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "AggregateRoot",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "order",
+          "abbreviation": "order"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "id": "org.jmolecules.examples.jpa.order.Order$OrderId",
+        "lineItems": "org.jmolecules.examples.jpa.order.LineItem",
+        "customer": "org.jmolecules.ddd.types.Association"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.order.Order$OrderId",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "Identifier",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "order",
+          "abbreviation": "order"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      },
+      "fields": {
+        "orderId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "org.jmolecules.examples.jpa.order.Orders",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "JMOLECULES",
+            "ref": "Repository",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.jmolecules.examples.jpa.order.Order"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "order",
+          "abbreviation": "order"
+        },
+        "module": "jmolecules-example-spring-data-jpa"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "org.jmolecules.examples.jpa.customer.Address",
+      "to": "org.jmolecules.examples.jpa.customer.Address$AddressId",
+      "kind": "IDENTIFIED_BY",
+      "label": "id",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.jmolecules.examples.jpa.customer.Customer",
+      "to": "org.jmolecules.examples.jpa.customer.Address",
+      "kind": "CONTAINS",
+      "label": "addresses",
+      "cardinality": "MANY"
+    },
+    {
+      "from": "org.jmolecules.examples.jpa.customer.Customer",
+      "to": "org.jmolecules.examples.jpa.customer.Customer$CustomerId",
+      "kind": "IDENTIFIED_BY",
+      "label": "id",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.jmolecules.examples.jpa.customer.Customer",
+      "to": "org.jmolecules.examples.jpa.customer.Customer$Name",
+      "kind": "CONTAINS",
+      "label": "name",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.jmolecules.examples.jpa.customer.Customers",
+      "to": "org.jmolecules.examples.jpa.customer.Customer",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.jmolecules.examples.jpa.order.LineItem",
+      "to": "org.jmolecules.examples.jpa.order.LineItem$LineItemId",
+      "kind": "IDENTIFIED_BY",
+      "label": "id",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.jmolecules.examples.jpa.order.Order",
+      "to": "org.jmolecules.examples.jpa.order.LineItem",
+      "kind": "CONTAINS",
+      "label": "lineItems",
+      "cardinality": "MANY"
+    },
+    {
+      "from": "org.jmolecules.examples.jpa.order.Order",
+      "to": "org.jmolecules.examples.jpa.order.Order$OrderId",
+      "kind": "IDENTIFIED_BY",
+      "label": "id",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.jmolecules.examples.jpa.order.Orders",
+      "to": "org.jmolecules.examples.jpa.order.Order",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    }
+  ],
+  "findings": [],
+  "diagrams": [
+    {
+      "kind": "DOMAIN_OVERVIEW",
+      "id": "overview",
+      "title": "Overview",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Customer",
+      "title": "Aggregate Customer",
+      "subject": "org.jmolecules.examples.jpa.customer.Customer",
+      "nomnoml": "domain/aggregate-Customer.svg",
+      "plantUml": "domain/aggregate-Customer.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Order",
+      "title": "Aggregate Order",
+      "subject": "org.jmolecules.examples.jpa.order.Order",
+      "nomnoml": "domain/aggregate-Order.svg",
+      "plantUml": "domain/aggregate-Order.plantuml.svg"
+    }
+  ]
+}

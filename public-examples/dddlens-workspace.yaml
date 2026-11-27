@@ -1,0 +1,47 @@
+# Public examples of DDD and hexagonal architecture (Java, Maven), fetched by dddlens at a fixed commit and
+# documented from their sources without a build. Used by ShowcaseIT and for the
+# gallery in gallery/examples/. Expectations per application: expectations.yaml.
+version: 1
+applications:
+  # Core selection
+  - name: dddsample
+    repository: { url: "https://github.com/citerus/dddsample-core", commit: d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf }
+    source: sources
+  - name: cargotracker
+    repository: { url: "https://github.com/eclipse-ee4j/cargotracker", commit: 4d26b8fd59a7f0bac6e42d5d19a8cd1b379353b5 }
+    source: sources
+  - name: library
+    repository: { url: "https://github.com/ddd-by-examples/library", commit: 5225ff7a0f0c1e0751b91cdd64f925cd001d7555 }
+    source: sources
+  - name: hexagonal-shop
+    repository: { url: "https://github.com/SvenWoltmann/hexagonal-architecture-java", commit: 67772bda4ce560ab6db33fcd1c600a8fd79f3f24 }
+    source: sources
+  - name: petclinic
+    repository: { url: "https://github.com/spring-projects/spring-petclinic", commit: 500158f732419217507c7656904b8e6aa1bcc0d6 }
+    source: sources
+  - name: jmolecules-jpa
+    repository: { url: "https://github.com/xmolecules/jmolecules-examples", commit: 54035665cb14df6619c2a6dc9ef56a68889f7973 }
+    directory: jmolecules-example-spring-data-jpa
+    source: sources
+  # Extension: measured, not required
+  - name: jpetstore
+    repository: { url: "https://github.com/mybatis/jpetstore-6", commit: c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23 }
+    source: sources
+  - name: restbucks
+    repository: { url: "https://github.com/odrotbohm/spring-restbucks", commit: ad97ad03c367a69ff1de70c660be2731cbe7bc3d }
+    directory: server
+    source: sources
+  - name: ddd-leaven
+    # The repository also holds its CQRS and DDD support libraries (pl.com.bottega.cqrs, .ddd); the shop is below
+    # ecommerce.
+    basePackage: pl.com.bottega.ecommerce
+    repository: { url: "https://github.com/BottegaIT/ddd-leaven-v2", commit: a1a0cf597e430cf58afe627cd5a724fa33665d2e }
+    source: sources
+  - name: ecommerce
+    repository: { url: "https://github.com/ttulka/ddd-example-ecommerce", commit: b48268eacfb2940d4d1237cfae09acea3bcc779e }
+    source: sources
+  - name: ecommerce-modulith
+    # The same shop on its branch modulith: aggregating modules per subject (sales/catalog, billing/payment,
+    # warehouse …) with one module per layer below them.
+    repository: { url: "https://github.com/ttulka/ddd-example-ecommerce", commit: c540601bb5cd70b66556e9d1970e8c423d201a1f }
+    source: sources

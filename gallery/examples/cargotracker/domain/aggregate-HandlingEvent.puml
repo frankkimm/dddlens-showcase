@@ -1,0 +1,98 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate HandlingEvent
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "HandlingEvent" as F_HandlingEvent <<Aggregate>> {
+  class "⟦d:car⟧ HandlingEvent" as C_HandlingEvent__HandlingEvent <<AggregateRoot>> {
+    {field} id: Long
+    {field} type: HandlingEvent.Type
+    {field} voyage: Voyage
+    {field} location: Location
+    {field} completionTime: LocalDateTime
+    {field} registrationTime: LocalDateTime
+    {field} cargo: Cargo
+    {field} summary: String
+  }
+}
+class "⟦app:car⟧ CargoInspectionService" as C_CargoInspectionService <<ApplicationService>> {
+  {field} + void inspectCargo(TrackingId)
+}
+class "⟦interfaces:car⟧ DefaultBookingServiceFacade" as C_DefaultBookingServiceFacade <<ApplicationService>> {
+  {field} + void assignCargoToRoute(String, RouteCandidate)
+  {field} + String bookNewCargo(String, String, LocalDate)
+  {field} + void changeDeadline(String, LocalDate)
+  {field} + void changeDestination(String, String)
+  {field} + List<CargoRoute> listAllCargos()
+  {field} + List<String> listAllTrackingIds()
+  {field} + List<Location> listShippingLocations()
+  {field} + CargoRoute loadCargoForRouting(String)
+  {field} + CargoStatus loadCargoForTracking(String)
+  {field} + List<RouteCandidate> requestPossibleRoutesForCargo(String)
+}
+class "⟦d:car⟧ HandlingEventFactory" as C_HandlingEventFactory <<DomainService>> {
+  {field} + HandlingEvent createHandlingEvent(LocalDateTime, LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦d:car⟧ HandlingEventRepository" as C_HandlingEventRepository <<Repository>> {
+  {field} + HandlingHistory lookupHandlingHistoryOfCargo(TrackingId)
+  {field} + void store(HandlingEvent)
+}
+class "⟦app:car⟧ HandlingEventService" as C_HandlingEventService <<ApplicationService>> {
+  {field} + void registerHandlingEvent(LocalDateTime, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦infrastructure:car⟧ JpaHandlingEventRepository" as C_JpaHandlingEventRepository <<Repository>> {
+  {field} + HandlingHistory lookupHandlingHistoryOfCargo(TrackingId)
+  {field} + void store(HandlingEvent)
+}
+C_CargoInspectionService --> C_HandlingEventRepository
+C_HandlingEventService --> C_HandlingEventFactory
+C_HandlingEventService --> C_HandlingEventRepository
+C_DefaultBookingServiceFacade --> C_HandlingEventRepository
+C_HandlingEventRepository ..> C_HandlingEvent__HandlingEvent
+C_JpaHandlingEventRepository ..> C_HandlingEvent__HandlingEvent
+C_JpaHandlingEventRepository ..|> C_HandlingEventRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | car — cargotracker |
+|<#EEE8D5> ApplicationService | app — Application |  |
+|<#E0E0E0> DomainService | infrastructure — infrastructure |  |
+|<#C0C0C0> Repository | interfaces — interfaces |  |
+endlegend
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+@enduml

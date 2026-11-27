@@ -1,0 +1,26 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "dddsample" as p1 #D5E8D4
+interface "BookingServiceFacade" as i1
+p1 -- i1
+interface "CargoAdminController (web)" as i2
+p1 -- i2
+interface "HandlingReportService" as i3
+p1 -- i3
+interface "HandlingReportServiceImpl" as i4
+p1 -- i4
+interface "CargoTrackingController (web)" as i5
+p1 -- i5
+interface "CargoTrackingRestService" as i6
+p1 -- i6
+database "dddsample database" as p2 #FFF2CC
+p1 --> p2 : JPA, Spring Data
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+|<#FFF2CC> database (found in the code: kind of access on the connection) |
+| (web) — web user interface, delivers HTML pages |
+endlegend
+@enduml

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dddsample – diagrams</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  h3 { font-size: 14px; margin-top: 24px; }
+  a { color: #0b5cad; }
+  .switch label { margin-right: 12px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+</style>
+</head>
+<body>
+<h1>dddsample – diagrams</h1>
+<p>dddsample 2.0-SNAPSHOT · dddlens 0.1.0</p>
+<p><a href="report.html">Assignment report</a></p>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<ul>
+<li><a href="#sequence-diagrams">Sequence diagrams</a>
+<ul>
+<li><a href="#sequence-bookingserviceimpl">Sequence BookingServiceImpl</a></li>
+<li><a href="#sequence-cargoinspectionserviceimpl">Sequence CargoInspectionServiceImpl</a></li>
+<li><a href="#sequence-handlingeventserviceimpl">Sequence HandlingEventServiceImpl</a></li>
+</ul></li>
+<li><a href="#domain-model">Domain model</a>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#aggregate-cargo">Aggregate Cargo</a></li>
+<li><a href="#aggregate-handlingevent">Aggregate HandlingEvent</a></li>
+<li><a href="#aggregate-location">Aggregate Location</a></li>
+<li><a href="#aggregate-voyage">Aggregate Voyage</a></li>
+</ul></li>
+<li><a href="#inbound-adapters">Inbound adapters</a>
+<ul>
+<li><a href="#inbound-adapter-overview">Inbound adapter overview</a></li>
+<li><a href="#inbound-adapter-bookingservicefacadeimpl">Inbound adapter BookingServiceFacadeImpl</a></li>
+<li><a href="#inbound-adapter-cargoadmincontroller">Inbound adapter CargoAdminController</a></li>
+<li><a href="#inbound-adapter-handlingreportserviceimpl">Inbound adapter HandlingReportServiceImpl</a></li>
+<li><a href="#inbound-adapter-cargotrackingcontroller">Inbound adapter CargoTrackingController</a></li>
+<li><a href="#inbound-adapter-cargotrackingrestservice">Inbound adapter CargoTrackingRestService</a></li>
+</ul></li>
+<li><a href="#use-cases">Use cases</a>
+<ul>
+<li><a href="#use-case-bookingservice">Use case BookingService</a></li>
+<li><a href="#use-case-cargoinspectionservice">Use case CargoInspectionService</a></li>
+<li><a href="#use-case-handlingeventservice">Use case HandlingEventService</a></li>
+</ul></li>
+</ul>
+<h2 id="sequence-diagrams">Sequence diagrams</h2>
+<h3 id="sequence-bookingserviceimpl">Sequence BookingServiceImpl</h3>
+<div class="figure">
+<a href="sequences/sequence-BookingServiceImpl.plantuml.svg"><img src="sequences/sequence-BookingServiceImpl.plantuml.svg" alt="Sequence BookingServiceImpl"></a>
+<p><a href="sequences/sequence-BookingServiceImpl.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-cargoinspectionserviceimpl">Sequence CargoInspectionServiceImpl</h3>
+<div class="figure">
+<a href="sequences/sequence-CargoInspectionServiceImpl.plantuml.svg"><img src="sequences/sequence-CargoInspectionServiceImpl.plantuml.svg" alt="Sequence CargoInspectionServiceImpl"></a>
+<p><a href="sequences/sequence-CargoInspectionServiceImpl.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-handlingeventserviceimpl">Sequence HandlingEventServiceImpl</h3>
+<div class="figure">
+<a href="sequences/sequence-HandlingEventServiceImpl.plantuml.svg"><img src="sequences/sequence-HandlingEventServiceImpl.plantuml.svg" alt="Sequence HandlingEventServiceImpl"></a>
+<p><a href="sequences/sequence-HandlingEventServiceImpl.puml">PlantUML</a></p>
+</div>
+<h2 id="domain-model">Domain model</h2>
+<h3 id="overview">Overview</h3>
+<div class="figure">
+<a href="domain/overview.plantuml.svg" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"><img src="domain/overview.plantuml.svg" alt="Overview" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"></a>
+<p><a href="domain/overview.puml">PlantUML</a> · <a href="domain/overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-cargo">Aggregate Cargo</h3>
+<div class="figure">
+<a href="domain/aggregate-Cargo.plantuml.svg" data-default="domain/aggregate-Cargo.plantuml.svg" data-alternative="domain/aggregate-Cargo.svg"><img src="domain/aggregate-Cargo.plantuml.svg" alt="Aggregate Cargo" data-default="domain/aggregate-Cargo.plantuml.svg" data-alternative="domain/aggregate-Cargo.svg"></a>
+<p><a href="domain/aggregate-Cargo.puml">PlantUML</a> · <a href="domain/aggregate-Cargo.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-handlingevent">Aggregate HandlingEvent</h3>
+<div class="figure">
+<a href="domain/aggregate-HandlingEvent.plantuml.svg" data-default="domain/aggregate-HandlingEvent.plantuml.svg" data-alternative="domain/aggregate-HandlingEvent.svg"><img src="domain/aggregate-HandlingEvent.plantuml.svg" alt="Aggregate HandlingEvent" data-default="domain/aggregate-HandlingEvent.plantuml.svg" data-alternative="domain/aggregate-HandlingEvent.svg"></a>
+<p><a href="domain/aggregate-HandlingEvent.puml">PlantUML</a> · <a href="domain/aggregate-HandlingEvent.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-location">Aggregate Location</h3>
+<div class="figure">
+<a href="domain/aggregate-Location.plantuml.svg" data-default="domain/aggregate-Location.plantuml.svg" data-alternative="domain/aggregate-Location.svg"><img src="domain/aggregate-Location.plantuml.svg" alt="Aggregate Location" data-default="domain/aggregate-Location.plantuml.svg" data-alternative="domain/aggregate-Location.svg"></a>
+<p><a href="domain/aggregate-Location.puml">PlantUML</a> · <a href="domain/aggregate-Location.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-voyage">Aggregate Voyage</h3>
+<div class="figure">
+<a href="domain/aggregate-Voyage.plantuml.svg" data-default="domain/aggregate-Voyage.plantuml.svg" data-alternative="domain/aggregate-Voyage.svg"><img src="domain/aggregate-Voyage.plantuml.svg" alt="Aggregate Voyage" data-default="domain/aggregate-Voyage.plantuml.svg" data-alternative="domain/aggregate-Voyage.svg"></a>
+<p><a href="domain/aggregate-Voyage.puml">PlantUML</a> · <a href="domain/aggregate-Voyage.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="inbound-adapters">Inbound adapters</h2>
+<h3 id="inbound-adapter-overview">Inbound adapter overview</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-overview.plantuml.svg" data-default="adapter-in/adapter-in-overview.plantuml.svg" data-alternative="adapter-in/adapter-in-overview.svg"><img src="adapter-in/adapter-in-overview.plantuml.svg" alt="Inbound adapter overview" data-default="adapter-in/adapter-in-overview.plantuml.svg" data-alternative="adapter-in/adapter-in-overview.svg"></a>
+<p><a href="adapter-in/adapter-in-overview.puml">PlantUML</a> · <a href="adapter-in/adapter-in-overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-bookingservicefacadeimpl">Inbound adapter BookingServiceFacadeImpl</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-BookingServiceFacadeImpl.plantuml.svg" data-default="adapter-in/adapter-in-BookingServiceFacadeImpl.plantuml.svg" data-alternative="adapter-in/adapter-in-BookingServiceFacadeImpl.svg"><img src="adapter-in/adapter-in-BookingServiceFacadeImpl.plantuml.svg" alt="Inbound adapter BookingServiceFacadeImpl" data-default="adapter-in/adapter-in-BookingServiceFacadeImpl.plantuml.svg" data-alternative="adapter-in/adapter-in-BookingServiceFacadeImpl.svg"></a>
+<p><a href="adapter-in/adapter-in-BookingServiceFacadeImpl.puml">PlantUML</a> · <a href="adapter-in/adapter-in-BookingServiceFacadeImpl.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-cargoadmincontroller">Inbound adapter CargoAdminController</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-CargoAdminController.plantuml.svg" data-default="adapter-in/adapter-in-CargoAdminController.plantuml.svg" data-alternative="adapter-in/adapter-in-CargoAdminController.svg"><img src="adapter-in/adapter-in-CargoAdminController.plantuml.svg" alt="Inbound adapter CargoAdminController" data-default="adapter-in/adapter-in-CargoAdminController.plantuml.svg" data-alternative="adapter-in/adapter-in-CargoAdminController.svg"></a>
+<p><a href="adapter-in/adapter-in-CargoAdminController.puml">PlantUML</a> · <a href="adapter-in/adapter-in-CargoAdminController.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-handlingreportserviceimpl">Inbound adapter HandlingReportServiceImpl</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-HandlingReportServiceImpl.plantuml.svg" data-default="adapter-in/adapter-in-HandlingReportServiceImpl.plantuml.svg" data-alternative="adapter-in/adapter-in-HandlingReportServiceImpl.svg"><img src="adapter-in/adapter-in-HandlingReportServiceImpl.plantuml.svg" alt="Inbound adapter HandlingReportServiceImpl" data-default="adapter-in/adapter-in-HandlingReportServiceImpl.plantuml.svg" data-alternative="adapter-in/adapter-in-HandlingReportServiceImpl.svg"></a>
+<p><a href="adapter-in/adapter-in-HandlingReportServiceImpl.puml">PlantUML</a> · <a href="adapter-in/adapter-in-HandlingReportServiceImpl.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-cargotrackingcontroller">Inbound adapter CargoTrackingController</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-CargoTrackingController.plantuml.svg" data-default="adapter-in/adapter-in-CargoTrackingController.plantuml.svg" data-alternative="adapter-in/adapter-in-CargoTrackingController.svg"><img src="adapter-in/adapter-in-CargoTrackingController.plantuml.svg" alt="Inbound adapter CargoTrackingController" data-default="adapter-in/adapter-in-CargoTrackingController.plantuml.svg" data-alternative="adapter-in/adapter-in-CargoTrackingController.svg"></a>
+<p><a href="adapter-in/adapter-in-CargoTrackingController.puml">PlantUML</a> · <a href="adapter-in/adapter-in-CargoTrackingController.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-cargotrackingrestservice">Inbound adapter CargoTrackingRestService</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-CargoTrackingRestService.plantuml.svg" data-default="adapter-in/adapter-in-CargoTrackingRestService.plantuml.svg" data-alternative="adapter-in/adapter-in-CargoTrackingRestService.svg"><img src="adapter-in/adapter-in-CargoTrackingRestService.plantuml.svg" alt="Inbound adapter CargoTrackingRestService" data-default="adapter-in/adapter-in-CargoTrackingRestService.plantuml.svg" data-alternative="adapter-in/adapter-in-CargoTrackingRestService.svg"></a>
+<p><a href="adapter-in/adapter-in-CargoTrackingRestService.puml">PlantUML</a> · <a href="adapter-in/adapter-in-CargoTrackingRestService.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="use-cases">Use cases</h2>
+<h3 id="use-case-bookingservice">Use case BookingService</h3>
+<div class="figure">
+<a href="use-cases/use-case-BookingService.plantuml.svg" data-default="use-cases/use-case-BookingService.plantuml.svg" data-alternative="use-cases/use-case-BookingService.svg"><img src="use-cases/use-case-BookingService.plantuml.svg" alt="Use case BookingService" data-default="use-cases/use-case-BookingService.plantuml.svg" data-alternative="use-cases/use-case-BookingService.svg"></a>
+<p><a href="use-cases/use-case-BookingService.puml">PlantUML</a> · <a href="use-cases/use-case-BookingService.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-cargoinspectionservice">Use case CargoInspectionService</h3>
+<div class="figure">
+<a href="use-cases/use-case-CargoInspectionService.plantuml.svg" data-default="use-cases/use-case-CargoInspectionService.plantuml.svg" data-alternative="use-cases/use-case-CargoInspectionService.svg"><img src="use-cases/use-case-CargoInspectionService.plantuml.svg" alt="Use case CargoInspectionService" data-default="use-cases/use-case-CargoInspectionService.plantuml.svg" data-alternative="use-cases/use-case-CargoInspectionService.svg"></a>
+<p><a href="use-cases/use-case-CargoInspectionService.puml">PlantUML</a> · <a href="use-cases/use-case-CargoInspectionService.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-handlingeventservice">Use case HandlingEventService</h3>
+<div class="figure">
+<a href="use-cases/use-case-HandlingEventService.plantuml.svg" data-default="use-cases/use-case-HandlingEventService.plantuml.svg" data-alternative="use-cases/use-case-HandlingEventService.svg"><img src="use-cases/use-case-HandlingEventService.plantuml.svg" alt="Use case HandlingEventService" data-default="use-cases/use-case-HandlingEventService.plantuml.svg" data-alternative="use-cases/use-case-HandlingEventService.svg"></a>
+<p><a href="use-cases/use-case-HandlingEventService.puml">PlantUML</a> · <a href="use-cases/use-case-HandlingEventService.html">interactive (nomnoml)</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: down
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<VO> ValueObject]
+[<AS> ApplicationService]
+[<CT> Controller]
+[<API> Api]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+interfaces — interfaces
+]
+[<LGS> Modules |
+car — cargotracker
+]
+]
+
+[<CT> ⟦interfaces:car⟧ DefaultBookingServiceFacade <<Controller>> |
+|
++ List<Location> listShippingLocations()
++ String bookNewCargo(origin: String, destination: String, arrivalDeadline: LocalDate)
++ CargoRoute loadCargoForRouting(trackingId: String)
++ void assignCargoToRoute(trackingIdStr: String, RouteCandidate)
++ void changeDestination(trackingId: String, destinationUnLocode: String)
++ void changeDeadline(trackingId: String, arrivalDeadline: LocalDate)
++ List<CargoRoute> listAllCargos()
++ List<String> listAllTrackingIds()
++ CargoStatus loadCargoForTracking(trackingIdValue: String)
++ List<RouteCandidate> requestPossibleRoutesForCargo(trackingId: String)
+]
+[<API> ⟦interfaces:car⟧ BookingServiceFacade <<Api>> |
+|
++ String bookNewCargo(origin: String, destination: String, arrivalDeadline: LocalDate)
++ CargoRoute loadCargoForRouting(trackingId: String)
++ CargoStatus loadCargoForTracking(trackingId: String)
++ void assignCargoToRoute(trackingId: String, RouteCandidate)
++ void changeDestination(trackingId: String, destinationUnLocode: String)
++ void changeDeadline(trackingId: String, arrivalDeadline: LocalDate)
++ List<RouteCandidate> requestPossibleRoutesForCargo(trackingId: String)
++ List<Location> listShippingLocations()
++ List<CargoRoute> listAllCargos()
++ List<String> listAllTrackingIds()
+]
+[<AS> ⟦app:car⟧ BookingService <<ApplicationService>> |
+|
++ TrackingId bookNewCargo(UnLocode, UnLocode, arrivalDeadline: LocalDate)
++ List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
++ void assignCargoToRoute(Itinerary, TrackingId)
++ void changeDestination(TrackingId, UnLocode)
++ void changeDeadline(TrackingId, deadline: LocalDate)
+]
+[<VO> ⟦d:car⟧ UnLocode <<ValueObject>> |
+unlocode: String
+]
+[<VO> ⟦d:car⟧ TrackingId <<ValueObject>> |
+id: String
+]
+[<VO> ⟦d:car⟧ Itinerary <<ValueObject>> |
+legs: List<Leg>
+]
+
+[<API>⟦interfaces:car⟧ BookingServiceFacade <<Api>>]  <:-- [<CT>⟦interfaces:car⟧ DefaultBookingServiceFacade <<Controller>>]
+[<CT>⟦interfaces:car⟧ DefaultBookingServiceFacade <<Controller>>]  -> [<AS>⟦app:car⟧ BookingService <<ApplicationService>>]
+[<VO>⟦d:car⟧ UnLocode <<ValueObject>>]  --[<label> <<is processed by>>] --> [<AS>⟦app:car⟧ BookingService <<ApplicationService>>]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  --[<label> provides] --> [<VO>⟦d:car⟧ TrackingId <<ValueObject>>]
+[<VO>⟦d:car⟧ TrackingId <<ValueObject>>]  --[<label> <<is processed by>>] --> [<AS>⟦app:car⟧ BookingService <<ApplicationService>>]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  --[<label> provides] --> [<VO>⟦d:car⟧ Itinerary <<ValueObject>>]
+[<VO>⟦d:car⟧ Itinerary <<ValueObject>>]  --[<label> <<is processed by>>] --> [<AS>⟦app:car⟧ BookingService <<ApplicationService>>]

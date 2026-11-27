@@ -1,0 +1,365 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.1.0"
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "org.mybatis.jpetstore",
+    "version": "6.4.1-SNAPSHOT",
+    "scope": [
+      "domain.."
+    ],
+    "ignoredPackages": [],
+    "revision": {
+      "commit": "c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23",
+      "dirty": false
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 25,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/mybatis/jpetstore-6",
+      "requested": "c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23",
+      "commit": "c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23"
+    }
+  },
+  "types": [
+    {
+      "name": "org.mybatis.jpetstore.domain.Account",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "username": "java.lang.String",
+        "password": "java.lang.String",
+        "email": "java.lang.String",
+        "firstName": "java.lang.String",
+        "lastName": "java.lang.String",
+        "status": "java.lang.String",
+        "address1": "java.lang.String",
+        "address2": "java.lang.String",
+        "city": "java.lang.String",
+        "state": "java.lang.String",
+        "zip": "java.lang.String",
+        "country": "java.lang.String",
+        "phone": "java.lang.String",
+        "favouriteCategoryId": "java.lang.String",
+        "languagePreference": "java.lang.String",
+        "listOption": "boolean",
+        "bannerOption": "boolean",
+        "bannerName": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.mybatis.jpetstore.domain.Cart",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.Cart]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "itemMap": "org.mybatis.jpetstore.domain.CartItem",
+        "itemList": "org.mybatis.jpetstore.domain.CartItem"
+      }
+    },
+    {
+      "name": "org.mybatis.jpetstore.domain.CartItem",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "item": "org.mybatis.jpetstore.domain.Item",
+        "quantity": "int",
+        "inStock": "boolean",
+        "total": "java.math.BigDecimal"
+      }
+    },
+    {
+      "name": "org.mybatis.jpetstore.domain.Category",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "categoryId": "java.lang.String",
+        "name": "java.lang.String",
+        "description": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.mybatis.jpetstore.domain.Item",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "itemId": "java.lang.String",
+        "listPrice": "java.math.BigDecimal",
+        "unitCost": "java.math.BigDecimal",
+        "supplierId": "int",
+        "status": "java.lang.String",
+        "attribute1": "java.lang.String",
+        "attribute2": "java.lang.String",
+        "attribute3": "java.lang.String",
+        "attribute4": "java.lang.String",
+        "attribute5": "java.lang.String",
+        "product": "org.mybatis.jpetstore.domain.Product",
+        "quantity": "int"
+      }
+    },
+    {
+      "name": "org.mybatis.jpetstore.domain.LineItem",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "orderId": "int",
+        "lineNumber": "int",
+        "quantity": "int",
+        "itemId": "java.lang.String",
+        "unitPrice": "java.math.BigDecimal",
+        "item": "org.mybatis.jpetstore.domain.Item",
+        "total": "java.math.BigDecimal"
+      }
+    },
+    {
+      "name": "org.mybatis.jpetstore.domain.Order",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "orderId": "int",
+        "username": "java.lang.String",
+        "orderDate": "java.time.LocalDateTime",
+        "shipAddress1": "java.lang.String",
+        "shipAddress2": "java.lang.String",
+        "shipCity": "java.lang.String",
+        "shipState": "java.lang.String",
+        "shipZip": "java.lang.String",
+        "shipCountry": "java.lang.String",
+        "billAddress1": "java.lang.String",
+        "billAddress2": "java.lang.String",
+        "billCity": "java.lang.String",
+        "billState": "java.lang.String",
+        "billZip": "java.lang.String",
+        "billCountry": "java.lang.String",
+        "courier": "java.lang.String",
+        "totalPrice": "java.math.BigDecimal",
+        "billToFirstName": "java.lang.String",
+        "billToLastName": "java.lang.String",
+        "shipToFirstName": "java.lang.String",
+        "shipToLastName": "java.lang.String",
+        "creditCard": "java.lang.String",
+        "expiryDate": "java.lang.String",
+        "cardType": "java.lang.String",
+        "locale": "java.lang.String",
+        "status": "java.lang.String",
+        "lineItems": "org.mybatis.jpetstore.domain.LineItem"
+      }
+    },
+    {
+      "name": "org.mybatis.jpetstore.domain.Product",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "productId": "java.lang.String",
+        "categoryId": "java.lang.String",
+        "name": "java.lang.String",
+        "description": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.mybatis.jpetstore.domain.Sequence",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "jpetstore-6"
+      },
+      "fields": {
+        "name": "java.lang.String",
+        "nextId": "int"
+      }
+    }
+  ],
+  "relations": [],
+  "findings": [
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Account",
+      "message": "org.mybatis.jpetstore.domain.Account has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.CartItem",
+      "message": "org.mybatis.jpetstore.domain.CartItem has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Category",
+      "message": "org.mybatis.jpetstore.domain.Category has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Item",
+      "message": "org.mybatis.jpetstore.domain.Item has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.LineItem",
+      "message": "org.mybatis.jpetstore.domain.LineItem has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Order",
+      "message": "org.mybatis.jpetstore.domain.Order has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Product",
+      "message": "org.mybatis.jpetstore.domain.Product has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.domain.Sequence",
+      "message": "org.mybatis.jpetstore.domain.Sequence has no role."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "org.mybatis.jpetstore.web.controllers.AccountController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "org.mybatis.jpetstore.web.controllers.CartController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "org.mybatis.jpetstore.web.controllers.CatalogController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "org.mybatis.jpetstore.web.controllers.OrderController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "org.mybatis.jpetstore.web.controllers.RootController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "diagrams": [
+    {
+      "kind": "DOMAIN_MODEL",
+      "id": "overview",
+      "title": "Domain model",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    }
+  ]
+}

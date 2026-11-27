@@ -1,0 +1,60 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Outbound adapter overview
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<SecondaryPort>> #FFE6CC
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+class "⟦lending:lib⟧ BookDatabaseRepository" as C_BookDatabaseRepository <<Adapter>>
+class "⟦lending:lib⟧ FindAvailableBook" as C_FindAvailableBook <<SecondaryPort>> {
+  --
+  {method} +Option<AvailableBook> findAvailableBookBy(BookId)
+}
+class "⟦lending:lib⟧ FindBookOnHold" as C_FindBookOnHold <<SecondaryPort>> {
+  --
+  {method} +Option<BookOnHold> findBookOnHold(BookId, PatronId)
+}
+C_FindAvailableBook <|.. C_BookDatabaseRepository
+C_FindBookOnHold <|.. C_BookDatabaseRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#FFE6CC> SecondaryPort | lending — lending | lib — library |
+|<#F8CECC> Adapter |  |  |
+endlegend
+right footer library 0.0.1-SNAPSHOT · dddlens 0.1.0
+@enduml

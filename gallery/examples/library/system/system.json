@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "library",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "library",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [
+        {
+          "interface": "io.pillopl.library.lending.patronprofile.web.PatronProfileController",
+          "adapter": "io.pillopl.library.lending.patronprofile.web.PatronProfileController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "patronProfile",
+              "http": {
+                "method": "GET",
+                "path": "/profiles/{patronId}"
+              }
+            },
+            {
+              "name": "findHolds",
+              "http": {
+                "method": "GET",
+                "path": "/profiles/{patronId}/holds/"
+              }
+            },
+            {
+              "name": "findHold",
+              "http": {
+                "method": "GET",
+                "path": "/profiles/{patronId}/holds/{bookId}"
+              }
+            },
+            {
+              "name": "findCheckouts",
+              "http": {
+                "method": "GET",
+                "path": "/profiles/{patronId}/checkouts/"
+              }
+            },
+            {
+              "name": "findCheckout",
+              "http": {
+                "method": "GET",
+                "path": "/profiles/{patronId}/checkouts/{bookId}"
+              }
+            },
+            {
+              "name": "placeHold",
+              "http": {
+                "method": "POST",
+                "path": "/profiles/{patronId}/holds"
+              }
+            },
+            {
+              "name": "cancelHold",
+              "http": {
+                "method": "DELETE",
+                "path": "/profiles/{patronId}/holds/{bookId}"
+              }
+            }
+          ]
+        }
+      ],
+      "clients": [],
+      "database": {
+        "name": "library database",
+        "access": [
+          "spring-data"
+        ],
+        "evidence": [
+          "io.pillopl.library.lending.patron.infrastructure.PatronEntityRepository"
+        ]
+      }
+    },
+    {
+      "name": "library database",
+      "type": "external",
+      "kind": "database",
+      "description": "found in the code: Spring Data"
+    }
+  ],
+  "interfaceRelations": [],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "library",
+      "subject": "io.pillopl.library.lending.patronprofile.web.PatronProfileController",
+      "message": "library offers io.pillopl.library.lending.patronprofile.web.PatronProfileController, but no relation of the system reaches it"
+    }
+  ]
+}

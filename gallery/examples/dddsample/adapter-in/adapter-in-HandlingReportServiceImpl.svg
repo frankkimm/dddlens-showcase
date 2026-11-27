@@ -1,0 +1,214 @@
+<svg version="1.1" baseProfile="full" width="1377.5" height="376.0" viewBox="0 0 1377.5 376" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.PA:fill=#DAE8FC bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;PA&gt; PrimaryAdapter]
+	[&lt;API&gt; Api]
+	]
+	[&lt;LGS&gt; Layers |
+	interfaces — interfaces
+	]
+	[&lt;LGS&gt; Modules |
+	dc — dddsample-core
+	]
+	]
+	
+	[&lt;PA&gt; ⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ ResponseEntity&lt;?&gt; submitReport(HandlingReport)
+	]
+	[&lt;API&gt; ⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt; |
+	|
+	+ ResponseEntity&lt;?&gt; submitReport(HandlingReport)
+	]
+	
+	[&lt;API&gt;⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;]  &lt;:-- [&lt;PA&gt;⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="376.0" width="1377.5" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M1053.0 153.3 L1053 228 L1053 248 L1053.0 248.0 " fill="none"></path>
+					</g>
+					<path d="M1058.3 153.3 L1053.0 153.3 L1047.7 153.3 L1053.0 140.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="798.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L798.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="391.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="275.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L275.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="129.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="PrimaryAdapter">
+														<g fill="#DAE8FC" stroke="#33322E" data-name="PrimaryAdapter">
+															<rect x="0.0" y="0.0" height="32.0" width="138.0" data-name="PrimaryAdapter"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PrimaryAdapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PrimaryAdapter" data-compartment="0">
+																<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="PrimaryAdapter" data-compartment="0">PrimaryAdapter</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Api">
+														<g fill="#EEE8D5" stroke="#33322E" data-name="Api">
+															<rect x="178.0" y="0.0" height="32.0" width="41.0" data-name="Api"></rect>
+														</g>
+														<g transform="translate(178, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Api" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Api" data-compartment="0">
+																<text x="12.5" y="14.1" stroke="none" text-anchor="middle" data-name="Api" data-compartment="0">Api</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="315.0" y="28.0" height="64.0" width="198.0" data-name="Layers"></rect>
+											<path d="M315.0 60.0 L513.0 60.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(315, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="91.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(315, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">interfaces — interfaces</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="553.0" y="28.0" height="64.0" width="189.0" data-name="Modules"></rect>
+											<path d="M553.0 60.0 L742.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(553, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="86.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(553, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">dc — dddsample-core</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="784.5" y="248.0" height="72.0" width="537.0" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M784.5 280.0 L1321.5 280.0" fill="none" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M784.5 288.0 L1321.5 288.0" fill="none" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+						</g>
+						<g transform="translate(784.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="260.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(784.5, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(784.5, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;?&gt; submitReport(HandlingReport)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;">
+						<g fill="#EEE8D5" stroke="#33322E" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;">
+							<rect x="838.0" y="68.0" height="72.0" width="430.0" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;"></rect>
+							<path d="M838.0 100.0 L1268.0 100.0" fill="none" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;"></path>
+							<path d="M838.0 108.0 L1268.0 108.0" fill="none" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;"></path>
+						</g>
+						<g transform="translate(838, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="0">
+								<text x="207.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(838, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(838, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;?&gt; submitReport(HandlingReport)</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

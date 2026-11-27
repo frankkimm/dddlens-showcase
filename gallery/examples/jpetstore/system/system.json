@@ -1,0 +1,287 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "jpetstore",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "jpetstore",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [
+        {
+          "interface": "org.mybatis.jpetstore.web.controllers.AccountController",
+          "adapter": "org.mybatis.jpetstore.web.controllers.AccountController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "signonForm",
+              "http": {
+                "method": "GET",
+                "path": "/account/",
+                "page": true
+              }
+            },
+            {
+              "name": "signon",
+              "http": {
+                "method": "POST",
+                "path": "/account/signon",
+                "page": true
+              }
+            },
+            {
+              "name": "signoff",
+              "http": {
+                "method": "GET",
+                "path": "/account/signoff",
+                "page": true
+              }
+            },
+            {
+              "name": "newAccountForm",
+              "http": {
+                "method": "GET",
+                "path": "/account/new",
+                "page": true
+              }
+            },
+            {
+              "name": "newAccount",
+              "http": {
+                "method": "POST",
+                "path": "/account/new",
+                "page": true
+              }
+            },
+            {
+              "name": "editAccountForm",
+              "http": {
+                "method": "GET",
+                "path": "/account/edit",
+                "page": true
+              }
+            },
+            {
+              "name": "editAccount",
+              "http": {
+                "method": "POST",
+                "path": "/account/edit",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.mybatis.jpetstore.web.controllers.CartController",
+          "adapter": "org.mybatis.jpetstore.web.controllers.CartController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "viewCart",
+              "http": {
+                "method": "GET",
+                "path": "/cart/",
+                "page": true
+              }
+            },
+            {
+              "name": "addItemToCart",
+              "http": {
+                "method": "GET",
+                "path": "/cart/addItem",
+                "page": true
+              }
+            },
+            {
+              "name": "removeItemFromCart",
+              "http": {
+                "method": "GET",
+                "path": "/cart/removeItem",
+                "page": true
+              }
+            },
+            {
+              "name": "updateCartQuantities",
+              "http": {
+                "method": "POST",
+                "path": "/cart/update",
+                "page": true
+              }
+            },
+            {
+              "name": "checkOut",
+              "http": {
+                "method": "GET",
+                "path": "/cart/checkout",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.mybatis.jpetstore.web.controllers.CatalogController",
+          "adapter": "org.mybatis.jpetstore.web.controllers.CatalogController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "viewMain",
+              "http": {
+                "method": "GET",
+                "path": "/catalog/",
+                "page": true
+              }
+            },
+            {
+              "name": "viewCategory",
+              "http": {
+                "method": "GET",
+                "path": "/catalog/viewCategory",
+                "page": true
+              }
+            },
+            {
+              "name": "viewProduct",
+              "http": {
+                "method": "GET",
+                "path": "/catalog/viewProduct",
+                "page": true
+              }
+            },
+            {
+              "name": "viewItem",
+              "http": {
+                "method": "GET",
+                "path": "/catalog/viewItem",
+                "page": true
+              }
+            },
+            {
+              "name": "searchProducts",
+              "http": {
+                "method": "GET",
+                "path": "/catalog/searchProducts",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.mybatis.jpetstore.web.controllers.OrderController",
+          "adapter": "org.mybatis.jpetstore.web.controllers.OrderController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "listOrders",
+              "http": {
+                "method": "GET",
+                "path": "/order/list",
+                "page": true
+              }
+            },
+            {
+              "name": "newOrderForm",
+              "http": {
+                "method": "GET",
+                "path": "/order/new",
+                "page": true
+              }
+            },
+            {
+              "name": "newOrder",
+              "http": {
+                "method": "POST",
+                "path": "/order/new",
+                "page": true
+              }
+            },
+            {
+              "name": "viewOrder",
+              "http": {
+                "method": "GET",
+                "path": "/order/view",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.mybatis.jpetstore.web.controllers.RootController",
+          "adapter": "org.mybatis.jpetstore.web.controllers.RootController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "redirectToHome",
+              "http": {
+                "method": "GET",
+                "path": "/",
+                "page": true
+              }
+            }
+          ]
+        }
+      ],
+      "clients": [],
+      "database": {
+        "name": "jpetstore database",
+        "access": [
+          "mybatis"
+        ],
+        "evidence": [
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper"
+        ]
+      }
+    },
+    {
+      "name": "jpetstore database",
+      "type": "external",
+      "kind": "database",
+      "description": "found in the code: MyBatis"
+    }
+  ],
+  "interfaceRelations": [],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "jpetstore",
+      "subject": "org.mybatis.jpetstore.web.controllers.AccountController",
+      "message": "jpetstore offers org.mybatis.jpetstore.web.controllers.AccountController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "jpetstore",
+      "subject": "org.mybatis.jpetstore.web.controllers.CartController",
+      "message": "jpetstore offers org.mybatis.jpetstore.web.controllers.CartController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "jpetstore",
+      "subject": "org.mybatis.jpetstore.web.controllers.CatalogController",
+      "message": "jpetstore offers org.mybatis.jpetstore.web.controllers.CatalogController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "jpetstore",
+      "subject": "org.mybatis.jpetstore.web.controllers.OrderController",
+      "message": "jpetstore offers org.mybatis.jpetstore.web.controllers.OrderController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "jpetstore",
+      "subject": "org.mybatis.jpetstore.web.controllers.RootController",
+      "message": "jpetstore offers org.mybatis.jpetstore.web.controllers.RootController, but no relation of the system reaches it"
+    }
+  ]
+}

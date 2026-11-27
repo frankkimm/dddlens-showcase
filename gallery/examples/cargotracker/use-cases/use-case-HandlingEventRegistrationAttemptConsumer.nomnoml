@@ -1,0 +1,102 @@
+// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<DS> DomainService]
+[<R> Repository]
+[<CT> Controller]
+[<AD> Adapter]
+[<TB> Table]
+[<ND> open]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+]
+[<LGS> Modules |
+car — cargotracker
+]
+]
+[<AF> Callers <<Layer>>|
+[<CT> ⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer <<Controller>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦app:car⟧ ApplicationEvents <<ApplicationService>> ]
+[<AS> ⟦app:car⟧ DefaultHandlingEventService <<ApplicationService>> ]
+[<AS> ⟦app:car⟧ HandlingEventService <<ApplicationService>> ]
+[<AS> ⟦infrastructure:car⟧ JmsApplicationEvents <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<AR> ⟦d:car⟧ Cargo <<AggregateRoot>> ]
+[<AR> ⟦d:car⟧ HandlingEvent <<AggregateRoot>> ]
+[<DS> ⟦d:car⟧ HandlingEventFactory <<DomainService>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<R> ⟦d:car⟧ CargoRepository <<Repository>> ]
+[<R> ⟦d:car⟧ HandlingEventRepository <<Repository>> ]
+[<R> ⟦d:car⟧ LocationRepository <<Repository>> ]
+[<R> ⟦d:car⟧ VoyageRepository <<Repository>> ]
+]
+[<AF> Outbound adapters <<Layer>>|
+[<AD> ⟦infrastructure:car⟧ JpaCargoRepository <<Adapter>> ]
+[<AD> ⟦infrastructure:car⟧ JpaHandlingEventRepository <<Adapter>> ]
+[<AD> ⟦infrastructure:car⟧ JpaLocationRepository <<Adapter>> ]
+[<AD> ⟦infrastructure:car⟧ JpaVoyageRepository <<Adapter>> ]
+]
+[<AF> Endpoints <<Layer>>|
+[<TB> cargo (R) <<Table>> ]
+[<TB> handlingevent (W) <<Table>> ]
+[<TB> location (R) <<Table>> ]
+[<TB> voyage (R) <<Table>> ]
+]
+[<ND> open: HandlingEventRegistrationAttempt – unassigned type <<open>> ]
+[<AS>⟦app:car⟧ ApplicationEvents <<ApplicationService>>]  -> [<AS>⟦infrastructure:car⟧ JmsApplicationEvents <<ApplicationService>>]
+[<AS>⟦app:car⟧ HandlingEventService <<ApplicationService>>]  -> [<AS>⟦app:car⟧ DefaultHandlingEventService <<ApplicationService>>]
+[<AS>⟦app:car⟧ DefaultHandlingEventService <<ApplicationService>>]  -> [<AS>⟦app:car⟧ ApplicationEvents <<ApplicationService>>]
+[<AS>⟦app:car⟧ DefaultHandlingEventService <<ApplicationService>>]  -> [<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]
+[<AS>⟦app:car⟧ DefaultHandlingEventService <<ApplicationService>>]  -> [<R>⟦d:car⟧ HandlingEventRepository <<Repository>>]
+[<R>⟦d:car⟧ CargoRepository <<Repository>>]  -> [<AD>⟦infrastructure:car⟧ JpaCargoRepository <<Adapter>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:car⟧ CargoRepository <<Repository>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<AR>⟦d:car⟧ HandlingEvent <<AggregateRoot>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+[<R>⟦d:car⟧ HandlingEventRepository <<Repository>>]  -> [<AD>⟦infrastructure:car⟧ JpaHandlingEventRepository <<Adapter>>]
+[<R>⟦d:car⟧ LocationRepository <<Repository>>]  -> [<AD>⟦infrastructure:car⟧ JpaLocationRepository <<Adapter>>]
+[<R>⟦d:car⟧ VoyageRepository <<Repository>>]  -> [<AD>⟦infrastructure:car⟧ JpaVoyageRepository <<Adapter>>]
+[<CT>⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer <<Controller>>]  -> [<AS>⟦app:car⟧ HandlingEventService <<ApplicationService>>]
+[<AS>⟦infrastructure:car⟧ JmsApplicationEvents <<ApplicationService>>]  -> [<AR>⟦d:car⟧ Cargo <<AggregateRoot>>]
+[<AS>⟦infrastructure:car⟧ JmsApplicationEvents <<ApplicationService>>]  -> [<AR>⟦d:car⟧ HandlingEvent <<AggregateRoot>>]
+[<AD>⟦infrastructure:car⟧ JpaCargoRepository <<Adapter>>]  -> [<TB>cargo (R) <<Table>>]
+[<AD>⟦infrastructure:car⟧ JpaHandlingEventRepository <<Adapter>>]  -> [<TB>handlingevent (W) <<Table>>]
+[<AD>⟦infrastructure:car⟧ JpaLocationRepository <<Adapter>>]  -> [<TB>location (R) <<Table>>]
+[<AD>⟦infrastructure:car⟧ JpaVoyageRepository <<Adapter>>]  -> [<TB>voyage (R) <<Table>>]

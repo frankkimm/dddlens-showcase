@@ -1,0 +1,22 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.application: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<application> analysed application]
+[<database> database (found in the code: kind of access on the connection)]
+|
+(web) — web user interface, delivers HTML pages
+]
+[<application> jpetstore]
+[jpetstore] - [<lollipop> AccountController (web)]
+[jpetstore] - [<lollipop> CartController (web)]
+[jpetstore] - [<lollipop> CatalogController (web)]
+[jpetstore] - [<lollipop> OrderController (web)]
+[jpetstore] - [<lollipop> RootController (web)]
+[<database> jpetstore database]
+[jpetstore] MyBatis -> [jpetstore database]

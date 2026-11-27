@@ -1,0 +1,101 @@
+// versions: dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<AS> ApplicationService]
+[<DS> DomainService]
+[<R> Repository]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+]
+[<LGS> Modules |
+dc — dddsample-core
+]
+]
+// !!! se.citerus.dddsample.application.impl.BookingServiceImpl !!!
+[<AS> ⟦app:dc⟧ BookingService <<ApplicationService>> |
++ void assignCargoToRoute(Itinerary, TrackingId)
++ TrackingId bookNewCargo(UnLocode, UnLocode, Instant)
++ void changeDestination(TrackingId, UnLocode)
++ List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
+]
+// !!! se.citerus.dddsample.domain.model.handling.HandlingEventFactory !!!
+[<DS> ⟦d:dc⟧ HandlingEventFactory <<DomainService>> |
++ HandlingEvent createHandlingEvent(Instant, Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+]
+// !!! se.citerus.dddsample.application.impl.HandlingEventServiceImpl !!!
+[<AS> ⟦app:dc⟧ HandlingEventService <<ApplicationService>> |
++ void registerHandlingEvent(Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+]
+// !!! se.citerus.dddsample.infrastructure.routing.ExternalRoutingService !!!
+[<AS> ⟦d:dc⟧ RoutingService <<ApplicationService>> |
++ List<Itinerary> fetchRoutesForSpecification(RouteSpecification)
+]
+// !!! se.citerus.dddsample.domain.model.voyage.VoyageRepository !!!
+[<R> ⟦d:dc⟧ VoyageRepository <<Repository>> |
++ Voyage find(VoyageNumber)
++ void store(Voyage)
+]
+// !!! se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA !!!
+[<R> ⟦infrastructure:dc⟧ VoyageRepositoryJPA <<Repository>> |
++ Voyage find(VoyageNumber)
++ Voyage findByVoyageNumber(String)
++ void store(Voyage)
+]
+[<AF> Voyage <<Aggregate>>|
+// !!! se.citerus.dddsample.domain.model.voyage.Voyage !!!
+[<AR> ⟦d:dc⟧ Voyage <<AggregateRoot>> |
+id: long
+voyageNumber: String
+carrierMovements: List<CarrierMovement>
+|
++ boolean sameIdentityAs(Voyage)
++ Schedule schedule()
+]
+// !!! se.citerus.dddsample.domain.model.voyage.CarrierMovement !!!
+[<E> ⟦d:dc⟧ CarrierMovement <<Entity>> |
+id: long
+arrivalLocation: Location
+departureLocation: Location
+arrivalTime: Instant
+departureTime: Instant
+|
++ boolean sameValueAs(CarrierMovement)
+]
+[<AR>⟦d:dc⟧ Voyage <<AggregateRoot>>]  +-[<label> carrierMovements 0..*] - [<E>⟦d:dc⟧ CarrierMovement <<Entity>>]
+]
+[<AS>⟦app:dc⟧ BookingService <<ApplicationService>>]  -> [<AS>⟦d:dc⟧ RoutingService <<ApplicationService>>]
+[<AS>⟦app:dc⟧ HandlingEventService <<ApplicationService>>]  -> [<DS>⟦d:dc⟧ HandlingEventFactory <<DomainService>>]
+[<DS>⟦d:dc⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:dc⟧ VoyageRepository <<Repository>>]
+[<AS>⟦d:dc⟧ RoutingService <<ApplicationService>>]  -> [<R>⟦d:dc⟧ VoyageRepository <<Repository>>]
+[<R>⟦d:dc⟧ VoyageRepository <<Repository>>]  --> [<AF> Voyage <<Aggregate>>]
+[<R>⟦infrastructure:dc⟧ VoyageRepositoryJPA <<Repository>>]  --> [<AF> Voyage <<Aggregate>>]
+[<R>⟦infrastructure:dc⟧ VoyageRepositoryJPA <<Repository>>]  --:> [<R>⟦d:dc⟧ VoyageRepository <<Repository>>]

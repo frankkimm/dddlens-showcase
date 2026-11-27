@@ -1,0 +1,2853 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.1.0"
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "se.citerus.dddsample",
+    "version": "2.0-SNAPSHOT",
+    "scope": [
+      "application..",
+      "domain..",
+      "infrastructure.."
+    ],
+    "ignoredPackages": [
+      "infrastructure.messaging.jms..",
+      "infrastructure.sampledata.."
+    ],
+    "revision": {
+      "commit": "d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf",
+      "dirty": false
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 94,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/citerus/dddsample-core",
+      "requested": "d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf",
+      "commit": "d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf"
+    }
+  },
+  "types": [
+    {
+      "name": "se.citerus.dddsample.application.ApplicationEvents",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.application.BookingService",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.application.CargoInspectionService",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.application.HandlingEventService",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "application-services",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "cargoRepository": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+        "locationRepository": "se.citerus.dddsample.domain.model.location.LocationRepository",
+        "routingService": "se.citerus.dddsample.domain.service.RoutingService",
+        "cargoFactory": "se.citerus.dddsample.domain.model.cargo.CargoFactory"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.application.impl.CargoInspectionServiceImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "application-services",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "applicationEvents": "se.citerus.dddsample.application.ApplicationEvents",
+        "cargoRepository": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+        "handlingEventRepository": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.application.impl.HandlingEventServiceImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "application-services",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "applicationEvents": "se.citerus.dddsample.application.ApplicationEvents",
+        "handlingEventRepository": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+        "handlingEventFactory": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.application.util.DateUtils",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.cargo.Cargo]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "id": "long",
+        "trackingId": "java.lang.String",
+        "origin": "se.citerus.dddsample.domain.model.location.Location",
+        "routeSpecification": "se.citerus.dddsample.domain.model.cargo.RouteSpecification",
+        "itinerary": "se.citerus.dddsample.domain.model.cargo.Leg",
+        "delivery": "se.citerus.dddsample.domain.model.cargo.Delivery"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.CargoFactory",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "domain-services",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "locationRepository": "se.citerus.dddsample.domain.model.location.LocationRepository",
+        "cargoRepository": "se.citerus.dddsample.domain.model.cargo.CargoRepository"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.cargo.CargoRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "se.citerus.dddsample.domain.model.cargo.Cargo"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.Delivery",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "misdirected": "boolean",
+        "eta": "java.time.Instant",
+        "calculatedAt": "java.time.Instant",
+        "isUnloadedAtDestination": "boolean",
+        "routingStatus": "se.citerus.dddsample.domain.model.cargo.RoutingStatus",
+        "nextExpectedActivity": "se.citerus.dddsample.domain.model.cargo.HandlingActivity",
+        "transportStatus": "se.citerus.dddsample.domain.model.cargo.TransportStatus",
+        "currentVoyage": "se.citerus.dddsample.domain.model.voyage.Voyage",
+        "lastKnownLocation": "se.citerus.dddsample.domain.model.location.Location",
+        "lastEvent": "se.citerus.dddsample.domain.model.handling.HandlingEvent"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.HandlingActivity",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "type": "se.citerus.dddsample.domain.model.handling.HandlingEvent$Type",
+        "location": "se.citerus.dddsample.domain.model.location.Location",
+        "voyage": "se.citerus.dddsample.domain.model.voyage.Voyage"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.Itinerary",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "legs": "se.citerus.dddsample.domain.model.cargo.Leg",
+        "id": "java.lang.Long"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.Leg",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "ENTITY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.cargo.Leg]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": [
+            {
+              "role": "VALUE_OBJECT",
+              "source": {
+                "kind": "YAML_RULE",
+                "ref": "values",
+                "priority": 0
+              }
+            }
+          ]
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "id": "long",
+        "voyage": "se.citerus.dddsample.domain.model.voyage.Voyage",
+        "loadLocation": "se.citerus.dddsample.domain.model.location.Location",
+        "loadTime": "java.time.Instant",
+        "unloadLocation": "se.citerus.dddsample.domain.model.location.Location",
+        "unloadTime": "java.time.Instant"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.RouteSpecification",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "origin": "se.citerus.dddsample.domain.model.location.Location",
+        "destination": "se.citerus.dddsample.domain.model.location.Location",
+        "arrivalDeadline": "java.time.Instant"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.RoutingStatus",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "id": "java.lang.String"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.cargo.TransportStatus",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.CannotCreateHandlingEventException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.handling.HandlingEvent]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "id": "long",
+        "voyage": "se.citerus.dddsample.domain.model.voyage.Voyage",
+        "location": "se.citerus.dddsample.domain.model.location.Location",
+        "cargo": "se.citerus.dddsample.domain.model.cargo.Cargo",
+        "completionTime": "java.time.Instant",
+        "registrationTime": "java.time.Instant",
+        "type": "se.citerus.dddsample.domain.model.handling.HandlingEvent$Type"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.HandlingEvent$Type",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "voyageRequired": "boolean"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "domain-services",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "cargoRepository": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+        "voyageRepository": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+        "locationRepository": "se.citerus.dddsample.domain.model.location.LocationRepository"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.handling.HandlingEventRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "se.citerus.dddsample.domain.model.handling.HandlingEvent"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.HandlingHistory",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "handlingEvents": "se.citerus.dddsample.domain.model.handling.HandlingEvent"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.UnknownCargoException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "trackingId": "se.citerus.dddsample.domain.model.cargo.TrackingId"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.UnknownLocationException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "unlocode": "se.citerus.dddsample.domain.model.location.UnLocode"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.handling.UnknownVoyageException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "voyageNumber": "se.citerus.dddsample.domain.model.voyage.VoyageNumber"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.location.Location",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.location.Location]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "id": "long",
+        "unlocode": "java.lang.String",
+        "name": "java.lang.String"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.location.LocationRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "se.citerus.dddsample.domain.model.location.Location"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "unlocode": "java.lang.String"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.voyage.CarrierMovement",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "ENTITY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.voyage.CarrierMovement]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": [
+            {
+              "role": "VALUE_OBJECT",
+              "source": {
+                "kind": "YAML_RULE",
+                "ref": "values",
+                "priority": 0
+              }
+            }
+          ]
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "id": "long",
+        "arrivalLocation": "se.citerus.dddsample.domain.model.location.Location",
+        "departureLocation": "se.citerus.dddsample.domain.model.location.Location",
+        "arrivalTime": "java.time.Instant",
+        "departureTime": "java.time.Instant"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.voyage.Schedule",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "carrierMovements": "se.citerus.dddsample.domain.model.voyage.CarrierMovement"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.voyage.Voyage",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.voyage.Voyage]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "id": "long",
+        "voyageNumber": "java.lang.String",
+        "carrierMovements": "se.citerus.dddsample.domain.model.voyage.CarrierMovement"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.voyage.Voyage$Builder",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "carrierMovements": "se.citerus.dddsample.domain.model.voyage.CarrierMovement",
+        "voyageNumber": "se.citerus.dddsample.domain.model.voyage.VoyageNumber",
+        "departureLocation": "se.citerus.dddsample.domain.model.location.Location"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.voyage.VoyageNumber",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "number": "java.lang.String"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.model.voyage.VoyageRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "se.citerus.dddsample.domain.model.voyage.Voyage"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.service.RoutingService",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.service.RoutingService]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.shared.AbstractSpecification",
+      "kind": "ABSTRACT_CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.shared.AndSpecification",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "spec1": "se.citerus.dddsample.domain.shared.Specification",
+        "spec2": "se.citerus.dddsample.domain.shared.Specification"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.shared.NotSpecification",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "spec1": "se.citerus.dddsample.domain.shared.Specification"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.shared.OrSpecification",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "spec1": "se.citerus.dddsample.domain.shared.Specification",
+        "spec2": "se.citerus.dddsample.domain.shared.Specification"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.domain.shared.Specification",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[infrastructure.persistence.jpa.CargoRepositoryJPA]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "se.citerus.dddsample.domain.model.cargo.Cargo"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "infrastructure",
+          "abbreviation": "infrastructure"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[infrastructure.persistence.jpa.HandlingEventRepositoryJPA]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "se.citerus.dddsample.domain.model.handling.HandlingEvent"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "infrastructure",
+          "abbreviation": "infrastructure"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[infrastructure.persistence.jpa.LocationRepositoryJPA]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "se.citerus.dddsample.domain.model.location.Location"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "infrastructure",
+          "abbreviation": "infrastructure"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[infrastructure.persistence.jpa.VoyageRepositoryJPA]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "se.citerus.dddsample.domain.model.voyage.Voyage"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "infrastructure",
+          "abbreviation": "infrastructure"
+        },
+        "module": "dddsample-core"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.infrastructure.routing.ExternalRoutingService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[infrastructure.routing.ExternalRoutingService]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "infrastructure",
+          "abbreviation": "infrastructure"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "graphTraversalService": "com.pathfinder.api.GraphTraversalService",
+        "locationRepository": "se.citerus.dddsample.domain.model.location.LocationRepository",
+        "voyageRepository": "se.citerus.dddsample.domain.model.voyage.VoyageRepository"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.interfaces.booking.web.CargoAdminController",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "interfaces",
+          "abbreviation": "interfaces"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "bookingServiceFacade": "se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[interfaces.handling.ws.HandlingReportServiceImpl]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "interfaces",
+          "abbreviation": "interfaces"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "applicationEvents": "se.citerus.dddsample.application.ApplicationEvents"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.interfaces.tracking.CargoTrackingController",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "interfaces",
+          "abbreviation": "interfaces"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "cargoRepository": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+        "handlingEventRepository": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+        "messageSource": "org.springframework.context.MessageSource",
+        "trackCommandValidator": "se.citerus.dddsample.interfaces.tracking.TrackCommandValidator"
+      }
+    },
+    {
+      "name": "se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[interfaces.tracking.ws.CargoTrackingRestService]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "interfaces",
+          "abbreviation": "interfaces"
+        },
+        "module": "dddsample-core"
+      },
+      "fields": {
+        "cargoRepository": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+        "handlingEventRepository": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+        "messageSource": "org.springframework.context.MessageSource"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "se.citerus.dddsample.application.BookingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.Itinerary",
+      "kind": "USES",
+      "label": "assignCargoToRoute",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.BookingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.Itinerary",
+      "kind": "PROVIDES",
+      "label": "requestPossibleRoutesForCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.BookingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "assignCargoToRoute",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.BookingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "changeDestination",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.BookingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "requestPossibleRoutesForCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.BookingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "PROVIDES",
+      "label": "bookNewCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.BookingService",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "bookNewCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.BookingService",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "changeDestination",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.CargoInspectionService",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "inspectCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.HandlingEventService",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "registerHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.HandlingEventService",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "registerHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.HandlingEventService",
+      "to": "se.citerus.dddsample.domain.model.voyage.VoyageNumber",
+      "kind": "USES",
+      "label": "registerHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.application.BookingService",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.CargoFactory",
+      "kind": "USES",
+      "label": "cargoFactory",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "kind": "USES",
+      "label": "cargoRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.Itinerary",
+      "kind": "USES",
+      "label": "assignCargoToRoute",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.Itinerary",
+      "kind": "PROVIDES",
+      "label": "requestPossibleRoutesForCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "assignCargoToRoute",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "changeDestination",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "requestPossibleRoutesForCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "PROVIDES",
+      "label": "bookNewCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "kind": "USES",
+      "label": "locationRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "bookNewCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "changeDestination",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+      "to": "se.citerus.dddsample.domain.service.RoutingService",
+      "kind": "USES",
+      "label": "routingService",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.CargoInspectionServiceImpl",
+      "to": "se.citerus.dddsample.application.CargoInspectionService",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.CargoInspectionServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "kind": "USES",
+      "label": "cargoRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.CargoInspectionServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "inspectCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.CargoInspectionServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+      "kind": "USES",
+      "label": "handlingEventRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.HandlingEventServiceImpl",
+      "to": "se.citerus.dddsample.application.HandlingEventService",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.HandlingEventServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "registerHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.HandlingEventServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "kind": "USES",
+      "label": "handlingEventFactory",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.HandlingEventServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+      "kind": "USES",
+      "label": "handlingEventRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.HandlingEventServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "registerHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.application.impl.HandlingEventServiceImpl",
+      "to": "se.citerus.dddsample.domain.model.voyage.VoyageNumber",
+      "kind": "USES",
+      "label": "registerHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "to": "se.citerus.dddsample.domain.model.cargo.Delivery",
+      "kind": "CONTAINS",
+      "label": "delivery",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "to": "se.citerus.dddsample.domain.model.cargo.Leg",
+      "kind": "CONTAINS",
+      "label": "itinerary",
+      "cardinality": "MANY"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "to": "se.citerus.dddsample.domain.model.cargo.RouteSpecification",
+      "kind": "CONTAINS",
+      "label": "routeSpecification",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.CargoFactory",
+      "to": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "kind": "PROVIDES",
+      "label": "createCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.CargoFactory",
+      "to": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "kind": "USES",
+      "label": "cargoRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.CargoFactory",
+      "to": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "kind": "USES",
+      "label": "locationRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.CargoFactory",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "createCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "to": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "find",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "PROVIDES",
+      "label": "nextTrackingId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.Delivery",
+      "to": "se.citerus.dddsample.domain.model.cargo.HandlingActivity",
+      "kind": "CONTAINS",
+      "label": "nextExpectedActivity",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.cargo.Itinerary",
+      "to": "se.citerus.dddsample.domain.model.cargo.Leg",
+      "kind": "CONTAINS",
+      "label": "legs",
+      "cardinality": "MANY"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "to": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "kind": "USES",
+      "label": "cargoRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "createHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+      "kind": "PROVIDES",
+      "label": "createHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "to": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "kind": "USES",
+      "label": "locationRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "createHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "to": "se.citerus.dddsample.domain.model.voyage.VoyageNumber",
+      "kind": "USES",
+      "label": "createHandlingEvent",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+      "to": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+      "kind": "USES",
+      "label": "voyageRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "lookupHandlingHistoryOfCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingHistory",
+      "kind": "PROVIDES",
+      "label": "lookupHandlingHistoryOfCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "to": "se.citerus.dddsample.domain.model.location.Location",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "find",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.voyage.Schedule",
+      "to": "se.citerus.dddsample.domain.model.voyage.CarrierMovement",
+      "kind": "CONTAINS",
+      "label": "carrierMovements",
+      "cardinality": "MANY"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.voyage.Voyage",
+      "to": "se.citerus.dddsample.domain.model.voyage.CarrierMovement",
+      "kind": "CONTAINS",
+      "label": "carrierMovements",
+      "cardinality": "MANY"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+      "to": "se.citerus.dddsample.domain.model.voyage.Voyage",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+      "to": "se.citerus.dddsample.domain.model.voyage.VoyageNumber",
+      "kind": "USES",
+      "label": "find",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.service.RoutingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.Itinerary",
+      "kind": "PROVIDES",
+      "label": "fetchRoutesForSpecification",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.domain.service.RoutingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.RouteSpecification",
+      "kind": "USES",
+      "label": "fetchRoutesForSpecification",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "find",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "PROVIDES",
+      "label": "nextTrackingId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.cargo.TrackingId",
+      "kind": "USES",
+      "label": "lookupHandlingHistoryOfCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.handling.HandlingHistory",
+      "kind": "PROVIDES",
+      "label": "lookupHandlingHistoryOfCargo",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.location.Location",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.location.UnLocode",
+      "kind": "USES",
+      "label": "find",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.voyage.Voyage",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.voyage.VoyageNumber",
+      "kind": "USES",
+      "label": "find",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA",
+      "to": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.routing.ExternalRoutingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.Itinerary",
+      "kind": "PROVIDES",
+      "label": "fetchRoutesForSpecification",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.routing.ExternalRoutingService",
+      "to": "se.citerus.dddsample.domain.model.cargo.RouteSpecification",
+      "kind": "USES",
+      "label": "fetchRoutesForSpecification",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.routing.ExternalRoutingService",
+      "to": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "kind": "USES",
+      "label": "locationRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.routing.ExternalRoutingService",
+      "to": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+      "kind": "USES",
+      "label": "voyageRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "se.citerus.dddsample.infrastructure.routing.ExternalRoutingService",
+      "to": "se.citerus.dddsample.domain.service.RoutingService",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    }
+  ],
+  "findings": [
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.application.ApplicationEvents",
+      "message": "se.citerus.dddsample.application.ApplicationEvents has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.application.util.DateUtils",
+      "message": "se.citerus.dddsample.application.util.DateUtils has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.AbstractSpecification",
+      "message": "se.citerus.dddsample.domain.shared.AbstractSpecification has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.AndSpecification",
+      "message": "se.citerus.dddsample.domain.shared.AndSpecification has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.NotSpecification",
+      "message": "se.citerus.dddsample.domain.shared.NotSpecification has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.OrSpecification",
+      "message": "se.citerus.dddsample.domain.shared.OrSpecification has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.Specification",
+      "message": "se.citerus.dddsample.domain.shared.Specification has no role."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "se.citerus.dddsample.application.BookingService",
+      "message": "Use case BookingService: the chain ends at TransitEdge (unassigned type)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "se.citerus.dddsample.application.BookingService",
+      "message": "Use case BookingService: the chain ends at TransitPath (unassigned type)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "se.citerus.dddsample.application.CargoInspectionService",
+      "message": "Use case CargoInspectionService: the chain ends at CargoInspectionService (no inbound adapter)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "se.citerus.dddsample.application.HandlingEventService",
+      "message": "Use case HandlingEventService: the chain ends at HandlingEventService (no inbound adapter)."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "se.citerus.dddsample.interfaces.booking.facade.internal.BookingServiceFacadeImpl",
+        "apis": [
+          {
+            "type": "se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade",
+            "operations": [
+              {
+                "name": "bookNewCargo",
+                "returnType": "String",
+                "parameters": [
+                  {
+                    "name": "origin",
+                    "type": "String"
+                  },
+                  {
+                    "name": "destination",
+                    "type": "String"
+                  },
+                  {
+                    "name": "arrivalDeadline",
+                    "type": "Instant"
+                  }
+                ]
+              },
+              {
+                "name": "loadCargoForRouting",
+                "returnType": "CargoRoutingDTO",
+                "parameters": [
+                  {
+                    "name": "trackingId",
+                    "type": "String"
+                  }
+                ]
+              },
+              {
+                "name": "assignCargoToRoute",
+                "returnType": "void",
+                "parameters": [
+                  {
+                    "name": "trackingId",
+                    "type": "String"
+                  },
+                  {
+                    "name": "route",
+                    "type": "RouteCandidateDTO"
+                  }
+                ]
+              },
+              {
+                "name": "changeDestination",
+                "returnType": "void",
+                "parameters": [
+                  {
+                    "name": "trackingId",
+                    "type": "String"
+                  },
+                  {
+                    "name": "destinationUnLocode",
+                    "type": "String"
+                  }
+                ]
+              },
+              {
+                "name": "requestPossibleRoutesForCargo",
+                "returnType": "List<RouteCandidateDTO>",
+                "parameters": [
+                  {
+                    "name": "trackingId",
+                    "type": "String"
+                  }
+                ]
+              },
+              {
+                "name": "listShippingLocations",
+                "returnType": "List<LocationDTO>",
+                "parameters": []
+              },
+              {
+                "name": "listAllCargos",
+                "returnType": "List<CargoRoutingDTO>",
+                "parameters": []
+              }
+            ]
+          }
+        ],
+        "services": [
+          "se.citerus.dddsample.application.BookingService"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "se.citerus.dddsample.interfaces.booking.web.CargoAdminController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl",
+        "apis": [
+          {
+            "type": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportService",
+            "operations": [
+              {
+                "name": "submitReport",
+                "returnType": "ResponseEntity<?>",
+                "parameters": [
+                  {
+                    "name": "handlingReport",
+                    "type": "HandlingReport"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "se.citerus.dddsample.interfaces.tracking.CargoTrackingController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.Cargo",
+          "table": "cargo",
+          "members": [
+            {
+              "name": "id",
+              "type": "long",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            },
+            {
+              "name": "trackingId",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "tracking_id"
+            },
+            {
+              "name": "origin",
+              "type": "Location",
+              "kind": "COLUMN",
+              "column": "origin_id"
+            },
+            {
+              "name": "routeSpecification",
+              "type": "RouteSpecification",
+              "kind": "COLUMN",
+              "column": "routeSpecification"
+            },
+            {
+              "name": "itinerary",
+              "type": "List<Leg>",
+              "kind": "COLUMN",
+              "column": "cargo_id"
+            },
+            {
+              "name": "delivery",
+              "type": "Delivery",
+              "kind": "COLUMN",
+              "column": "delivery"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.Leg",
+          "table": "leg",
+          "members": [
+            {
+              "name": "id",
+              "type": "long",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            },
+            {
+              "name": "voyage",
+              "type": "Voyage",
+              "kind": "COLUMN",
+              "column": "voyage_id"
+            },
+            {
+              "name": "loadLocation",
+              "type": "Location",
+              "kind": "COLUMN",
+              "column": "load_location_id"
+            },
+            {
+              "name": "loadTime",
+              "type": "Instant",
+              "kind": "COLUMN",
+              "column": "load_time"
+            },
+            {
+              "name": "unloadLocation",
+              "type": "Location",
+              "kind": "COLUMN",
+              "column": "unload_location_id"
+            },
+            {
+              "name": "unloadTime",
+              "type": "Instant",
+              "kind": "COLUMN",
+              "column": "unload_time"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+          "table": "handlingevent",
+          "members": [
+            {
+              "name": "id",
+              "type": "long",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            },
+            {
+              "name": "voyage",
+              "type": "Voyage",
+              "kind": "COLUMN",
+              "column": "voyage_id"
+            },
+            {
+              "name": "location",
+              "type": "Location",
+              "kind": "COLUMN",
+              "column": "location_id"
+            },
+            {
+              "name": "cargo",
+              "type": "Cargo",
+              "kind": "COLUMN",
+              "column": "cargo_id"
+            },
+            {
+              "name": "completionTime",
+              "type": "Instant",
+              "kind": "COLUMN",
+              "column": "completionTime"
+            },
+            {
+              "name": "registrationTime",
+              "type": "Instant",
+              "kind": "COLUMN",
+              "column": "registrationTime"
+            },
+            {
+              "name": "type",
+              "type": "Type",
+              "kind": "COLUMN",
+              "column": "type"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.location.Location",
+          "table": "location",
+          "members": [
+            {
+              "name": "id",
+              "type": "long",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            },
+            {
+              "name": "unlocode",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "unlocode"
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "name"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.voyage.CarrierMovement",
+          "table": "carriermovement",
+          "members": [
+            {
+              "name": "id",
+              "type": "long",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            },
+            {
+              "name": "arrivalLocation",
+              "type": "Location",
+              "kind": "COLUMN",
+              "column": "arrival_location_id"
+            },
+            {
+              "name": "departureLocation",
+              "type": "Location",
+              "kind": "COLUMN",
+              "column": "departure_location_id"
+            },
+            {
+              "name": "arrivalTime",
+              "type": "Instant",
+              "kind": "COLUMN",
+              "column": "arrival_time"
+            },
+            {
+              "name": "departureTime",
+              "type": "Instant",
+              "kind": "COLUMN",
+              "column": "departure_time"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.voyage.Voyage",
+          "table": "voyage",
+          "members": [
+            {
+              "name": "id",
+              "type": "long",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            },
+            {
+              "name": "voyageNumber",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "voyage_number"
+            },
+            {
+              "name": "carrierMovements",
+              "type": "List<CarrierMovement>",
+              "kind": "COLUMN",
+              "column": "voyage_id"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        }
+      ],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "useCases": [
+    {
+      "entry": "se.citerus.dddsample.application.BookingService",
+      "entryKind": "USE_CASE",
+      "operations": [
+        "assignCargoToRoute",
+        "bookNewCargo",
+        "changeDestination",
+        "requestPossibleRoutesForCargo"
+      ],
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "se.citerus.dddsample.interfaces.booking.facade.internal.BookingServiceFacadeImpl",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "se.citerus.dddsample.application.BookingService",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.application.impl.BookingServiceImpl",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.routing.ExternalRoutingService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "com.pathfinder.internal.GraphDAO",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "com.pathfinder.internal.GraphDAOStub",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "com.pathfinder.api.GraphTraversalService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "com.pathfinder.internal.GraphTraversalServiceImpl",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.service.RoutingService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.Cargo",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.CargoFactory",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.Leg",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.location.Location",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.location.LocationRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.cargo.Cargo",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.location.Location",
+          "access": "READ"
+        },
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.voyage.Voyage",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "cargo",
+          "access": "WRITE"
+        },
+        {
+          "kind": "TABLE",
+          "name": "location",
+          "access": "READ"
+        },
+        {
+          "kind": "TABLE",
+          "name": "voyage",
+          "access": "READ"
+        }
+      ],
+      "openEnds": [
+        {
+          "at": "com.pathfinder.api.TransitEdge",
+          "reason": "UNASSIGNED_TYPE"
+        },
+        {
+          "at": "com.pathfinder.api.TransitPath",
+          "reason": "UNASSIGNED_TYPE"
+        }
+      ]
+    },
+    {
+      "entry": "se.citerus.dddsample.application.CargoInspectionService",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "se.citerus.dddsample.application.CargoInspectionService",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.application.ApplicationEvents",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.application.impl.CargoInspectionServiceImpl",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.Cargo",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.cargo.Cargo",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "cargo",
+          "access": "WRITE"
+        },
+        {
+          "kind": "TABLE",
+          "name": "handlingevent",
+          "access": "READ"
+        }
+      ],
+      "openEnds": [
+        {
+          "at": "se.citerus.dddsample.application.CargoInspectionService",
+          "reason": "NO_INBOUND_ADAPTER"
+        }
+      ]
+    },
+    {
+      "entry": "se.citerus.dddsample.application.HandlingEventService",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "se.citerus.dddsample.application.HandlingEventService",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.application.ApplicationEvents",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.application.impl.HandlingEventServiceImpl",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.Cargo",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.handling.HandlingEventFactory",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.location.LocationRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.cargo.Cargo",
+          "access": "READ"
+        },
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.location.Location",
+          "access": "READ"
+        },
+        {
+          "aggregate": "se.citerus.dddsample.domain.model.voyage.Voyage",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "cargo",
+          "access": "READ"
+        },
+        {
+          "kind": "TABLE",
+          "name": "handlingevent",
+          "access": "WRITE"
+        },
+        {
+          "kind": "TABLE",
+          "name": "location",
+          "access": "READ"
+        },
+        {
+          "kind": "TABLE",
+          "name": "voyage",
+          "access": "READ"
+        }
+      ],
+      "openEnds": [
+        {
+          "at": "se.citerus.dddsample.application.HandlingEventService",
+          "reason": "NO_INBOUND_ADAPTER"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-BookingServiceImpl",
+      "title": "Sequence BookingServiceImpl",
+      "subject": "se.citerus.dddsample.application.BookingService",
+      "plantUml": "sequences/sequence-BookingServiceImpl.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-CargoInspectionServiceImpl",
+      "title": "Sequence CargoInspectionServiceImpl",
+      "subject": "se.citerus.dddsample.application.CargoInspectionService",
+      "plantUml": "sequences/sequence-CargoInspectionServiceImpl.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-HandlingEventServiceImpl",
+      "title": "Sequence HandlingEventServiceImpl",
+      "subject": "se.citerus.dddsample.application.HandlingEventService",
+      "plantUml": "sequences/sequence-HandlingEventServiceImpl.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_OVERVIEW",
+      "id": "overview",
+      "title": "Overview",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Cargo",
+      "title": "Aggregate Cargo",
+      "subject": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "nomnoml": "domain/aggregate-Cargo.svg",
+      "plantUml": "domain/aggregate-Cargo.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-HandlingEvent",
+      "title": "Aggregate HandlingEvent",
+      "subject": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+      "nomnoml": "domain/aggregate-HandlingEvent.svg",
+      "plantUml": "domain/aggregate-HandlingEvent.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Location",
+      "title": "Aggregate Location",
+      "subject": "se.citerus.dddsample.domain.model.location.Location",
+      "nomnoml": "domain/aggregate-Location.svg",
+      "plantUml": "domain/aggregate-Location.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Voyage",
+      "title": "Aggregate Voyage",
+      "subject": "se.citerus.dddsample.domain.model.voyage.Voyage",
+      "nomnoml": "domain/aggregate-Voyage.svg",
+      "plantUml": "domain/aggregate-Voyage.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_OVERVIEW",
+      "id": "adapter-in-overview",
+      "title": "Inbound adapter overview",
+      "nomnoml": "adapter-in/adapter-in-overview.svg",
+      "plantUml": "adapter-in/adapter-in-overview.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-BookingServiceFacadeImpl",
+      "title": "Inbound adapter BookingServiceFacadeImpl",
+      "subject": "se.citerus.dddsample.interfaces.booking.facade.internal.BookingServiceFacadeImpl",
+      "implements": [
+        "se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade"
+      ],
+      "nomnoml": "adapter-in/adapter-in-BookingServiceFacadeImpl.svg",
+      "plantUml": "adapter-in/adapter-in-BookingServiceFacadeImpl.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-CargoAdminController",
+      "title": "Inbound adapter CargoAdminController",
+      "subject": "se.citerus.dddsample.interfaces.booking.web.CargoAdminController",
+      "nomnoml": "adapter-in/adapter-in-CargoAdminController.svg",
+      "plantUml": "adapter-in/adapter-in-CargoAdminController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-HandlingReportServiceImpl",
+      "title": "Inbound adapter HandlingReportServiceImpl",
+      "subject": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl",
+      "implements": [
+        "se.citerus.dddsample.interfaces.handling.ws.HandlingReportService"
+      ],
+      "nomnoml": "adapter-in/adapter-in-HandlingReportServiceImpl.svg",
+      "plantUml": "adapter-in/adapter-in-HandlingReportServiceImpl.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-CargoTrackingController",
+      "title": "Inbound adapter CargoTrackingController",
+      "subject": "se.citerus.dddsample.interfaces.tracking.CargoTrackingController",
+      "nomnoml": "adapter-in/adapter-in-CargoTrackingController.svg",
+      "plantUml": "adapter-in/adapter-in-CargoTrackingController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-CargoTrackingRestService",
+      "title": "Inbound adapter CargoTrackingRestService",
+      "subject": "se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService",
+      "nomnoml": "adapter-in/adapter-in-CargoTrackingRestService.svg",
+      "plantUml": "adapter-in/adapter-in-CargoTrackingRestService.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-BookingService",
+      "title": "Use case BookingService",
+      "subject": "se.citerus.dddsample.application.BookingService",
+      "nomnoml": "use-cases/use-case-BookingService.svg",
+      "plantUml": "use-cases/use-case-BookingService.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-CargoInspectionService",
+      "title": "Use case CargoInspectionService",
+      "subject": "se.citerus.dddsample.application.CargoInspectionService",
+      "nomnoml": "use-cases/use-case-CargoInspectionService.svg",
+      "plantUml": "use-cases/use-case-CargoInspectionService.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-HandlingEventService",
+      "title": "Use case HandlingEventService",
+      "subject": "se.citerus.dddsample.application.HandlingEventService",
+      "nomnoml": "use-cases/use-case-HandlingEventService.svg",
+      "plantUml": "use-cases/use-case-HandlingEventService.plantuml.svg"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+<svg version="1.1" baseProfile="full" width="1292.0" height="656.0" viewBox="0 0 1292 656" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: library 0.0.1-SNAPSHOT · dddlens 0.1.0
+	#.AF:visual=frame align=left
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: right
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AS&gt; ApplicationService]
+	[&lt;CT&gt; Controller]
+	]
+	[&lt;LGS&gt; Layers |
+	lending — lending
+	]
+	[&lt;LGS&gt; Modules |
+	lib — library
+	]
+	]
+	[&lt;AF&gt; Callers &lt;&lt;Layer&gt;&gt;|
+	[&lt;CT&gt; ⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt; ]
+	]
+	[&lt;AF&gt; Application &lt;&lt;Layer&gt;&gt;|
+	[&lt;AS&gt; ⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt; ]
+	]
+	[&lt;CT&gt;⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="656.0" width="1292.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M594.5 584.0 L774 584 L787.3333333333334 584 L787.3 584.0 " fill="none"></path>
+					<path d="M780.7 589.3 L787.3 584.0 L780.7 578.7 L794.0 584.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="754.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L754.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="369.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="351.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L351.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="167.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="0.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="202.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(202, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="391.0" y="28.0" height="64.0" width="158.0" data-name="Layers"></rect>
+											<path d="M391.0 60.0 L549.0 60.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(391, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="71.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(391, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">lending — lending</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="589.0" y="28.0" height="64.0" width="109.0" data-name="Modules"></rect>
+											<path d="M589.0 60.0 L698.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(589, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="46.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(589, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">lib — library</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Callers &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Callers &lt;&lt;Layer&gt;&gt;">
+							<rect x="131.5" y="248.0" height="120.0" width="491.0" data-name="Callers &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M131.5 280.0 L284.5 280.0 L300.5 264.0 L300.5 248.0" fill="none" data-name="Callers &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(131.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">Callers &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(131.5, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="435.0" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+												<text x="209.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Application &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Application &lt;&lt;Layer&gt;&gt;">
+							<rect x="128.0" y="408.0" height="120.0" width="498.0" data-name="Application &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M128.0 440.0 L313.0 440.0 L329.0 424.0 L329.0 408.0" fill="none" data-name="Application &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(128, 408)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">Application &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(128, 440)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="442.0" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+												<text x="213.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;">
+							<rect x="159.5" y="568.0" height="32.0" width="435.0" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(159.5, 568)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="209.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="794.0" y="568.0" height="32.0" width="442.0" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(794, 568)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="213.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

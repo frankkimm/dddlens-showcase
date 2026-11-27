@@ -1,0 +1,84 @@
+// versions: dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<DS> DomainService]
+[<R> Repository]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+]
+[<LGS> Modules |
+dc — dddsample-core
+]
+]
+// !!! se.citerus.dddsample.application.impl.CargoInspectionServiceImpl !!!
+[<AS> ⟦app:dc⟧ CargoInspectionService <<ApplicationService>> |
++ void inspectCargo(TrackingId)
+]
+// !!! se.citerus.dddsample.domain.model.handling.HandlingEventFactory !!!
+[<DS> ⟦d:dc⟧ HandlingEventFactory <<DomainService>> |
++ HandlingEvent createHandlingEvent(Instant, Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+]
+// !!! se.citerus.dddsample.domain.model.handling.HandlingEventRepository !!!
+[<R> ⟦d:dc⟧ HandlingEventRepository <<Repository>> |
++ HandlingHistory lookupHandlingHistoryOfCargo(TrackingId)
++ void store(HandlingEvent)
+]
+// !!! se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA !!!
+[<R> ⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Repository>> |
++ List<HandlingEvent> getHandlingHistoryOfCargo(String)
++ HandlingHistory lookupHandlingHistoryOfCargo(TrackingId)
++ void store(HandlingEvent)
+]
+// !!! se.citerus.dddsample.application.impl.HandlingEventServiceImpl !!!
+[<AS> ⟦app:dc⟧ HandlingEventService <<ApplicationService>> |
++ void registerHandlingEvent(Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+]
+[<AF> HandlingEvent <<Aggregate>>|
+// !!! se.citerus.dddsample.domain.model.handling.HandlingEvent !!!
+[<AR> ⟦d:dc⟧ HandlingEvent <<AggregateRoot>> |
+id: long
+voyage: Voyage
+location: Location
+cargo: Cargo
+completionTime: Instant
+registrationTime: Instant
+type: HandlingEvent.Type
+|
++ boolean sameEventAs(HandlingEvent)
+]
+]
+[<AS>⟦app:dc⟧ CargoInspectionService <<ApplicationService>>]  -> [<R>⟦d:dc⟧ HandlingEventRepository <<Repository>>]
+[<AS>⟦app:dc⟧ HandlingEventService <<ApplicationService>>]  -> [<DS>⟦d:dc⟧ HandlingEventFactory <<DomainService>>]
+[<AS>⟦app:dc⟧ HandlingEventService <<ApplicationService>>]  -> [<R>⟦d:dc⟧ HandlingEventRepository <<Repository>>]
+[<R>⟦d:dc⟧ HandlingEventRepository <<Repository>>]  --> [<AF> HandlingEvent <<Aggregate>>]
+[<R>⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Repository>>]  --> [<AF> HandlingEvent <<Aggregate>>]
+[<R>⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Repository>>]  --:> [<R>⟦d:dc⟧ HandlingEventRepository <<Repository>>]

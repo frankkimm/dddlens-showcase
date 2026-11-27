@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System – report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>System – report</h1>
+<h2>Summary</h2>
+<p>1 application(s), 1 external system(s), 0 connection(s), 0 relationship(s), 0 error(s), 0 warning(s), 10 note(s)</p>
+<h2>Diagrams</h2>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<h3>System – components</h3>
+<div class="figure">
+<a href="system-components.plantuml.svg" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"><img src="system-components.plantuml.svg" alt="System – components" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"></a>
+<p><a href="system-components.puml">PlantUML</a> · <a href="system-components.html">interactive (nomnoml)</a></p>
+</div>
+<h3>System – context map</h3>
+<div class="figure">
+<a href="system-context-map.plantuml.svg" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"><img src="system-context-map.plantuml.svg" alt="System – context map" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"></a>
+<p><a href="system-context-map.puml">PlantUML</a> · <a href="system-context-map.html">interactive (nomnoml)</a></p>
+</div>
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+<h2>Participants</h2>
+<table>
+<tr><th>Name</th><th>Kind</th><th>Status</th><th>Bounded contexts</th><th>offers</th><th>uses</th></tr>
+<tr><td>dddsample</td><td>application</td><td>analysed</td><td>dddsample</td><td><ul><li>se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade</li><li>se.citerus.dddsample.interfaces.booking.web.CargoAdminController</li><li>se.citerus.dddsample.interfaces.handling.ws.HandlingReportService</li><li>se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl</li><li>se.citerus.dddsample.interfaces.tracking.CargoTrackingController</li><li>se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService</li></ul></td><td></td></tr>
+<tr><td>dddsample database</td><td>database</td><td>found in the code: JPA, Spring Data</td><td></td><td></td><td></td></tr>
+</table>
+<h2>Offered HTTP interfaces</h2>
+<table>
+<tr><th>application</th><th>Adapter</th><th>Kind</th><th>Endpoints</th></tr>
+<tr><td>dddsample</td><td>se.citerus.dddsample.interfaces.booking.web.CargoAdminController</td><td>web</td><td><ul><li>ANY /admin/registration (web)</li><li>POST /admin/register (web)</li><li>ANY /admin/list (web)</li><li>ANY /admin/show (web)</li><li>ANY /admin/selectItinerary (web)</li><li>POST /admin/assignItinerary (web)</li><li>ANY /admin/pickNewDestination (web)</li><li>POST /admin/changeDestination (web)</li></ul></td></tr>
+<tr><td>dddsample</td><td>se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl</td><td>rest</td><td><ul><li>POST /handlingReport</li></ul></td></tr>
+<tr><td>dddsample</td><td>se.citerus.dddsample.interfaces.tracking.CargoTrackingController</td><td>web</td><td><ul><li>GET /track (web)</li></ul></td></tr>
+<tr><td>dddsample</td><td>se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService</td><td>rest</td><td><ul><li>GET /api/track/{trackingId}</li></ul></td></tr>
+</table>
+<h2>Message channels</h2>
+<table>
+<tr><th>application</th><th>Name</th><th>Technology</th><th>Direction</th><th>Location</th></tr>
+<tr><td>dddsample</td><td>(no name)</td><td>jms</td><td>sends</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoHasArrived</td></tr>
+<tr><td>dddsample</td><td>(no name)</td><td>jms</td><td>sends</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasHandled</td></tr>
+<tr><td>dddsample</td><td>(no name)</td><td>jms</td><td>sends</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasMisdirected</td></tr>
+<tr><td>dddsample</td><td>(no name)</td><td>jms</td><td>sends</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#receivedHandlingEventRegistrationAttempt</td></tr>
+</table>
+<h2>Databases</h2>
+<table>
+<tr><th>application</th><th>Name</th><th>Access</th><th>Evidence</th></tr>
+<tr><td>dddsample</td><td>dddsample database</td><td>JPA, Spring Data</td><td>Cargo, Leg, HandlingEvent, CargoRepositoryJPA, HandlingEventRepositoryJPA, LocationRepositoryJPA</td></tr>
+</table>
+<h2>Connections</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Source</th></tr>
+</table>
+<h2>Relationships of the context map</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Kind</th><th>Origin</th><th>Evidence</th><th>overridden</th></tr>
+</table>
+<h2>Open</h2>
+<table>
+<tr><th>application</th><th>Location</th><th>Message</th></tr>
+<tr><td>dddsample</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoHasArrived</td><td>the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoHasArrived has no name in the code; it connects nothing</td></tr>
+<tr><td>dddsample</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasHandled</td><td>the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasHandled has no name in the code; it connects nothing</td></tr>
+<tr><td>dddsample</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasMisdirected</td><td>the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasMisdirected has no name in the code; it connects nothing</td></tr>
+<tr><td>dddsample</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#receivedHandlingEventRegistrationAttempt</td><td>the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#receivedHandlingEventRegistrationAttempt has no name in the code; it connects nothing</td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>application</th><th>Subject</th><th>Message</th></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>dddsample</td><td>se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade</td><td>dddsample offers se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>dddsample</td><td>se.citerus.dddsample.interfaces.booking.web.CargoAdminController</td><td>dddsample offers se.citerus.dddsample.interfaces.booking.web.CargoAdminController, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>dddsample</td><td>se.citerus.dddsample.interfaces.handling.ws.HandlingReportService</td><td>dddsample offers se.citerus.dddsample.interfaces.handling.ws.HandlingReportService, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>dddsample</td><td>se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl</td><td>dddsample offers se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>dddsample</td><td>se.citerus.dddsample.interfaces.tracking.CargoTrackingController</td><td>dddsample offers se.citerus.dddsample.interfaces.tracking.CargoTrackingController, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>dddsample</td><td>se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService</td><td>dddsample offers se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>channel-unnamed</td><td>dddsample</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoHasArrived</td><td>the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoHasArrived has no name in the code; it connects nothing</td></tr>
+<tr><td>info</td><td>channel-unnamed</td><td>dddsample</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasHandled</td><td>the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasHandled has no name in the code; it connects nothing</td></tr>
+<tr><td>info</td><td>channel-unnamed</td><td>dddsample</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasMisdirected</td><td>the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasMisdirected has no name in the code; it connects nothing</td></tr>
+<tr><td>info</td><td>channel-unnamed</td><td>dddsample</td><td>se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#receivedHandlingEventRegistrationAttempt</td><td>the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#receivedHandlingEventRegistrationAttempt has no name in the code; it connects nothing</td></tr>
+</table>
+
+</body>
+</html>

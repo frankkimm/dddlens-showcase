@@ -1,0 +1,26 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "petclinic" as p1 #D5E8D4
+interface "OwnerController (web)" as i1
+p1 -- i1
+interface "PetController (web)" as i2
+p1 -- i2
+interface "VisitController (web)" as i3
+p1 -- i3
+interface "CrashController (web)" as i4
+p1 -- i4
+interface "WelcomeController (web)" as i5
+p1 -- i5
+interface "VetController" as i6
+p1 -- i6
+database "petclinic database" as p2 #FFF2CC
+p1 --> p2 : JPA, Spring Data
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+|<#FFF2CC> database (found in the code: kind of access on the connection) |
+| (web) — web user interface, delivers HTML pages |
+endlegend
+@enduml

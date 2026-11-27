@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>DOMAIN_SERVICE</td><td style="text-align: right">1</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">8</td></tr>
+<tr><td>INFO</td><td style="text-align: right">0</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>org.mybatis.jpetstore.domain.Cart</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[domain.Cart]</td><td></td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Account has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.CartItem has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Category has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Item has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.LineItem has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Order has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Product has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Sequence has no role.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/mybatis/jpetstore-6 @ <code>c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23</code></li>
+<li>25 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+</ul>
+
+</body>
+</html>

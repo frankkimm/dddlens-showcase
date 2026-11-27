@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jpetstore – diagrams</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  h3 { font-size: 14px; margin-top: 24px; }
+  a { color: #0b5cad; }
+  .switch label { margin-right: 12px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+</style>
+</head>
+<body>
+<h1>jpetstore – diagrams</h1>
+<p>jpetstore 6.4.1-SNAPSHOT · dddlens 0.1.0</p>
+<p><a href="report.html">Assignment report</a></p>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<ul>
+<li><a href="#domain-model">Domain model</a>
+<ul>
+<li><a href="#domain-model-1">Domain model</a></li>
+</ul></li>
+</ul>
+<h2 id="domain-model">Domain model</h2>
+<h3 id="domain-model-1">Domain model</h3>
+<div class="figure">
+<a href="domain/overview.plantuml.svg" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"><img src="domain/overview.plantuml.svg" alt="Domain model" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"></a>
+<p><a href="domain/overview.puml">PlantUML</a> · <a href="domain/overview.html">interactive (nomnoml)</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+</body>
+</html>

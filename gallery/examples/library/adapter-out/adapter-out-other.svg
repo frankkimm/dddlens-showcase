@@ -1,0 +1,231 @@
+<svg version="1.1" baseProfile="full" width="1773.0" height="336.0" viewBox="0 0 1773 336" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: library 0.0.1-SNAPSHOT · dddlens 0.1.0
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.SP:fill=#FFE6CC bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;SP&gt; SecondaryPort]
+	[&lt;AD&gt; Adapter]
+	]
+	[&lt;LGS&gt; Layers |
+	lending — lending
+	]
+	[&lt;LGS&gt; Modules |
+	lib — library
+	]
+	]
+	
+	[&lt;AD&gt; ⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt; ]
+	[&lt;SP&gt; ⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt; |
+	|
+	+ Option&lt;AvailableBook&gt; findAvailableBookBy(BookId)
+	]
+	[&lt;SP&gt; ⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt; |
+	|
+	+ Option&lt;BookOnHold&gt; findBookOnHold(BookId, PatronId)
+	]
+	
+	[&lt;SP&gt;⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;]  &lt;:-- [&lt;AD&gt;⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;]
+	[&lt;SP&gt;⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;]  &lt;:-- [&lt;AD&gt;⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="336.0" width="1773.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M974.0 153.3 L974 228 L1113.861111111111 248 L1113.9 248.0 " fill="none"></path>
+					</g>
+					<path d="M979.3 153.3 L974.0 153.3 L968.7 153.3 L974.0 140.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1477.5 153.3 L1477.5 228 L1337.638888888889 248 L1337.6 248.0 " fill="none"></path>
+					</g>
+					<path d="M1482.8 153.3 L1477.5 153.3 L1472.2 153.3 L1477.5 140.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="710.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L710.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="347.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="307.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L307.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="145.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="SecondaryPort">
+														<g fill="#FFE6CC" stroke="#33322E" data-name="SecondaryPort">
+															<rect x="0.0" y="0.0" height="32.0" width="133.0" data-name="SecondaryPort"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SecondaryPort" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SecondaryPort" data-compartment="0">
+																<text x="58.5" y="14.1" stroke="none" text-anchor="middle" data-name="SecondaryPort" data-compartment="0">SecondaryPort</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Adapter">
+														<g fill="#F8CECC" stroke="#33322E" data-name="Adapter">
+															<rect x="173.0" y="0.0" height="32.0" width="78.0" data-name="Adapter"></rect>
+														</g>
+														<g transform="translate(173, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Adapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Adapter" data-compartment="0">
+																<text x="31.0" y="14.1" stroke="none" text-anchor="middle" data-name="Adapter" data-compartment="0">Adapter</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="347.0" y="28.0" height="64.0" width="158.0" data-name="Layers"></rect>
+											<path d="M347.0 60.0 L505.0 60.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(347, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="71.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(347, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">lending — lending</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="545.0" y="28.0" height="64.0" width="109.0" data-name="Modules"></rect>
+											<path d="M545.0 60.0 L654.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(545, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="46.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(545, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">lib — library</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;">
+							<rect x="1004.8" y="248.0" height="32.0" width="442.0" data-name="⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(1004.75, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+								<text x="213.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">⟦lending:lib⟧ BookDatabaseRepository &lt;&lt;Adapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;">
+						<g fill="#FFE6CC" stroke="#33322E" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;">
+							<rect x="750.0" y="68.0" height="72.0" width="448.0" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;"></rect>
+							<path d="M750.0 100.0 L1198.0 100.0" fill="none" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;"></path>
+							<path d="M750.0 108.0 L1198.0 108.0" fill="none" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;"></path>
+						</g>
+						<g transform="translate(750, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="0">
+								<text x="216.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="0">⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(750, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(750, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦lending:lib⟧ FindAvailableBook &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="2">+ Option&lt;AvailableBook&gt; findAvailableBookBy(BookId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;">
+						<g fill="#FFE6CC" stroke="#33322E" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;">
+							<rect x="1238.0" y="68.0" height="72.0" width="479.0" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;"></rect>
+							<path d="M1238.0 100.0 L1717.0 100.0" fill="none" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;"></path>
+							<path d="M1238.0 108.0 L1717.0 108.0" fill="none" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1238, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="0">
+								<text x="231.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="0">⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1238, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1238, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦lending:lib⟧ FindBookOnHold &lt;&lt;SecondaryPort&gt;&gt;" data-compartment="2">+ Option&lt;BookOnHold&gt; findBookOnHold(BookId, PatronId)</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

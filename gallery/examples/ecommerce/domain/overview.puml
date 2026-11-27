@@ -1,0 +1,68 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Domain model
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "PaymentCollected" as F_PaymentCollected <<Model>> {
+  class "⟦billing:dee⟧ PaymentCollected" as C_PaymentCollected__PaymentCollected <<DomainEvent>>
+}
+package "OrderPlaced" as F_OrderPlaced <<Model>> {
+  class "⟦sales:dee⟧ OrderPlaced" as C_OrderPlaced__OrderPlaced <<DomainEvent>>
+}
+package "DeliveryPrepared" as F_DeliveryPrepared <<Model>> {
+  class "⟦shipping:dee⟧ DeliveryPrepared" as C_DeliveryPrepared__DeliveryPrepared <<DomainEvent>>
+}
+package "DeliveryDispatched" as F_DeliveryDispatched <<Model>> {
+  class "⟦shipping:dee⟧ DeliveryDispatched" as C_DeliveryDispatched__DeliveryDispatched <<DomainEvent>>
+}
+package "GoodsFetched" as F_GoodsFetched <<Model>> {
+  class "⟦warehouse:dee⟧ GoodsFetched" as C_GoodsFetched__GoodsFetched <<DomainEvent>>
+}
+package "GoodsMissed" as F_GoodsMissed <<Model>> {
+  class "⟦warehouse:dee⟧ GoodsMissed" as C_GoodsMissed__GoodsMissed <<DomainEvent>>
+}
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#CCFFFF> DomainEvent | billing — billing | dee — ddd-example-ecommerce |
+|  | sales — sales |  |
+|  | shipping — shipping |  |
+|  | warehouse — warehouse |  |
+endlegend
+right footer ecommerce 1.0-SNAPSHOT · dddlens 0.1.0
+@enduml

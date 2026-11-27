@@ -1,0 +1,105 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Use case HandlingEventService
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<PrimaryPort>> #D5E8D4
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Callers" as F_Callers <<Layer>> {
+  class "⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer" as C_Callers__HandlingEventRegistrationAttemptConsumer <<Controller>>
+}
+package "Use case" as F_Use_case <<Layer>> {
+  class "⟦app:car⟧ HandlingEventService" as C_Use_case__HandlingEventService <<PrimaryPort>>
+}
+package "Application" as F_Application <<Layer>> {
+  class "⟦app:car⟧ ApplicationEvents" as C_Application__ApplicationEvents <<ApplicationService>>
+  class "⟦app:car⟧ DefaultHandlingEventService" as C_Application__DefaultHandlingEventService <<ApplicationService>>
+  class "⟦infrastructure:car⟧ JmsApplicationEvents" as C_Application__JmsApplicationEvents <<ApplicationService>>
+}
+package "Domain" as F_Domain <<Layer>> {
+  class "⟦d:car⟧ Cargo" as C_Domain__Cargo <<AggregateRoot>>
+  class "⟦d:car⟧ HandlingEvent" as C_Domain__HandlingEvent <<AggregateRoot>>
+  class "⟦d:car⟧ HandlingEventFactory" as C_Domain__HandlingEventFactory <<DomainService>>
+}
+package "Outbound ports" as F_Outbound_ports <<Layer>> {
+  class "⟦d:car⟧ CargoRepository" as C_Outbound_ports__CargoRepository <<Repository>>
+  class "⟦d:car⟧ HandlingEventRepository" as C_Outbound_ports__HandlingEventRepository <<Repository>>
+  class "⟦d:car⟧ LocationRepository" as C_Outbound_ports__LocationRepository <<Repository>>
+  class "⟦d:car⟧ VoyageRepository" as C_Outbound_ports__VoyageRepository <<Repository>>
+}
+package "Outbound adapters" as F_Outbound_adapters <<Layer>> {
+  class "⟦infrastructure:car⟧ JpaCargoRepository" as C_Outbound_adapters__JpaCargoRepository <<Adapter>>
+  class "⟦infrastructure:car⟧ JpaHandlingEventRepository" as C_Outbound_adapters__JpaHandlingEventRepository <<Adapter>>
+  class "⟦infrastructure:car⟧ JpaLocationRepository" as C_Outbound_adapters__JpaLocationRepository <<Adapter>>
+  class "⟦infrastructure:car⟧ JpaVoyageRepository" as C_Outbound_adapters__JpaVoyageRepository <<Adapter>>
+}
+package "Endpoints" as F_Endpoints <<Layer>> {
+}
+C_Application__ApplicationEvents --> C_Application__JmsApplicationEvents
+C_Use_case__HandlingEventService --> C_Application__DefaultHandlingEventService
+C_Application__DefaultHandlingEventService --> C_Application__ApplicationEvents
+C_Application__DefaultHandlingEventService --> C_Domain__HandlingEventFactory
+C_Application__DefaultHandlingEventService --> C_Outbound_ports__HandlingEventRepository
+C_Outbound_ports__CargoRepository --> C_Outbound_adapters__JpaCargoRepository
+C_Domain__HandlingEventFactory --> C_Outbound_ports__CargoRepository
+C_Domain__HandlingEventFactory --> C_Domain__HandlingEvent
+C_Domain__HandlingEventFactory --> C_Outbound_ports__LocationRepository
+C_Domain__HandlingEventFactory --> C_Outbound_ports__VoyageRepository
+C_Outbound_ports__HandlingEventRepository --> C_Outbound_adapters__JpaHandlingEventRepository
+C_Outbound_ports__LocationRepository --> C_Outbound_adapters__JpaLocationRepository
+C_Outbound_ports__VoyageRepository --> C_Outbound_adapters__JpaVoyageRepository
+C_Callers__HandlingEventRegistrationAttemptConsumer --> C_Use_case__HandlingEventService
+C_Application__JmsApplicationEvents --> C_Domain__Cargo
+C_Application__JmsApplicationEvents --> C_Domain__HandlingEvent
+C_Outbound_adapters__JpaCargoRepository --> C_cargo__R_
+C_Outbound_adapters__JpaHandlingEventRepository --> C_handlingevent__W_
+C_Outbound_adapters__JpaLocationRepository --> C_location__R_
+C_Outbound_adapters__JpaVoyageRepository --> C_voyage__R_
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | car — cargotracker |
+|<#EEE8D5> ApplicationService | app — Application |  |
+|<#E0E0E0> DomainService | infrastructure — infrastructure |  |
+|<#C0C0C0> Repository |  |  |
+|<#D5E8D4> PrimaryPort |  |  |
+|<#D5E8D4> Controller |  |  |
+|<#F8CECC> Adapter |  |  |
+|<#FFF2CC> Table |  |  |
+endlegend
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+@enduml

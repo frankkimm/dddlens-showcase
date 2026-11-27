@@ -1,0 +1,161 @@
+// versions: library 0.0.1-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<DE> DomainEvent]
+[<DC> DomainCommand]
+[<AS> ApplicationService]
+[<DS> DomainService]
+]
+[<LGS> Layers |
+catalogue — catalogue
+lending — lending
+]
+[<LGS> Modules |
+lib — library
+]
+]
+// !!! io.pillopl.library.lending.patron.application.hold.CancelHoldCommand !!!
+[<DC> ⟦lending:lib⟧ CancelHoldCommand <<DomainCommand>> ]
+// !!! io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand !!!
+[<DC> ⟦lending:lib⟧ CheckOutBookCommand <<DomainCommand>> ]
+// !!! io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand !!!
+[<DC> ⟦lending:lib⟧ PlaceOnHoldCommand <<DomainCommand>> ]
+// !!! io.pillopl.library.lending.patron.model.Allowance !!!
+[<DS> ⟦lending:lib⟧ Allowance <<DomainService>> ]
+// !!! io.pillopl.library.lending.patron.application.hold.CancelingHold !!!
+[<AS> ⟦lending:lib⟧ CancelingHold <<ApplicationService>> ]
+// !!! io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold !!!
+[<AS> ⟦lending:lib⟧ CheckingOutBookOnHold <<ApplicationService>> ]
+// !!! io.pillopl.library.lending.dailysheet.model.CheckoutsToOverdueSheet !!!
+[<DS> ⟦lending:lib⟧ CheckoutsToOverdueSheet <<DomainService>> ]
+// !!! io.pillopl.library.lending.patronprofile.model.CheckoutsView !!!
+[<DS> ⟦lending:lib⟧ CheckoutsView <<DomainService>> ]
+// !!! io.pillopl.library.lending.dailysheet.model.HoldsToExpireSheet !!!
+[<DS> ⟦lending:lib⟧ HoldsToExpireSheet <<DomainService>> ]
+// !!! io.pillopl.library.lending.patronprofile.model.HoldsView !!!
+[<DS> ⟦lending:lib⟧ HoldsView <<DomainService>> ]
+// !!! io.pillopl.library.lending.patron.model.Patron !!!
+[<DS> ⟦lending:lib⟧ Patron <<DomainService>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronFactory !!!
+[<DS> ⟦lending:lib⟧ PatronFactory <<DomainService>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronHolds !!!
+[<DS> ⟦lending:lib⟧ PatronHolds <<DomainService>> ]
+// !!! io.pillopl.library.lending.patronprofile.model.PatronProfile !!!
+[<DS> ⟦lending:lib⟧ PatronProfile <<DomainService>> ]
+// !!! io.pillopl.library.lending.patron.application.hold.PlacingOnHold !!!
+[<AS> ⟦lending:lib⟧ PlacingOnHold <<ApplicationService>> ]
+// !!! io.pillopl.library.lending.patron.model.Rejection !!!
+[<DS> ⟦lending:lib⟧ Rejection <<DomainService>> ]
+// !!! io.pillopl.library.lending.book.model.BookDuplicateHoldFound !!!
+[<DE> ⟦lending:lib⟧ BookDuplicateHoldFound <<DomainEvent>> ]
+// !!! io.pillopl.library.catalogue.BookInstanceAddedToCatalogue !!!
+[<DE> ⟦catalogue:lib⟧ BookInstanceAddedToCatalogue <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent !!!
+[<DE> ⟦lending:lib⟧ PatronEvent <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookCheckedOut !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookCheckedOut <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookCheckingOutFailed !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookCheckingOutFailed <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCanceled !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookHoldCanceled <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCancelingFailed !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookHoldCancelingFailed <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookHoldExpired !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookHoldExpired <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookHoldFailed !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookHoldFailed <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHold !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookPlacedOnHold <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHoldEvents !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookPlacedOnHoldEvents <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$BookReturned !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$BookReturned <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$MaximumNumberOhHoldsReached !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$MaximumNumberOhHoldsReached <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$OverdueCheckoutRegistered !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$OverdueCheckoutRegistered <<DomainEvent>> ]
+// !!! io.pillopl.library.lending.patron.model.PatronEvent$PatronCreated !!!
+[<DE> ⟦lending:lib⟧ PatronEvent$PatronCreated <<DomainEvent>> ]
+[<AF> AvailableBook <<Aggregate>>|
+// !!! io.pillopl.library.lending.book.model.AvailableBook !!!
+[<AR> ⟦lending:lib⟧ AvailableBook <<AggregateRoot>> ]
+]
+[<AF> BookOnHold <<Aggregate>>|
+// !!! io.pillopl.library.lending.book.model.BookOnHold !!!
+[<AR> ⟦lending:lib⟧ BookOnHold <<AggregateRoot>> ]
+]
+[<AF> CheckedOutBook <<Aggregate>>|
+// !!! io.pillopl.library.lending.book.model.CheckedOutBook !!!
+[<AR> ⟦lending:lib⟧ CheckedOutBook <<AggregateRoot>> ]
+]
+[<AF> ExpiredHold <<Aggregate>>|
+// !!! io.pillopl.library.lending.dailysheet.model.ExpiredHold !!!
+[<AR> ⟦lending:lib⟧ ExpiredHold <<AggregateRoot>> ]
+]
+[<AF> Hold <<Aggregate>>|
+// !!! io.pillopl.library.lending.patron.model.Hold !!!
+[<AR> ⟦lending:lib⟧ Hold <<AggregateRoot>> ]
+]
+[<AF> OverdueCheckout <<Aggregate>>|
+// !!! io.pillopl.library.lending.dailysheet.model.OverdueCheckout !!!
+[<AR> ⟦lending:lib⟧ OverdueCheckout <<AggregateRoot>> ]
+]
+[<AF> PatronInformation <<Aggregate>>|
+// !!! io.pillopl.library.lending.patron.model.PatronInformation !!!
+[<AR> ⟦lending:lib⟧ PatronInformation <<AggregateRoot>> ]
+]
+[<DS>⟦lending:lib⟧ Patron <<DomainService>>]  -> [<DS>⟦lending:lib⟧ PatronHolds <<DomainService>>]
+[<DS>⟦lending:lib⟧ PatronProfile <<DomainService>>]  -> [<DS>⟦lending:lib⟧ CheckoutsView <<DomainService>>]
+[<DS>⟦lending:lib⟧ PatronProfile <<DomainService>>]  -> [<DS>⟦lending:lib⟧ HoldsView <<DomainService>>]
+[<DC>⟦lending:lib⟧ CheckOutBookCommand <<DomainCommand>>]  --[<label> <<is processed by>> CheckingOutBookOnHold.checkOut] --> [<AS>⟦lending:lib⟧ CheckingOutBookOnHold <<ApplicationService>>]
+[<DC>⟦lending:lib⟧ CancelHoldCommand <<DomainCommand>>]  --[<label> <<is processed by>> CancelingHold.cancelHold] --> [<AS>⟦lending:lib⟧ CancelingHold <<ApplicationService>>]
+[<DC>⟦lending:lib⟧ PlaceOnHoldCommand <<DomainCommand>>]  --[<label> <<is processed by>> PlacingOnHold.placeOnHold] --> [<AS>⟦lending:lib⟧ PlacingOnHold <<ApplicationService>>]
+[<DS>⟦lending:lib⟧ CheckoutsToOverdueSheet <<DomainService>>]  --[<label> <<calls>> OverdueCheckout.toEvent] --> [<AF> OverdueCheckout <<Aggregate>>]
+[<DS>⟦lending:lib⟧ HoldsToExpireSheet <<DomainService>>]  --[<label> <<calls>> ExpiredHold.toEvent] --> [<AF> ExpiredHold <<Aggregate>>]
+[<DS>⟦lending:lib⟧ Patron <<DomainService>>]  --[<label> <<calls>> PatronInformation.isRegular] --> [<AF> PatronInformation <<Aggregate>>]
+[<AF> BookOnHold <<Aggregate>>]  --[<label> <<id-ref>> BookOnHold.byPatron] --> [<AF> ExpiredHold <<Aggregate>>]
+[<AF> CheckedOutBook <<Aggregate>>]  --[<label> <<id-ref>> CheckedOutBook.byPatron] --> [<AF> ExpiredHold <<Aggregate>>]
+[<AF> ExpiredHold <<Aggregate>>]  --[<label> <<id-ref>> ExpiredHold.library] --> [<AF> AvailableBook <<Aggregate>>]
+[<AF> OverdueCheckout <<Aggregate>>]  --[<label> <<id-ref>> OverdueCheckout.library] --> [<AF> AvailableBook <<Aggregate>>]
+[<DC>⟦lending:lib⟧ CheckOutBookCommand <<DomainCommand>>]  --[<label> <<id-ref>> CheckOutBookCommand.libraryId] --> [<AF> AvailableBook <<Aggregate>>]
+[<DC>⟦lending:lib⟧ CheckOutBookCommand <<DomainCommand>>]  --[<label> <<id-ref>> CheckOutBookCommand.patronId] --> [<AF> ExpiredHold <<Aggregate>>]
+[<DC>⟦lending:lib⟧ CancelHoldCommand <<DomainCommand>>]  --[<label> <<id-ref>> CancelHoldCommand.patronId] --> [<AF> ExpiredHold <<Aggregate>>]
+[<DC>⟦lending:lib⟧ PlaceOnHoldCommand <<DomainCommand>>]  --[<label> <<id-ref>> PlaceOnHoldCommand.libraryId] --> [<AF> AvailableBook <<Aggregate>>]
+[<DC>⟦lending:lib⟧ PlaceOnHoldCommand <<DomainCommand>>]  --[<label> <<id-ref>> PlaceOnHoldCommand.patronId] --> [<AF> ExpiredHold <<Aggregate>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookCheckedOut <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookCheckingOutFailed <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookHoldCanceled <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookHoldCancelingFailed <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookHoldExpired <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookHoldFailed <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookPlacedOnHold <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookPlacedOnHoldEvents <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$BookReturned <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$MaximumNumberOhHoldsReached <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$OverdueCheckoutRegistered <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]
+[<DE>⟦lending:lib⟧ PatronEvent$PatronCreated <<DomainEvent>>]  --:> [<DE>⟦lending:lib⟧ PatronEvent <<DomainEvent>>]

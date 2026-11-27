@@ -1,0 +1,38 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "ExternalRoutingService" <<partner>> as p1 #EAEAEA
+component "cargotracker" as p2 #D5E8D4
+interface "BookingServiceFacade" as i1
+p2 -- i1
+interface "RealtimeCargoTrackingService" as i2
+p2 -- i2
+interface "HandlingReportService" as i3
+p2 -- i3
+database "cargotracker database" as p3 #FFF2CC
+p2 --> p1 : ExternalRoutingService
+p2 --> p3 : JPA
+queue "java:app/jms/CargoHandledQueue" as q1
+p2 --> q1
+q1 --> p2
+queue "java:app/jms/DeliveredCargoQueue" as q2
+p2 --> q2
+q2 --> p2
+queue "java:app/jms/HandlingEventRegistrationAttemptQueue" as q3
+p2 --> q3
+q3 --> p2
+queue "java:app/jms/MisdirectedCargoQueue" as q4
+p2 --> q4
+q4 --> p2
+queue "java:app/jms/RejectedRegistrationAttemptsQueue" as q5
+q5 --> p2
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+|<#EAEAEA> partner system |
+|<#FFF2CC> database (found in the code: kind of access on the connection) |
+| -> derived from the code |
+| message channel: sender -> channel -> receiver |
+endlegend
+@enduml

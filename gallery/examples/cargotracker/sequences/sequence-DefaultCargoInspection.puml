@@ -1,0 +1,37 @@
+@startuml
+title Sequence DefaultCargoInspection
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam participant {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<EntityManager>> #C0C0C0
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<Repository>> #C0C0C0
+}
+participant "⟦app:car⟧ DefaultCargoInspectionService" as P1 <<ApplicationService>>
+participant "⟦infrastructure:car⟧ JpaCargoRepository" as P2 <<Repository>>
+participant "⟦infrastructure:car⟧ JpaHandlingEventRepository" as P3 <<Repository>>
+participant "⟦d:car⟧ Cargo" as P4 <<AggregateRoot>>
+[-> P1 : inspectCargo(TrackingId)
+activate P1
+P1 -> P2 : find(TrackingId)
+P1 -> P3 : lookupHandlingHistoryOfCargo(TrackingId)
+P1 -> P4 : deriveDeliveryProgress(HandlingHistory)
+P1 -> P2 : store(Cargo)
+deactivate P1
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | car — cargotracker |
+|<#EEE8D5> ApplicationService | app — Application |  |
+|<#C0C0C0> Repository | infrastructure — infrastructure |  |
+endlegend
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+@enduml

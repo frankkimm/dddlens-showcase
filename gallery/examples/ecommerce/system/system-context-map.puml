@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+title System – context map
+rectangle "ecommerce" <<application>> as p1 {
+  rectangle "billing" <<bounded context>> as p1_billing #D5E8D4
+  rectangle "portal" <<bounded context>> as p1_portal #D5E8D4
+  rectangle "shipping" <<bounded context>> as p1_shipping #D5E8D4
+  rectangle "warehouse" <<bounded context>> as p1_warehouse #D5E8D4
+}
+legend top left
+|= Legend |
+|<#D5E8D4> Bounded context (application) |
+| frame — application with several bounded contexts |
+endlegend
+@enduml

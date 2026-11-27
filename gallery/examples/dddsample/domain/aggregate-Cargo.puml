@@ -1,0 +1,154 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Cargo
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Cargo" as F_Cargo <<Aggregate>> {
+  class "⟦d:dc⟧ Cargo" as C_Cargo__Cargo <<AggregateRoot>> {
+    {field} id: long
+    {field} trackingId: String
+    {field} origin: Location
+    {field} routeSpecification: RouteSpecification
+    {field} itinerary: List<Leg>
+    {field} delivery: Delivery
+    --
+    {method} +void assignToRoute(Itinerary)
+    {method} +void deriveDeliveryProgress(HandlingHistory)
+    {method} +boolean sameIdentityAs(Cargo)
+    {method} +void specifyNewRoute(RouteSpecification)
+  }
+  class "⟦d:dc⟧ Delivery" as C_Cargo__Delivery <<ValueObject>> {
+    {field} misdirected: boolean
+    {field} eta: Instant
+    {field} calculatedAt: Instant
+    {field} isUnloadedAtDestination: boolean
+    {field} routingStatus: RoutingStatus
+    {field} nextExpectedActivity: HandlingActivity
+    {field} transportStatus: TransportStatus
+    {field} currentVoyage: Voyage
+    {field} lastKnownLocation: Location
+    {field} lastEvent: HandlingEvent
+    --
+    {method} +Instant estimatedTimeOfArrival()
+    {method} +boolean sameValueAs(Delivery)
+  }
+  class "⟦d:dc⟧ HandlingActivity" as C_Cargo__HandlingActivity <<ValueObject>> {
+    {field} type: HandlingEvent.Type
+    {field} location: Location
+    {field} voyage: Voyage
+    --
+    {method} +boolean sameValueAs(HandlingActivity)
+  }
+  class "⟦d:dc⟧ Leg" as C_Cargo__Leg <<Entity>> {
+    {field} id: long
+    {field} voyage: Voyage
+    {field} loadLocation: Location
+    {field} loadTime: Instant
+    {field} unloadLocation: Location
+    {field} unloadTime: Instant
+    --
+    {method} +boolean sameValueAs(Leg)
+  }
+  class "⟦d:dc⟧ RouteSpecification" as C_Cargo__RouteSpecification <<ValueObject>> {
+    {field} origin: Location
+    {field} destination: Location
+    {field} arrivalDeadline: Instant
+    --
+    {method} +boolean isSatisfiedBy(Itinerary)
+    {method} +boolean sameValueAs(RouteSpecification)
+  }
+  C_Cargo__Cargo *-- C_Cargo__RouteSpecification : routeSpecification
+  C_Cargo__Cargo *-- C_Cargo__Leg : itinerary 0..*
+  C_Cargo__Cargo *-- C_Cargo__Delivery : delivery
+  C_Cargo__Delivery *-- C_Cargo__HandlingActivity : nextExpectedActivity
+}
+class "⟦app:dc⟧ BookingService" as C_BookingService <<ApplicationService>> {
+  {field} + void assignCargoToRoute(Itinerary, TrackingId)
+  {field} + TrackingId bookNewCargo(UnLocode, UnLocode, Instant)
+  {field} + void changeDestination(TrackingId, UnLocode)
+  {field} + List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
+}
+class "⟦d:dc⟧ CargoFactory" as C_CargoFactory <<DomainService>> {
+  {field} + Cargo createCargo(UnLocode, UnLocode, Instant)
+}
+class "⟦app:dc⟧ CargoInspectionService" as C_CargoInspectionService <<ApplicationService>> {
+  {field} + void inspectCargo(TrackingId)
+}
+class "⟦d:dc⟧ CargoRepository" as C_CargoRepository <<Repository>> {
+  {field} + Cargo find(TrackingId)
+  {field} + List<Cargo> getAll()
+  {field} + TrackingId nextTrackingId()
+  {field} + void store(Cargo)
+}
+class "⟦infrastructure:dc⟧ CargoRepositoryJPA" as C_CargoRepositoryJPA <<Repository>> {
+  {field} + Cargo find(TrackingId)
+  {field} + Cargo findByTrackingId(String)
+  {field} + List<Cargo> getAll()
+  {field} + TrackingId nextTrackingId()
+  {field} + String nextTrackingIdString()
+  {field} + void store(Cargo)
+}
+class "⟦d:dc⟧ HandlingEventFactory" as C_HandlingEventFactory <<DomainService>> {
+  {field} + HandlingEvent createHandlingEvent(Instant, Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦app:dc⟧ HandlingEventService" as C_HandlingEventService <<ApplicationService>> {
+  {field} + void registerHandlingEvent(Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+C_BookingService --> C_CargoFactory
+C_BookingService --> C_CargoRepository
+C_CargoInspectionService --> C_CargoRepository
+C_HandlingEventService --> C_HandlingEventFactory
+C_CargoFactory --> C_CargoRepository
+C_HandlingEventFactory --> C_CargoRepository
+C_BookingService ..> C_Cargo__Cargo : «calls» Cargo.assignToRoute, Cargo.origin, Cargo.routeSpecification, …
+C_CargoInspectionService ..> C_Cargo__Cargo : «calls» Cargo.delivery, Cargo.deriveDeliveryProgress, Delivery.isMisdirected, …
+C_CargoRepository ..> C_Cargo__Cargo
+C_CargoRepositoryJPA ..> C_Cargo__Cargo
+C_CargoRepositoryJPA ..|> C_CargoRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | dc — dddsample-core |
+|<#88AAFF> Entity | app — Application |  |
+|<#FFFFCC> ValueObject | infrastructure — infrastructure |  |
+|<#EEE8D5> ApplicationService |  |  |
+|<#E0E0E0> DomainService |  |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+@enduml

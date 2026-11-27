@@ -1,0 +1,355 @@
+<svg version="1.1" baseProfile="full" width="2585.0" height="488.0" viewBox="0 0 2585 488" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;VO&gt; ValueObject]
+	[&lt;V&gt; Enum]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;CT&gt; Controller]
+	]
+	[&lt;LGS&gt; Layers |
+	d — Domain
+	app — Application
+	infrastructure — infrastructure
+	]
+	[&lt;LGS&gt; Modules |
+	car — cargotracker
+	]
+	]
+	
+	[&lt;CT&gt; ⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void onMessage(Message)
+	]
+	[&lt;AS&gt; ⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void registerHandlingEvent(completionTime: LocalDateTime, TrackingId, VoyageNumber, UnLocode, Type)
+	]
+	[&lt;VO&gt; ⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt; |
+	id: String
+	]
+	[&lt;VO&gt; ⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt; |
+	number: String
+	]
+	[&lt;VO&gt; ⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt; |
+	unlocode: String
+	]
+	[&lt;V&gt; ⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt; ]
+	
+	[&lt;CT&gt;⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;VO&gt;⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;VO&gt;⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;VO&gt;⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;V&gt;⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="488.0" width="2585.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1460.8 320.0 L1460.75 340 L1557.9538535550366 358.73809225157333 L1558.0 358.7 " fill="none"></path>
+					<path d="M1550.4 362.7 L1558.0 358.7 L1552.4 352.2 L1564.5 360.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1357.5 136.0 L1357.5 228 L1831.25 275.0181657066903 L1831.3 275.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1861.6 300.0 L1711.25 340 L1721.6607929942536 354.5751101919551 L1721.7 354.6 " fill="none"></path>
+					</g>
+					<path d="M1713.4 352.3 L1721.7 354.6 L1722.1 346.1 L1725.5 360.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1734.0 136.0 L1734 228 L1868.107142857143 268 L1868.1 268.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1873.0 300.0 L1751.25 340 L1751.25 353.3333333333333 L1751.3 353.3 " fill="none"></path>
+					</g>
+					<path d="M1745.9 346.7 L1751.3 353.3 L1756.6 346.7 L1751.3 360.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2109.5 136.0 L2109.5 228 L1975.392857142857 268 L1975.4 268.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1884.5 300.0 L1791.25 340 L1780.8392070057464 354.5751101919551 L1780.8 354.6 " fill="none"></path>
+					</g>
+					<path d="M1780.4 346.1 L1780.8 354.6 L1789.1 352.3 L1777.0 360.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2418.0 120.0 L2418 228 L2012.25 273.7874055415617 L2012.3 273.8 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1938.9 300.0 L1981.75 340 L1905.906791314771 358.4261157760209 L1905.9 358.4 " fill="none"></path>
+					</g>
+					<path d="M1911.1 351.7 L1905.9 358.4 L1913.6 362.0 L1899.4 360.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1159.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1159.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="571.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="604.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L604.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="294.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="ValueObject">
+														<g fill="#FFFFCC" stroke="#33322E" data-name="ValueObject">
+															<rect x="0.0" y="0.0" height="32.0" width="112.0" data-name="ValueObject"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ValueObject" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ValueObject" data-compartment="0">
+																<text x="48.0" y="14.1" stroke="none" text-anchor="middle" data-name="ValueObject" data-compartment="0">ValueObject</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Enum">
+														<g fill="#FFFFCC" stroke="#33322E" data-name="Enum">
+															<rect x="152.0" y="0.0" height="32.0" width="61.0" data-name="Enum"></rect>
+														</g>
+														<g transform="translate(152, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Enum" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Enum" data-compartment="0">
+																<text x="22.5" y="14.1" stroke="none" text-anchor="middle" data-name="Enum" data-compartment="0">Enum</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="253.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(253, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="455.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(455, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="644.0" y="11.5" height="97.0" width="252.0" data-name="Layers"></rect>
+											<path d="M644.0 43.5 L896.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(644, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(644, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">d — Domain</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">infrastructure — infrastructure</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="936.0" y="28.0" height="64.0" width="167.0" data-name="Modules"></rect>
+											<path d="M936.0 60.0 L1103.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(936, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="75.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(936, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">car — cargotracker</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;">
+							<rect x="1130.3" y="248.0" height="72.0" width="661.0" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M1130.3 280.0 L1791.3 280.0" fill="none" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M1130.3 288.0 L1791.3 288.0" fill="none" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1130.25, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="322.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1130.25, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1130.25, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void onMessage(Message)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1314.8" y="360.0" height="72.0" width="873.0" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1314.8 392.0 L2187.8 392.0" fill="none" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M1314.8 400.0 L2187.8 400.0" fill="none" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1314.75, 360)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="428.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1314.75, 392)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1314.75, 400)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:car⟧ HandlingEventService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void registerHandlingEvent(completionTime: LocalDateTime, TrackingId, VoyageNumber, UnLocode, Type)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;">
+						<g fill="#FFFFCC" stroke="#33322E" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;">
+							<rect x="1199.0" y="72.0" height="64.0" width="317.0" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;"></rect>
+							<path d="M1199.0 104.0 L1516.0 104.0" fill="none" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1199, 72)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+								<text x="150.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1199, 104)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦d:car⟧ TrackingId &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">id: String</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;">
+						<g fill="#FFFFCC" stroke="#33322E" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;">
+							<rect x="1556.0" y="72.0" height="64.0" width="356.0" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;"></rect>
+							<path d="M1556.0 104.0 L1912.0 104.0" fill="none" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1556, 72)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+								<text x="170.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1556, 104)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦d:car⟧ VoyageNumber &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">number: String</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;">
+						<g fill="#FFFFCC" stroke="#33322E" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;">
+							<rect x="1952.0" y="72.0" height="64.0" width="315.0" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;"></rect>
+							<path d="M1952.0 104.0 L2267.0 104.0" fill="none" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1952, 72)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+								<text x="149.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1952, 104)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦d:car⟧ UnLocode &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">unlocode: String</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt;">
+						<g fill="#FFFFCC" stroke="#33322E" data-name="⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt;">
+							<rect x="2307.0" y="88.0" height="32.0" width="222.0" data-name="⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2307, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt;" data-compartment="0">
+								<text x="103.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt;" data-compartment="0">⟦d:car⟧ Type &lt;&lt;Enum&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;is processed by&gt;&gt;">
+						
+						<g transform="translate(1831.25, 268)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">&lt;&lt;is processed by&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

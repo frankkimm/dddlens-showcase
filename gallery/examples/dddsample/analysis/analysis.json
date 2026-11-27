@@ -1,0 +1,835 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.1.0"
+  },
+  "application": {
+    "name": "dddsample",
+    "version": "2.0-SNAPSHOT"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 94,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/citerus/dddsample-core",
+      "requested": "d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf",
+      "commit": "d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf"
+    }
+  },
+  "status": "complete",
+  "basePackage": "se.citerus.dddsample",
+  "profile": {
+    "selected": "layered",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "layered",
+      "score": 0.643,
+      "coverage": 0.643,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "6 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "8 repositories"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0.884,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "31 types in domain.. with framework references"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "3 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "4 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0.857,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 4 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "13 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "3 domain types with an identity held by no other"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "application..",
+      "domain..",
+      "infrastructure.."
+    ],
+    "ignorePackages": [
+      {
+        "pattern": "infrastructure.messaging.jms..",
+        "types": 5,
+        "confidence": "low",
+        "reason": "no type with a role"
+      },
+      {
+        "pattern": "infrastructure.sampledata..",
+        "types": 3,
+        "confidence": "low",
+        "reason": "no type with a role"
+      }
+    ],
+    "inheritRoleToSubtypes": false,
+    "adapters": {
+      "apiModelPackage": null,
+      "inPackage": "interfaces..",
+      "outPackage": null,
+      "portPackage": null,
+      "liquibaseChangelogs": null
+    }
+  },
+  "rules": [
+    {
+      "id": "domain-services",
+      "package": "domain.model..",
+      "kind": "class",
+      "nameSuffix": "Factory",
+      "supertype": null,
+      "roles": [
+        "DOMAIN_SERVICE"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "se.citerus.dddsample.domain.model.cargo.CargoFactory",
+        "se.citerus.dddsample.domain.model.handling.HandlingEventFactory"
+      ],
+      "evidence": [
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Factory"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "package": "domain.model..",
+      "kind": "class",
+      "nameSuffix": null,
+      "supertype": "se.citerus.dddsample.domain.shared.ValueObject",
+      "roles": [
+        "VALUE_OBJECT"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "se.citerus.dddsample.domain.model.cargo.Delivery",
+        "se.citerus.dddsample.domain.model.cargo.HandlingActivity",
+        "se.citerus.dddsample.domain.model.cargo.Itinerary",
+        "se.citerus.dddsample.domain.model.cargo.Leg",
+        "se.citerus.dddsample.domain.model.cargo.RouteSpecification",
+        "se.citerus.dddsample.domain.model.cargo.TrackingId",
+        "se.citerus.dddsample.domain.model.handling.HandlingHistory",
+        "se.citerus.dddsample.domain.model.location.UnLocode",
+        "se.citerus.dddsample.domain.model.voyage.CarrierMovement",
+        "se.citerus.dddsample.domain.model.voyage.Schedule",
+        "se.citerus.dddsample.domain.model.voyage.VoyageNumber"
+      ],
+      "evidence": [
+        {
+          "kind": "SUPERTYPE",
+          "value": "own marker",
+          "detail": "ValueObject"
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "package": "application..",
+      "kind": "interface",
+      "nameSuffix": "Service",
+      "supertype": null,
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "se.citerus.dddsample.application.BookingService",
+        "se.citerus.dddsample.application.CargoInspectionService",
+        "se.citerus.dddsample.application.HandlingEventService"
+      ],
+      "evidence": [
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        }
+      ]
+    },
+    {
+      "id": "application-services",
+      "package": "application.impl..",
+      "kind": "class",
+      "nameSuffix": null,
+      "supertype": null,
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "se.citerus.dddsample.application.impl.BookingServiceImpl",
+        "se.citerus.dddsample.application.impl.CargoInspectionServiceImpl",
+        "se.citerus.dddsample.application.impl.HandlingEventServiceImpl"
+      ],
+      "evidence": [
+        {
+          "kind": "DEPENDENCY",
+          "value": "uses repositories"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "id": "primary-adapters",
+      "package": "interfaces..",
+      "kind": "class",
+      "nameSuffix": "Controller",
+      "supertype": null,
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "se.citerus.dddsample.interfaces.booking.web.CargoAdminController",
+        "se.citerus.dddsample.interfaces.tracking.CargoTrackingController"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "id": "ignored",
+      "package": "interfaces..",
+      "kind": "class",
+      "nameSuffix": "DTO",
+      "supertype": null,
+      "roles": [],
+      "query": false,
+      "priority": 0,
+      "confidence": "medium",
+      "matches": [
+        "se.citerus.dddsample.interfaces.booking.facade.dto.CargoRoutingDTO",
+        "se.citerus.dddsample.interfaces.booking.facade.dto.LegDTO",
+        "se.citerus.dddsample.interfaces.booking.facade.dto.LocationDTO",
+        "se.citerus.dddsample.interfaces.booking.facade.dto.RouteCandidateDTO",
+        "se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingDTO",
+        "se.citerus.dddsample.interfaces.tracking.ws.HandlingEventDTO"
+      ],
+      "evidence": [
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "DTO"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "class": "se.citerus.dddsample.domain.model.cargo.Cargo",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SUPERTYPE",
+          "value": "own marker",
+          "detail": "DomainEntity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "CargoRepository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.cargo.CargoRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "se.citerus.dddsample.domain.model.cargo.Cargo"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Cargo"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.cargo.Leg",
+      "roles": [
+        "ENTITY"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SUPERTYPE",
+          "value": "own marker",
+          "detail": "ValueObject"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "owned",
+          "detail": "Cargo"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SUPERTYPE",
+          "value": "own marker",
+          "detail": "DomainEvent"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "HandlingEventRepository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.handling.HandlingEventRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "se.citerus.dddsample.domain.model.handling.HandlingEvent"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "HandlingEvent"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.location.Location",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SUPERTYPE",
+          "value": "own marker",
+          "detail": "DomainEntity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "LocationRepository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.location.LocationRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "se.citerus.dddsample.domain.model.location.Location"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Location"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.voyage.CarrierMovement",
+      "roles": [
+        "ENTITY"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SUPERTYPE",
+          "value": "own marker",
+          "detail": "ValueObject"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "owned",
+          "detail": "Voyage"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.voyage.Voyage",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SUPERTYPE",
+          "value": "own marker",
+          "detail": "DomainEntity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "VoyageRepository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.model.voyage.VoyageRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "se.citerus.dddsample.domain.model.voyage.Voyage"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Voyage"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.service.RoutingService",
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "implemented by",
+          "detail": "ExternalRoutingService"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.shared.DomainEntity",
+      "roles": [],
+      "details": {},
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "DDD marker"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.shared.DomainEvent",
+      "roles": [],
+      "details": {},
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "DDD marker"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.domain.shared.ValueObject",
+      "roles": [],
+      "details": {},
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "DDD marker"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "se.citerus.dddsample.domain.model.cargo.Cargo"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Cargo"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "se.citerus.dddsample.domain.model.handling.HandlingEvent"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "HandlingEvent"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "se.citerus.dddsample.domain.model.location.Location"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Location"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "se.citerus.dddsample.domain.model.voyage.Voyage"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Voyage"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.infrastructure.routing.ExternalRoutingService",
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "DEPENDENCY",
+          "value": "uses repositories"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl",
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "class": "se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService",
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    }
+  ],
+  "open": [
+    "se.citerus.dddsample.application.ApplicationEvents",
+    "se.citerus.dddsample.application.util.DateUtils",
+    "se.citerus.dddsample.domain.shared.AbstractSpecification",
+    "se.citerus.dddsample.domain.shared.AndSpecification",
+    "se.citerus.dddsample.domain.shared.NotSpecification",
+    "se.citerus.dddsample.domain.shared.OrSpecification",
+    "se.citerus.dddsample.domain.shared.Specification"
+  ],
+  "typesInScope": 40,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.application.ApplicationEvents",
+      "arguments": [
+        "se.citerus.dddsample.application.ApplicationEvents"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.application.util.DateUtils",
+      "arguments": [
+        "se.citerus.dddsample.application.util.DateUtils"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.AbstractSpecification",
+      "arguments": [
+        "se.citerus.dddsample.domain.shared.AbstractSpecification"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.AndSpecification",
+      "arguments": [
+        "se.citerus.dddsample.domain.shared.AndSpecification"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.NotSpecification",
+      "arguments": [
+        "se.citerus.dddsample.domain.shared.NotSpecification"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.OrSpecification",
+      "arguments": [
+        "se.citerus.dddsample.domain.shared.OrSpecification"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "se.citerus.dddsample.domain.shared.Specification",
+      "arguments": [
+        "se.citerus.dddsample.domain.shared.Specification"
+      ]
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 56,
+    "matching": 56,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

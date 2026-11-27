@@ -1,0 +1,409 @@
+<svg version="1.1" baseProfile="full" width="3926.5" height="568.0" viewBox="0 0 3926.5 568" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: jmolecules-jpa 1.0.0-SNAPSHOT · dddlens 0.1.0
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;E&gt; Entity]
+	[&lt;VO&gt; ValueObject]
+	[&lt;DE&gt; DomainEvent]
+	[&lt;DS&gt; DomainService]
+	[&lt;R&gt; Repository]
+	]
+	[&lt;LGS&gt; Layers |
+	customer — customer
+	order — order
+	]
+	[&lt;LGS&gt; Modules |
+	jesdj — jmolecules-example-spring-data-jpa
+	]
+	]
+	// !!! org.jmolecules.examples.jpa.customer.CustomerManagement !!!
+	[&lt;DS&gt; ⟦customer:jesdj⟧ CustomerManagement &lt;&lt;DomainService&gt;&gt; ]
+	// !!! org.jmolecules.examples.jpa.customer.Customers !!!
+	[&lt;R&gt; ⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt; ]
+	// !!! org.jmolecules.examples.jpa.order.Orders !!!
+	[&lt;R&gt; ⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt; ]
+	// !!! org.jmolecules.examples.jpa.customer.CustomerManagement$SampleEvent !!!
+	[&lt;DE&gt; ⟦customer:jesdj⟧ CustomerManagement$SampleEvent &lt;&lt;DomainEvent&gt;&gt; ]
+	[&lt;AF&gt; Customer &lt;&lt;Aggregate&gt;&gt;|
+	// !!! org.jmolecules.examples.jpa.customer.Customer !!!
+	[&lt;AR&gt; ⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt; ]
+	// !!! org.jmolecules.examples.jpa.customer.Address !!!
+	[&lt;E&gt; ⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt; ]
+	// !!! org.jmolecules.examples.jpa.customer.Customer$Name !!!
+	[&lt;VO&gt; ⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt; ]
+	[&lt;AR&gt;⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; name] - [&lt;VO&gt;⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt;]
+	[&lt;AR&gt;⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; addresses 0..*] - [&lt;E&gt;⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt;]
+	]
+	[&lt;AF&gt; Order &lt;&lt;Aggregate&gt;&gt;|
+	// !!! org.jmolecules.examples.jpa.order.Order !!!
+	[&lt;AR&gt; ⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt; ]
+	// !!! org.jmolecules.examples.jpa.order.LineItem !!!
+	[&lt;E&gt; ⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt; ]
+	[&lt;AR&gt;⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; lineItems 0..*] - [&lt;E&gt;⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt;]
+	]
+	[&lt;R&gt;⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; Customer &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; Order &lt;&lt;Aggregate&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="568.0" width="3926.5" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M2388.5 120.0 L2388.5 228 L2388.5 241.33333333333334 L2388.5 241.3 " fill="none"></path>
+					</g>
+					<path d="M2383.2 234.7 L2388.5 241.3 L2393.8 234.7 L2388.5 248.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M3059.0 120.0 L3059 228 L3059 241.33333333333334 L3059.0 241.3 " fill="none"></path>
+					</g>
+					<path d="M3053.7 234.7 L3059.0 241.3 L3064.3 234.7 L3059.0 248.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1606.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1606.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="795.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="920.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L920.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="452.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Entity">
+														<g fill="#88AAFF" stroke="#33322E" data-name="Entity">
+															<rect x="175.0" y="0.0" height="32.0" width="60.0" data-name="Entity"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Entity" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Entity" data-compartment="0">
+																<text x="22.0" y="14.1" stroke="none" text-anchor="middle" data-name="Entity" data-compartment="0">Entity</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ValueObject">
+														<g fill="#FFFFCC" stroke="#33322E" data-name="ValueObject">
+															<rect x="275.0" y="0.0" height="32.0" width="112.0" data-name="ValueObject"></rect>
+														</g>
+														<g transform="translate(275, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ValueObject" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ValueObject" data-compartment="0">
+																<text x="48.0" y="14.1" stroke="none" text-anchor="middle" data-name="ValueObject" data-compartment="0">ValueObject</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="DomainEvent">
+														<g fill="#CCFFFF" stroke="#33322E" data-name="DomainEvent">
+															<rect x="427.0" y="0.0" height="32.0" width="121.0" data-name="DomainEvent"></rect>
+														</g>
+														<g transform="translate(427, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainEvent" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainEvent" data-compartment="0">
+																<text x="52.5" y="14.1" stroke="none" text-anchor="middle" data-name="DomainEvent" data-compartment="0">DomainEvent</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="DomainService">
+														<g fill="#E0E0E0" stroke="#33322E" data-name="DomainService">
+															<rect x="588.0" y="0.0" height="32.0" width="135.0" data-name="DomainService"></rect>
+														</g>
+														<g transform="translate(588, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainService" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="DomainService" data-compartment="0">DomainService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="763.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(763, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="960.0" y="20.0" height="80.0" width="188.0" data-name="Layers"></rect>
+											<path d="M960.0 52.0 L1148.0 52.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(960, 20)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="86.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(960, 52)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">customer — customer</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">order — order</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="1188.0" y="28.0" height="64.0" width="362.0" data-name="Modules"></rect>
+											<path d="M1188.0 60.0 L1550.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(1188, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="173.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(1188, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">jesdj — jmolecules-example-spring-data-jpa</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦customer:jesdj⟧ CustomerManagement &lt;&lt;DomainService&gt;&gt;">
+						<g fill="#E0E0E0" stroke="#33322E" data-name="⟦customer:jesdj⟧ CustomerManagement &lt;&lt;DomainService&gt;&gt;">
+							<rect x="1646.0" y="88.0" height="32.0" width="511.0" data-name="⟦customer:jesdj⟧ CustomerManagement &lt;&lt;DomainService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(1646, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦customer:jesdj⟧ CustomerManagement &lt;&lt;DomainService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦customer:jesdj⟧ CustomerManagement &lt;&lt;DomainService&gt;&gt;" data-compartment="0">
+								<text x="247.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦customer:jesdj⟧ CustomerManagement &lt;&lt;DomainService&gt;&gt;" data-compartment="0">⟦customer:jesdj⟧ CustomerManagement &lt;&lt;DomainService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt;">
+							<rect x="2197.0" y="88.0" height="32.0" width="383.0" data-name="⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2197, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="183.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦customer:jesdj⟧ Customers &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt;">
+							<rect x="2898.5" y="88.0" height="32.0" width="321.0" data-name="⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2898.5, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="152.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦order:jesdj⟧ Orders &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦customer:jesdj⟧ CustomerManagement$SampleEvent &lt;&lt;DomainEvent&gt;&gt;">
+						<g fill="#CCFFFF" stroke="#33322E" data-name="⟦customer:jesdj⟧ CustomerManagement$SampleEvent &lt;&lt;DomainEvent&gt;&gt;">
+							<rect x="3259.5" y="88.0" height="32.0" width="611.0" data-name="⟦customer:jesdj⟧ CustomerManagement$SampleEvent &lt;&lt;DomainEvent&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3259.5, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦customer:jesdj⟧ CustomerManagement$SampleEvent &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦customer:jesdj⟧ CustomerManagement$SampleEvent &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+								<text x="297.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦customer:jesdj⟧ CustomerManagement$SampleEvent &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">⟦customer:jesdj⟧ CustomerManagement$SampleEvent &lt;&lt;DomainEvent&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Customer &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Customer &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="1959.0" y="248.0" height="264.0" width="859.0" data-name="Customer &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M1959.0 280.0 L2170.0 280.0 L2186.0 264.0 L2186.0 248.0" fill="none" data-name="Customer &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1959, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">Customer &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1959, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<path d="M319.2 35.1 L220.5 52 L220.5 72 L220.5 72.0 " fill="none" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M329.3 38.8 L319.2 35.1 L327.5 28.3 L337.6 32.0 Z" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M220.5 104.0 L220.5 124 L220.5 144 L220.5 144.0 " fill="none" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<path d="M543.3 35.1 L642 52 L642 72 L642.0 72.0 " fill="none" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M535.0 28.3 L543.3 35.1 L533.2 38.8 L524.9 32.0 Z" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M642.0 104.0 L642 124 L642 144 L642.0 144.0 " fill="none" data-name="Customer &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g data-name="⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="227.3" y="0.0" height="32.0" width="408.0" data-name="⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(227.25, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="196.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦customer:jesdj⟧ Customer &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt;">
+										<g fill="#88AAFF" stroke="#33322E" data-name="⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt;">
+											<rect x="481.0" y="144.0" height="32.0" width="322.0" data-name="⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(481, 144)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+												<text x="153.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt;" data-compartment="0">⟦customer:jesdj⟧ Address &lt;&lt;Entity&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt;">
+										<g fill="#FFFFCC" stroke="#33322E" data-name="⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt;">
+											<rect x="0.0" y="144.0" height="32.0" width="441.0" data-name="⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 144)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+												<text x="212.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">⟦customer:jesdj⟧ Customer$Name &lt;&lt;ValueObject&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="name">
+										
+										<g transform="translate(190.5, 72)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="name" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="name" data-compartment="0">
+												<text x="22.0" y="14.1" stroke="none" text-anchor="middle" data-name="name" data-compartment="0">name</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="addresses 0..*">
+										
+										<g transform="translate(576.5, 72)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="addresses 0..*" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="addresses 0..*" data-compartment="0">
+												<text x="57.5" y="14.1" stroke="none" text-anchor="middle" data-name="addresses 0..*" data-compartment="0">addresses 0..*</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Order &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Order &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="2858.0" y="248.0" height="264.0" width="402.0" data-name="Order &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M2858.0 280.0 L3038.0 280.0 L3054.0 264.0 L3054.0 248.0" fill="none" data-name="Order &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2858, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">Order &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2858, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<path d="M173.0 50.7 L173 52 L173 72 L173.0 72.0 " fill="none" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M178.3 41.3 L173.0 50.7 L167.7 41.3 L173.0 32.0 Z" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M173.0 104.0 L173 124 L173 144 L173.0 144.0 " fill="none" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g data-name="⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="346.0" data-name="⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="165.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦order:jesdj⟧ Order &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt;">
+										<g fill="#88AAFF" stroke="#33322E" data-name="⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt;">
+											<rect x="26.0" y="144.0" height="32.0" width="294.0" data-name="⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(26, 144)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+												<text x="139.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt;" data-compartment="0">⟦order:jesdj⟧ LineItem &lt;&lt;Entity&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="lineItems 0..*">
+										
+										<g transform="translate(113.5, 72)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="lineItems 0..*" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="lineItems 0..*" data-compartment="0">
+												<text x="51.5" y="14.1" stroke="none" text-anchor="middle" data-name="lineItems 0..*" data-compartment="0">lineItems 0..*</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

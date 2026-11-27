@@ -1,0 +1,635 @@
+<svg version="1.1" baseProfile="full" width="4815.0" height="1368.0" viewBox="0 0 4815 1368" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+	#.AF:visual=frame align=left
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: right
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;R&gt; Repository]
+	[&lt;CT&gt; Controller]
+	[&lt;AD&gt; Adapter]
+	[&lt;TB&gt; Table]
+	]
+	[&lt;LGS&gt; Layers |
+	d — Domain
+	app — Application
+	infrastructure — infrastructure
+	]
+	[&lt;LGS&gt; Modules |
+	car — cargotracker
+	]
+	]
+	[&lt;AF&gt; Callers &lt;&lt;Layer&gt;&gt;|
+	[&lt;CT&gt; ⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt; ]
+	]
+	[&lt;AF&gt; Application &lt;&lt;Layer&gt;&gt;|
+	[&lt;AS&gt; ⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt; ]
+	[&lt;AS&gt; ⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt; ]
+	[&lt;AS&gt; ⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt; ]
+	[&lt;AS&gt; ⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt; ]
+	]
+	[&lt;AF&gt; Domain &lt;&lt;Layer&gt;&gt;|
+	[&lt;AR&gt; ⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt; ]
+	]
+	[&lt;AF&gt; Outbound ports &lt;&lt;Layer&gt;&gt;|
+	[&lt;R&gt; ⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt; ]
+	[&lt;R&gt; ⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt; ]
+	]
+	[&lt;AF&gt; Outbound adapters &lt;&lt;Layer&gt;&gt;|
+	[&lt;AD&gt; ⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt; ]
+	[&lt;AD&gt; ⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt; ]
+	]
+	[&lt;AF&gt; Endpoints &lt;&lt;Layer&gt;&gt;|
+	[&lt;TB&gt; cargo (W) &lt;&lt;Table&gt;&gt; ]
+	[&lt;TB&gt; handlingevent (R) &lt;&lt;Table&gt;&gt; ]
+	]
+	[&lt;AS&gt;⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;AS&gt;⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;AR&gt;⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;]
+	[&lt;AS&gt;⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;AS&gt;⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;R&gt;⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;]  -&gt; [&lt;AD&gt;⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;]
+	[&lt;R&gt;⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;]  -&gt; [&lt;AD&gt;⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;]
+	[&lt;CT&gt;⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;AR&gt;⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;]
+	[&lt;AD&gt;⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;]  -&gt; [&lt;TB&gt;cargo (W) &lt;&lt;Table&gt;&gt;]
+	[&lt;AD&gt;⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;]  -&gt; [&lt;TB&gt;handlingevent (R) &lt;&lt;Table&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="1368.0" width="4815.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M3822.0 1152.0 L3842 1152 L3855.3333333333335 1152 L3855.3 1152.0 " fill="none"></path>
+					<path d="M3848.7 1157.3 L3855.3 1152.0 L3848.7 1146.7 L3862.0 1152.0 Z"></path>
+					<path d="M2748.0 1224.0 L2768 1224 L2781.3333333333335 1224 L2781.3 1224.0 " fill="none"></path>
+					<path d="M2774.7 1229.3 L2781.3 1224.0 L2774.7 1218.7 L2788.0 1224.0 Z"></path>
+					<path d="M3127.9 1208.0 L3357 1152 L3370.3333333333335 1152 L3370.3 1152.0 " fill="none"></path>
+					<path d="M3363.7 1157.3 L3370.3 1152.0 L3363.7 1146.7 L3377.0 1152.0 Z"></path>
+					<path d="M3099.3 1208.0 L3357 1096 L3599.5 1096 L3599.5 1096 L3842 1096 L3842 1096 L4138 1096 L4138 1096 L4434 1096 L4434 1096 L4501.348031230131 1106.9318543446009 L4501.3 1106.9 " fill="none"></path>
+					<path d="M4493.9 1111.1 L4501.3 1106.9 L4495.6 1100.6 L4507.9 1108.0 Z"></path>
+					<path d="M3337.0 1224.0 L3357 1224 L3414.8333333333335 1224 L3414.8 1224.0 " fill="none"></path>
+					<path d="M3408.2 1229.3 L3414.8 1224.0 L3408.2 1218.7 L3421.5 1224.0 Z"></path>
+					<path d="M3127.9 1240.0 L3357 1296 L3381.3333333333335 1296 L3381.3 1296.0 " fill="none"></path>
+					<path d="M3374.7 1301.3 L3381.3 1296.0 L3374.7 1290.7 L3388.0 1296.0 Z"></path>
+					<path d="M3777.5 1224.0 L3842 1224 L3902.8333333333335 1224 L3902.8 1224.0 " fill="none"></path>
+					<path d="M3896.2 1229.3 L3902.8 1224.0 L3896.2 1218.7 L3909.5 1224.0 Z"></path>
+					<path d="M3811.0 1296.0 L3842 1296 L3869.3333333333335 1296 L3869.3 1296.0 " fill="none"></path>
+					<path d="M3862.7 1301.3 L3869.3 1296.0 L3862.7 1290.7 L3876.0 1296.0 Z"></path>
+					<path d="M1360.0 1224.0 L2235 1224 L2248.3333333333335 1224 L2248.3 1224.0 " fill="none"></path>
+					<path d="M2241.7 1229.3 L2248.3 1224.0 L2241.7 1218.7 L2255.0 1224.0 Z"></path>
+					<path d="M4414.0 1152.0 L4434 1152 L4501.348031230131 1141.0681456553991 L4501.3 1141.1 " fill="none"></path>
+					<path d="M4495.6 1147.4 L4501.3 1141.1 L4493.9 1136.9 L4507.9 1140.0 Z"></path>
+					<path d="M4366.5 1224.0 L4434 1224 L4508.333333333333 1224 L4508.3 1224.0 " fill="none"></path>
+					<path d="M4501.7 1229.3 L4508.3 1224.0 L4501.7 1218.7 L4515.0 1224.0 Z"></path>
+					<path d="M4400.0 1296.0 L4434 1296 L4476.833333333333 1296 L4476.8 1296.0 " fill="none"></path>
+					<path d="M4470.2 1301.3 L4476.8 1296.0 L4470.2 1290.7 L4483.5 1296.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="387.5" y="0.0" height="208.0" width="1440.0" data-name="Legend"></rect>
+							<path d="M387.5 32.0 L1827.5 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(387.5, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="712.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(387.5, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="885.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L885.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="434.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#88FF88" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="175.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="377.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(377, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="518.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(518, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Adapter">
+														<g fill="#F8CECC" stroke="#33322E" data-name="Adapter">
+															<rect x="651.0" y="0.0" height="32.0" width="78.0" data-name="Adapter"></rect>
+														</g>
+														<g transform="translate(651, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Adapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Adapter" data-compartment="0">
+																<text x="31.0" y="14.1" stroke="none" text-anchor="middle" data-name="Adapter" data-compartment="0">Adapter</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Table">
+														<g fill="#FFF2CC" stroke="#33322E" data-name="Table">
+															<rect x="769.0" y="0.0" height="32.0" width="60.0" data-name="Table"></rect>
+														</g>
+														<g transform="translate(769, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Table" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Table" data-compartment="0">
+																<text x="22.0" y="14.1" stroke="none" text-anchor="middle" data-name="Table" data-compartment="0">Table</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="925.0" y="11.5" height="97.0" width="252.0" data-name="Layers"></rect>
+											<path d="M925.0 43.5 L1177.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(925, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(925, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">d — Domain</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">infrastructure — infrastructure</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="1217.0" y="28.0" height="64.0" width="167.0" data-name="Modules"></rect>
+											<path d="M1217.0 60.0 L1384.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(1217, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="75.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(1217, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">car — cargotracker</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Callers &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Callers &lt;&lt;Layer&gt;&gt;">
+							<rect x="827.0" y="248.0" height="120.0" width="561.0" data-name="Callers &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M827.0 280.0 L980.0 280.0 L996.0 264.0 L996.0 248.0" fill="none" data-name="Callers &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(827, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">Callers &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(827, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="505.0" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+												<text x="244.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Application &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Application &lt;&lt;Layer&gt;&gt;">
+							<rect x="0.0" y="408.0" height="120.0" width="2215.0" data-name="Application &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M0.0 440.0 L185.0 440.0 L201.0 424.0 L201.0 408.0" fill="none" data-name="Application &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(0, 408)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">Application &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 440)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="445.0" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+												<text x="214.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;">
+											<rect x="485.0" y="0.0" height="32.0" width="493.0" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(485, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+												<text x="238.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;">
+											<rect x="1018.0" y="0.0" height="32.0" width="549.0" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(1018, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+												<text x="266.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;">
+											<rect x="1607.0" y="0.0" height="32.0" width="552.0" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(1607, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+												<text x="268.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Domain &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Domain &lt;&lt;Layer&gt;&gt;">
+							<rect x="927.0" y="568.0" height="120.0" width="361.0" data-name="Domain &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M927.0 600.0 L1085.0 600.0 L1101.0 584.0 L1101.0 568.0" fill="none" data-name="Domain &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(927, 568)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Domain &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Domain &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Domain &lt;&lt;Layer&gt;&gt;" data-compartment="0">Domain &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(927, 600)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Domain &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Domain &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Domain &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#88FF88" stroke="#33322E" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="305.0" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="144.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Outbound ports &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;">
+							<rect x="670.0" y="728.0" height="120.0" width="875.0" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M670.0 760.0 L891.0 760.0 L907.0 744.0 L907.0 728.0" fill="none" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(670, 728)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="0">Outbound ports &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(670, 760)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;">
+										<g fill="#C0C0C0" stroke="#33322E" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="356.0" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+												<text x="170.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;">
+										<g fill="#C0C0C0" stroke="#33322E" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;">
+											<rect x="396.0" y="0.0" height="32.0" width="423.0" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(396, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+												<text x="203.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;">
+							<rect x="569.0" y="888.0" height="120.0" width="1077.0" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M569.0 920.0 L820.0 920.0 L836.0 904.0 L836.0 888.0" fill="none" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(569, 888)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;" data-compartment="0">Outbound adapters &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(569, 920)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Outbound adapters &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;">
+										<g fill="#F8CECC" stroke="#33322E" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="457.0" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+												<text x="220.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;">
+										<g fill="#F8CECC" stroke="#33322E" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;">
+											<rect x="497.0" y="0.0" height="32.0" width="524.0" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(497, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+												<text x="254.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Endpoints &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Endpoints &lt;&lt;Layer&gt;&gt;">
+							<rect x="845.0" y="1048.0" height="120.0" width="525.0" data-name="Endpoints &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M845.0 1080.0 L1022.0 1080.0 L1038.0 1064.0 L1038.0 1048.0" fill="none" data-name="Endpoints &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(845, 1048)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Endpoints &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Endpoints &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Endpoints &lt;&lt;Layer&gt;&gt;" data-compartment="0">Endpoints &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(845, 1080)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Endpoints &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Endpoints &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Endpoints &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="cargo (W) &lt;&lt;Table&gt;&gt;">
+										<g fill="#FFF2CC" stroke="#33322E" data-name="cargo (W) &lt;&lt;Table&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="183.0" data-name="cargo (W) &lt;&lt;Table&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="cargo (W) &lt;&lt;Table&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="cargo (W) &lt;&lt;Table&gt;&gt;" data-compartment="0">
+												<text x="83.5" y="14.1" stroke="none" text-anchor="middle" data-name="cargo (W) &lt;&lt;Table&gt;&gt;" data-compartment="0">cargo (W) &lt;&lt;Table&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;">
+										<g fill="#FFF2CC" stroke="#33322E" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;">
+											<rect x="223.0" y="0.0" height="32.0" width="246.0" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(223, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;" data-compartment="0">
+												<text x="115.0" y="14.1" stroke="none" text-anchor="middle" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;" data-compartment="0">handlingevent (R) &lt;&lt;Table&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="3377.0" y="1136.0" height="32.0" width="445.0" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3377, 1136)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="214.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:car⟧ ApplicationEvents &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="3862.0" y="1136.0" height="32.0" width="552.0" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3862, 1136)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="268.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ JmsApplicationEvents &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="2255.0" y="1208.0" height="32.0" width="493.0" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2255, 1208)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="238.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:car⟧ CargoInspectionService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="2788.0" y="1208.0" height="32.0" width="549.0" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2788, 1208)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="266.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:car⟧ DefaultCargoInspectionService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;">
+						<g fill="#88FF88" stroke="#33322E" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;">
+							<rect x="4454.0" y="1108.0" height="32.0" width="305.0" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(4454, 1108)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+								<text x="144.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦d:car⟧ Cargo &lt;&lt;AggregateRoot&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="3421.5" y="1208.0" height="32.0" width="356.0" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3421.5, 1208)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="170.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦d:car⟧ CargoRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="3388.0" y="1280.0" height="32.0" width="423.0" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3388, 1280)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="203.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦d:car⟧ HandlingEventRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;">
+							<rect x="3909.5" y="1208.0" height="32.0" width="457.0" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3909.5, 1208)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+								<text x="220.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ JpaCargoRepository &lt;&lt;Adapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;">
+							<rect x="3876.0" y="1280.0" height="32.0" width="524.0" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3876, 1280)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+								<text x="254.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ JpaHandlingEventRepository &lt;&lt;Adapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;">
+							<rect x="855.0" y="1208.0" height="32.0" width="505.0" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(855, 1208)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="244.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ CargoHandledConsumer &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="cargo (W) &lt;&lt;Table&gt;&gt;">
+						<g fill="#FFF2CC" stroke="#33322E" data-name="cargo (W) &lt;&lt;Table&gt;&gt;">
+							<rect x="4515.0" y="1208.0" height="32.0" width="183.0" data-name="cargo (W) &lt;&lt;Table&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(4515, 1208)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="cargo (W) &lt;&lt;Table&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="cargo (W) &lt;&lt;Table&gt;&gt;" data-compartment="0">
+								<text x="83.5" y="14.1" stroke="none" text-anchor="middle" data-name="cargo (W) &lt;&lt;Table&gt;&gt;" data-compartment="0">cargo (W) &lt;&lt;Table&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;">
+						<g fill="#FFF2CC" stroke="#33322E" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;">
+							<rect x="4483.5" y="1280.0" height="32.0" width="246.0" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(4483.5, 1280)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;" data-compartment="0">
+								<text x="115.0" y="14.1" stroke="none" text-anchor="middle" data-name="handlingevent (R) &lt;&lt;Table&gt;&gt;" data-compartment="0">handlingevent (R) &lt;&lt;Table&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,128 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Inbound adapter overview
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<PrimaryAdapter>> #DAE8FC
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+class "⟦infrastructure:car⟧ CargoHandledConsumer" as C_CargoHandledConsumer <<Controller>> {
+  --
+  {method} +void onMessage(Message)
+}
+class "⟦app:car⟧ CargoInspectionService" as C_CargoInspectionService <<ApplicationService>> {
+  --
+  {method} +void inspectCargo(TrackingId)
+}
+class "⟦infrastructure:car⟧ DeliveredCargoConsumer" as C_DeliveredCargoConsumer <<Controller>> {
+  --
+  {method} +void onMessage(Message)
+}
+class "⟦infrastructure:car⟧ HandlingEventRegistrationAttemptConsumer" as C_HandlingEventRegistrationAttemptConsumer <<Controller>> {
+  --
+  {method} +void onMessage(Message)
+}
+class "⟦app:car⟧ HandlingEventService" as C_HandlingEventService <<ApplicationService>> {
+  --
+  {method} +void registerHandlingEvent(completionTime: LocalDateTime, TrackingId, VoyageNumber, UnLocode, Type)
+}
+class "⟦infrastructure:car⟧ MisdirectedCargoConsumer" as C_MisdirectedCargoConsumer <<Controller>> {
+  --
+  {method} +void onMessage(Message)
+}
+class "⟦infrastructure:car⟧ RejectedRegistrationAttemptsConsumer" as C_RejectedRegistrationAttemptsConsumer <<Controller>> {
+  --
+  {method} +void onMessage(Message)
+}
+class "⟦interfaces:car⟧ DefaultBookingServiceFacade" as C_DefaultBookingServiceFacade <<Controller>> {
+  --
+  {method} +List<Location> listShippingLocations()
+  {method} +String bookNewCargo(origin: String, destination: String, arrivalDeadline: LocalDate)
+  {method} +CargoRoute loadCargoForRouting(trackingId: String)
+  {method} +void assignCargoToRoute(trackingIdStr: String, RouteCandidate)
+  {method} +void changeDestination(trackingId: String, destinationUnLocode: String)
+  {method} +void changeDeadline(trackingId: String, arrivalDeadline: LocalDate)
+  {method} +List<CargoRoute> listAllCargos()
+  {method} +List<String> listAllTrackingIds()
+  {method} +CargoStatus loadCargoForTracking(trackingIdValue: String)
+  {method} +List<RouteCandidate> requestPossibleRoutesForCargo(trackingId: String)
+}
+class "⟦interfaces:car⟧ BookingServiceFacade" as C_BookingServiceFacade <<Api>> {
+  --
+  {method} +String bookNewCargo(origin: String, destination: String, arrivalDeadline: LocalDate)
+  {method} +CargoRoute loadCargoForRouting(trackingId: String)
+  {method} +CargoStatus loadCargoForTracking(trackingId: String)
+  {method} +void assignCargoToRoute(trackingId: String, RouteCandidate)
+  {method} +void changeDestination(trackingId: String, destinationUnLocode: String)
+  {method} +void changeDeadline(trackingId: String, arrivalDeadline: LocalDate)
+  {method} +List<RouteCandidate> requestPossibleRoutesForCargo(trackingId: String)
+  {method} +List<Location> listShippingLocations()
+  {method} +List<CargoRoute> listAllCargos()
+  {method} +List<String> listAllTrackingIds()
+}
+class "⟦app:car⟧ BookingService" as C_BookingService <<ApplicationService>> {
+  --
+  {method} +TrackingId bookNewCargo(UnLocode, UnLocode, arrivalDeadline: LocalDate)
+  {method} +List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
+  {method} +void assignCargoToRoute(Itinerary, TrackingId)
+  {method} +void changeDestination(TrackingId, UnLocode)
+  {method} +void changeDeadline(TrackingId, deadline: LocalDate)
+}
+class "⟦interfaces:car⟧ RealtimeCargoTrackingService" as C_RealtimeCargoTrackingService <<PrimaryAdapter>> {
+  --
+  {method} +void init()
+  {method} +void tracking(SseEventSink)
+  {method} +void close()
+  {method} +void onCargoUpdated(Cargo)
+}
+class "⟦interfaces:car⟧ HandlingReportService" as C_HandlingReportService <<PrimaryAdapter>> {
+  --
+  {method} +void submitReport(HandlingReport)
+}
+C_CargoHandledConsumer --> C_CargoInspectionService
+C_HandlingEventRegistrationAttemptConsumer --> C_HandlingEventService
+C_BookingServiceFacade <|.. C_DefaultBookingServiceFacade
+C_DefaultBookingServiceFacade --> C_BookingService
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#EEE8D5> ApplicationService | app — Application | car — cargotracker |
+|<#DAE8FC> PrimaryAdapter | infrastructure — infrastructure |  |
+|<#D5E8D4> Controller | interfaces — interfaces |  |
+|<#EEE8D5> Api |  |  |
+endlegend
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+@enduml

@@ -1,0 +1,108 @@
+<svg version="1.1" baseProfile="full" width="1020.0" height="476.0" viewBox="0 0 1020 476" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.context: fill=#D5E8D4 bold
+	#.notanalysed: fill=#F8CECC bold dashed
+	#.frontend: fill=#DAE8FC bold
+	#.partner: fill=#EAEAEA bold
+	#.LG:fill=#FFFFFF italic
+	[&lt;LG&gt; Legend |
+	[&lt;context&gt; Bounded context (application)]
+	[&lt;partner&gt; partner system]
+	|
+	U — upstream (is used)
+	D — downstream (uses)
+	]
+	[&lt;partner&gt; ExternalRoutingService]
+	[&lt;context&gt; cargotracker]
+	[cargotracker] D -&gt; U [ExternalRoutingService]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="476.0" width="1020.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 16)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<text x="387.5" y="404.0" stroke="none">D</text>
+					<text x="703.0" y="360.0" stroke="none">U</text>
+					<path d="M371.5 376.0 L671 376 L711 376 L711.0 376.0 " fill="none"></path>
+					<path d="M691.0 392.0 L711.0 376.0 L691.0 360.0 L731.0 376.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="232.0" width="611.0" data-name="Legend"></rect>
+							<path d="M0.0 48.0 L611.0 48.0" fill="none" data-name="Legend"></path>
+							<path d="M0.0 168.0 L611.0 168.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="289.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Bounded context (application)">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="Bounded context (application)">
+											<rect x="0.0" y="0.0" height="48.0" width="269.0" data-name="Bounded context (application)"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Bounded context (application)" data-compartment="0">
+											<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="Bounded context (application)" data-compartment="0">
+												<text x="118.5" y="14.1" stroke="none" text-anchor="middle" data-name="Bounded context (application)" data-compartment="0">Bounded context (application)</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="partner system">
+										<g fill="#EAEAEA" stroke="#33322E" data-name="partner system">
+											<rect x="389.0" y="0.0" height="48.0" width="150.0" data-name="partner system"></rect>
+										</g>
+										<g transform="translate(389, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="partner system" data-compartment="0">
+											<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="partner system" data-compartment="0">
+												<text x="59.0" y="14.1" stroke="none" text-anchor="middle" data-name="partner system" data-compartment="0">partner system</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+						<g transform="translate(0, 168)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="2">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="Legend" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="Legend" data-compartment="2">U — upstream (is used)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Legend" data-compartment="2">D — downstream (uses)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="ExternalRoutingService">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="ExternalRoutingService">
+							<rect x="731.0" y="352.0" height="48.0" width="217.0" data-name="ExternalRoutingService"></rect>
+						</g>
+						<g transform="translate(731, 352)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ExternalRoutingService" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="ExternalRoutingService" data-compartment="0">
+								<text x="92.5" y="14.1" stroke="none" text-anchor="middle" data-name="ExternalRoutingService" data-compartment="0">ExternalRoutingService</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="cargotracker">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="cargotracker">
+							<rect x="239.5" y="352.0" height="48.0" width="132.0" data-name="cargotracker"></rect>
+						</g>
+						<g transform="translate(239.5, 352)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="cargotracker" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="cargotracker" data-compartment="0">
+								<text x="50.0" y="14.1" stroke="none" text-anchor="middle" data-name="cargotracker" data-compartment="0">cargotracker</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

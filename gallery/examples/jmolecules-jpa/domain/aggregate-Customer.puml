@@ -1,0 +1,73 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Customer
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Customer" as F_Customer <<Aggregate>> {
+  class "⟦customer:jesdj⟧ Customer" as C_Customer__Customer <<AggregateRoot>> {
+    {field} id: Customer.CustomerId
+    {field} name: Customer.Name
+    {field} addresses: List<Address>
+  }
+  class "⟦customer:jesdj⟧ Address" as C_Customer__Address <<Entity>> {
+    {field} id: Address.AddressId
+    {field} street: String
+    {field} city: String
+    {field} zipCode: String
+  }
+  class "⟦customer:jesdj⟧ Customer$Name" as C_Customer__Customer_Name <<ValueObject>> {
+    {field} firstname: String
+    {field} lastname: String
+  }
+  C_Customer__Customer *-- C_Customer__Customer_Name : name
+  C_Customer__Customer *-- C_Customer__Address : addresses 0..*
+}
+class "⟦customer:jesdj⟧ Customers" as C_Customers <<Repository>> {
+  {field} + Customer save(Customer)
+}
+C_Customers ..> C_Customer__Customer
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | customer — customer | jesdj — jmolecules-example-spring-data-jpa |
+|<#88AAFF> Entity |  |  |
+|<#FFFFCC> ValueObject |  |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer jmolecules-jpa 1.0.0-SNAPSHOT · dddlens 0.1.0
+@enduml

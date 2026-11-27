@@ -1,0 +1,20 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.application: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<application> analysed application]
+|
+(web) — web user interface, delivers HTML pages
+]
+[<application> ecommerce]
+[ecommerce] - [<lollipop> PaymentController]
+[ecommerce] - [<lollipop> CartController (web)]
+[ecommerce] - [<lollipop> CatalogController (web)]
+[ecommerce] - [<lollipop> OrderController (web)]
+[ecommerce] - [<lollipop> DeliveryController]
+[ecommerce] - [<lollipop> WarehouseController]

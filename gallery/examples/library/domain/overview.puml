@@ -1,0 +1,133 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Overview
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "ExpiredHold" as F_ExpiredHold <<Aggregate>> {
+  class "⟦lending:lib⟧ ExpiredHold" as C_ExpiredHold__ExpiredHold <<AggregateRoot>>
+}
+package "AvailableBook" as F_AvailableBook <<Aggregate>> {
+  class "⟦lending:lib⟧ AvailableBook" as C_AvailableBook__AvailableBook <<AggregateRoot>>
+}
+package "OverdueCheckout" as F_OverdueCheckout <<Aggregate>> {
+  class "⟦lending:lib⟧ OverdueCheckout" as C_OverdueCheckout__OverdueCheckout <<AggregateRoot>>
+}
+package "BookOnHold" as F_BookOnHold <<Aggregate>> {
+  class "⟦lending:lib⟧ BookOnHold" as C_BookOnHold__BookOnHold <<AggregateRoot>>
+}
+package "CheckedOutBook" as F_CheckedOutBook <<Aggregate>> {
+  class "⟦lending:lib⟧ CheckedOutBook" as C_CheckedOutBook__CheckedOutBook <<AggregateRoot>>
+}
+package "PatronInformation" as F_PatronInformation <<Aggregate>> {
+  class "⟦lending:lib⟧ PatronInformation" as C_PatronInformation__PatronInformation <<AggregateRoot>>
+}
+package "Hold" as F_Hold <<Aggregate>> {
+  class "⟦lending:lib⟧ Hold" as C_Hold__Hold <<AggregateRoot>>
+}
+class "⟦lending:lib⟧ CancelHoldCommand" as C_CancelHoldCommand <<DomainCommand>>
+class "⟦lending:lib⟧ CheckOutBookCommand" as C_CheckOutBookCommand <<DomainCommand>>
+class "⟦lending:lib⟧ PlaceOnHoldCommand" as C_PlaceOnHoldCommand <<DomainCommand>>
+class "⟦lending:lib⟧ Allowance" as C_Allowance <<DomainService>>
+class "⟦lending:lib⟧ CancelingHold" as C_CancelingHold <<ApplicationService>>
+class "⟦lending:lib⟧ CheckingOutBookOnHold" as C_CheckingOutBookOnHold <<ApplicationService>>
+class "⟦lending:lib⟧ CheckoutsToOverdueSheet" as C_CheckoutsToOverdueSheet <<DomainService>>
+class "⟦lending:lib⟧ CheckoutsView" as C_CheckoutsView <<DomainService>>
+class "⟦lending:lib⟧ HoldsToExpireSheet" as C_HoldsToExpireSheet <<DomainService>>
+class "⟦lending:lib⟧ HoldsView" as C_HoldsView <<DomainService>>
+class "⟦lending:lib⟧ Patron" as C_Patron <<DomainService>>
+class "⟦lending:lib⟧ PatronFactory" as C_PatronFactory <<DomainService>>
+class "⟦lending:lib⟧ PatronHolds" as C_PatronHolds <<DomainService>>
+class "⟦lending:lib⟧ PatronProfile" as C_PatronProfile <<DomainService>>
+class "⟦lending:lib⟧ PlacingOnHold" as C_PlacingOnHold <<ApplicationService>>
+class "⟦lending:lib⟧ Rejection" as C_Rejection <<DomainService>>
+class "⟦lending:lib⟧ BookDuplicateHoldFound" as C_BookDuplicateHoldFound <<DomainEvent>>
+class "⟦catalogue:lib⟧ BookInstanceAddedToCatalogue" as C_BookInstanceAddedToCatalogue <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent" as C_PatronEvent <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookCheckedOut" as C_PatronEvent_BookCheckedOut <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookCheckingOutFailed" as C_PatronEvent_BookCheckingOutFailed <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookHoldCanceled" as C_PatronEvent_BookHoldCanceled <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookHoldCancelingFailed" as C_PatronEvent_BookHoldCancelingFailed <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookHoldExpired" as C_PatronEvent_BookHoldExpired <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookHoldFailed" as C_PatronEvent_BookHoldFailed <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookPlacedOnHold" as C_PatronEvent_BookPlacedOnHold <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookPlacedOnHoldEvents" as C_PatronEvent_BookPlacedOnHoldEvents <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$BookReturned" as C_PatronEvent_BookReturned <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$MaximumNumberOhHoldsReached" as C_PatronEvent_MaximumNumberOhHoldsReached <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$OverdueCheckoutRegistered" as C_PatronEvent_OverdueCheckoutRegistered <<DomainEvent>>
+class "⟦lending:lib⟧ PatronEvent$PatronCreated" as C_PatronEvent_PatronCreated <<DomainEvent>>
+C_Patron --> C_PatronHolds
+C_PatronProfile --> C_CheckoutsView
+C_PatronProfile --> C_HoldsView
+C_CheckOutBookCommand ..> C_CheckingOutBookOnHold : «is processed by» CheckingOutBookOnHold.checkOut
+C_CancelHoldCommand ..> C_CancelingHold : «is processed by» CancelingHold.cancelHold
+C_PlaceOnHoldCommand ..> C_PlacingOnHold : «is processed by» PlacingOnHold.placeOnHold
+C_CheckoutsToOverdueSheet ..> C_OverdueCheckout__OverdueCheckout : «calls» OverdueCheckout.toEvent
+C_HoldsToExpireSheet ..> C_ExpiredHold__ExpiredHold : «calls» ExpiredHold.toEvent
+C_Patron ..> C_PatronInformation__PatronInformation : «calls» PatronInformation.isRegular
+C_BookOnHold__BookOnHold ..> C_ExpiredHold__ExpiredHold : «id-ref» BookOnHold.byPatron
+C_CheckedOutBook__CheckedOutBook ..> C_ExpiredHold__ExpiredHold : «id-ref» CheckedOutBook.byPatron
+C_ExpiredHold__ExpiredHold ..> C_AvailableBook__AvailableBook : «id-ref» ExpiredHold.library
+C_OverdueCheckout__OverdueCheckout ..> C_AvailableBook__AvailableBook : «id-ref» OverdueCheckout.library
+C_CheckOutBookCommand ..> C_AvailableBook__AvailableBook : «id-ref» CheckOutBookCommand.libraryId
+C_CheckOutBookCommand ..> C_ExpiredHold__ExpiredHold : «id-ref» CheckOutBookCommand.patronId
+C_CancelHoldCommand ..> C_ExpiredHold__ExpiredHold : «id-ref» CancelHoldCommand.patronId
+C_PlaceOnHoldCommand ..> C_AvailableBook__AvailableBook : «id-ref» PlaceOnHoldCommand.libraryId
+C_PlaceOnHoldCommand ..> C_ExpiredHold__ExpiredHold : «id-ref» PlaceOnHoldCommand.patronId
+C_PatronEvent_BookCheckedOut ..|> C_PatronEvent
+C_PatronEvent_BookCheckingOutFailed ..|> C_PatronEvent
+C_PatronEvent_BookHoldCanceled ..|> C_PatronEvent
+C_PatronEvent_BookHoldCancelingFailed ..|> C_PatronEvent
+C_PatronEvent_BookHoldExpired ..|> C_PatronEvent
+C_PatronEvent_BookHoldFailed ..|> C_PatronEvent
+C_PatronEvent_BookPlacedOnHold ..|> C_PatronEvent
+C_PatronEvent_BookPlacedOnHoldEvents ..|> C_PatronEvent
+C_PatronEvent_BookReturned ..|> C_PatronEvent
+C_PatronEvent_MaximumNumberOhHoldsReached ..|> C_PatronEvent
+C_PatronEvent_OverdueCheckoutRegistered ..|> C_PatronEvent
+C_PatronEvent_PatronCreated ..|> C_PatronEvent
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | catalogue — catalogue | lib — library |
+|<#CCFFFF> DomainEvent | lending — lending |  |
+|<#FFB266> DomainCommand |  |  |
+|<#EEE8D5> ApplicationService |  |  |
+|<#E0E0E0> DomainService |  |  |
+endlegend
+right footer library 0.0.1-SNAPSHOT · dddlens 0.1.0
+@enduml

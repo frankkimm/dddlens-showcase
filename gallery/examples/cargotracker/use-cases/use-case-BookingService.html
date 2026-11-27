@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use case BookingService</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Use case BookingService</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">cargotracker 3.1-SNAPSHOT · dddlens 0.1.0</footer>
+<script type="text/plain" id="source">// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.PP:fill=#D5E8D4 bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<AS> ApplicationService]
+[<R> Repository]
+[<PP> PrimaryPort]
+[<CT> Controller]
+[<AD> Adapter]
+[<TB> Table]
+[<ND> open]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+interfaces — interfaces
+]
+[<LGS> Modules |
+car — cargotracker
+]
+]
+[<AF> Callers <<Layer>>|
+[<CT> ⟦interfaces:car⟧ DefaultBookingServiceFacade <<Controller>> ]
+]
+[<AF> Use case <<Layer>>|
+[<PP> ⟦app:car⟧ BookingService <<PrimaryPort>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦app:car⟧ DefaultBookingService <<ApplicationService>> ]
+[<AS> ⟦infrastructure:car⟧ ExternalRoutingService <<ApplicationService>> ]
+[<AS> ⟦d:car⟧ RoutingService <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<AR> ⟦d:car⟧ Cargo <<AggregateRoot>> ]
+[<E> Leg <<Entity>> ]
+[<AR> Location <<AggregateRoot>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<R> ⟦d:car⟧ CargoRepository <<Repository>> ]
+[<R> ⟦d:car⟧ LocationRepository <<Repository>> ]
+[<R> ⟦d:car⟧ VoyageRepository <<Repository>> ]
+]
+[<AF> Outbound adapters <<Layer>>|
+[<AD> ⟦infrastructure:car⟧ JpaCargoRepository <<Adapter>> ]
+[<AD> ⟦infrastructure:car⟧ JpaLocationRepository <<Adapter>> ]
+[<AD> ⟦infrastructure:car⟧ JpaVoyageRepository <<Adapter>> ]
+]
+[<AF> Endpoints <<Layer>>|
+[<TB> cargo (W) <<Table>> ]
+[<TB> location (R) <<Table>> ]
+[<TB> voyage (R) <<Table>> ]
+]
+[<ND> open: TransitEdge – unassigned type <<open>> ]
+[<ND> open: TransitPath – unassigned type <<open>> ]
+[<PP>⟦app:car⟧ BookingService <<PrimaryPort>>]  -> [<AS>⟦app:car⟧ DefaultBookingService <<ApplicationService>>]
+[<AS>⟦app:car⟧ DefaultBookingService <<ApplicationService>>]  -> [<AR>⟦d:car⟧ Cargo <<AggregateRoot>>]
+[<AS>⟦app:car⟧ DefaultBookingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ CargoRepository <<Repository>>]
+[<AS>⟦app:car⟧ DefaultBookingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦app:car⟧ DefaultBookingService <<ApplicationService>>]  -> [<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]
+[<R>⟦d:car⟧ CargoRepository <<Repository>>]  -> [<AD>⟦infrastructure:car⟧ JpaCargoRepository <<Adapter>>]
+[<R>⟦d:car⟧ LocationRepository <<Repository>>]  -> [<AD>⟦infrastructure:car⟧ JpaLocationRepository <<Adapter>>]
+[<R>⟦d:car⟧ VoyageRepository <<Repository>>]  -> [<AD>⟦infrastructure:car⟧ JpaVoyageRepository <<Adapter>>]
+[<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]  -> [<AS>⟦infrastructure:car⟧ ExternalRoutingService <<ApplicationService>>]
+[<AD>⟦infrastructure:car⟧ JpaCargoRepository <<Adapter>>]  -> [<TB>cargo (W) <<Table>>]
+[<AD>⟦infrastructure:car⟧ JpaLocationRepository <<Adapter>>]  -> [<TB>location (R) <<Table>>]
+[<AD>⟦infrastructure:car⟧ JpaVoyageRepository <<Adapter>>]  -> [<TB>voyage (R) <<Table>>]
+[<AS>⟦infrastructure:car⟧ ExternalRoutingService <<ApplicationService>>]  -> [<E>Leg <<Entity>>]
+[<AS>⟦infrastructure:car⟧ ExternalRoutingService <<ApplicationService>>]  -> [<AR>Location <<AggregateRoot>>]
+[<AS>⟦infrastructure:car⟧ ExternalRoutingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦infrastructure:car⟧ ExternalRoutingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+[<CT>⟦interfaces:car⟧ DefaultBookingServiceFacade <<Controller>>]  -> [<PP>⟦app:car⟧ BookingService <<PrimaryPort>>]
+</script>
+<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>

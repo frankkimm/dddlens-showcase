@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use case HandlingEventService</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Use case HandlingEventService</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">dddsample 2.0-SNAPSHOT · dddlens 0.1.0</footer>
+<script type="text/plain" id="source">// versions: dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.PP:fill=#D5E8D4 bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<DS> DomainService]
+[<R> Repository]
+[<PP> PrimaryPort]
+[<AD> Adapter]
+[<TB> Table]
+[<ND> open]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+]
+[<LGS> Modules |
+dc — dddsample-core
+]
+]
+[<AF> Use case <<Layer>>|
+[<PP> ⟦app:dc⟧ HandlingEventService <<PrimaryPort>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦app:dc⟧ ApplicationEvents <<ApplicationService>> ]
+[<AS> ⟦app:dc⟧ HandlingEventServiceImpl <<ApplicationService>> ]
+[<AS> ⟦infrastructure:dc⟧ JmsApplicationEventsImpl <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<AR> ⟦d:dc⟧ Cargo <<AggregateRoot>> ]
+[<AR> ⟦d:dc⟧ HandlingEvent <<AggregateRoot>> ]
+[<DS> ⟦d:dc⟧ HandlingEventFactory <<DomainService>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<R> ⟦d:dc⟧ CargoRepository <<Repository>> ]
+[<R> ⟦d:dc⟧ HandlingEventRepository <<Repository>> ]
+[<R> ⟦d:dc⟧ LocationRepository <<Repository>> ]
+[<R> ⟦d:dc⟧ VoyageRepository <<Repository>> ]
+]
+[<AF> Outbound adapters <<Layer>>|
+[<AD> ⟦infrastructure:dc⟧ CargoRepositoryJPA <<Adapter>> ]
+[<AD> ⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Adapter>> ]
+[<AD> ⟦infrastructure:dc⟧ LocationRepositoryJPA <<Adapter>> ]
+[<AD> ⟦infrastructure:dc⟧ VoyageRepositoryJPA <<Adapter>> ]
+]
+[<AF> Endpoints <<Layer>>|
+[<TB> cargo (R) <<Table>> ]
+[<TB> handlingevent (W) <<Table>> ]
+[<TB> location (R) <<Table>> ]
+[<TB> voyage (R) <<Table>> ]
+]
+[<ND> open: HandlingEventService – no inbound adapter <<open>> ]
+[<PP>⟦app:dc⟧ HandlingEventService <<PrimaryPort>>]  --> [<ND>open: HandlingEventService – no inbound adapter <<open>>]
+[<AS>⟦app:dc⟧ ApplicationEvents <<ApplicationService>>]  -> [<AS>⟦infrastructure:dc⟧ JmsApplicationEventsImpl <<ApplicationService>>]
+[<PP>⟦app:dc⟧ HandlingEventService <<PrimaryPort>>]  -> [<AS>⟦app:dc⟧ HandlingEventServiceImpl <<ApplicationService>>]
+[<AS>⟦app:dc⟧ HandlingEventServiceImpl <<ApplicationService>>]  -> [<AS>⟦app:dc⟧ ApplicationEvents <<ApplicationService>>]
+[<AS>⟦app:dc⟧ HandlingEventServiceImpl <<ApplicationService>>]  -> [<DS>⟦d:dc⟧ HandlingEventFactory <<DomainService>>]
+[<AS>⟦app:dc⟧ HandlingEventServiceImpl <<ApplicationService>>]  -> [<R>⟦d:dc⟧ HandlingEventRepository <<Repository>>]
+[<R>⟦d:dc⟧ CargoRepository <<Repository>>]  -> [<AD>⟦infrastructure:dc⟧ CargoRepositoryJPA <<Adapter>>]
+[<DS>⟦d:dc⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:dc⟧ CargoRepository <<Repository>>]
+[<DS>⟦d:dc⟧ HandlingEventFactory <<DomainService>>]  -> [<AR>⟦d:dc⟧ HandlingEvent <<AggregateRoot>>]
+[<DS>⟦d:dc⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:dc⟧ LocationRepository <<Repository>>]
+[<DS>⟦d:dc⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:dc⟧ VoyageRepository <<Repository>>]
+[<R>⟦d:dc⟧ HandlingEventRepository <<Repository>>]  -> [<AD>⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Adapter>>]
+[<R>⟦d:dc⟧ LocationRepository <<Repository>>]  -> [<AD>⟦infrastructure:dc⟧ LocationRepositoryJPA <<Adapter>>]
+[<R>⟦d:dc⟧ VoyageRepository <<Repository>>]  -> [<AD>⟦infrastructure:dc⟧ VoyageRepositoryJPA <<Adapter>>]
+[<AS>⟦infrastructure:dc⟧ JmsApplicationEventsImpl <<ApplicationService>>]  -> [<AR>⟦d:dc⟧ Cargo <<AggregateRoot>>]
+[<AS>⟦infrastructure:dc⟧ JmsApplicationEventsImpl <<ApplicationService>>]  -> [<AR>⟦d:dc⟧ HandlingEvent <<AggregateRoot>>]
+[<AD>⟦infrastructure:dc⟧ CargoRepositoryJPA <<Adapter>>]  -> [<TB>cargo (R) <<Table>>]
+[<AD>⟦infrastructure:dc⟧ HandlingEventRepositoryJPA <<Adapter>>]  -> [<TB>handlingevent (W) <<Table>>]
+[<AD>⟦infrastructure:dc⟧ LocationRepositoryJPA <<Adapter>>]  -> [<TB>location (R) <<Table>>]
+[<AD>⟦infrastructure:dc⟧ VoyageRepositoryJPA <<Adapter>>]  -> [<TB>voyage (R) <<Table>>]
+</script>
+<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Overview
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Cargo" as F_Cargo <<Aggregate>> {
+  class "⟦d:car⟧ Cargo" as C_Cargo__Cargo <<AggregateRoot>>
+  class "⟦d:car⟧ Delivery" as C_Cargo__Delivery <<ValueObject>>
+  class "⟦d:car⟧ HandlingActivity" as C_Cargo__HandlingActivity <<ValueObject>>
+  class "⟦d:car⟧ Itinerary" as C_Cargo__Itinerary <<ValueObject>>
+  class "Leg" as C_Cargo__Leg <<Entity>>
+  class "⟦d:car⟧ RouteSpecification" as C_Cargo__RouteSpecification <<ValueObject>>
+  class "⟦d:car⟧ TrackingId" as C_Cargo__TrackingId <<ValueObject>>
+  C_Cargo__Cargo *-- C_Cargo__TrackingId : trackingId
+  C_Cargo__Cargo *-- C_Cargo__RouteSpecification : routeSpecification
+  C_Cargo__Cargo *-- C_Cargo__Itinerary : itinerary
+  C_Cargo__Cargo *-- C_Cargo__Delivery : delivery
+  C_Cargo__Delivery *-- C_Cargo__HandlingActivity : nextExpectedActivity
+  C_Cargo__Itinerary *-- C_Cargo__Leg : legs 0..*
+}
+package "Location" as F_Location <<Aggregate>> {
+  class "Location" as C_Location__Location <<AggregateRoot>>
+  class "⟦d:car⟧ UnLocode" as C_Location__UnLocode <<ValueObject>>
+  C_Location__Location *-- C_Location__UnLocode : unLocode
+}
+package "HandlingEvent" as F_HandlingEvent <<Aggregate>> {
+  class "⟦d:car⟧ HandlingEvent" as C_HandlingEvent__HandlingEvent <<AggregateRoot>>
+}
+package "Voyage" as F_Voyage <<Aggregate>> {
+  class "⟦d:car⟧ Voyage" as C_Voyage__Voyage <<AggregateRoot>>
+  class "⟦d:car⟧ CarrierMovement" as C_Voyage__CarrierMovement <<Entity>>
+  class "⟦d:car⟧ Schedule" as C_Voyage__Schedule <<ValueObject>>
+  class "⟦d:car⟧ VoyageNumber" as C_Voyage__VoyageNumber <<ValueObject>>
+  C_Voyage__Voyage *-- C_Voyage__VoyageNumber : voyageNumber
+  C_Voyage__Voyage *-- C_Voyage__Schedule : schedule
+  C_Voyage__Schedule *-- C_Voyage__CarrierMovement : carrierMovements 0..*
+}
+class "⟦app:car⟧ BookingService" as C_BookingService <<ApplicationService>>
+class "⟦app:car⟧ CargoInspectionService" as C_CargoInspectionService <<ApplicationService>>
+class "⟦d:car⟧ CargoRepository" as C_CargoRepository <<Repository>>
+class "⟦interfaces:car⟧ DefaultBookingServiceFacade" as C_DefaultBookingServiceFacade <<ApplicationService>>
+class "⟦d:car⟧ HandlingEventFactory" as C_HandlingEventFactory <<DomainService>>
+class "⟦d:car⟧ HandlingEventRepository" as C_HandlingEventRepository <<Repository>>
+class "⟦app:car⟧ HandlingEventService" as C_HandlingEventService <<ApplicationService>>
+class "⟦infrastructure:car⟧ JpaCargoRepository" as C_JpaCargoRepository <<Repository>>
+class "⟦infrastructure:car⟧ JpaHandlingEventRepository" as C_JpaHandlingEventRepository <<Repository>>
+class "⟦infrastructure:car⟧ JpaLocationRepository" as C_JpaLocationRepository <<Repository>>
+class "⟦infrastructure:car⟧ JpaVoyageRepository" as C_JpaVoyageRepository <<Repository>>
+class "⟦d:car⟧ LocationRepository" as C_LocationRepository <<Repository>>
+class "⟦d:car⟧ RoutingService" as C_RoutingService <<ApplicationService>>
+class "⟦d:car⟧ VoyageRepository" as C_VoyageRepository <<Repository>>
+C_BookingService --> C_CargoRepository
+C_BookingService --> C_LocationRepository
+C_BookingService --> C_RoutingService
+C_CargoInspectionService --> C_CargoRepository
+C_CargoInspectionService --> C_HandlingEventRepository
+C_HandlingEventService --> C_HandlingEventFactory
+C_HandlingEventService --> C_HandlingEventRepository
+C_HandlingEventFactory --> C_CargoRepository
+C_HandlingEventFactory --> C_LocationRepository
+C_HandlingEventFactory --> C_VoyageRepository
+C_RoutingService --> C_LocationRepository
+C_RoutingService --> C_VoyageRepository
+C_DefaultBookingServiceFacade --> C_BookingService
+C_DefaultBookingServiceFacade --> C_CargoRepository
+C_DefaultBookingServiceFacade --> C_HandlingEventRepository
+C_DefaultBookingServiceFacade --> C_LocationRepository
+C_DefaultBookingServiceFacade --> C_VoyageRepository
+C_BookingService ..> C_Cargo__Cargo : «calls» Cargo.assignToRoute, Cargo.getOrigin, Cargo.getRouteSpecification, …
+C_CargoInspectionService ..> C_Cargo__Cargo : «calls» Cargo.deriveDeliveryProgress, Cargo.getDelivery, Delivery.isMisdirected, …
+C_RoutingService ..> C_Cargo__Cargo : «calls» RouteSpecification.getDestination, RouteSpecification.getOrigin, RouteSpecification.isSatisfiedBy
+C_RoutingService ..> C_Location__Location : «calls» Location.getUnLocode, UnLocode.getIdString
+C_JpaCargoRepository ..> C_Cargo__Cargo : «calls» Cargo.getItinerary, Itinerary.getLegs
+C_DefaultBookingServiceFacade ..> C_Cargo__Cargo : «calls» Cargo.getTrackingId, TrackingId.getIdString
+C_CargoRepository ..> C_Cargo__Cargo
+C_HandlingEventRepository ..> C_HandlingEvent__HandlingEvent
+C_LocationRepository ..> C_Location__Location
+C_VoyageRepository ..> C_Voyage__Voyage
+C_JpaCargoRepository ..> C_Cargo__Cargo
+C_JpaHandlingEventRepository ..> C_HandlingEvent__HandlingEvent
+C_JpaLocationRepository ..> C_Location__Location
+C_JpaVoyageRepository ..> C_Voyage__Voyage
+C_JpaCargoRepository ..|> C_CargoRepository
+C_JpaHandlingEventRepository ..|> C_HandlingEventRepository
+C_JpaLocationRepository ..|> C_LocationRepository
+C_JpaVoyageRepository ..|> C_VoyageRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | car — cargotracker |
+|<#88AAFF> Entity | app — Application |  |
+|<#FFFFCC> ValueObject | infrastructure — infrastructure |  |
+|<#EEE8D5> ApplicationService | interfaces — interfaces |  |
+|<#E0E0E0> DomainService |  |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+@enduml

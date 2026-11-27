@@ -1,0 +1,219 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "ecommerce",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "billing",
+          "kind": "REGULAR"
+        },
+        {
+          "name": "portal",
+          "kind": "REGULAR"
+        },
+        {
+          "name": "shipping",
+          "kind": "REGULAR"
+        },
+        {
+          "name": "warehouse",
+          "kind": "REGULAR"
+        }
+      ],
+      "offered": [
+        {
+          "interface": "com.ttulka.ecommerce.billing.payment.rest.PaymentController",
+          "adapter": "com.ttulka.ecommerce.billing.payment.rest.PaymentController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "all",
+              "http": {
+                "method": "GET",
+                "path": "/payment"
+              }
+            }
+          ]
+        },
+        {
+          "interface": "com.ttulka.ecommerce.portal.web.CartController",
+          "adapter": "com.ttulka.ecommerce.portal.web.CartController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "index",
+              "http": {
+                "method": "GET",
+                "path": "/cart",
+                "page": true
+              }
+            },
+            {
+              "name": "add",
+              "http": {
+                "method": "POST",
+                "path": "/cart",
+                "page": true
+              }
+            },
+            {
+              "name": "remove",
+              "http": {
+                "method": "GET",
+                "path": "/cart/remove",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "com.ttulka.ecommerce.portal.web.CatalogController",
+          "adapter": "com.ttulka.ecommerce.portal.web.CatalogController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "index",
+              "http": {
+                "method": "GET",
+                "path": "/",
+                "page": true
+              }
+            },
+            {
+              "name": "category",
+              "http": {
+                "method": "GET",
+                "path": "/category/{categoryUri}",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "com.ttulka.ecommerce.portal.web.OrderController",
+          "adapter": "com.ttulka.ecommerce.portal.web.OrderController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "index",
+              "http": {
+                "method": "GET",
+                "path": "/order",
+                "page": true
+              }
+            },
+            {
+              "name": "place",
+              "http": {
+                "method": "POST",
+                "path": "/order",
+                "page": true
+              }
+            },
+            {
+              "name": "success",
+              "http": {
+                "method": "GET",
+                "path": "/order/success",
+                "page": true
+              }
+            },
+            {
+              "name": "error",
+              "http": {
+                "method": "GET",
+                "path": "/order/error",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController",
+          "adapter": "com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "all",
+              "http": {
+                "method": "GET",
+                "path": "/delivery"
+              }
+            },
+            {
+              "name": "byOrder",
+              "http": {
+                "method": "GET",
+                "path": "/delivery/order/{orderId}"
+              }
+            }
+          ]
+        },
+        {
+          "interface": "com.ttulka.ecommerce.warehouse.rest.WarehouseController",
+          "adapter": "com.ttulka.ecommerce.warehouse.rest.WarehouseController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "productsInStock",
+              "http": {
+                "method": "GET",
+                "path": "/warehouse/stock/{productId}"
+              }
+            }
+          ]
+        }
+      ],
+      "clients": []
+    }
+  ],
+  "interfaceRelations": [],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "ecommerce",
+      "subject": "com.ttulka.ecommerce.billing.payment.rest.PaymentController",
+      "message": "ecommerce offers com.ttulka.ecommerce.billing.payment.rest.PaymentController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "ecommerce",
+      "subject": "com.ttulka.ecommerce.portal.web.CartController",
+      "message": "ecommerce offers com.ttulka.ecommerce.portal.web.CartController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "ecommerce",
+      "subject": "com.ttulka.ecommerce.portal.web.CatalogController",
+      "message": "ecommerce offers com.ttulka.ecommerce.portal.web.CatalogController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "ecommerce",
+      "subject": "com.ttulka.ecommerce.portal.web.OrderController",
+      "message": "ecommerce offers com.ttulka.ecommerce.portal.web.OrderController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "ecommerce",
+      "subject": "com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController",
+      "message": "ecommerce offers com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "ecommerce",
+      "subject": "com.ttulka.ecommerce.warehouse.rest.WarehouseController",
+      "message": "ecommerce offers com.ttulka.ecommerce.warehouse.rest.WarehouseController, but no relation of the system reaches it"
+    }
+  ]
+}

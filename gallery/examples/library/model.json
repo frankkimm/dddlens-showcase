@@ -1,0 +1,2754 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.1.0"
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "io.pillopl.library",
+    "version": "0.0.1-SNAPSHOT",
+    "scope": [
+      "catalogue..",
+      "lending.book.application..",
+      "lending.book.model..",
+      "lending.dailysheet.model..",
+      "lending.librarybranch.model..",
+      "lending.patron.application..",
+      "lending.patron.model..",
+      "lending.patronprofile.model.."
+    ],
+    "ignoredPackages": [],
+    "revision": {
+      "commit": "5225ff7a0f0c1e0751b91cdd64f925cd001d7555",
+      "dirty": false
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 85,
+    "skippedFiles": [],
+    "missingTypes": {
+      "__": [
+        "io.pillopl.library.lending.patronprofile.web.PatronProfileController"
+      ]
+    },
+    "uncompilableMethods": [
+      "io.pillopl.library.catalogue.Book#<init>",
+      "io.pillopl.library.catalogue.BookInstance#instanceOf",
+      "io.pillopl.library.catalogue.BookInstanceAddedToCatalogue#<init>",
+      "io.pillopl.library.catalogue.BookInstanceAddedToCatalogue#getEventId",
+      "io.pillopl.library.catalogue.BookInstanceAddedToCatalogue#getWhen",
+      "io.pillopl.library.catalogue.Catalogue#<init>",
+      "io.pillopl.library.catalogue.CatalogueConfiguration#catalogue",
+      "io.pillopl.library.catalogue.CatalogueConfiguration#catalogueDatabase",
+      "io.pillopl.library.catalogue.CatalogueDatabase#<init>",
+      "io.pillopl.library.catalogue.CatalogueDatabase#findBy",
+      "io.pillopl.library.catalogue.CatalogueDatabase#saveNew",
+      "io.pillopl.library.commons.aggregates.Version#zero",
+      "io.pillopl.library.commons.events.publisher.DomainEventsConfig#domainEvents",
+      "io.pillopl.library.commons.events.publisher.JustForwardDomainEventPublisher#<init>",
+      "io.pillopl.library.commons.events.publisher.MeteredDomainEventPublisher#<init>",
+      "io.pillopl.library.commons.events.publisher.StoreAndForwardDomainEventPublisher#<init>",
+      "io.pillopl.library.lending.LendingDatabaseConfig#<init>",
+      "io.pillopl.library.lending.LendingDatabaseConfig#dataSource",
+      "io.pillopl.library.lending.LendingDatabaseConfig#init",
+      "io.pillopl.library.lending.LendingDatabaseConfig#jdbcTemplate",
+      "io.pillopl.library.lending.LendingDatabaseConfig#operations",
+      "io.pillopl.library.lending.LendingDatabaseConfig#transactionManager",
+      "io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler#<init>",
+      "io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler#handle",
+      "io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler#ourLibraryBranch",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#<init>",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#handle",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookCheckedOut",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookHoldCanceled",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookHoldExpired",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookPlacedOnHold",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookReturned",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#raiseDuplicateHoldFoundEvent",
+      "io.pillopl.library.lending.book.application.PatronEventsHandler#saveBook",
+      "io.pillopl.library.lending.book.infrastructure.BookConfiguration#bookDatabaseRepository",
+      "io.pillopl.library.lending.book.infrastructure.BookConfiguration#bookEventsHandler",
+      "io.pillopl.library.lending.book.infrastructure.BookConfiguration#createAvailableBookOnInstanceAddedEventHandler",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseEntity#toAvailableBook",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseEntity#toBookOnHold",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseEntity#toCheckedOutBook",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#<init>",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#findAvailableBookBy",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#findBookById",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#findBookOnHold",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#findBy",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#insert",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#insertNew",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#save",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#update",
+      "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#updateOptimistically",
+      "io.pillopl.library.lending.book.model.AvailableBook#<init>",
+      "io.pillopl.library.lending.book.model.AvailableBook#getBookId",
+      "io.pillopl.library.lending.book.model.AvailableBook#getBookInformation",
+      "io.pillopl.library.lending.book.model.AvailableBook#getVersion",
+      "io.pillopl.library.lending.book.model.AvailableBook#handle",
+      "io.pillopl.library.lending.book.model.AvailableBook#isRestricted",
+      "io.pillopl.library.lending.book.model.Book#bookId",
+      "io.pillopl.library.lending.book.model.Book#type",
+      "io.pillopl.library.lending.book.model.BookDuplicateHoldFound#getEventId",
+      "io.pillopl.library.lending.book.model.BookDuplicateHoldFound#getWhen",
+      "io.pillopl.library.lending.book.model.BookOnHold#<init>",
+      "io.pillopl.library.lending.book.model.BookOnHold#getBookId",
+      "io.pillopl.library.lending.book.model.BookOnHold#getBookInformation",
+      "io.pillopl.library.lending.book.model.BookOnHold#getVersion",
+      "io.pillopl.library.lending.book.model.BookOnHold#handle",
+      "io.pillopl.library.lending.book.model.CheckedOutBook#<init>",
+      "io.pillopl.library.lending.book.model.CheckedOutBook#getBookId",
+      "io.pillopl.library.lending.book.model.CheckedOutBook#getBookInformation",
+      "io.pillopl.library.lending.book.model.CheckedOutBook#getVersion",
+      "io.pillopl.library.lending.book.model.CheckedOutBook#handle",
+      "io.pillopl.library.lending.dailysheet.infrastructure.DailySheetConfiguration#sheetsReadModel",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#<init>",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#createNewCheckout",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#createNewHold",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#handle",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#insertAsReturnedWithCheckedOutEventMissing",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#markAsReturned",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#queryForCheckoutsToOverdue",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#queryForHoldsToExpireSheet",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#toExpiredHold",
+      "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#toOverdueCheckout",
+      "io.pillopl.library.lending.dailysheet.model.ExpiredHold#<init>",
+      "io.pillopl.library.lending.dailysheet.model.OverdueCheckout#<init>",
+      "io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand#create",
+      "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold#<init>",
+      "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold#checkOut",
+      "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold#find",
+      "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold#publishEvents",
+      "io.pillopl.library.lending.patron.application.checkout.RegisteringOverdueCheckout#<init>",
+      "io.pillopl.library.lending.patron.application.hold.CancelingHold#<init>",
+      "io.pillopl.library.lending.patron.application.hold.CancelingHold#cancelHold",
+      "io.pillopl.library.lending.patron.application.hold.CancelingHold#find",
+      "io.pillopl.library.lending.patron.application.hold.CancelingHold#publishEvents",
+      "io.pillopl.library.lending.patron.application.hold.ExpiringHolds#<init>",
+      "io.pillopl.library.lending.patron.application.hold.HandleDuplicateHold#cancelHoldCommandFrom",
+      "io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand#closeEnded",
+      "io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand#openEnded",
+      "io.pillopl.library.lending.patron.application.hold.PlacingOnHold#<init>",
+      "io.pillopl.library.lending.patron.application.hold.PlacingOnHold#find",
+      "io.pillopl.library.lending.patron.application.hold.PlacingOnHold#placeOnHold",
+      "io.pillopl.library.lending.patron.application.hold.PlacingOnHold#publishEvents",
+      "io.pillopl.library.lending.patron.infrastructure.DomainModelMapper#<init>",
+      "io.pillopl.library.lending.patron.infrastructure.DomainModelMapper#map",
+      "io.pillopl.library.lending.patron.infrastructure.DomainModelMapper#mapPatronHolds",
+      "io.pillopl.library.lending.patron.infrastructure.DomainModelMapper#mapPatronOverdueCheckouts",
+      "io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#cancelingHold",
+      "io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#checkingOutBookOnHold",
+      "io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#expiringHolds",
+      "io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#patronRepository",
+      "io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#placingOnHold",
+      "io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#registeringOverdueCheckout",
+      "io.pillopl.library.lending.patron.infrastructure.PatronDatabaseEntity#<init>",
+      "io.pillopl.library.lending.patron.infrastructure.PatronDatabaseEntity#handle",
+      "io.pillopl.library.lending.patron.infrastructure.PatronsDatabaseRepository#<init>",
+      "io.pillopl.library.lending.patron.infrastructure.PatronsDatabaseRepository#createNewPatron",
+      "io.pillopl.library.lending.patron.infrastructure.PatronsDatabaseRepository#findBy",
+      "io.pillopl.library.lending.patron.infrastructure.PatronsDatabaseRepository#handleNextEvent",
+      "io.pillopl.library.lending.patron.model.CheckoutDuration#to",
+      "io.pillopl.library.lending.patron.model.HoldDuration#closeEnded",
+      "io.pillopl.library.lending.patron.model.Patron#<init>",
+      "io.pillopl.library.lending.patron.model.Patron#cancelHold",
+      "io.pillopl.library.lending.patron.model.Patron#checkOut",
+      "io.pillopl.library.lending.patron.model.Patron#placeOnHold",
+      "io.pillopl.library.lending.patron.model.PatronEvent#patronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookCheckedOut#bookCheckedOutNow",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookCheckedOut#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookCheckedOut#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookCheckedOut#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookCheckingOutFailed#bookCheckingOutFailedNow",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookCheckingOutFailed#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookCheckingOutFailed#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookCheckingOutFailed#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCanceled#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCanceled#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCanceled#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCanceled#holdCanceledNow",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCancelingFailed#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCancelingFailed#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCancelingFailed#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCancelingFailed#holdCancelingFailedNow",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldExpired#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldExpired#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldExpired#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldExpired#now",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldFailed#bookHoldFailedNow",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldFailed#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldFailed#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookHoldFailed#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHold#bookPlacedOnHoldNow",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHold#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHold#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHold#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHoldEvents#events",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHoldEvents#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHoldEvents#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookReturned#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookReturned#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.BookReturned#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.MaximumNumberOhHoldsReached#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.MaximumNumberOhHoldsReached#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.MaximumNumberOhHoldsReached#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.MaximumNumberOhHoldsReached#now",
+      "io.pillopl.library.lending.patron.model.PatronEvent.OverdueCheckoutRegistered#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.OverdueCheckoutRegistered#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.OverdueCheckoutRegistered#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.OverdueCheckoutRegistered#now",
+      "io.pillopl.library.lending.patron.model.PatronEvent.PatronCreated#getEventId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.PatronCreated#getPatronId",
+      "io.pillopl.library.lending.patron.model.PatronEvent.PatronCreated#getWhen",
+      "io.pillopl.library.lending.patron.model.PatronEvent.PatronCreated#now",
+      "io.pillopl.library.lending.patron.model.PatronFactory#<init>",
+      "io.pillopl.library.lending.patron.model.PatronFactory#create",
+      "io.pillopl.library.lending.patron.model.PatronHolds#a",
+      "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy#<clinit>",
+      "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy#allCurrentPolicies",
+      "io.pillopl.library.lending.patron.model.Rejection#withReason",
+      "io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileConfiguration#patronProfilesReadModel",
+      "io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#<init>",
+      "io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#fetchFor",
+      "io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#findCurrentCheckoutsFor",
+      "io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#findCurrentHoldsFor",
+      "io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#toCheckout",
+      "io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#toHold",
+      "io.pillopl.library.lending.patronprofile.model.Checkout#<init>",
+      "io.pillopl.library.lending.patronprofile.model.Hold#<init>",
+      "io.pillopl.library.lending.patronprofile.model.PatronProfile#findCheckout",
+      "io.pillopl.library.lending.patronprofile.model.PatronProfile#findHold",
+      "io.pillopl.library.lending.patronprofile.web.Checkout#<init>",
+      "io.pillopl.library.lending.patronprofile.web.Hold#<init>",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#<init>",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#cancelHold",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#findCheckout",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#findCheckouts",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#findHold",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#findHolds",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#placeHold",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#resourceWithLinkToCheckoutSelf",
+      "io.pillopl.library.lending.patronprofile.web.PatronProfileController#resourceWithLinkToHoldSelf",
+      "io.pillopl.library.lending.patronprofile.web.PlaceHoldRequest#<init>"
+    ],
+    "unresolvedDependencies": [],
+    "lombok": {
+      "mode": "agent",
+      "version": "1.18.4"
+    },
+    "repository": {
+      "url": "https://github.com/ddd-by-examples/library",
+      "requested": "5225ff7a0f0c1e0751b91cdd64f925cd001d7555",
+      "commit": "5225ff7a0f0c1e0751b91cdd64f925cd001d7555"
+    }
+  },
+  "types": [
+    {
+      "name": "io.pillopl.library.catalogue.Author",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "name": "java.lang.String"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.Book",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookIsbn": "io.pillopl.library.catalogue.ISBN",
+        "title": "io.pillopl.library.catalogue.Title",
+        "author": "io.pillopl.library.catalogue.Author"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.BookDatabaseRow",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "isbn": "java.lang.String",
+        "author": "java.lang.String",
+        "title": "java.lang.String"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.BookId",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.BookInstance",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookIsbn": "io.pillopl.library.catalogue.ISBN",
+        "bookId": "io.pillopl.library.catalogue.BookId",
+        "bookType": "io.pillopl.library.catalogue.BookType"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.BookInstanceAddedToCatalogue",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[catalogue.BookInstanceAddedToCatalogue]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "isbn": "java.lang.String",
+        "type": "io.pillopl.library.catalogue.BookType",
+        "bookId": "java.util.UUID",
+        "when": "java.time.Instant"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.BookType",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.Catalogue",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "database": "io.pillopl.library.catalogue.CatalogueDatabase",
+        "domainEvents": "io.pillopl.library.commons.events.DomainEvents"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.CatalogueConfiguration",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.CatalogueDatabase",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "jdbcTemplate": "org.springframework.jdbc.core.JdbcTemplate"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.CatalogueDatabaseConfig",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.ISBN",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "isbn": "java.lang.String"
+      }
+    },
+    {
+      "name": "io.pillopl.library.catalogue.Title",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "catalogue",
+          "abbreviation": "catalogue"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "title": "java.lang.String"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookRepository": "io.pillopl.library.lending.book.model.BookRepository"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.application.PatronEventsHandler",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookRepository": "io.pillopl.library.lending.book.model.BookRepository",
+        "domainEvents": "io.pillopl.library.commons.events.DomainEvents"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.model.AvailableBook",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.book.model.AvailableBook]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "libraryBranch"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookInformation": "io.pillopl.library.lending.book.model.BookInformation",
+        "libraryBranch": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+        "version": "io.pillopl.library.commons.aggregates.Version"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.model.Book",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.model.BookDuplicateHoldFound",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "firstPatronId": "java.util.UUID",
+        "secondPatronId": "java.util.UUID",
+        "libraryBranchId": "java.util.UUID",
+        "bookId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.model.BookInformation",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookId": "io.pillopl.library.catalogue.BookId",
+        "bookType": "io.pillopl.library.catalogue.BookType"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.model.BookOnHold",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.book.model.BookOnHold]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "holdPlacedAt"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookInformation": "io.pillopl.library.lending.book.model.BookInformation",
+        "holdPlacedAt": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+        "byPatron": "io.pillopl.library.lending.patron.model.PatronId",
+        "holdTill": "java.time.Instant",
+        "version": "io.pillopl.library.commons.aggregates.Version"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.model.BookRepository",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.book.model.CheckedOutBook",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.book.model.CheckedOutBook]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "checkedOutAt"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookInformation": "io.pillopl.library.lending.book.model.BookInformation",
+        "checkedOutAt": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+        "byPatron": "io.pillopl.library.lending.patron.model.PatronId",
+        "version": "io.pillopl.library.commons.aggregates.Version"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.dailysheet.model.CheckoutsToOverdueSheet",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "domain-services",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "checkouts": "io.pillopl.library.lending.dailysheet.model.OverdueCheckout"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.dailysheet.model.DailySheet",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.dailysheet.model.ExpiredHold]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "patron"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "heldBook": "io.pillopl.library.catalogue.BookId",
+        "patron": "io.pillopl.library.lending.patron.model.PatronId",
+        "library": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.dailysheet.model.HoldsToExpireSheet",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "domain-services",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "expiredHolds": "io.pillopl.library.lending.dailysheet.model.ExpiredHold"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.dailysheet.model.OverdueCheckout",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.dailysheet.model.OverdueCheckout]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "patron"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "checkedOutBook": "io.pillopl.library.catalogue.BookId",
+        "patron": "io.pillopl.library.lending.patron.model.PatronId",
+        "library": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "identities",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "libraryBranchId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_COMMAND",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "commands",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "timestamp": "java.time.Instant",
+        "patronId": "io.pillopl.library.lending.patron.model.PatronId",
+        "libraryId": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+        "bookId": "io.pillopl.library.catalogue.BookId",
+        "noOfDays": "java.lang.Integer"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.application.checkout.CheckingOutBookOnHold]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "findBookOnHold": "io.pillopl.library.lending.patron.application.hold.FindBookOnHold",
+        "patronRepository": "io.pillopl.library.lending.patron.model.Patrons"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.checkout.RegisteringOverdueCheckout",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "find": "io.pillopl.library.lending.dailysheet.model.DailySheet",
+        "patronRepository": "io.pillopl.library.lending.patron.model.Patrons"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.hold.CancelHoldCommand",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_COMMAND",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "commands",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "timestamp": "java.time.Instant",
+        "patronId": "io.pillopl.library.lending.patron.model.PatronId",
+        "bookId": "io.pillopl.library.catalogue.BookId"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.hold.CancelingHold",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.application.hold.CancelingHold]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "findBookOnHold": "io.pillopl.library.lending.patron.application.hold.FindBookOnHold",
+        "patronRepository": "io.pillopl.library.lending.patron.model.Patrons"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.hold.ExpiringHolds",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "find": "io.pillopl.library.lending.dailysheet.model.DailySheet",
+        "patronRepository": "io.pillopl.library.lending.patron.model.Patrons"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.hold.FindAvailableBook",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "SECONDARY_PORT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "outbound-ports",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.hold.FindBookOnHold",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "SECONDARY_PORT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "outbound-ports",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.hold.HandleDuplicateHold",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "cancelingHold": "io.pillopl.library.lending.patron.application.hold.CancelingHold",
+        "clock": "java.time.Clock"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_COMMAND",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "commands",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "timestamp": "java.time.Instant",
+        "patronId": "io.pillopl.library.lending.patron.model.PatronId",
+        "libraryId": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+        "bookId": "io.pillopl.library.catalogue.BookId",
+        "noOfDays": "java.lang.Integer"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.application.hold.PlacingOnHold",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.application.hold.PlacingOnHold]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "findAvailableBook": "io.pillopl.library.lending.patron.application.hold.FindAvailableBook",
+        "patronRepository": "io.pillopl.library.lending.patron.model.Patrons"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.Allowance",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.model.Allowance]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.CheckoutDuration",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "noOfDays": "io.pillopl.library.lending.patron.model.NumberOfDays",
+        "from": "java.time.Instant"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.Hold",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.model.Hold]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "libraryBranchId"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "bookId": "io.pillopl.library.catalogue.BookId",
+        "libraryBranchId": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.HoldDuration",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "from": "java.time.Instant",
+        "to": "java.time.Instant"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.NumberOfDays",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "days": "int"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.OverdueCheckouts",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "overdueCheckouts": "java.util.Set"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.Patron",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.model.Patron]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "patron": "io.pillopl.library.lending.patron.model.PatronInformation",
+        "placingOnHoldPolicies": "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy",
+        "overdueCheckouts": "io.pillopl.library.lending.patron.model.OverdueCheckouts",
+        "patronHolds": "io.pillopl.library.lending.patron.model.PatronHolds"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookCheckedOut",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "bookType": "io.pillopl.library.catalogue.BookType",
+        "libraryBranchId": "java.util.UUID",
+        "till": "java.time.Instant"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookCheckingOutFailed",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "reason": "java.lang.String",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "libraryBranchId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCanceled",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "libraryBranchId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCancelingFailed",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "libraryBranchId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldExpired",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "libraryBranchId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldFailed",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "reason": "java.lang.String",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "libraryBranchId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHold",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "bookType": "io.pillopl.library.catalogue.BookType",
+        "libraryBranchId": "java.util.UUID",
+        "holdFrom": "java.time.Instant",
+        "holdTill": "java.time.Instant"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHoldEvents",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "patronId": "java.util.UUID",
+        "bookPlacedOnHold": "io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHold",
+        "maximumNumberOhHoldsReached": "io.pillopl.library.lending.patron.model.PatronEvent$MaximumNumberOhHoldsReached"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$BookReturned",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "bookType": "io.pillopl.library.catalogue.BookType",
+        "libraryBranchId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$MaximumNumberOhHoldsReached",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "numberOfHolds": "int"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$OverdueCheckoutRegistered",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "bookId": "java.util.UUID",
+        "libraryBranchId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronEvent$PatronCreated",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_EVENT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "events",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "eventId": "java.util.UUID",
+        "when": "java.time.Instant",
+        "patronId": "java.util.UUID",
+        "patronType": "io.pillopl.library.lending.patron.model.PatronType"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronFactory",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.model.PatronFactory]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronHolds",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.model.PatronHolds]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "resourcesOnHold": "io.pillopl.library.lending.patron.model.Hold"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronId",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "identities",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "patronId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronInformation",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.model.PatronInformation]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "patronId"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "patronId": "io.pillopl.library.lending.patron.model.PatronId",
+        "type": "io.pillopl.library.lending.patron.model.PatronType"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PatronType",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.Patrons",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.Rejection",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patron.model.Rejection]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "reason": "io.pillopl.library.lending.patron.model.Rejection$Reason"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patron.model.Rejection$Reason",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "reason": "java.lang.String"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patronprofile.model.Checkout",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "book": "io.pillopl.library.catalogue.BookId",
+        "till": "java.time.Instant"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patronprofile.model.CheckoutsView",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "domain-services-2",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "currentCheckouts": "io.pillopl.library.lending.patronprofile.model.Checkout"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patronprofile.model.Hold",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "book": "io.pillopl.library.catalogue.BookId",
+        "till": "java.time.Instant"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patronprofile.model.HoldsView",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "domain-services-2",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "currentHolds": "io.pillopl.library.lending.patronprofile.model.Hold"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patronprofile.model.PatronProfile",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_SERVICE",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[lending.patronprofile.model.PatronProfile]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      },
+      "fields": {
+        "holdsView": "io.pillopl.library.lending.patronprofile.model.HoldsView",
+        "currentCheckouts": "io.pillopl.library.lending.patronprofile.model.CheckoutsView"
+      }
+    },
+    {
+      "name": "io.pillopl.library.lending.patronprofile.model.PatronProfiles",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "lending",
+          "abbreviation": "lending"
+        },
+        "module": "library"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "io.pillopl.library.lending.book.model.AvailableBook",
+      "to": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+      "kind": "IDENTIFIED_BY",
+      "label": "libraryBranch",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.book.model.BookOnHold",
+      "to": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "kind": "REFERENCES_BY_ID",
+      "label": "byPatron",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.book.model.BookOnHold",
+      "to": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+      "kind": "IDENTIFIED_BY",
+      "label": "holdPlacedAt",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.book.model.CheckedOutBook",
+      "to": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "kind": "REFERENCES_BY_ID",
+      "label": "byPatron",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.book.model.CheckedOutBook",
+      "to": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+      "kind": "IDENTIFIED_BY",
+      "label": "checkedOutAt",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.dailysheet.model.CheckoutsToOverdueSheet",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent$OverdueCheckoutRegistered",
+      "kind": "PROVIDES",
+      "label": "toStreamOfEvents",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "to": "io.pillopl.library.lending.book.model.AvailableBook",
+      "kind": "REFERENCES_BY_ID",
+      "label": "library",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "to": "io.pillopl.library.lending.patron.model.PatronId",
+      "kind": "IDENTIFIED_BY",
+      "label": "patron",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.dailysheet.model.HoldsToExpireSheet",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldExpired",
+      "kind": "PROVIDES",
+      "label": "toStreamOfEvents",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.dailysheet.model.OverdueCheckout",
+      "to": "io.pillopl.library.lending.book.model.AvailableBook",
+      "kind": "REFERENCES_BY_ID",
+      "label": "library",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.dailysheet.model.OverdueCheckout",
+      "to": "io.pillopl.library.lending.patron.model.PatronId",
+      "kind": "IDENTIFIED_BY",
+      "label": "patron",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand",
+      "to": "io.pillopl.library.lending.book.model.AvailableBook",
+      "kind": "REFERENCES_BY_ID",
+      "label": "libraryId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand",
+      "to": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "kind": "REFERENCES_BY_ID",
+      "label": "patronId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand",
+      "to": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+      "kind": "PROCESSES",
+      "label": "checkOut",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+      "to": "io.pillopl.library.lending.patron.application.hold.FindBookOnHold",
+      "kind": "USES",
+      "label": "findBookOnHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.CancelHoldCommand",
+      "to": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "kind": "REFERENCES_BY_ID",
+      "label": "patronId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.CancelHoldCommand",
+      "to": "io.pillopl.library.lending.patron.application.hold.CancelingHold",
+      "kind": "PROCESSES",
+      "label": "cancelHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.CancelingHold",
+      "to": "io.pillopl.library.lending.patron.application.hold.FindBookOnHold",
+      "kind": "USES",
+      "label": "findBookOnHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.FindAvailableBook",
+      "to": "io.pillopl.library.lending.book.model.AvailableBook",
+      "kind": "PROVIDES",
+      "label": "findAvailableBookBy",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.FindBookOnHold",
+      "to": "io.pillopl.library.lending.book.model.BookOnHold",
+      "kind": "PROVIDES",
+      "label": "findBookOnHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.FindBookOnHold",
+      "to": "io.pillopl.library.lending.patron.model.PatronId",
+      "kind": "USES",
+      "label": "findBookOnHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand",
+      "to": "io.pillopl.library.lending.book.model.AvailableBook",
+      "kind": "REFERENCES_BY_ID",
+      "label": "libraryId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand",
+      "to": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "kind": "REFERENCES_BY_ID",
+      "label": "patronId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand",
+      "to": "io.pillopl.library.lending.patron.application.hold.PlacingOnHold",
+      "kind": "PROCESSES",
+      "label": "placeOnHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.application.hold.PlacingOnHold",
+      "to": "io.pillopl.library.lending.patron.application.hold.FindAvailableBook",
+      "kind": "USES",
+      "label": "findAvailableBook",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Hold",
+      "to": "io.pillopl.library.lending.librarybranch.model.LibraryBranchId",
+      "kind": "IDENTIFIED_BY",
+      "label": "libraryBranchId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.book.model.AvailableBook",
+      "kind": "USES",
+      "label": "placeOnHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.book.model.BookOnHold",
+      "kind": "USES",
+      "label": "cancelHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.book.model.BookOnHold",
+      "kind": "USES",
+      "label": "checkOut",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent$BookCheckedOut",
+      "kind": "PROVIDES",
+      "label": "checkOut",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent$BookCheckingOutFailed",
+      "kind": "PROVIDES",
+      "label": "checkOut",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCanceled",
+      "kind": "PROVIDES",
+      "label": "cancelHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCancelingFailed",
+      "kind": "PROVIDES",
+      "label": "cancelHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldFailed",
+      "kind": "PROVIDES",
+      "label": "placeOnHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHoldEvents",
+      "kind": "PROVIDES",
+      "label": "placeOnHold",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.Patron",
+      "to": "io.pillopl.library.lending.patron.model.PatronHolds",
+      "kind": "USES",
+      "label": "patronHolds",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookCheckedOut",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookCheckingOutFailed",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCanceled",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCancelingFailed",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldExpired",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookHoldFailed",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHold",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHoldEvents",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$BookReturned",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$MaximumNumberOhHoldsReached",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$OverdueCheckoutRegistered",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronEvent$PatronCreated",
+      "to": "io.pillopl.library.lending.patron.model.PatronEvent",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronFactory",
+      "to": "io.pillopl.library.lending.patron.model.PatronId",
+      "kind": "USES",
+      "label": "create",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patron.model.PatronInformation",
+      "to": "io.pillopl.library.lending.patron.model.PatronId",
+      "kind": "IDENTIFIED_BY",
+      "label": "patronId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patronprofile.model.PatronProfile",
+      "to": "io.pillopl.library.lending.patronprofile.model.CheckoutsView",
+      "kind": "USES",
+      "label": "currentCheckouts",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.pillopl.library.lending.patronprofile.model.PatronProfile",
+      "to": "io.pillopl.library.lending.patronprofile.model.HoldsView",
+      "kind": "USES",
+      "label": "holdsView",
+      "cardinality": "ONE"
+    }
+  ],
+  "findings": [
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.Author",
+      "message": "io.pillopl.library.catalogue.Author has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.Book",
+      "message": "io.pillopl.library.catalogue.Book has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.BookDatabaseRow",
+      "message": "io.pillopl.library.catalogue.BookDatabaseRow has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.BookId",
+      "message": "io.pillopl.library.catalogue.BookId has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.BookInstance",
+      "message": "io.pillopl.library.catalogue.BookInstance has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.Catalogue",
+      "message": "io.pillopl.library.catalogue.Catalogue has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.CatalogueConfiguration",
+      "message": "io.pillopl.library.catalogue.CatalogueConfiguration has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.CatalogueDatabase",
+      "message": "io.pillopl.library.catalogue.CatalogueDatabase has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.CatalogueDatabaseConfig",
+      "message": "io.pillopl.library.catalogue.CatalogueDatabaseConfig has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.ISBN",
+      "message": "io.pillopl.library.catalogue.ISBN has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.catalogue.Title",
+      "message": "io.pillopl.library.catalogue.Title has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler",
+      "message": "io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.book.application.PatronEventsHandler",
+      "message": "io.pillopl.library.lending.book.application.PatronEventsHandler has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.book.model.Book",
+      "message": "io.pillopl.library.lending.book.model.Book has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.book.model.BookInformation",
+      "message": "io.pillopl.library.lending.book.model.BookInformation has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.book.model.BookRepository",
+      "message": "io.pillopl.library.lending.book.model.BookRepository has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.dailysheet.model.DailySheet",
+      "message": "io.pillopl.library.lending.dailysheet.model.DailySheet has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.application.checkout.RegisteringOverdueCheckout",
+      "message": "io.pillopl.library.lending.patron.application.checkout.RegisteringOverdueCheckout has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.application.hold.ExpiringHolds",
+      "message": "io.pillopl.library.lending.patron.application.hold.ExpiringHolds has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.application.hold.HandleDuplicateHold",
+      "message": "io.pillopl.library.lending.patron.application.hold.HandleDuplicateHold has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.model.CheckoutDuration",
+      "message": "io.pillopl.library.lending.patron.model.CheckoutDuration has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.model.HoldDuration",
+      "message": "io.pillopl.library.lending.patron.model.HoldDuration has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.model.NumberOfDays",
+      "message": "io.pillopl.library.lending.patron.model.NumberOfDays has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.model.OverdueCheckouts",
+      "message": "io.pillopl.library.lending.patron.model.OverdueCheckouts has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.model.Patrons",
+      "message": "io.pillopl.library.lending.patron.model.Patrons has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy",
+      "message": "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patron.model.Rejection$Reason",
+      "message": "io.pillopl.library.lending.patron.model.Rejection$Reason has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patronprofile.model.Checkout",
+      "message": "io.pillopl.library.lending.patronprofile.model.Checkout has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patronprofile.model.Hold",
+      "message": "io.pillopl.library.lending.patronprofile.model.Hold has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "io.pillopl.library.lending.patronprofile.model.PatronProfiles",
+      "message": "io.pillopl.library.lending.patronprofile.model.PatronProfiles has no role."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+      "message": "Use case CheckingOutBookOnHold: the chain ends at CheckingOutBookOnHold (no inbound adapter)."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "io.pillopl.library.lending.patronprofile.web.PatronProfileController",
+        "apis": [],
+        "services": [
+          "io.pillopl.library.lending.patron.application.hold.PlacingOnHold",
+          "io.pillopl.library.lending.patron.application.hold.CancelingHold"
+        ],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [
+      {
+        "type": "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository",
+        "ports": [
+          "io.pillopl.library.lending.patron.application.hold.FindAvailableBook",
+          "io.pillopl.library.lending.patron.application.hold.FindBookOnHold"
+        ],
+        "clients": [],
+        "repositories": [],
+        "mappers": [],
+        "entities": []
+      }
+    ],
+    "persistence": {
+      "entities": [],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "useCases": [
+    {
+      "entry": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+      "entryKind": "SERVICE",
+      "input": "io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": [
+        {
+          "at": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+          "reason": "NO_INBOUND_ADAPTER"
+        }
+      ]
+    },
+    {
+      "entry": "io.pillopl.library.lending.patron.application.hold.CancelingHold",
+      "entryKind": "SERVICE",
+      "input": "io.pillopl.library.lending.patron.application.hold.CancelHoldCommand",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.pillopl.library.lending.patronprofile.web.PatronProfileController",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.pillopl.library.lending.patron.application.hold.CancelingHold",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.pillopl.library.lending.patron.application.hold.PlacingOnHold",
+      "entryKind": "SERVICE",
+      "input": "io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.pillopl.library.lending.patronprofile.web.PatronProfileController",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.pillopl.library.lending.patron.application.hold.PlacingOnHold",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    }
+  ],
+  "diagrams": [
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-CheckingOutBookOnHold",
+      "title": "Sequence CheckingOutBookOnHold",
+      "subject": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+      "plantUml": "sequences/sequence-CheckingOutBookOnHold.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-CancelingHold",
+      "title": "Sequence CancelingHold",
+      "subject": "io.pillopl.library.lending.patron.application.hold.CancelingHold",
+      "plantUml": "sequences/sequence-CancelingHold.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-PlacingOnHold",
+      "title": "Sequence PlacingOnHold",
+      "subject": "io.pillopl.library.lending.patron.application.hold.PlacingOnHold",
+      "plantUml": "sequences/sequence-PlacingOnHold.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_OVERVIEW",
+      "id": "overview",
+      "title": "Overview",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-AvailableBook",
+      "title": "Aggregate AvailableBook",
+      "subject": "io.pillopl.library.lending.book.model.AvailableBook",
+      "nomnoml": "domain/aggregate-AvailableBook.svg",
+      "plantUml": "domain/aggregate-AvailableBook.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-BookOnHold",
+      "title": "Aggregate BookOnHold",
+      "subject": "io.pillopl.library.lending.book.model.BookOnHold",
+      "nomnoml": "domain/aggregate-BookOnHold.svg",
+      "plantUml": "domain/aggregate-BookOnHold.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-CheckedOutBook",
+      "title": "Aggregate CheckedOutBook",
+      "subject": "io.pillopl.library.lending.book.model.CheckedOutBook",
+      "nomnoml": "domain/aggregate-CheckedOutBook.svg",
+      "plantUml": "domain/aggregate-CheckedOutBook.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-ExpiredHold",
+      "title": "Aggregate ExpiredHold",
+      "subject": "io.pillopl.library.lending.dailysheet.model.ExpiredHold",
+      "nomnoml": "domain/aggregate-ExpiredHold.svg",
+      "plantUml": "domain/aggregate-ExpiredHold.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-OverdueCheckout",
+      "title": "Aggregate OverdueCheckout",
+      "subject": "io.pillopl.library.lending.dailysheet.model.OverdueCheckout",
+      "nomnoml": "domain/aggregate-OverdueCheckout.svg",
+      "plantUml": "domain/aggregate-OverdueCheckout.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Hold",
+      "title": "Aggregate Hold",
+      "subject": "io.pillopl.library.lending.patron.model.Hold",
+      "nomnoml": "domain/aggregate-Hold.svg",
+      "plantUml": "domain/aggregate-Hold.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-PatronInformation",
+      "title": "Aggregate PatronInformation",
+      "subject": "io.pillopl.library.lending.patron.model.PatronInformation",
+      "nomnoml": "domain/aggregate-PatronInformation.svg",
+      "plantUml": "domain/aggregate-PatronInformation.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_OVERVIEW",
+      "id": "adapter-out-overview",
+      "title": "Outbound adapter overview",
+      "nomnoml": "adapter-out/adapter-out-overview.svg",
+      "plantUml": "adapter-out/adapter-out-overview.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_DETAIL",
+      "id": "adapter-out-other",
+      "title": "Outbound adapter other",
+      "subject": "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository",
+      "implements": [
+        "io.pillopl.library.lending.patron.application.hold.FindAvailableBook",
+        "io.pillopl.library.lending.patron.application.hold.FindBookOnHold"
+      ],
+      "nomnoml": "adapter-out/adapter-out-other.svg",
+      "plantUml": "adapter-out/adapter-out-other.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-CheckingOutBookOnHold",
+      "title": "Use case CheckingOutBookOnHold",
+      "subject": "io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold",
+      "nomnoml": "use-cases/use-case-CheckingOutBookOnHold.svg",
+      "plantUml": "use-cases/use-case-CheckingOutBookOnHold.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-CancelingHold",
+      "title": "Use case CancelingHold",
+      "subject": "io.pillopl.library.lending.patron.application.hold.CancelingHold",
+      "nomnoml": "use-cases/use-case-CancelingHold.svg",
+      "plantUml": "use-cases/use-case-CancelingHold.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-PlacingOnHold",
+      "title": "Use case PlacingOnHold",
+      "subject": "io.pillopl.library.lending.patron.application.hold.PlacingOnHold",
+      "nomnoml": "use-cases/use-case-PlacingOnHold.svg",
+      "plantUml": "use-cases/use-case-PlacingOnHold.plantuml.svg"
+    }
+  ]
+}

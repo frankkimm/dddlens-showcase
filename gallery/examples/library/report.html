@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">7</td></tr>
+<tr><td>IDENTITY</td><td style="text-align: right">2</td></tr>
+<tr><td>DOMAIN_EVENT</td><td style="text-align: right">15</td></tr>
+<tr><td>DOMAIN_SERVICE</td><td style="text-align: right">10</td></tr>
+<tr><td>APPLICATION_SERVICE</td><td style="text-align: right">3</td></tr>
+<tr><td>DOMAIN_COMMAND</td><td style="text-align: right">3</td></tr>
+<tr><td>SECONDARY_PORT</td><td style="text-align: right">2</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">30</td></tr>
+<tr><td>INFO</td><td style="text-align: right">1</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>io.pillopl.library.catalogue.BookInstanceAddedToCatalogue</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_CLASS classes[catalogue.BookInstanceAddedToCatalogue]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.book.model.AvailableBook</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.book.model.AvailableBook]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.book.model.BookDuplicateHoldFound</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.book.model.BookOnHold</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.book.model.BookOnHold]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.book.model.CheckedOutBook</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.book.model.CheckedOutBook]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.dailysheet.model.CheckoutsToOverdueSheet</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.dailysheet.model.ExpiredHold</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.dailysheet.model.ExpiredHold]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.dailysheet.model.HoldsToExpireSheet</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.dailysheet.model.OverdueCheckout</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.dailysheet.model.OverdueCheckout]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.librarybranch.model.LibraryBranchId</code></td><td>IDENTITY</td><td></td><td>YAML_RULE identities (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>YAML_RULE commands (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.application.checkout.CheckingOutBookOnHold]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.CancelHoldCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>YAML_RULE commands (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.CancelingHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.application.hold.CancelingHold]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.FindAvailableBook</code></td><td></td><td>SECONDARY_PORT</td><td>YAML_RULE outbound-ports (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.FindBookOnHold</code></td><td></td><td>SECONDARY_PORT</td><td>YAML_RULE outbound-ports (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>YAML_RULE commands (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.PlacingOnHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.application.hold.PlacingOnHold]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.Allowance</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.Allowance]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.Hold</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.patron.model.Hold]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.Patron</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.Patron]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookCheckedOut</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookCheckingOutFailed</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCanceled</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookHoldCancelingFailed</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookHoldExpired</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookHoldFailed</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHold</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookPlacedOnHoldEvents</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookReturned</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$MaximumNumberOhHoldsReached</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$OverdueCheckoutRegistered</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$PatronCreated</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronFactory</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.PatronFactory]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronHolds</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.PatronHolds]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronId</code></td><td>IDENTITY</td><td></td><td>YAML_RULE identities (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronInformation</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.patron.model.PatronInformation]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.Rejection</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.Rejection]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patronprofile.model.CheckoutsView</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services-2 (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patronprofile.model.HoldsView</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services-2 (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patronprofile.model.PatronProfile</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patronprofile.model.PatronProfile]</td><td></td></tr>
+</table>
+<h2>Use cases</h2>
+<p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
+<table>
+<tr><th>Use case</th><th>Kind</th><th>Input</th><th>Callers</th><th>Parts</th><th>Aggregates</th><th>Endpoints</th><th>Open ends</th></tr>
+<tr><td>CheckingOutBookOnHold</td><td>WRITE</td><td>CheckOutBookCommand</td><td></td><td></td><td></td><td></td><td>CheckingOutBookOnHold (no inbound adapter)</td></tr>
+<tr><td>CancelingHold</td><td>WRITE</td><td>CancelHoldCommand</td><td>PatronProfileController</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PlacingOnHold</td><td>WRITE</td><td>PlaceOnHoldCommand</td><td>PatronProfileController</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.Author has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.Book has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.BookDatabaseRow has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.BookId has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.BookInstance has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.Catalogue has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.CatalogueConfiguration has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.CatalogueDatabase has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.CatalogueDatabaseConfig has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.ISBN has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.catalogue.Title has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.book.application.PatronEventsHandler has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.book.model.Book has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.book.model.BookInformation has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.book.model.BookRepository has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.dailysheet.model.DailySheet has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.application.checkout.RegisteringOverdueCheckout has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.application.hold.ExpiringHolds has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.application.hold.HandleDuplicateHold has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.CheckoutDuration has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.HoldDuration has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.NumberOfDays has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.OverdueCheckouts has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.Patrons has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.Rejection$Reason has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Checkout has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Hold has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patronprofile.model.PatronProfiles has no role.</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case CheckingOutBookOnHold: the chain ends at CheckingOutBookOnHold (no inbound adapter).</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/ddd-by-examples/library @ <code>5225ff7a0f0c1e0751b91cdd64f925cd001d7555</code></li>
+<li>85 source file(s) compiled, 0 skipped, 1 type(s) not available</li>
+<li>Lombok 1.18.4: generated members through its agent</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>__</code></td><td><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController</code></td></tr>
+</table>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>io.pillopl.library.catalogue.Book#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.catalogue.BookInstance#instanceOf</code></li>
+<li><code>io.pillopl.library.catalogue.BookInstanceAddedToCatalogue#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.catalogue.BookInstanceAddedToCatalogue#getEventId</code></li>
+<li><code>io.pillopl.library.catalogue.BookInstanceAddedToCatalogue#getWhen</code></li>
+<li><code>io.pillopl.library.catalogue.Catalogue#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.catalogue.CatalogueConfiguration#catalogue</code></li>
+<li><code>io.pillopl.library.catalogue.CatalogueConfiguration#catalogueDatabase</code></li>
+<li><code>io.pillopl.library.catalogue.CatalogueDatabase#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.catalogue.CatalogueDatabase#findBy</code></li>
+<li><code>io.pillopl.library.catalogue.CatalogueDatabase#saveNew</code></li>
+<li><code>io.pillopl.library.commons.aggregates.Version#zero</code></li>
+<li><code>io.pillopl.library.commons.events.publisher.DomainEventsConfig#domainEvents</code></li>
+<li><code>io.pillopl.library.commons.events.publisher.JustForwardDomainEventPublisher#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.commons.events.publisher.MeteredDomainEventPublisher#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.commons.events.publisher.StoreAndForwardDomainEventPublisher#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.LendingDatabaseConfig#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.LendingDatabaseConfig#dataSource</code></li>
+<li><code>io.pillopl.library.lending.LendingDatabaseConfig#init</code></li>
+<li><code>io.pillopl.library.lending.LendingDatabaseConfig#jdbcTemplate</code></li>
+<li><code>io.pillopl.library.lending.LendingDatabaseConfig#operations</code></li>
+<li><code>io.pillopl.library.lending.LendingDatabaseConfig#transactionManager</code></li>
+<li><code>io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler#handle</code></li>
+<li><code>io.pillopl.library.lending.book.application.CreateAvailableBookOnInstanceAddedEventHandler#ourLibraryBranch</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#handle</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookCheckedOut</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookHoldCanceled</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookHoldExpired</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookPlacedOnHold</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#handleBookReturned</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#raiseDuplicateHoldFoundEvent</code></li>
+<li><code>io.pillopl.library.lending.book.application.PatronEventsHandler#saveBook</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookConfiguration#bookDatabaseRepository</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookConfiguration#bookEventsHandler</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookConfiguration#createAvailableBookOnInstanceAddedEventHandler</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseEntity#toAvailableBook</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseEntity#toBookOnHold</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseEntity#toCheckedOutBook</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#findAvailableBookBy</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#findBookById</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#findBookOnHold</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#findBy</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#insert</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#insertNew</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#save</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#update</code></li>
+<li><code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository#updateOptimistically</code></li>
+<li><code>io.pillopl.library.lending.book.model.AvailableBook#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.book.model.AvailableBook#getBookId</code></li>
+<li><code>io.pillopl.library.lending.book.model.AvailableBook#getBookInformation</code></li>
+<li><code>io.pillopl.library.lending.book.model.AvailableBook#getVersion</code></li>
+<li><code>io.pillopl.library.lending.book.model.AvailableBook#handle</code></li>
+<li><code>io.pillopl.library.lending.book.model.AvailableBook#isRestricted</code></li>
+<li><code>io.pillopl.library.lending.book.model.Book#bookId</code></li>
+<li><code>io.pillopl.library.lending.book.model.Book#type</code></li>
+<li><code>io.pillopl.library.lending.book.model.BookDuplicateHoldFound#getEventId</code></li>
+<li><code>io.pillopl.library.lending.book.model.BookDuplicateHoldFound#getWhen</code></li>
+<li><code>io.pillopl.library.lending.book.model.BookOnHold#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.book.model.BookOnHold#getBookId</code></li>
+<li><code>io.pillopl.library.lending.book.model.BookOnHold#getBookInformation</code></li>
+<li><code>io.pillopl.library.lending.book.model.BookOnHold#getVersion</code></li>
+<li><code>io.pillopl.library.lending.book.model.BookOnHold#handle</code></li>
+<li><code>io.pillopl.library.lending.book.model.CheckedOutBook#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.book.model.CheckedOutBook#getBookId</code></li>
+<li><code>io.pillopl.library.lending.book.model.CheckedOutBook#getBookInformation</code></li>
+<li><code>io.pillopl.library.lending.book.model.CheckedOutBook#getVersion</code></li>
+<li><code>io.pillopl.library.lending.book.model.CheckedOutBook#handle</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.DailySheetConfiguration#sheetsReadModel</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#createNewCheckout</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#createNewHold</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#handle</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#insertAsReturnedWithCheckedOutEventMissing</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#markAsReturned</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#queryForCheckoutsToOverdue</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#queryForHoldsToExpireSheet</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#toExpiredHold</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel#toOverdueCheckout</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.model.ExpiredHold#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.dailysheet.model.OverdueCheckout#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand#create</code></li>
+<li><code>io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold#checkOut</code></li>
+<li><code>io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold#find</code></li>
+<li><code>io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold#publishEvents</code></li>
+<li><code>io.pillopl.library.lending.patron.application.checkout.RegisteringOverdueCheckout#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.CancelingHold#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.CancelingHold#cancelHold</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.CancelingHold#find</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.CancelingHold#publishEvents</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.ExpiringHolds#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.HandleDuplicateHold#cancelHoldCommandFrom</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand#closeEnded</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand#openEnded</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.PlacingOnHold#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.PlacingOnHold#find</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.PlacingOnHold#placeOnHold</code></li>
+<li><code>io.pillopl.library.lending.patron.application.hold.PlacingOnHold#publishEvents</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.DomainModelMapper#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.DomainModelMapper#map</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.DomainModelMapper#mapPatronHolds</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.DomainModelMapper#mapPatronOverdueCheckouts</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#cancelingHold</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#checkingOutBookOnHold</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#expiringHolds</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#patronRepository</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#placingOnHold</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronConfiguration#registeringOverdueCheckout</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronDatabaseEntity#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronDatabaseEntity#handle</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronsDatabaseRepository#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronsDatabaseRepository#createNewPatron</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronsDatabaseRepository#findBy</code></li>
+<li><code>io.pillopl.library.lending.patron.infrastructure.PatronsDatabaseRepository#handleNextEvent</code></li>
+<li><code>io.pillopl.library.lending.patron.model.CheckoutDuration#to</code></li>
+<li><code>io.pillopl.library.lending.patron.model.HoldDuration#closeEnded</code></li>
+<li><code>io.pillopl.library.lending.patron.model.Patron#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.model.Patron#cancelHold</code></li>
+<li><code>io.pillopl.library.lending.patron.model.Patron#checkOut</code></li>
+<li><code>io.pillopl.library.lending.patron.model.Patron#placeOnHold</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent#patronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookCheckedOut#bookCheckedOutNow</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookCheckedOut#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookCheckedOut#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookCheckedOut#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookCheckingOutFailed#bookCheckingOutFailedNow</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookCheckingOutFailed#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookCheckingOutFailed#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookCheckingOutFailed#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCanceled#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCanceled#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCanceled#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCanceled#holdCanceledNow</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCancelingFailed#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCancelingFailed#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCancelingFailed#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldCancelingFailed#holdCancelingFailedNow</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldExpired#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldExpired#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldExpired#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldExpired#now</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldFailed#bookHoldFailedNow</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldFailed#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldFailed#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookHoldFailed#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHold#bookPlacedOnHoldNow</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHold#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHold#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHold#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHoldEvents#events</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHoldEvents#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookPlacedOnHoldEvents#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookReturned#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookReturned#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.BookReturned#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.MaximumNumberOhHoldsReached#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.MaximumNumberOhHoldsReached#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.MaximumNumberOhHoldsReached#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.MaximumNumberOhHoldsReached#now</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.OverdueCheckoutRegistered#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.OverdueCheckoutRegistered#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.OverdueCheckoutRegistered#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.OverdueCheckoutRegistered#now</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.PatronCreated#getEventId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.PatronCreated#getPatronId</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.PatronCreated#getWhen</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronEvent.PatronCreated#now</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronFactory#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronFactory#create</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PatronHolds#a</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy#&lt;clinit&gt;</code></li>
+<li><code>io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy#allCurrentPolicies</code></li>
+<li><code>io.pillopl.library.lending.patron.model.Rejection#withReason</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileConfiguration#patronProfilesReadModel</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#fetchFor</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#findCurrentCheckoutsFor</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#findCurrentHoldsFor</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#toCheckout</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.infrastructure.PatronProfileReadModel#toHold</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.model.Checkout#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.model.Hold#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.model.PatronProfile#findCheckout</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.model.PatronProfile#findHold</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.Checkout#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.Hold#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#&lt;init&gt;</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#cancelHold</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#findCheckout</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#findCheckouts</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#findHold</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#findHolds</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#placeHold</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#resourceWithLinkToCheckoutSelf</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#resourceWithLinkToHoldSelf</code></li>
+<li><code>io.pillopl.library.lending.patronprofile.web.PlaceHoldRequest#&lt;init&gt;</code></li>
+</ul>
+
+</body>
+</html>

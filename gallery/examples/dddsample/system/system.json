@@ -1,0 +1,291 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "dddsample",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "dddsample",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [
+        {
+          "interface": "se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade",
+          "adapter": "se.citerus.dddsample.interfaces.booking.facade.internal.BookingServiceFacadeImpl",
+          "operations": [
+            {
+              "name": "bookNewCargo"
+            },
+            {
+              "name": "loadCargoForRouting"
+            },
+            {
+              "name": "assignCargoToRoute"
+            },
+            {
+              "name": "changeDestination"
+            },
+            {
+              "name": "requestPossibleRoutesForCargo"
+            },
+            {
+              "name": "listShippingLocations"
+            },
+            {
+              "name": "listAllCargos"
+            }
+          ]
+        },
+        {
+          "interface": "se.citerus.dddsample.interfaces.booking.web.CargoAdminController",
+          "adapter": "se.citerus.dddsample.interfaces.booking.web.CargoAdminController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "registration",
+              "http": {
+                "method": "ANY",
+                "path": "/admin/registration",
+                "page": true
+              }
+            },
+            {
+              "name": "register",
+              "http": {
+                "method": "POST",
+                "path": "/admin/register",
+                "page": true
+              }
+            },
+            {
+              "name": "list",
+              "http": {
+                "method": "ANY",
+                "path": "/admin/list",
+                "page": true
+              }
+            },
+            {
+              "name": "show",
+              "http": {
+                "method": "ANY",
+                "path": "/admin/show",
+                "page": true
+              }
+            },
+            {
+              "name": "selectItinerary",
+              "http": {
+                "method": "ANY",
+                "path": "/admin/selectItinerary",
+                "page": true
+              }
+            },
+            {
+              "name": "assignItinerary",
+              "http": {
+                "method": "POST",
+                "path": "/admin/assignItinerary",
+                "page": true
+              }
+            },
+            {
+              "name": "pickNewDestination",
+              "http": {
+                "method": "ANY",
+                "path": "/admin/pickNewDestination",
+                "page": true
+              }
+            },
+            {
+              "name": "changeDestination",
+              "http": {
+                "method": "POST",
+                "path": "/admin/changeDestination",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportService",
+          "adapter": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl",
+          "operations": [
+            {
+              "name": "submitReport"
+            }
+          ]
+        },
+        {
+          "interface": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl",
+          "adapter": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "submitReport",
+              "http": {
+                "method": "POST",
+                "path": "/handlingReport"
+              }
+            }
+          ]
+        },
+        {
+          "interface": "se.citerus.dddsample.interfaces.tracking.CargoTrackingController",
+          "adapter": "se.citerus.dddsample.interfaces.tracking.CargoTrackingController",
+          "kind": "web",
+          "operations": [
+            {
+              "name": "index",
+              "http": {
+                "method": "GET",
+                "path": "/track",
+                "page": true
+              }
+            }
+          ]
+        },
+        {
+          "interface": "se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService",
+          "adapter": "se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "trackCargo",
+              "http": {
+                "method": "GET",
+                "path": "/api/track/{trackingId}"
+              }
+            }
+          ]
+        }
+      ],
+      "clients": [],
+      "channels": [
+        {
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl",
+          "method": "cargoHasArrived"
+        },
+        {
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl",
+          "method": "cargoWasHandled"
+        },
+        {
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl",
+          "method": "cargoWasMisdirected"
+        },
+        {
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl",
+          "method": "receivedHandlingEventRegistrationAttempt"
+        }
+      ],
+      "database": {
+        "name": "dddsample database",
+        "access": [
+          "jpa",
+          "spring-data"
+        ],
+        "evidence": [
+          "se.citerus.dddsample.domain.model.cargo.Cargo",
+          "se.citerus.dddsample.domain.model.cargo.Leg",
+          "se.citerus.dddsample.domain.model.handling.HandlingEvent",
+          "se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA",
+          "se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA",
+          "se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA"
+        ]
+      }
+    },
+    {
+      "name": "dddsample database",
+      "type": "external",
+      "kind": "database",
+      "description": "found in the code: JPA, Spring Data"
+    }
+  ],
+  "interfaceRelations": [],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade",
+      "message": "dddsample offers se.citerus.dddsample.interfaces.booking.facade.BookingServiceFacade, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.interfaces.booking.web.CargoAdminController",
+      "message": "dddsample offers se.citerus.dddsample.interfaces.booking.web.CargoAdminController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportService",
+      "message": "dddsample offers se.citerus.dddsample.interfaces.handling.ws.HandlingReportService, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl",
+      "message": "dddsample offers se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.interfaces.tracking.CargoTrackingController",
+      "message": "dddsample offers se.citerus.dddsample.interfaces.tracking.CargoTrackingController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService",
+      "message": "dddsample offers se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "channel-unnamed",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoHasArrived",
+      "message": "the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoHasArrived has no name in the code; it connects nothing"
+    },
+    {
+      "severity": "info",
+      "category": "channel-unnamed",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasHandled",
+      "message": "the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasHandled has no name in the code; it connects nothing"
+    },
+    {
+      "severity": "info",
+      "category": "channel-unnamed",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasMisdirected",
+      "message": "the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#cargoWasMisdirected has no name in the code; it connects nothing"
+    },
+    {
+      "severity": "info",
+      "category": "channel-unnamed",
+      "participant": "dddsample",
+      "subject": "se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#receivedHandlingEventRegistrationAttempt",
+      "message": "the jms channel sent to by se.citerus.dddsample.infrastructure.messaging.jms.JmsApplicationEventsImpl#receivedHandlingEventRegistrationAttempt has no name in the code; it connects nothing"
+    }
+  ]
+}

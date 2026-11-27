@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">3</td></tr>
+<tr><td>ENTITY</td><td style="text-align: right">3</td></tr>
+<tr><td>REPOSITORY</td><td style="text-align: right">3</td></tr>
+<tr><td>PRIMARY_ADAPTER</td><td style="text-align: right">6</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">3</td></tr>
+<tr><td>INFO</td><td style="text-align: right">0</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.Owner</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[owner.Owner]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.OwnerController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.OwnerRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[owner.OwnerRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.Pet</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[owner.Pet]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.PetController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.PetType</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[owner.PetType]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.PetTypeRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[owner.PetTypeRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.Visit</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[owner.Visit]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.VisitController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.system.CrashController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters-2 (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.system.WelcomeController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters-2 (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.vet.Specialty</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[vet.Specialty]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.vet.Vet</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[vet.Vet]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.vet.VetController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_CLASS classes[vet.VetController]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.vet.VetRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[vet.VetRepository]</td><td></td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.owner.PetTypeFormatter has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.owner.PetValidator has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.vet.Vets has no role.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/spring-projects/spring-petclinic @ <code>500158f732419217507c7656904b8e6aa1bcc0d6</code></li>
+<li>30 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+</ul>
+
+</body>
+</html>

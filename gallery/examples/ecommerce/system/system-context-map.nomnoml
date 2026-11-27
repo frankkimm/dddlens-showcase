@@ -1,0 +1,20 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.context: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.shared: fill=#FFF2CC bold
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<context> Bounded context (application)]
+|
+frame — application with several bounded contexts
+]
+[<frame> ecommerce |
+[<context> billing]
+[<context> portal]
+[<context> shipping]
+[<context> warehouse]
+]

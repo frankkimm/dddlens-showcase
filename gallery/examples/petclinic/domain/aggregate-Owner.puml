@@ -1,0 +1,89 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Owner
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Owner" as F_Owner <<Aggregate>> {
+  class "⟦owner:sp⟧ Owner" as C_Owner__Owner <<AggregateRoot>> {
+    {field} address: String
+    {field} city: String
+    {field} telephone: String
+    {field} pets: List<Pet>
+    --
+    {method} +void addPet(Pet)
+    {method} +void addVisit(Integer, Visit)
+    {method} +Pet getPet(Integer)
+    {method} +Pet getPet(String, boolean)
+    {method} +Pet getPet(String)
+    {method} +void setAddress(String)
+    {method} +void setCity(String)
+    {method} +void setTelephone(String)
+  }
+  class "⟦owner:sp⟧ Pet" as C_Owner__Pet <<Entity>> {
+    {field} birthDate: LocalDate
+    {field} type: PetType
+    {field} visits: Set<Visit>
+    --
+    {method} +void addVisit(Visit)
+    {method} +void setBirthDate(LocalDate)
+    {method} +void setType(PetType)
+  }
+  class "⟦owner:sp⟧ Visit" as C_Owner__Visit <<Entity>> {
+    {field} date: LocalDate
+    {field} description: String
+    --
+    {method} +void setDate(LocalDate)
+    {method} +void setDescription(String)
+  }
+  C_Owner__Owner *-- C_Owner__Pet : pets 0..*
+  C_Owner__Pet *-- C_Owner__Visit : visits 0..*
+}
+class "⟦owner:sp⟧ OwnerRepository" as C_OwnerRepository <<Repository>> {
+  {field} + Optional<Owner> findById(Integer)
+  {field} + Page<Owner> findByLastNameStartingWith(String, Pageable)
+}
+C_OwnerRepository ..> C_Owner__Owner
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | owner — owner | sp — spring-petclinic |
+|<#88AAFF> Entity |  |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer petclinic 4.0.0-SNAPSHOT · dddlens 0.1.0
+@enduml

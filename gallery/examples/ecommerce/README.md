@@ -1,0 +1,9 @@
+# ecommerce
+
+- Repository: https://github.com/ttulka/ddd-example-ecommerce
+- Commit: `b48268eacfb2940d4d1237cfae09acea3bcc779e`
+- Licence: MIT
+- dddlens: 0.1.0
+- Profile: hexagonal-application
+
+Diagram page: [index.html](index.html), architecture page: [architecture/ecommerce.md](architecture/ecommerce.md), assignment report: [report.md](report.md), analysis: [analysis/analysis-report.md](analysis/analysis-report.md).

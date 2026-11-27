@@ -1,0 +1,60 @@
+name: Showcase
+
+# Fetches the public DDD and hexagonal repositories at their commits, documents them with dddlens and checks the
+# expectations. By default dddlens comes from Maven Central in the version the POM names (dddlens.version); with a
+# branch, tag or commit of dddlens it is built from its repository first. Started by hand only: it needs GitHub and
+# Maven Central and takes a while.
+on:
+  workflow_dispatch:
+    inputs:
+      dddlens-ref:
+        description: Branch, tag or commit of dddlens to build; empty for the version of the POM from Maven Central
+        default: ''
+      only:
+        description: Only these applications, separated by commas; empty for all
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  showcase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: dddlens-showcase
+
+      - uses: actions/checkout@v7
+        if: inputs.dddlens-ref != ''
+        with:
+          repository: frankkimm/dddlens
+          ref: ${{ inputs.dddlens-ref }}
+          path: dddlens
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build and install dddlens
+        if: inputs.dddlens-ref != ''
+        working-directory: dddlens
+        run: |
+          mvn -B -ntp install -DskipTests -Dinvoker.skip=true
+          echo "DDDLENS_VERSION=-Ddddlens.version=$(mvn -B -ntp -q help:evaluate -Dexpression=project.version -DforceStdout)" >> "$GITHUB_ENV"
+
+      - name: Showcase
+        working-directory: dddlens-showcase
+        run: mvn -B -ntp verify $DDDLENS_VERSION "-Dshowcase.only=${{ inputs.only }}"
+
+      - name: Result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: showcase-result
+          path: |
+            dddlens-showcase/target/showcase/result.md
+            dddlens-showcase/target/showcase/index.html
+          if-no-files-found: warn

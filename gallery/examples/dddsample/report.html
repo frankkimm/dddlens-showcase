@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">4</td></tr>
+<tr><td>ENTITY</td><td style="text-align: right">2</td></tr>
+<tr><td>VALUE_OBJECT</td><td style="text-align: right">9</td></tr>
+<tr><td>REPOSITORY</td><td style="text-align: right">8</td></tr>
+<tr><td>DOMAIN_SERVICE</td><td style="text-align: right">2</td></tr>
+<tr><td>APPLICATION_SERVICE</td><td style="text-align: right">8</td></tr>
+<tr><td>PRIMARY_ADAPTER</td><td style="text-align: right">4</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">7</td></tr>
+<tr><td>INFO</td><td style="text-align: right">4</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>se.citerus.dddsample.application.BookingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.application.CargoInspectionService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.application.HandlingEventService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.application.impl.BookingServiceImpl</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE application-services (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.application.impl.CargoInspectionServiceImpl</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE application-services (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.application.impl.HandlingEventServiceImpl</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE application-services (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.Cargo</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.model.cargo.Cargo]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.CargoFactory</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.CargoRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[domain.model.cargo.CargoRepository]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.Delivery</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.HandlingActivity</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.Itinerary</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.Leg</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[domain.model.cargo.Leg]</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.RouteSpecification</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.TrackingId</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.handling.HandlingEvent</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.model.handling.HandlingEvent]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.handling.HandlingEventFactory</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.handling.HandlingEventRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[domain.model.handling.HandlingEventRepository]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.handling.HandlingHistory</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.location.Location</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.model.location.Location]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.location.LocationRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[domain.model.location.LocationRepository]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.location.UnLocode</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.voyage.CarrierMovement</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[domain.model.voyage.CarrierMovement]</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.voyage.Schedule</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.voyage.Voyage</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.model.voyage.Voyage]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.voyage.VoyageNumber</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.voyage.VoyageRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[domain.model.voyage.VoyageRepository]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.domain.service.RoutingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[domain.service.RoutingService]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[infrastructure.persistence.jpa.CargoRepositoryJPA]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[infrastructure.persistence.jpa.HandlingEventRepositoryJPA]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[infrastructure.persistence.jpa.LocationRepositoryJPA]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[infrastructure.persistence.jpa.VoyageRepositoryJPA]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.routing.ExternalRoutingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[infrastructure.routing.ExternalRoutingService]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.interfaces.booking.web.CargoAdminController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_CLASS classes[interfaces.handling.ws.HandlingReportServiceImpl]</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.interfaces.tracking.CargoTrackingController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_CLASS classes[interfaces.tracking.ws.CargoTrackingRestService]</td><td></td></tr>
+</table>
+<h2>Use cases</h2>
+<p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
+<table>
+<tr><th>Use case</th><th>Kind</th><th>Input</th><th>Callers</th><th>Parts</th><th>Aggregates</th><th>Endpoints</th><th>Open ends</th></tr>
+<tr><td>BookingService</td><td>WRITE</td><td></td><td>BookingServiceFacadeImpl</td><td></td><td>Cargo (W), Location (R), Voyage (R)</td><td>table <code>cargo</code> (W), table <code>location</code> (R), table <code>voyage</code> (R)</td><td>TransitEdge (unassigned type), TransitPath (unassigned type)</td></tr>
+<tr><td>CargoInspectionService</td><td>WRITE</td><td></td><td></td><td></td><td>Cargo (W), HandlingEvent (R)</td><td>table <code>cargo</code> (W), table <code>handlingevent</code> (R)</td><td>CargoInspectionService (no inbound adapter)</td></tr>
+<tr><td>HandlingEventService</td><td>WRITE</td><td></td><td></td><td></td><td>Cargo (R), HandlingEvent (W), Location (R), Voyage (R)</td><td>table <code>cargo</code> (R), table <code>handlingevent</code> (W), table <code>location</code> (R), table <code>voyage</code> (R)</td><td>HandlingEventService (no inbound adapter)</td></tr>
+</table>
+<h3>Use cases per table</h3>
+<table>
+<tr><th>Endpoint</th><th>Use cases</th></tr>
+<tr><td><code>cargo</code></td><td>BookingService, CargoInspectionService, HandlingEventService</td></tr>
+<tr><td><code>handlingevent</code></td><td>CargoInspectionService, HandlingEventService</td></tr>
+<tr><td><code>location</code></td><td>BookingService, HandlingEventService</td></tr>
+<tr><td><code>voyage</code></td><td>BookingService, HandlingEventService</td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 se.citerus.dddsample.application.ApplicationEvents has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 se.citerus.dddsample.application.util.DateUtils has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 se.citerus.dddsample.domain.shared.AbstractSpecification has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 se.citerus.dddsample.domain.shared.AndSpecification has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 se.citerus.dddsample.domain.shared.NotSpecification has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 se.citerus.dddsample.domain.shared.OrSpecification has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 se.citerus.dddsample.domain.shared.Specification has no role.</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case BookingService: the chain ends at TransitEdge (unassigned type).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case BookingService: the chain ends at TransitPath (unassigned type).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case CargoInspectionService: the chain ends at CargoInspectionService (no inbound adapter).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case HandlingEventService: the chain ends at HandlingEventService (no inbound adapter).</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/citerus/dddsample-core @ <code>d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf</code></li>
+<li>94 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+</ul>
+
+</body>
+</html>

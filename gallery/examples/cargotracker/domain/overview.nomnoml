@@ -1,0 +1,153 @@
+// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<VO> ValueObject]
+[<AS> ApplicationService]
+[<DS> DomainService]
+[<R> Repository]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+infrastructure — infrastructure
+interfaces — interfaces
+]
+[<LGS> Modules |
+car — cargotracker
+]
+]
+// !!! org.eclipse.cargotracker.application.internal.DefaultBookingService !!!
+[<AS> ⟦app:car⟧ BookingService <<ApplicationService>> ]
+// !!! org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService !!!
+[<AS> ⟦app:car⟧ CargoInspectionService <<ApplicationService>> ]
+// !!! org.eclipse.cargotracker.domain.model.cargo.CargoRepository !!!
+[<R> ⟦d:car⟧ CargoRepository <<Repository>> ]
+// !!! org.eclipse.cargotracker.interfaces.booking.facade.internal.DefaultBookingServiceFacade !!!
+[<AS> ⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>> ]
+// !!! org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory !!!
+[<DS> ⟦d:car⟧ HandlingEventFactory <<DomainService>> ]
+// !!! org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository !!!
+[<R> ⟦d:car⟧ HandlingEventRepository <<Repository>> ]
+// !!! org.eclipse.cargotracker.application.internal.DefaultHandlingEventService !!!
+[<AS> ⟦app:car⟧ HandlingEventService <<ApplicationService>> ]
+// !!! org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository !!!
+[<R> ⟦infrastructure:car⟧ JpaCargoRepository <<Repository>> ]
+// !!! org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository !!!
+[<R> ⟦infrastructure:car⟧ JpaHandlingEventRepository <<Repository>> ]
+// !!! org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository !!!
+[<R> ⟦infrastructure:car⟧ JpaLocationRepository <<Repository>> ]
+// !!! org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository !!!
+[<R> ⟦infrastructure:car⟧ JpaVoyageRepository <<Repository>> ]
+// !!! org.eclipse.cargotracker.domain.model.location.LocationRepository !!!
+[<R> ⟦d:car⟧ LocationRepository <<Repository>> ]
+// !!! org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService !!!
+[<AS> ⟦d:car⟧ RoutingService <<ApplicationService>> ]
+// !!! org.eclipse.cargotracker.domain.model.voyage.VoyageRepository !!!
+[<R> ⟦d:car⟧ VoyageRepository <<Repository>> ]
+[<AF> Cargo <<Aggregate>>|
+// !!! org.eclipse.cargotracker.domain.model.cargo.Cargo !!!
+[<AR> ⟦d:car⟧ Cargo <<AggregateRoot>> ]
+// !!! org.eclipse.cargotracker.domain.model.cargo.Delivery !!!
+[<VO> ⟦d:car⟧ Delivery <<ValueObject>> ]
+// !!! org.eclipse.cargotracker.domain.model.cargo.HandlingActivity !!!
+[<VO> ⟦d:car⟧ HandlingActivity <<ValueObject>> ]
+// !!! org.eclipse.cargotracker.domain.model.cargo.Itinerary !!!
+[<VO> ⟦d:car⟧ Itinerary <<ValueObject>> ]
+// !!! org.eclipse.cargotracker.domain.model.cargo.Leg !!!
+[<E> Leg <<Entity>> ]
+// !!! org.eclipse.cargotracker.domain.model.cargo.RouteSpecification !!!
+[<VO> ⟦d:car⟧ RouteSpecification <<ValueObject>> ]
+// !!! org.eclipse.cargotracker.domain.model.cargo.TrackingId !!!
+[<VO> ⟦d:car⟧ TrackingId <<ValueObject>> ]
+[<AR>⟦d:car⟧ Cargo <<AggregateRoot>>]  +-[<label> trackingId] - [<VO>⟦d:car⟧ TrackingId <<ValueObject>>]
+[<AR>⟦d:car⟧ Cargo <<AggregateRoot>>]  +-[<label> routeSpecification] - [<VO>⟦d:car⟧ RouteSpecification <<ValueObject>>]
+[<AR>⟦d:car⟧ Cargo <<AggregateRoot>>]  +-[<label> itinerary] - [<VO>⟦d:car⟧ Itinerary <<ValueObject>>]
+[<AR>⟦d:car⟧ Cargo <<AggregateRoot>>]  +-[<label> delivery] - [<VO>⟦d:car⟧ Delivery <<ValueObject>>]
+[<VO>⟦d:car⟧ Delivery <<ValueObject>>]  +-[<label> nextExpectedActivity] - [<VO>⟦d:car⟧ HandlingActivity <<ValueObject>>]
+[<VO>⟦d:car⟧ Itinerary <<ValueObject>>]  +-[<label> legs 0..*] - [<E>Leg <<Entity>>]
+]
+[<AF> HandlingEvent <<Aggregate>>|
+// !!! org.eclipse.cargotracker.domain.model.handling.HandlingEvent !!!
+[<AR> ⟦d:car⟧ HandlingEvent <<AggregateRoot>> ]
+]
+[<AF> Location <<Aggregate>>|
+// !!! org.eclipse.cargotracker.domain.model.location.Location !!!
+[<AR> Location <<AggregateRoot>> ]
+// !!! org.eclipse.cargotracker.domain.model.location.UnLocode !!!
+[<VO> ⟦d:car⟧ UnLocode <<ValueObject>> ]
+[<AR>Location <<AggregateRoot>>]  +-[<label> unLocode] - [<VO>⟦d:car⟧ UnLocode <<ValueObject>>]
+]
+[<AF> Voyage <<Aggregate>>|
+// !!! org.eclipse.cargotracker.domain.model.voyage.Voyage !!!
+[<AR> ⟦d:car⟧ Voyage <<AggregateRoot>> ]
+// !!! org.eclipse.cargotracker.domain.model.voyage.CarrierMovement !!!
+[<E> ⟦d:car⟧ CarrierMovement <<Entity>> ]
+// !!! org.eclipse.cargotracker.domain.model.voyage.Schedule !!!
+[<VO> ⟦d:car⟧ Schedule <<ValueObject>> ]
+// !!! org.eclipse.cargotracker.domain.model.voyage.VoyageNumber !!!
+[<VO> ⟦d:car⟧ VoyageNumber <<ValueObject>> ]
+[<AR>⟦d:car⟧ Voyage <<AggregateRoot>>]  +-[<label> voyageNumber] - [<VO>⟦d:car⟧ VoyageNumber <<ValueObject>>]
+[<AR>⟦d:car⟧ Voyage <<AggregateRoot>>]  +-[<label> schedule] - [<VO>⟦d:car⟧ Schedule <<ValueObject>>]
+[<VO>⟦d:car⟧ Schedule <<ValueObject>>]  +-[<label> carrierMovements 0..*] - [<E>⟦d:car⟧ CarrierMovement <<Entity>>]
+]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ CargoRepository <<Repository>>]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  -> [<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]
+[<AS>⟦app:car⟧ CargoInspectionService <<ApplicationService>>]  -> [<R>⟦d:car⟧ CargoRepository <<Repository>>]
+[<AS>⟦app:car⟧ CargoInspectionService <<ApplicationService>>]  -> [<R>⟦d:car⟧ HandlingEventRepository <<Repository>>]
+[<AS>⟦app:car⟧ HandlingEventService <<ApplicationService>>]  -> [<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]
+[<AS>⟦app:car⟧ HandlingEventService <<ApplicationService>>]  -> [<R>⟦d:car⟧ HandlingEventRepository <<Repository>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:car⟧ CargoRepository <<Repository>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<DS>⟦d:car⟧ HandlingEventFactory <<DomainService>>]  -> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+[<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]  -> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<AS>⟦app:car⟧ BookingService <<ApplicationService>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<R>⟦d:car⟧ CargoRepository <<Repository>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<R>⟦d:car⟧ HandlingEventRepository <<Repository>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  -> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]
+[<AS>⟦app:car⟧ BookingService <<ApplicationService>>]  --[<label> <<calls>> Cargo.assignToRoute, Cargo.getOrigin, Cargo.getRouteSpecification, …] --> [<AF> Cargo <<Aggregate>>]
+[<AS>⟦app:car⟧ CargoInspectionService <<ApplicationService>>]  --[<label> <<calls>> Cargo.deriveDeliveryProgress, Cargo.getDelivery, Delivery.isMisdirected, …] --> [<AF> Cargo <<Aggregate>>]
+[<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]  --[<label> <<calls>> RouteSpecification.getDestination, RouteSpecification.getOrigin, RouteSpecification.isSatisfiedBy] --> [<AF> Cargo <<Aggregate>>]
+[<AS>⟦d:car⟧ RoutingService <<ApplicationService>>]  --[<label> <<calls>> Location.getUnLocode, UnLocode.getIdString] --> [<AF> Location <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaCargoRepository <<Repository>>]  --[<label> <<calls>> Cargo.getItinerary, Itinerary.getLegs] --> [<AF> Cargo <<Aggregate>>]
+[<AS>⟦interfaces:car⟧ DefaultBookingServiceFacade <<ApplicationService>>]  --[<label> <<calls>> Cargo.getTrackingId, TrackingId.getIdString] --> [<AF> Cargo <<Aggregate>>]
+[<R>⟦d:car⟧ CargoRepository <<Repository>>]  --> [<AF> Cargo <<Aggregate>>]
+[<R>⟦d:car⟧ HandlingEventRepository <<Repository>>]  --> [<AF> HandlingEvent <<Aggregate>>]
+[<R>⟦d:car⟧ LocationRepository <<Repository>>]  --> [<AF> Location <<Aggregate>>]
+[<R>⟦d:car⟧ VoyageRepository <<Repository>>]  --> [<AF> Voyage <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaCargoRepository <<Repository>>]  --> [<AF> Cargo <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaHandlingEventRepository <<Repository>>]  --> [<AF> HandlingEvent <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaLocationRepository <<Repository>>]  --> [<AF> Location <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaVoyageRepository <<Repository>>]  --> [<AF> Voyage <<Aggregate>>]
+[<R>⟦infrastructure:car⟧ JpaCargoRepository <<Repository>>]  --:> [<R>⟦d:car⟧ CargoRepository <<Repository>>]
+[<R>⟦infrastructure:car⟧ JpaHandlingEventRepository <<Repository>>]  --:> [<R>⟦d:car⟧ HandlingEventRepository <<Repository>>]
+[<R>⟦infrastructure:car⟧ JpaLocationRepository <<Repository>>]  --:> [<R>⟦d:car⟧ LocationRepository <<Repository>>]
+[<R>⟦infrastructure:car⟧ JpaVoyageRepository <<Repository>>]  --:> [<R>⟦d:car⟧ VoyageRepository <<Repository>>]

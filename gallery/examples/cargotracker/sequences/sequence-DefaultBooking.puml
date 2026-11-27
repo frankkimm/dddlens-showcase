@@ -1,0 +1,86 @@
+@startuml
+title Sequence DefaultBooking
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam participant {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<EntityManager>> #C0C0C0
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<Repository>> #C0C0C0
+}
+participant "⟦app:car⟧ DefaultBookingService" as P1 <<ApplicationService>>
+participant "⟦infrastructure:car⟧ JpaCargoRepository" as P2 <<Repository>>
+participant "⟦infrastructure:car⟧ ExternalRoutingService" as P3 <<ApplicationService>>
+participant "⟦infrastructure:car⟧ JpaVoyageRepository" as P4 <<Repository>>
+participant "⟦infrastructure:car⟧ JpaLocationRepository" as P5 <<Repository>>
+participant "⟦d:car⟧ Cargo" as P6 <<AggregateRoot>>
+[-> P1 : requestPossibleRoutesForCargo(TrackingId)
+activate P1
+P1 -> P2 : find(TrackingId)
+P1 -> P3 : fetchRoutesForSpecification(RouteSpecification)
+activate P3
+P3 -> P3 : toItinerary(TransitPath)
+activate P3
+P3 -> P3 : toLeg(TransitEdge)
+activate P3
+P3 -> P4 : find(VoyageNumber)
+P3 -> P5 : find(UnLocode)
+P3 -> P5 : find(UnLocode)
+deactivate P3
+P3 -> P4 : find(VoyageNumber)
+P3 -> P5 : find(UnLocode)
+P3 -> P5 : find(UnLocode)
+deactivate P3
+P3 -> P3 : toLeg(TransitEdge)
+activate P3
+P3 -> P4 : find(VoyageNumber)
+P3 -> P5 : find(UnLocode)
+P3 -> P5 : find(UnLocode)
+deactivate P3
+P3 -> P4 : find(VoyageNumber)
+P3 -> P5 : find(UnLocode)
+P3 -> P5 : find(UnLocode)
+deactivate P3
+deactivate P1
+[-> P1 : changeDeadline(TrackingId, LocalDate)
+activate P1
+P1 -> P2 : find(TrackingId)
+P1 -> P6 : specifyNewRoute(RouteSpecification)
+P1 -> P2 : store(Cargo)
+deactivate P1
+[-> P1 : bookNewCargo(UnLocode, UnLocode, LocalDate)
+activate P1
+P1 -> P2 : nextTrackingId()
+P1 -> P5 : find(UnLocode)
+P1 -> P5 : find(UnLocode)
+P1 -> P2 : store(Cargo)
+deactivate P1
+[-> P1 : assignCargoToRoute(Itinerary, TrackingId)
+activate P1
+P1 -> P2 : find(TrackingId)
+P1 -> P6 : assignToRoute(Itinerary)
+P1 -> P2 : store(Cargo)
+deactivate P1
+[-> P1 : changeDestination(TrackingId, UnLocode)
+activate P1
+P1 -> P2 : find(TrackingId)
+P1 -> P5 : find(UnLocode)
+P1 -> P6 : specifyNewRoute(RouteSpecification)
+P1 -> P2 : store(Cargo)
+deactivate P1
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | car — cargotracker |
+|<#EEE8D5> ApplicationService | app — Application |  |
+|<#C0C0C0> Repository | infrastructure — infrastructure |  |
+endlegend
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+@enduml

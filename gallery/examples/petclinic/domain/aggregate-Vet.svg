@@ -1,0 +1,269 @@
+<svg version="1.1" baseProfile="full" width="1279.5" height="648.0" viewBox="0 0 1279.5 648" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: petclinic 4.0.0-SNAPSHOT · dddlens 0.1.0
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;E&gt; Entity]
+	[&lt;R&gt; Repository]
+	]
+	[&lt;LGS&gt; Layers |
+	vet — vet
+	]
+	[&lt;LGS&gt; Modules |
+	sp — spring-petclinic
+	]
+	]
+	// !!! org.springframework.samples.petclinic.vet.VetRepository !!!
+	[&lt;R&gt; ⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt; |
+	+ Collection&lt;Vet&gt; findAll()
+	+ Page&lt;Vet&gt; findAll(Pageable)
+	]
+	[&lt;AF&gt; Vet &lt;&lt;Aggregate&gt;&gt;|
+	// !!! org.springframework.samples.petclinic.vet.Vet !!!
+	[&lt;AR&gt; ⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt; |
+	specialties: Set&lt;Specialty&gt;
+	|
+	+ void addSpecialty(Specialty)
+	+ int getNrOfSpecialties()
+	]
+	// !!! org.springframework.samples.petclinic.vet.Specialty !!!
+	[&lt;E&gt; ⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt; ]
+	[&lt;AR&gt;⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; specialties 0..*] - [&lt;E&gt;⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt;]
+	]
+	[&lt;R&gt;⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; Vet &lt;&lt;Aggregate&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="648.0" width="1279.5" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M1050.0 144.0 L1050 228 L1050 241.33333333333334 L1050.0 241.3 " fill="none"></path>
+					</g>
+					<path d="M1044.7 234.7 L1050.0 241.3 L1055.3 234.7 L1050.0 248.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="839.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L839.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="411.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="432.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L432.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="208.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Entity">
+														<g fill="#88AAFF" stroke="#33322E" data-name="Entity">
+															<rect x="175.0" y="0.0" height="32.0" width="60.0" data-name="Entity"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Entity" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Entity" data-compartment="0">
+																<text x="22.0" y="14.1" stroke="none" text-anchor="middle" data-name="Entity" data-compartment="0">Entity</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="275.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(275, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="472.0" y="28.0" height="64.0" width="90.0" data-name="Layers"></rect>
+											<path d="M472.0 60.0 L562.0 60.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(472, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="37.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(472, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">vet — vet</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="602.0" y="28.0" height="64.0" width="181.0" data-name="Modules"></rect>
+											<path d="M602.0 60.0 L783.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(602, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(602, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">sp — spring-petclinic</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="879.0" y="64.0" height="80.0" width="342.0" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M879.0 96.0 L1221.0 96.0" fill="none" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(879, 64)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="163.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(879, 96)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ Collection&lt;Vet&gt; findAll()</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦vet:sp⟧ VetRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ Page&lt;Vet&gt; findAll(Pageable)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Vet &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Vet &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="876.5" y="248.0" height="344.0" width="347.0" data-name="Vet &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M876.5 280.0 L1037.5 280.0 L1053.5 264.0 L1053.5 248.0" fill="none" data-name="Vet &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(876.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">Vet &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(876.5, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<path d="M145.5 130.7 L145.5 132 L145.5 152 L145.5 152.0 " fill="none" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M150.8 121.3 L145.5 130.7 L140.2 121.3 L145.5 112.0 Z" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M145.5 184.0 L145.5 204 L145.5 224 L145.5 224.0 " fill="none" data-name="Vet &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="112.0" width="291.0" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L291.0 32.0" fill="none" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;"></path>
+											<path d="M0.0 64.0 L291.0 64.0" fill="none" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="137.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">specialties: Set&lt;Specialty&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 64)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void addSpecialty(Specialty)</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦vet:sp⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ int getNrOfSpecialties()</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt;">
+										<g fill="#88AAFF" stroke="#33322E" data-name="⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt;">
+											<rect x="14.5" y="224.0" height="32.0" width="262.0" data-name="⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(14.5, 224)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+												<text x="123.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt;" data-compartment="0">⟦vet:sp⟧ Specialty &lt;&lt;Entity&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="specialties 0..*">
+										
+										<g transform="translate(79.5, 152)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="specialties 0..*" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="specialties 0..*" data-compartment="0">
+												<text x="58.0" y="14.1" stroke="none" text-anchor="middle" data-name="specialties 0..*" data-compartment="0">specialties 0..*</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

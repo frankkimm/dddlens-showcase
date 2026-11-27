@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>library – diagrams</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  h3 { font-size: 14px; margin-top: 24px; }
+  a { color: #0b5cad; }
+  .switch label { margin-right: 12px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+</style>
+</head>
+<body>
+<h1>library – diagrams</h1>
+<p>library 0.0.1-SNAPSHOT · dddlens 0.1.0</p>
+<p><a href="report.html">Assignment report</a></p>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<ul>
+<li><a href="#sequence-diagrams">Sequence diagrams</a>
+<ul>
+<li><a href="#sequence-checkingoutbookonhold">Sequence CheckingOutBookOnHold</a></li>
+<li><a href="#sequence-cancelinghold">Sequence CancelingHold</a></li>
+<li><a href="#sequence-placingonhold">Sequence PlacingOnHold</a></li>
+</ul></li>
+<li><a href="#domain-model">Domain model</a>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#aggregate-availablebook">Aggregate AvailableBook</a></li>
+<li><a href="#aggregate-bookonhold">Aggregate BookOnHold</a></li>
+<li><a href="#aggregate-checkedoutbook">Aggregate CheckedOutBook</a></li>
+<li><a href="#aggregate-expiredhold">Aggregate ExpiredHold</a></li>
+<li><a href="#aggregate-overduecheckout">Aggregate OverdueCheckout</a></li>
+<li><a href="#aggregate-hold">Aggregate Hold</a></li>
+<li><a href="#aggregate-patroninformation">Aggregate PatronInformation</a></li>
+</ul></li>
+<li><a href="#outbound-adapters">Outbound adapters</a>
+<ul>
+<li><a href="#outbound-adapter-overview">Outbound adapter overview</a></li>
+<li><a href="#outbound-adapter-other">Outbound adapter other</a></li>
+</ul></li>
+<li><a href="#use-cases">Use cases</a>
+<ul>
+<li><a href="#use-case-checkingoutbookonhold">Use case CheckingOutBookOnHold</a></li>
+<li><a href="#use-case-cancelinghold">Use case CancelingHold</a></li>
+<li><a href="#use-case-placingonhold">Use case PlacingOnHold</a></li>
+</ul></li>
+</ul>
+<h2 id="sequence-diagrams">Sequence diagrams</h2>
+<h3 id="sequence-checkingoutbookonhold">Sequence CheckingOutBookOnHold</h3>
+<div class="figure">
+<a href="sequences/sequence-CheckingOutBookOnHold.plantuml.svg"><img src="sequences/sequence-CheckingOutBookOnHold.plantuml.svg" alt="Sequence CheckingOutBookOnHold"></a>
+<p><a href="sequences/sequence-CheckingOutBookOnHold.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-cancelinghold">Sequence CancelingHold</h3>
+<div class="figure">
+<a href="sequences/sequence-CancelingHold.plantuml.svg"><img src="sequences/sequence-CancelingHold.plantuml.svg" alt="Sequence CancelingHold"></a>
+<p><a href="sequences/sequence-CancelingHold.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-placingonhold">Sequence PlacingOnHold</h3>
+<div class="figure">
+<a href="sequences/sequence-PlacingOnHold.plantuml.svg"><img src="sequences/sequence-PlacingOnHold.plantuml.svg" alt="Sequence PlacingOnHold"></a>
+<p><a href="sequences/sequence-PlacingOnHold.puml">PlantUML</a></p>
+</div>
+<h2 id="domain-model">Domain model</h2>
+<h3 id="overview">Overview</h3>
+<div class="figure">
+<a href="domain/overview.plantuml.svg" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"><img src="domain/overview.plantuml.svg" alt="Overview" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"></a>
+<p><a href="domain/overview.puml">PlantUML</a> · <a href="domain/overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-availablebook">Aggregate AvailableBook</h3>
+<div class="figure">
+<a href="domain/aggregate-AvailableBook.plantuml.svg" data-default="domain/aggregate-AvailableBook.plantuml.svg" data-alternative="domain/aggregate-AvailableBook.svg"><img src="domain/aggregate-AvailableBook.plantuml.svg" alt="Aggregate AvailableBook" data-default="domain/aggregate-AvailableBook.plantuml.svg" data-alternative="domain/aggregate-AvailableBook.svg"></a>
+<p><a href="domain/aggregate-AvailableBook.puml">PlantUML</a> · <a href="domain/aggregate-AvailableBook.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-bookonhold">Aggregate BookOnHold</h3>
+<div class="figure">
+<a href="domain/aggregate-BookOnHold.plantuml.svg" data-default="domain/aggregate-BookOnHold.plantuml.svg" data-alternative="domain/aggregate-BookOnHold.svg"><img src="domain/aggregate-BookOnHold.plantuml.svg" alt="Aggregate BookOnHold" data-default="domain/aggregate-BookOnHold.plantuml.svg" data-alternative="domain/aggregate-BookOnHold.svg"></a>
+<p><a href="domain/aggregate-BookOnHold.puml">PlantUML</a> · <a href="domain/aggregate-BookOnHold.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-checkedoutbook">Aggregate CheckedOutBook</h3>
+<div class="figure">
+<a href="domain/aggregate-CheckedOutBook.plantuml.svg" data-default="domain/aggregate-CheckedOutBook.plantuml.svg" data-alternative="domain/aggregate-CheckedOutBook.svg"><img src="domain/aggregate-CheckedOutBook.plantuml.svg" alt="Aggregate CheckedOutBook" data-default="domain/aggregate-CheckedOutBook.plantuml.svg" data-alternative="domain/aggregate-CheckedOutBook.svg"></a>
+<p><a href="domain/aggregate-CheckedOutBook.puml">PlantUML</a> · <a href="domain/aggregate-CheckedOutBook.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-expiredhold">Aggregate ExpiredHold</h3>
+<div class="figure">
+<a href="domain/aggregate-ExpiredHold.plantuml.svg" data-default="domain/aggregate-ExpiredHold.plantuml.svg" data-alternative="domain/aggregate-ExpiredHold.svg"><img src="domain/aggregate-ExpiredHold.plantuml.svg" alt="Aggregate ExpiredHold" data-default="domain/aggregate-ExpiredHold.plantuml.svg" data-alternative="domain/aggregate-ExpiredHold.svg"></a>
+<p><a href="domain/aggregate-ExpiredHold.puml">PlantUML</a> · <a href="domain/aggregate-ExpiredHold.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-overduecheckout">Aggregate OverdueCheckout</h3>
+<div class="figure">
+<a href="domain/aggregate-OverdueCheckout.plantuml.svg" data-default="domain/aggregate-OverdueCheckout.plantuml.svg" data-alternative="domain/aggregate-OverdueCheckout.svg"><img src="domain/aggregate-OverdueCheckout.plantuml.svg" alt="Aggregate OverdueCheckout" data-default="domain/aggregate-OverdueCheckout.plantuml.svg" data-alternative="domain/aggregate-OverdueCheckout.svg"></a>
+<p><a href="domain/aggregate-OverdueCheckout.puml">PlantUML</a> · <a href="domain/aggregate-OverdueCheckout.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-hold">Aggregate Hold</h3>
+<div class="figure">
+<a href="domain/aggregate-Hold.plantuml.svg" data-default="domain/aggregate-Hold.plantuml.svg" data-alternative="domain/aggregate-Hold.svg"><img src="domain/aggregate-Hold.plantuml.svg" alt="Aggregate Hold" data-default="domain/aggregate-Hold.plantuml.svg" data-alternative="domain/aggregate-Hold.svg"></a>
+<p><a href="domain/aggregate-Hold.puml">PlantUML</a> · <a href="domain/aggregate-Hold.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-patroninformation">Aggregate PatronInformation</h3>
+<div class="figure">
+<a href="domain/aggregate-PatronInformation.plantuml.svg" data-default="domain/aggregate-PatronInformation.plantuml.svg" data-alternative="domain/aggregate-PatronInformation.svg"><img src="domain/aggregate-PatronInformation.plantuml.svg" alt="Aggregate PatronInformation" data-default="domain/aggregate-PatronInformation.plantuml.svg" data-alternative="domain/aggregate-PatronInformation.svg"></a>
+<p><a href="domain/aggregate-PatronInformation.puml">PlantUML</a> · <a href="domain/aggregate-PatronInformation.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="outbound-adapters">Outbound adapters</h2>
+<h3 id="outbound-adapter-overview">Outbound adapter overview</h3>
+<div class="figure">
+<a href="adapter-out/adapter-out-overview.plantuml.svg" data-default="adapter-out/adapter-out-overview.plantuml.svg" data-alternative="adapter-out/adapter-out-overview.svg"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" data-default="adapter-out/adapter-out-overview.plantuml.svg" data-alternative="adapter-out/adapter-out-overview.svg"></a>
+<p><a href="adapter-out/adapter-out-overview.puml">PlantUML</a> · <a href="adapter-out/adapter-out-overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="outbound-adapter-other">Outbound adapter other</h3>
+<div class="figure">
+<a href="adapter-out/adapter-out-other.plantuml.svg" data-default="adapter-out/adapter-out-other.plantuml.svg" data-alternative="adapter-out/adapter-out-other.svg"><img src="adapter-out/adapter-out-other.plantuml.svg" alt="Outbound adapter other" data-default="adapter-out/adapter-out-other.plantuml.svg" data-alternative="adapter-out/adapter-out-other.svg"></a>
+<p><a href="adapter-out/adapter-out-other.puml">PlantUML</a> · <a href="adapter-out/adapter-out-other.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="use-cases">Use cases</h2>
+<h3 id="use-case-checkingoutbookonhold">Use case CheckingOutBookOnHold</h3>
+<div class="figure">
+<a href="use-cases/use-case-CheckingOutBookOnHold.plantuml.svg" data-default="use-cases/use-case-CheckingOutBookOnHold.plantuml.svg" data-alternative="use-cases/use-case-CheckingOutBookOnHold.svg"><img src="use-cases/use-case-CheckingOutBookOnHold.plantuml.svg" alt="Use case CheckingOutBookOnHold" data-default="use-cases/use-case-CheckingOutBookOnHold.plantuml.svg" data-alternative="use-cases/use-case-CheckingOutBookOnHold.svg"></a>
+<p><a href="use-cases/use-case-CheckingOutBookOnHold.puml">PlantUML</a> · <a href="use-cases/use-case-CheckingOutBookOnHold.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-cancelinghold">Use case CancelingHold</h3>
+<div class="figure">
+<a href="use-cases/use-case-CancelingHold.plantuml.svg" data-default="use-cases/use-case-CancelingHold.plantuml.svg" data-alternative="use-cases/use-case-CancelingHold.svg"><img src="use-cases/use-case-CancelingHold.plantuml.svg" alt="Use case CancelingHold" data-default="use-cases/use-case-CancelingHold.plantuml.svg" data-alternative="use-cases/use-case-CancelingHold.svg"></a>
+<p><a href="use-cases/use-case-CancelingHold.puml">PlantUML</a> · <a href="use-cases/use-case-CancelingHold.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-placingonhold">Use case PlacingOnHold</h3>
+<div class="figure">
+<a href="use-cases/use-case-PlacingOnHold.plantuml.svg" data-default="use-cases/use-case-PlacingOnHold.plantuml.svg" data-alternative="use-cases/use-case-PlacingOnHold.svg"><img src="use-cases/use-case-PlacingOnHold.plantuml.svg" alt="Use case PlacingOnHold" data-default="use-cases/use-case-PlacingOnHold.plantuml.svg" data-alternative="use-cases/use-case-PlacingOnHold.svg"></a>
+<p><a href="use-cases/use-case-PlacingOnHold.puml">PlantUML</a> · <a href="use-cases/use-case-PlacingOnHold.html">interactive (nomnoml)</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+</body>
+</html>

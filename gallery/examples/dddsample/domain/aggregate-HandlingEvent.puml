@@ -1,0 +1,87 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate HandlingEvent
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "HandlingEvent" as F_HandlingEvent <<Aggregate>> {
+  class "⟦d:dc⟧ HandlingEvent" as C_HandlingEvent__HandlingEvent <<AggregateRoot>> {
+    {field} id: long
+    {field} voyage: Voyage
+    {field} location: Location
+    {field} cargo: Cargo
+    {field} completionTime: Instant
+    {field} registrationTime: Instant
+    {field} type: HandlingEvent.Type
+    --
+    {method} +boolean sameEventAs(HandlingEvent)
+  }
+}
+class "⟦app:dc⟧ CargoInspectionService" as C_CargoInspectionService <<ApplicationService>> {
+  {field} + void inspectCargo(TrackingId)
+}
+class "⟦d:dc⟧ HandlingEventFactory" as C_HandlingEventFactory <<DomainService>> {
+  {field} + HandlingEvent createHandlingEvent(Instant, Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦d:dc⟧ HandlingEventRepository" as C_HandlingEventRepository <<Repository>> {
+  {field} + HandlingHistory lookupHandlingHistoryOfCargo(TrackingId)
+  {field} + void store(HandlingEvent)
+}
+class "⟦infrastructure:dc⟧ HandlingEventRepositoryJPA" as C_HandlingEventRepositoryJPA <<Repository>> {
+  {field} + List<HandlingEvent> getHandlingHistoryOfCargo(String)
+  {field} + HandlingHistory lookupHandlingHistoryOfCargo(TrackingId)
+  {field} + void store(HandlingEvent)
+}
+class "⟦app:dc⟧ HandlingEventService" as C_HandlingEventService <<ApplicationService>> {
+  {field} + void registerHandlingEvent(Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+C_CargoInspectionService --> C_HandlingEventRepository
+C_HandlingEventService --> C_HandlingEventFactory
+C_HandlingEventService --> C_HandlingEventRepository
+C_HandlingEventRepository ..> C_HandlingEvent__HandlingEvent
+C_HandlingEventRepositoryJPA ..> C_HandlingEvent__HandlingEvent
+C_HandlingEventRepositoryJPA ..|> C_HandlingEventRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | dc — dddsample-core |
+|<#EEE8D5> ApplicationService | app — Application |  |
+|<#E0E0E0> DomainService | infrastructure — infrastructure |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+@enduml

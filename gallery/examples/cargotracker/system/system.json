@@ -1,0 +1,276 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "ExternalRoutingService",
+      "type": "external",
+      "kind": "partner",
+      "description": "target unknown"
+    },
+    {
+      "name": "cargotracker",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "cargotracker",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [
+        {
+          "interface": "org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade",
+          "adapter": "org.eclipse.cargotracker.interfaces.booking.facade.internal.DefaultBookingServiceFacade",
+          "operations": [
+            {
+              "name": "bookNewCargo"
+            },
+            {
+              "name": "loadCargoForRouting"
+            },
+            {
+              "name": "loadCargoForTracking"
+            },
+            {
+              "name": "assignCargoToRoute"
+            },
+            {
+              "name": "changeDestination"
+            },
+            {
+              "name": "changeDeadline"
+            },
+            {
+              "name": "requestPossibleRoutesForCargo"
+            },
+            {
+              "name": "listShippingLocations"
+            },
+            {
+              "name": "listAllCargos"
+            },
+            {
+              "name": "listAllTrackingIds"
+            }
+          ]
+        },
+        {
+          "interface": "org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingService",
+          "adapter": "org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingService",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "tracking",
+              "http": {
+                "method": "GET",
+                "path": "/cargo"
+              }
+            }
+          ]
+        },
+        {
+          "interface": "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReportService",
+          "adapter": "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReportService",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "submitReport",
+              "http": {
+                "method": "POST",
+                "path": "/handling/reports"
+              }
+            }
+          ]
+        }
+      ],
+      "clients": [
+        {
+          "client": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "adapter": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "name": "ExternalRoutingService",
+          "operations": [],
+          "models": []
+        }
+      ],
+      "channels": [
+        {
+          "name": "java:app/jms/CargoHandledQueue",
+          "technology": "jms",
+          "direction": "in",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.CargoHandledConsumer",
+          "method": "onMessage"
+        },
+        {
+          "name": "java:app/jms/CargoHandledQueue",
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoWasHandled"
+        },
+        {
+          "name": "java:app/jms/DeliveredCargoQueue",
+          "technology": "jms",
+          "direction": "in",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.DeliveredCargoConsumer",
+          "method": "onMessage"
+        },
+        {
+          "name": "java:app/jms/DeliveredCargoQueue",
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoHasArrived"
+        },
+        {
+          "name": "java:app/jms/HandlingEventRegistrationAttemptQueue",
+          "technology": "jms",
+          "direction": "in",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer",
+          "method": "onMessage"
+        },
+        {
+          "name": "java:app/jms/HandlingEventRegistrationAttemptQueue",
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "receivedHandlingEventRegistrationAttempt"
+        },
+        {
+          "name": "java:app/jms/MisdirectedCargoQueue",
+          "technology": "jms",
+          "direction": "in",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.MisdirectedCargoConsumer",
+          "method": "onMessage"
+        },
+        {
+          "name": "java:app/jms/MisdirectedCargoQueue",
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoWasMisdirected"
+        },
+        {
+          "name": "java:app/jms/RejectedRegistrationAttemptsQueue",
+          "technology": "jms",
+          "direction": "in",
+          "adapter": "org.eclipse.cargotracker.infrastructure.messaging.jms.RejectedRegistrationAttemptsConsumer",
+          "method": "onMessage"
+        }
+      ],
+      "database": {
+        "name": "cargotracker database",
+        "access": [
+          "jpa"
+        ],
+        "evidence": [
+          "org.eclipse.cargotracker.application.util.ApplicationSettings",
+          "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "org.eclipse.cargotracker.domain.model.cargo.Leg"
+        ]
+      }
+    },
+    {
+      "name": "cargotracker database",
+      "type": "external",
+      "kind": "database",
+      "description": "found in the code: JPA"
+    }
+  ],
+  "interfaceRelations": [
+    {
+      "from": {
+        "participant": "cargotracker",
+        "client": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService"
+      },
+      "to": {
+        "participant": "ExternalRoutingService"
+      },
+      "source": {
+        "type": "derived",
+        "matches": []
+      }
+    }
+  ],
+  "contextRelations": [
+    {
+      "downstream": "cargotracker",
+      "upstream": "ExternalRoutingService",
+      "kindOrigin": "none",
+      "evidence": [],
+      "overridden": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "cargotracker",
+      "subject": "java:app/jms/CargoHandledQueue",
+      "message": "cargotracker offers java:app/jms/CargoHandledQueue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "cargotracker",
+      "subject": "java:app/jms/DeliveredCargoQueue",
+      "message": "cargotracker offers java:app/jms/DeliveredCargoQueue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "cargotracker",
+      "subject": "java:app/jms/HandlingEventRegistrationAttemptQueue",
+      "message": "cargotracker offers java:app/jms/HandlingEventRegistrationAttemptQueue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "cargotracker",
+      "subject": "java:app/jms/MisdirectedCargoQueue",
+      "message": "cargotracker offers java:app/jms/MisdirectedCargoQueue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "cargotracker",
+      "subject": "java:app/jms/RejectedRegistrationAttemptsQueue",
+      "message": "cargotracker offers java:app/jms/RejectedRegistrationAttemptsQueue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "cargotracker",
+      "subject": "org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade",
+      "message": "cargotracker offers org.eclipse.cargotracker.interfaces.booking.facade.BookingServiceFacade, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "cargotracker",
+      "subject": "org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingService",
+      "message": "cargotracker offers org.eclipse.cargotracker.interfaces.booking.sse.RealtimeCargoTrackingService, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "cargotracker",
+      "subject": "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReportService",
+      "message": "cargotracker offers org.eclipse.cargotracker.interfaces.handling.rest.HandlingReportService, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "relation-without-kind",
+      "participant": "cargotracker",
+      "subject": "cargotracker -> ExternalRoutingService",
+      "message": "neither declared nor suggested"
+    },
+    {
+      "severity": "info",
+      "category": "target-unknown",
+      "participant": "cargotracker",
+      "subject": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+      "message": "the target of ExternalRoutingService is not in the code; it is shown as partner system ExternalRoutingService"
+    }
+  ]
+}

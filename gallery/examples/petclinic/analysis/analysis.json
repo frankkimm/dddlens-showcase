@@ -1,0 +1,423 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.1.0"
+  },
+  "application": {
+    "name": "petclinic",
+    "version": "4.0.0-SNAPSHOT"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 30,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/spring-projects/spring-petclinic",
+      "requested": "500158f732419217507c7656904b8e6aa1bcc0d6",
+      "commit": "500158f732419217507c7656904b8e6aa1bcc0d6"
+    }
+  },
+  "status": "complete",
+  "basePackage": "org.springframework.samples.petclinic",
+  "profile": {
+    "selected": "layered",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "layered",
+      "score": 0.813,
+      "coverage": 0.813,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "6 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "3 repositories"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "3 types in model.. with framework references"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 0 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "0 domain types with an identity held by no other"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "owner..",
+      "vet.."
+    ],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": null
+  },
+  "rules": [
+    {
+      "id": "primary-adapters",
+      "package": "owner..",
+      "kind": "class",
+      "nameSuffix": "Controller",
+      "supertype": null,
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "org.springframework.samples.petclinic.owner.OwnerController",
+        "org.springframework.samples.petclinic.owner.PetController",
+        "org.springframework.samples.petclinic.owner.VisitController"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "id": "primary-adapters-2",
+      "package": "system..",
+      "kind": "class",
+      "nameSuffix": "Controller",
+      "supertype": null,
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "org.springframework.samples.petclinic.system.CrashController",
+        "org.springframework.samples.petclinic.system.WelcomeController"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "class": "org.springframework.samples.petclinic.owner.Owner",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "OwnerRepository"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.owner.OwnerRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.springframework.samples.petclinic.owner.Owner"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Owner"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.owner.Pet",
+      "roles": [
+        "ENTITY"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "owned",
+          "detail": "Owner"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.owner.PetType",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "PetTypeRepository"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.owner.PetTypeRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.springframework.samples.petclinic.owner.PetType"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "PetType"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.owner.Visit",
+      "roles": [
+        "ENTITY"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "owned",
+          "detail": "Pet"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.vet.Specialty",
+      "roles": [
+        "ENTITY"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "low",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.vet.Vet",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "VetRepository"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.vet.VetController",
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "class": "org.springframework.samples.petclinic.vet.VetRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "org.springframework.samples.petclinic.vet.Vet"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Vet"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    }
+  ],
+  "open": [
+    "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+    "org.springframework.samples.petclinic.owner.PetValidator",
+    "org.springframework.samples.petclinic.vet.Vets"
+  ],
+  "typesInScope": 16,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+      "arguments": [
+        "org.springframework.samples.petclinic.owner.PetTypeFormatter"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.owner.PetValidator",
+      "arguments": [
+        "org.springframework.samples.petclinic.owner.PetValidator"
+      ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.vet.Vets",
+      "arguments": [
+        "org.springframework.samples.petclinic.vet.Vets"
+      ]
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 16,
+    "matching": 16,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of dddsample</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Analysis of dddsample</h1>
+<p><a href="../index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th></th><th></th></tr>
+<tr><td>Application</td><td>dddsample 2.0-SNAPSHOT</td></tr>
+<tr><td>dddlens</td><td>0.1.0</td></tr>
+<tr><td>Status</td><td>complete</td></tr>
+<tr><td>Profile</td><td>layered (determined)</td></tr>
+<tr><td>Base package</td><td><code>se.citerus.dddsample</code></td></tr>
+<tr><td>Types in scope</td><td>40</td></tr>
+<tr><td>with a role from the proposal</td><td>33</td></tr>
+<tr><td>with a role from the code</td><td>0</td></tr>
+<tr><td>without a role (open)</td><td>7</td></tr>
+<tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
+</table>
+<h2>Profiles</h2>
+<table>
+<tr><th>Profile</th><th>Score</th><th>Coverage</th><th>Characteristics</th></tr>
+<tr><td>layered</td><td>0.64</td><td>0.64</td><td>persistence entities (mandatory, fulfilled): 6 types with a persistence annotation&lt;br&gt;no own domain layer (mandatory, fulfilled): the entities serve as domain model&lt;br&gt;repositories (mandatory, fulfilled): 8 repositories</td></tr>
+<tr><td>hexagonal</td><td>0.00</td><td>0.88</td><td>framework-free domain (mandatory, not fulfilled): 31 types in domain.. with framework references&lt;br&gt;aggregate (mandatory, fulfilled): 3 domain types with an identity held by no other&lt;br&gt;ports (mandatory, fulfilled): 4 port interfaces outside the adapters</td></tr>
+<tr><td>hexagonal-application</td><td>0.00</td><td>0.86</td><td>ports in both directions (mandatory, not fulfilled): 0 inbound and 4 outbound ports&lt;br&gt;adapters (mandatory, fulfilled): 13 types in the adapter packages&lt;br&gt;no aggregate (mandatory, not fulfilled): 3 domain types with an identity held by no other</td></tr>
+</table>
+<p>Reason: Best score, at least 0.60 and 0.05 ahead of the next profile.</p>
+<h2>Rules</h2>
+<table>
+<tr><th>Id</th><th>Pattern</th><th>Role</th><th>Priority</th><th>Matches</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td><code>domain-services</code></td><td><code>domain.model.. class *Factory</code></td><td>DOMAIN_SERVICE</td><td>0</td><td>2: CargoFactory, HandlingEventFactory</td><td>high</td><td>NAME_SUFFIX Factory; TYPE_KIND class</td></tr>
+<tr><td><code>values</code></td><td><code>domain.model.. class extends ValueObject</code></td><td>VALUE_OBJECT</td><td>0</td><td>11: Delivery, HandlingActivity, Itinerary, Leg, RouteSpecification, TrackingId, HandlingHistory, UnLocode, CarrierMovement, Schedule, VoyageNumber</td><td>high</td><td>SUPERTYPE own marker (ValueObject)</td></tr>
+<tr><td><code>use-cases</code></td><td><code>application.. interface *Service</code></td><td>APPLICATION_SERVICE</td><td>0</td><td>3: BookingService, CargoInspectionService, HandlingEventService</td><td>high</td><td>TYPE_KIND interface</td></tr>
+<tr><td><code>application-services</code></td><td><code>application.impl.. class</code></td><td>APPLICATION_SERVICE</td><td>0</td><td>3: BookingServiceImpl, CargoInspectionServiceImpl, HandlingEventServiceImpl</td><td>high</td><td>DEPENDENCY uses repositories; TYPE_KIND class</td></tr>
+<tr><td><code>primary-adapters</code></td><td><code>interfaces.. class *Controller</code></td><td>PRIMARY_ADAPTER</td><td>0</td><td>2: CargoAdminController, CargoTrackingController</td><td>high</td><td>ANNOTATION inbound interface; TYPE_KIND class</td></tr>
+<tr><td><code>ignored</code></td><td><code>interfaces.. class *DTO</code></td><td>IGNORE</td><td>0</td><td>6: CargoRoutingDTO, LegDTO, LocationDTO, RouteCandidateDTO, CargoTrackingDTO, HandlingEventDTO</td><td>medium</td><td>NAME_SUFFIX DTO; TYPE_KIND class</td></tr>
+</table>
+<h2>Single assignments</h2>
+<table>
+<tr><th>Class</th><th>Role</th><th>Details</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.Cargo</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SUPERTYPE own marker (DomainEntity); SIGNATURE stored by (CargoRepository)</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.CargoRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Cargo</code></td><td>high</td><td>SIGNATURE stores (Cargo); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.cargo.Leg</code></td><td>ENTITY</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SUPERTYPE own marker (ValueObject); DEPENDENCY owned (Cargo)</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.handling.HandlingEvent</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SUPERTYPE own marker (DomainEvent); SIGNATURE stored by (HandlingEventRepository)</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.handling.HandlingEventRepository</code></td><td>REPOSITORY</td><td><code>aggregate: HandlingEvent</code></td><td>high</td><td>SIGNATURE stores (HandlingEvent); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.location.Location</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SUPERTYPE own marker (DomainEntity); SIGNATURE stored by (LocationRepository)</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.location.LocationRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Location</code></td><td>high</td><td>SIGNATURE stores (Location); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.voyage.CarrierMovement</code></td><td>ENTITY</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SUPERTYPE own marker (ValueObject); DEPENDENCY owned (Voyage)</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.voyage.Voyage</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SUPERTYPE own marker (DomainEntity); SIGNATURE stored by (VoyageRepository)</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.model.voyage.VoyageRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Voyage</code></td><td>high</td><td>SIGNATURE stores (Voyage); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.service.RoutingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>high</td><td>SIGNATURE implemented by (ExternalRoutingService); TYPE_KIND interface</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.shared.DomainEntity</code></td><td>IGNORE</td><td></td><td>medium</td><td>NAME_SUFFIX DDD marker; TYPE_KIND interface</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.shared.DomainEvent</code></td><td>IGNORE</td><td></td><td>medium</td><td>NAME_SUFFIX DDD marker; TYPE_KIND interface</td></tr>
+<tr><td><code>se.citerus.dddsample.domain.shared.ValueObject</code></td><td>IGNORE</td><td></td><td>medium</td><td>NAME_SUFFIX DDD marker; TYPE_KIND interface</td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.persistence.jpa.CargoRepositoryJPA</code></td><td>REPOSITORY</td><td><code>aggregate: Cargo</code></td><td>high</td><td>SIGNATURE stores (Cargo); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.persistence.jpa.HandlingEventRepositoryJPA</code></td><td>REPOSITORY</td><td><code>aggregate: HandlingEvent</code></td><td>high</td><td>SIGNATURE stores (HandlingEvent); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.persistence.jpa.LocationRepositoryJPA</code></td><td>REPOSITORY</td><td><code>aggregate: Location</code></td><td>high</td><td>SIGNATURE stores (Location); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.persistence.jpa.VoyageRepositoryJPA</code></td><td>REPOSITORY</td><td><code>aggregate: Voyage</code></td><td>high</td><td>SIGNATURE stores (Voyage); NAME_SUFFIX Repository</td></tr>
+<tr><td><code>se.citerus.dddsample.infrastructure.routing.ExternalRoutingService</code></td><td>APPLICATION_SERVICE</td><td></td><td>high</td><td>DEPENDENCY uses repositories; TYPE_KIND class</td></tr>
+<tr><td><code>se.citerus.dddsample.interfaces.handling.ws.HandlingReportServiceImpl</code></td><td>PRIMARY_ADAPTER</td><td></td><td>high</td><td>ANNOTATION inbound interface; TYPE_KIND class</td></tr>
+<tr><td><code>se.citerus.dddsample.interfaces.tracking.ws.CargoTrackingRestService</code></td><td>PRIMARY_ADAPTER</td><td></td><td>high</td><td>ANNOTATION inbound interface; TYPE_KIND class</td></tr>
+</table>
+<h2>Scope and adapters</h2>
+<ul>
+<li>Scope: <code>application..</code>, <code>domain..</code>, <code>infrastructure..</code></li>
+<li>Roles inherited by implementations: no</li>
+<li>Adapter section: <code>in.package: interfaces..</code></li>
+<li>Ignored packages:</li>
+</ul>
+<table>
+<tr><th>Pattern</th><th>Types</th><th>Confidence</th><th>Reason</th></tr>
+<tr><td><code>infrastructure.messaging.jms..</code></td><td>5</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+<tr><td><code>infrastructure.sampledata..</code></td><td>3</td><td>low (uncertain)</td><td>no type with a role</td></tr>
+</table>
+<h2>Partitioning</h2>
+<p>No bounded contexts proposed: cut by layers first</p>
+<h2>Open</h2>
+<p>Types without a role:</p>
+<ul>
+<li><code>se.citerus.dddsample.application.ApplicationEvents</code></li>
+<li><code>se.citerus.dddsample.application.util.DateUtils</code></li>
+<li><code>se.citerus.dddsample.domain.shared.AbstractSpecification</code></li>
+<li><code>se.citerus.dddsample.domain.shared.AndSpecification</code></li>
+<li><code>se.citerus.dddsample.domain.shared.NotSpecification</code></li>
+<li><code>se.citerus.dddsample.domain.shared.OrSpecification</code></li>
+<li><code>se.citerus.dddsample.domain.shared.Specification</code></li>
+</ul>
+<p>Findings of the self-check:</p>
+<ul>
+<li>WARNING DDDLENS-103 se.citerus.dddsample.application.ApplicationEvents has no role.</li>
+<li>WARNING DDDLENS-103 se.citerus.dddsample.application.util.DateUtils has no role.</li>
+<li>WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.AbstractSpecification has no role.</li>
+<li>WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.AndSpecification has no role.</li>
+<li>WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.NotSpecification has no role.</li>
+<li>WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.OrSpecification has no role.</li>
+<li>WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.Specification has no role.</li>
+</ul>
+<h2>Deviations</h2>
+<p>Agreement with the existing configuration: 100.0 % (56 of 56 types).</p>
+<h2>Next steps</h2>
+<ul>
+<li>Check the rules and single assignments marked uncertain and the open types.</li>
+<li>Topic diagrams and flows (diagrams.topics, diagrams.aggregateFlows) are not proposed.</li>
+<li>Groups of outbound adapters (adapters.out.groups) are not proposed.</li>
+<li>Title and language of the output (output.title, output.language) are not proposed.</li>
+<li>Read and write relations (readsFrom, writesTo, projectionOf) are proposed only where the code shows them.</li>
+</ul>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/citerus/dddsample-core @ <code>d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf</code></li>
+<li>94 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+</ul>
+
+</body>
+</html>

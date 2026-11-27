@@ -1,0 +1,101 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Location
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Location" as F_Location <<Aggregate>> {
+  class "⟦d:dc⟧ Location" as C_Location__Location <<AggregateRoot>> {
+    {field} id: long
+    {field} unlocode: String
+    {field} name: String
+    --
+    {method} +String code()
+    {method} +boolean sameIdentityAs(Location)
+    {method} +UnLocode unLocode()
+  }
+}
+class "⟦app:dc⟧ BookingService" as C_BookingService <<ApplicationService>> {
+  {field} + void assignCargoToRoute(Itinerary, TrackingId)
+  {field} + TrackingId bookNewCargo(UnLocode, UnLocode, Instant)
+  {field} + void changeDestination(TrackingId, UnLocode)
+  {field} + List<Itinerary> requestPossibleRoutesForCargo(TrackingId)
+}
+class "⟦d:dc⟧ CargoFactory" as C_CargoFactory <<DomainService>> {
+  {field} + Cargo createCargo(UnLocode, UnLocode, Instant)
+}
+class "⟦d:dc⟧ HandlingEventFactory" as C_HandlingEventFactory <<DomainService>> {
+  {field} + HandlingEvent createHandlingEvent(Instant, Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦app:dc⟧ HandlingEventService" as C_HandlingEventService <<ApplicationService>> {
+  {field} + void registerHandlingEvent(Instant, TrackingId, VoyageNumber, UnLocode, HandlingEvent.Type)
+}
+class "⟦d:dc⟧ LocationRepository" as C_LocationRepository <<Repository>> {
+  {field} + Location find(UnLocode)
+  {field} + List<Location> getAll()
+  {field} + Location store(Location)
+}
+class "⟦infrastructure:dc⟧ LocationRepositoryJPA" as C_LocationRepositoryJPA <<Repository>> {
+  {field} + Location find(UnLocode)
+  {field} + Location findByUnLoCode(String)
+  {field} + List<Location> getAll()
+  {field} + Location store(Location)
+}
+class "⟦d:dc⟧ RoutingService" as C_RoutingService <<ApplicationService>> {
+  {field} + List<Itinerary> fetchRoutesForSpecification(RouteSpecification)
+}
+C_BookingService --> C_CargoFactory
+C_BookingService --> C_LocationRepository
+C_BookingService --> C_RoutingService
+C_HandlingEventService --> C_HandlingEventFactory
+C_CargoFactory --> C_LocationRepository
+C_HandlingEventFactory --> C_LocationRepository
+C_RoutingService --> C_LocationRepository
+C_RoutingService ..> C_Location__Location : «calls» Location.unLocode
+C_LocationRepository ..> C_Location__Location
+C_LocationRepositoryJPA ..> C_Location__Location
+C_LocationRepositoryJPA ..|> C_LocationRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | dc — dddsample-core |
+|<#EEE8D5> ApplicationService | app — Application |  |
+|<#E0E0E0> DomainService | infrastructure — infrastructure |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+@enduml

@@ -1,0 +1,460 @@
+<svg version="1.1" baseProfile="full" width="4479.0" height="634.0" viewBox="0 0 4479 634" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.PA:fill=#DAE8FC bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AS&gt; ApplicationService]
+	[&lt;PA&gt; PrimaryAdapter]
+	[&lt;CT&gt; Controller]
+	[&lt;API&gt; Api]
+	]
+	[&lt;LGS&gt; Layers |
+	app — Application
+	interfaces — interfaces
+	]
+	[&lt;LGS&gt; Modules |
+	dc — dddsample-core
+	]
+	]
+	
+	[&lt;CT&gt; ⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt; |
+	|
+	+ List&lt;LocationDTO&gt; listShippingLocations()
+	+ String bookNewCargo(origin: String, destination: String, arrivalDeadline: Instant)
+	+ CargoRoutingDTO loadCargoForRouting(trackingId: String)
+	+ void assignCargoToRoute(trackingIdStr: String, RouteCandidateDTO)
+	+ void changeDestination(trackingId: String, destinationUnLocode: String)
+	+ List&lt;CargoRoutingDTO&gt; listAllCargos()
+	+ List&lt;RouteCandidateDTO&gt; requestPossibleRoutesForCargo(trackingId: String)
+	]
+	[&lt;API&gt; ⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt; |
+	|
+	+ String bookNewCargo(origin: String, destination: String, arrivalDeadline: Instant)
+	+ CargoRoutingDTO loadCargoForRouting(trackingId: String)
+	+ void assignCargoToRoute(trackingId: String, RouteCandidateDTO)
+	+ void changeDestination(trackingId: String, destinationUnLocode: String)
+	+ List&lt;RouteCandidateDTO&gt; requestPossibleRoutesForCargo(trackingId: String)
+	+ List&lt;LocationDTO&gt; listShippingLocations()
+	+ List&lt;CargoRoutingDTO&gt; listAllCargos()
+	]
+	[&lt;AS&gt; ⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ TrackingId bookNewCargo(UnLocode, UnLocode, arrivalDeadline: Instant)
+	+ List&lt;Itinerary&gt; requestPossibleRoutesForCargo(TrackingId)
+	+ void assignCargoToRoute(Itinerary, TrackingId)
+	+ void changeDestination(TrackingId, UnLocode)
+	]
+	[&lt;PA&gt; ⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ String registration(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)
+	+ void register(HttpServletRequest, HttpServletResponse, RegistrationCommand)
+	+ String list(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)
+	+ String show(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)
+	+ String selectItinerary(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)
+	+ void assignItinerary(HttpServletRequest, HttpServletResponse, RouteAssignmentCommand)
+	+ String pickNewDestination(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)
+	+ void changeDestination(HttpServletRequest, HttpServletResponse)
+	]
+	[&lt;PA&gt; ⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ ResponseEntity&lt;?&gt; submitReport(HandlingReport)
+	]
+	[&lt;API&gt; ⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt; |
+	|
+	+ ResponseEntity&lt;?&gt; submitReport(HandlingReport)
+	]
+	[&lt;PA&gt; ⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ String index(Map&lt;String, Object&gt;)
+	]
+	[&lt;PA&gt; ⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ ResponseEntity&lt;CargoTrackingDTO&gt; trackCargo(HttpServletRequest, trackingId: String)
+	]
+	
+	[&lt;API&gt;⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;]  &lt;:-- [&lt;CT&gt;⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;]
+	[&lt;CT&gt;⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;API&gt;⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;]  &lt;:-- [&lt;PA&gt;⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="634.0" width="4479.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M1503.5 201.8 L1503.5 228 L1503.5 248 L1503.5 248.0 " fill="none"></path>
+					</g>
+					<path d="M1508.8 201.8 L1503.5 201.8 L1498.2 201.8 L1503.5 188.5 Z"></path>
+					<path d="M1503.5 417.0 L1503.5 437 L1503.5 450.3333333333333 L1503.5 450.3 " fill="none"></path>
+					<path d="M1498.2 443.7 L1503.5 450.3 L1508.8 443.7 L1503.5 457.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2886.0 153.3 L2886 228 L2886 296.5 L2886.0 296.5 " fill="none"></path>
+					</g>
+					<path d="M2891.3 153.3 L2886.0 153.3 L2880.7 153.3 L2886.0 140.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1133.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1133.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="558.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="610.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L610.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="297.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="0.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="PrimaryAdapter">
+														<g fill="#DAE8FC" stroke="#33322E" data-name="PrimaryAdapter">
+															<rect x="202.0" y="0.0" height="32.0" width="138.0" data-name="PrimaryAdapter"></rect>
+														</g>
+														<g transform="translate(202, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PrimaryAdapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PrimaryAdapter" data-compartment="0">
+																<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="PrimaryAdapter" data-compartment="0">PrimaryAdapter</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="380.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(380, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Api">
+														<g fill="#EEE8D5" stroke="#33322E" data-name="Api">
+															<rect x="513.0" y="0.0" height="32.0" width="41.0" data-name="Api"></rect>
+														</g>
+														<g transform="translate(513, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Api" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Api" data-compartment="0">
+																<text x="12.5" y="14.1" stroke="none" text-anchor="middle" data-name="Api" data-compartment="0">Api</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="650.0" y="20.0" height="80.0" width="198.0" data-name="Layers"></rect>
+											<path d="M650.0 52.0 L848.0 52.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(650, 20)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="91.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(650, 52)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">interfaces — interfaces</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="888.0" y="28.0" height="64.0" width="189.0" data-name="Modules"></rect>
+											<path d="M888.0 60.0 L1077.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(888, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="86.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(888, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">dc — dddsample-core</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;">
+							<rect x="1173.0" y="248.0" height="169.0" width="661.0" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M1173.0 280.0 L1834.0 280.0" fill="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M1173.0 288.0 L1834.0 288.0" fill="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1173, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="322.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1173, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1173, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ List&lt;LocationDTO&gt; listShippingLocations()</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ String bookNewCargo(origin: String, destination: String, arrivalDeadline: Instant)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ CargoRoutingDTO loadCargoForRouting(trackingId: String)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void assignCargoToRoute(trackingIdStr: String, RouteCandidateDTO)</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void changeDestination(trackingId: String, destinationUnLocode: String)</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ List&lt;CargoRoutingDTO&gt; listAllCargos()</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacadeImpl &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ List&lt;RouteCandidateDTO&gt; requestPossibleRoutesForCargo(trackingId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;">
+						<g fill="#EEE8D5" stroke="#33322E" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;">
+							<rect x="1173.0" y="19.5" height="169.0" width="661.0" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;"></rect>
+							<path d="M1173.0 51.5 L1834.0 51.5" fill="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;"></path>
+							<path d="M1173.0 59.5 L1834.0 59.5" fill="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1173, 19.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="0">
+								<text x="322.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1173, 51.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1173, 59.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">+ String bookNewCargo(origin: String, destination: String, arrivalDeadline: Instant)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">+ CargoRoutingDTO loadCargoForRouting(trackingId: String)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">+ void assignCargoToRoute(trackingId: String, RouteCandidateDTO)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">+ void changeDestination(trackingId: String, destinationUnLocode: String)</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">+ List&lt;RouteCandidateDTO&gt; requestPossibleRoutesForCargo(trackingId: String)</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">+ List&lt;LocationDTO&gt; listShippingLocations()</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="⟦interfaces:dc⟧ BookingServiceFacade &lt;&lt;Api&gt;&gt;" data-compartment="2">+ List&lt;CargoRoutingDTO&gt; listAllCargos()</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1195.0" y="457.0" height="121.0" width="617.0" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1195.0 489.0 L1812.0 489.0" fill="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M1195.0 497.0 L1812.0 497.0" fill="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1195, 457)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="300.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1195, 489)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1195, 497)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ TrackingId bookNewCargo(UnLocode, UnLocode, arrivalDeadline: Instant)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ List&lt;Itinerary&gt; requestPossibleRoutesForCargo(TrackingId)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void assignCargoToRoute(Itinerary, TrackingId)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦app:dc⟧ BookingService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void changeDestination(TrackingId, UnLocode)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="1874.0" y="11.0" height="186.0" width="757.0" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M1874.0 43.0 L2631.0 43.0" fill="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M1874.0 51.0 L2631.0 51.0" fill="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1874, 11)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="370.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1874, 43)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1874, 51)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ String registration(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ void register(HttpServletRequest, HttpServletResponse, RegistrationCommand)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ String list(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ String show(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ String selectItinerary(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ void assignItinerary(HttpServletRequest, HttpServletResponse, RouteAssignmentCommand)</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ String pickNewDestination(HttpServletRequest, HttpServletResponse, Map&lt;String, Object&gt;)</text>
+								<text x="0.0" y="127.5" stroke="none" data-name="⟦interfaces:dc⟧ CargoAdminController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ void changeDestination(HttpServletRequest, HttpServletResponse)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="2617.5" y="296.5" height="72.0" width="537.0" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M2617.5 328.5 L3154.5 328.5" fill="none" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M2617.5 336.5 L3154.5 336.5" fill="none" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2617.5, 296.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="260.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2617.5, 328.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(2617.5, 336.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ HandlingReportServiceImpl &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;?&gt; submitReport(HandlingReport)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;">
+						<g fill="#EEE8D5" stroke="#33322E" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;">
+							<rect x="2671.0" y="68.0" height="72.0" width="430.0" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;"></rect>
+							<path d="M2671.0 100.0 L3101.0 100.0" fill="none" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;"></path>
+							<path d="M2671.0 108.0 L3101.0 108.0" fill="none" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2671, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="0">
+								<text x="207.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2671, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(2671, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ HandlingReportService &lt;&lt;Api&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;?&gt; submitReport(HandlingReport)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="3141.0" y="68.0" height="72.0" width="515.0" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M3141.0 100.0 L3656.0 100.0" fill="none" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M3141.0 108.0 L3656.0 108.0" fill="none" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+						</g>
+						<g transform="translate(3141, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="249.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3141, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(3141, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ CargoTrackingController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ String index(Map&lt;String, Object&gt;)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="3696.0" y="68.0" height="72.0" width="727.0" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M3696.0 100.0 L4423.0 100.0" fill="none" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M3696.0 108.0 L4423.0 108.0" fill="none" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+						</g>
+						<g transform="translate(3696, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="355.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3696, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(3696, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦interfaces:dc⟧ CargoTrackingRestService &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;CargoTrackingDTO&gt; trackCargo(HttpServletRequest, trackingId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

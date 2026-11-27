@@ -1,0 +1,69 @@
+// versions: jmolecules-jpa 1.0.0-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<VO> ValueObject]
+[<DE> DomainEvent]
+[<DS> DomainService]
+[<R> Repository]
+]
+[<LGS> Layers |
+customer — customer
+order — order
+]
+[<LGS> Modules |
+jesdj — jmolecules-example-spring-data-jpa
+]
+]
+// !!! org.jmolecules.examples.jpa.customer.CustomerManagement !!!
+[<DS> ⟦customer:jesdj⟧ CustomerManagement <<DomainService>> ]
+// !!! org.jmolecules.examples.jpa.customer.Customers !!!
+[<R> ⟦customer:jesdj⟧ Customers <<Repository>> ]
+// !!! org.jmolecules.examples.jpa.order.Orders !!!
+[<R> ⟦order:jesdj⟧ Orders <<Repository>> ]
+// !!! org.jmolecules.examples.jpa.customer.CustomerManagement$SampleEvent !!!
+[<DE> ⟦customer:jesdj⟧ CustomerManagement$SampleEvent <<DomainEvent>> ]
+[<AF> Customer <<Aggregate>>|
+// !!! org.jmolecules.examples.jpa.customer.Customer !!!
+[<AR> ⟦customer:jesdj⟧ Customer <<AggregateRoot>> ]
+// !!! org.jmolecules.examples.jpa.customer.Address !!!
+[<E> ⟦customer:jesdj⟧ Address <<Entity>> ]
+// !!! org.jmolecules.examples.jpa.customer.Customer$Name !!!
+[<VO> ⟦customer:jesdj⟧ Customer$Name <<ValueObject>> ]
+[<AR>⟦customer:jesdj⟧ Customer <<AggregateRoot>>]  +-[<label> name] - [<VO>⟦customer:jesdj⟧ Customer$Name <<ValueObject>>]
+[<AR>⟦customer:jesdj⟧ Customer <<AggregateRoot>>]  +-[<label> addresses 0..*] - [<E>⟦customer:jesdj⟧ Address <<Entity>>]
+]
+[<AF> Order <<Aggregate>>|
+// !!! org.jmolecules.examples.jpa.order.Order !!!
+[<AR> ⟦order:jesdj⟧ Order <<AggregateRoot>> ]
+// !!! org.jmolecules.examples.jpa.order.LineItem !!!
+[<E> ⟦order:jesdj⟧ LineItem <<Entity>> ]
+[<AR>⟦order:jesdj⟧ Order <<AggregateRoot>>]  +-[<label> lineItems 0..*] - [<E>⟦order:jesdj⟧ LineItem <<Entity>>]
+]
+[<R>⟦customer:jesdj⟧ Customers <<Repository>>]  --> [<AF> Customer <<Aggregate>>]
+[<R>⟦order:jesdj⟧ Orders <<Repository>>]  --> [<AF> Order <<Aggregate>>]

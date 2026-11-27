@@ -1,0 +1,69 @@
+// versions: petclinic 4.0.0-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<R> Repository]
+]
+[<LGS> Layers |
+owner — owner
+vet — vet
+]
+[<LGS> Modules |
+sp — spring-petclinic
+]
+]
+// !!! org.springframework.samples.petclinic.owner.OwnerRepository !!!
+[<R> ⟦owner:sp⟧ OwnerRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.owner.PetTypeRepository !!!
+[<R> ⟦owner:sp⟧ PetTypeRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.vet.VetRepository !!!
+[<R> ⟦vet:sp⟧ VetRepository <<Repository>> ]
+[<AF> Owner <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.owner.Owner !!!
+[<AR> ⟦owner:sp⟧ Owner <<AggregateRoot>> ]
+// !!! org.springframework.samples.petclinic.owner.Pet !!!
+[<E> ⟦owner:sp⟧ Pet <<Entity>> ]
+// !!! org.springframework.samples.petclinic.owner.Visit !!!
+[<E> ⟦owner:sp⟧ Visit <<Entity>> ]
+[<AR>⟦owner:sp⟧ Owner <<AggregateRoot>>]  +-[<label> pets 0..*] - [<E>⟦owner:sp⟧ Pet <<Entity>>]
+[<E>⟦owner:sp⟧ Pet <<Entity>>]  +-[<label> visits 0..*] - [<E>⟦owner:sp⟧ Visit <<Entity>>]
+]
+[<AF> PetType <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.owner.PetType !!!
+[<AR> ⟦owner:sp⟧ PetType <<AggregateRoot>> ]
+]
+[<AF> Vet <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.vet.Vet !!!
+[<AR> ⟦vet:sp⟧ Vet <<AggregateRoot>> ]
+// !!! org.springframework.samples.petclinic.vet.Specialty !!!
+[<E> ⟦vet:sp⟧ Specialty <<Entity>> ]
+[<AR>⟦vet:sp⟧ Vet <<AggregateRoot>>]  +-[<label> specialties 0..*] - [<E>⟦vet:sp⟧ Specialty <<Entity>>]
+]
+[<R>⟦owner:sp⟧ OwnerRepository <<Repository>>]  --> [<AF> Owner <<Aggregate>>]
+[<R>⟦owner:sp⟧ PetTypeRepository <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦vet:sp⟧ VetRepository <<Repository>>]  --> [<AF> Vet <<Aggregate>>]

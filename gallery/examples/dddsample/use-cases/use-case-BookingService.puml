@@ -1,0 +1,115 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Use case BookingService
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<PrimaryPort>> #D5E8D4
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Callers" as F_Callers <<Layer>> {
+  class "⟦interfaces:dc⟧ BookingServiceFacadeImpl" as C_Callers__BookingServiceFacadeImpl <<Controller>>
+}
+package "Use case" as F_Use_case <<Layer>> {
+  class "⟦app:dc⟧ BookingService" as C_Use_case__BookingService <<PrimaryPort>>
+}
+package "Application" as F_Application <<Layer>> {
+  class "⟦app:dc⟧ BookingServiceImpl" as C_Application__BookingServiceImpl <<ApplicationService>>
+  class "⟦infrastructure:dc⟧ ExternalRoutingService" as C_Application__ExternalRoutingService <<ApplicationService>>
+  class "⟦dc⟧ GraphDAO" as C_Application__GraphDAO <<ApplicationService>>
+  class "⟦dc⟧ GraphDAOStub" as C_Application__GraphDAOStub <<ApplicationService>>
+  class "⟦dc⟧ GraphTraversalService" as C_Application__GraphTraversalService <<ApplicationService>>
+  class "⟦dc⟧ GraphTraversalServiceImpl" as C_Application__GraphTraversalServiceImpl <<ApplicationService>>
+  class "⟦d:dc⟧ RoutingService" as C_Application__RoutingService <<ApplicationService>>
+}
+package "Domain" as F_Domain <<Layer>> {
+  class "⟦d:dc⟧ Cargo" as C_Domain__Cargo <<AggregateRoot>>
+  class "⟦d:dc⟧ CargoFactory" as C_Domain__CargoFactory <<DomainService>>
+  class "⟦d:dc⟧ Leg" as C_Domain__Leg <<Entity>>
+  class "⟦d:dc⟧ Location" as C_Domain__Location <<AggregateRoot>>
+}
+package "Outbound ports" as F_Outbound_ports <<Layer>> {
+  class "⟦d:dc⟧ CargoRepository" as C_Outbound_ports__CargoRepository <<Repository>>
+  class "⟦d:dc⟧ LocationRepository" as C_Outbound_ports__LocationRepository <<Repository>>
+  class "⟦d:dc⟧ VoyageRepository" as C_Outbound_ports__VoyageRepository <<Repository>>
+}
+package "Outbound adapters" as F_Outbound_adapters <<Layer>> {
+  class "⟦infrastructure:dc⟧ CargoRepositoryJPA" as C_Outbound_adapters__CargoRepositoryJPA <<Adapter>>
+  class "⟦infrastructure:dc⟧ LocationRepositoryJPA" as C_Outbound_adapters__LocationRepositoryJPA <<Adapter>>
+  class "⟦infrastructure:dc⟧ VoyageRepositoryJPA" as C_Outbound_adapters__VoyageRepositoryJPA <<Adapter>>
+}
+package "Endpoints" as F_Endpoints <<Layer>> {
+}
+C_Application__GraphTraversalService --> C_Application__GraphTraversalServiceImpl
+C_Application__GraphDAO --> C_Application__GraphDAOStub
+C_Application__GraphTraversalServiceImpl --> C_Application__GraphDAO
+C_Use_case__BookingService --> C_Application__BookingServiceImpl
+C_Application__BookingServiceImpl --> C_Domain__Cargo
+C_Application__BookingServiceImpl --> C_Domain__CargoFactory
+C_Application__BookingServiceImpl --> C_Outbound_ports__CargoRepository
+C_Application__BookingServiceImpl --> C_Outbound_ports__LocationRepository
+C_Application__BookingServiceImpl --> C_Application__RoutingService
+C_Domain__CargoFactory --> C_Domain__Cargo
+C_Domain__CargoFactory --> C_Outbound_ports__CargoRepository
+C_Domain__CargoFactory --> C_Outbound_ports__LocationRepository
+C_Outbound_ports__CargoRepository --> C_Outbound_adapters__CargoRepositoryJPA
+C_Outbound_ports__LocationRepository --> C_Outbound_adapters__LocationRepositoryJPA
+C_Outbound_ports__VoyageRepository --> C_Outbound_adapters__VoyageRepositoryJPA
+C_Application__RoutingService --> C_Application__ExternalRoutingService
+C_Outbound_adapters__CargoRepositoryJPA --> C_cargo__W_
+C_Outbound_adapters__LocationRepositoryJPA --> C_location__R_
+C_Outbound_adapters__VoyageRepositoryJPA --> C_voyage__R_
+C_Application__ExternalRoutingService --> C_Application__GraphTraversalService
+C_Application__ExternalRoutingService --> C_Domain__Leg
+C_Application__ExternalRoutingService --> C_Domain__Location
+C_Application__ExternalRoutingService --> C_Outbound_ports__LocationRepository
+C_Application__ExternalRoutingService --> C_Outbound_ports__VoyageRepository
+C_Callers__BookingServiceFacadeImpl --> C_Use_case__BookingService
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | dc — dddsample-core |
+|<#88AAFF> Entity | app — Application |  |
+|<#EEE8D5> ApplicationService | infrastructure — infrastructure |  |
+|<#E0E0E0> DomainService | interfaces — interfaces |  |
+|<#C0C0C0> Repository |  |  |
+|<#D5E8D4> PrimaryPort |  |  |
+|<#D5E8D4> Controller |  |  |
+|<#F8CECC> Adapter |  |  |
+|<#FFF2CC> Table |  |  |
+|<#FFFFFF> open |  |  |
+endlegend
+right footer dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+@enduml

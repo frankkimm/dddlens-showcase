@@ -1,0 +1,339 @@
+<svg version="1.1" baseProfile="full" width="4014.0" height="264.0" viewBox="0 0 4014 264" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: ecommerce 1.0-SNAPSHOT · dddlens 0.1.0
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;DE&gt; DomainEvent]
+	]
+	[&lt;LGS&gt; Layers |
+	billing — billing
+	sales — sales
+	shipping — shipping
+	warehouse — warehouse
+	]
+	[&lt;LGS&gt; Modules |
+	dee — ddd-example-ecommerce
+	]
+	]
+	[&lt;AF&gt; PaymentCollected &lt;&lt;Model&gt;&gt;|
+	// !!! com.ttulka.ecommerce.billing.payment.PaymentCollected !!!
+	[&lt;DE&gt; ⟦billing:dee⟧ PaymentCollected &lt;&lt;DomainEvent&gt;&gt; ]
+	]
+	[&lt;AF&gt; OrderPlaced &lt;&lt;Model&gt;&gt;|
+	// !!! com.ttulka.ecommerce.sales.order.OrderPlaced !!!
+	[&lt;DE&gt; ⟦sales:dee⟧ OrderPlaced &lt;&lt;DomainEvent&gt;&gt; ]
+	]
+	[&lt;AF&gt; DeliveryPrepared &lt;&lt;Model&gt;&gt;|
+	// !!! com.ttulka.ecommerce.shipping.delivery.DeliveryPrepared !!!
+	[&lt;DE&gt; ⟦shipping:dee⟧ DeliveryPrepared &lt;&lt;DomainEvent&gt;&gt; ]
+	]
+	[&lt;AF&gt; DeliveryDispatched &lt;&lt;Model&gt;&gt;|
+	// !!! com.ttulka.ecommerce.shipping.dispatching.DeliveryDispatched !!!
+	[&lt;DE&gt; ⟦shipping:dee⟧ DeliveryDispatched &lt;&lt;DomainEvent&gt;&gt; ]
+	]
+	[&lt;AF&gt; GoodsFetched &lt;&lt;Model&gt;&gt;|
+	// !!! com.ttulka.ecommerce.warehouse.GoodsFetched !!!
+	[&lt;DE&gt; ⟦warehouse:dee⟧ GoodsFetched &lt;&lt;DomainEvent&gt;&gt; ]
+	]
+	[&lt;AF&gt; GoodsMissed &lt;&lt;Model&gt;&gt;|
+	// !!! com.ttulka.ecommerce.warehouse.GoodsMissed !!!
+	[&lt;DE&gt; ⟦warehouse:dee⟧ GoodsMissed &lt;&lt;DomainEvent&gt;&gt; ]
+	]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="264.0" width="4014.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)">
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="802.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L802.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="393.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="177.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L177.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="80.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="DomainEvent">
+														<g fill="#CCFFFF" stroke="#33322E" data-name="DomainEvent">
+															<rect x="0.0" y="0.0" height="32.0" width="121.0" data-name="DomainEvent"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainEvent" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainEvent" data-compartment="0">
+																<text x="52.5" y="14.1" stroke="none" text-anchor="middle" data-name="DomainEvent" data-compartment="0">DomainEvent</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="217.0" y="3.5" height="113.0" width="216.0" data-name="Layers"></rect>
+											<path d="M217.0 35.5 L433.0 35.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(217, 3.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="100.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(217, 35.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">billing — billing</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">sales — sales</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">shipping — shipping</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="Layers" data-compartment="1">warehouse — warehouse</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="473.0" y="28.0" height="64.0" width="273.0" data-name="Modules"></rect>
+											<path d="M473.0 60.0 L746.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(473, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="128.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(473, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">dee — ddd-example-ecommerce</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="PaymentCollected &lt;&lt;Model&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;">
+							<rect x="842.0" y="44.0" height="120.0" width="483.0" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;"></rect>
+							<path d="M842.0 76.0 L1086.0 76.0 L1102.0 60.0 L1102.0 44.0" fill="none" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;"></path>
+						</g>
+						<g transform="translate(842, 44)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;" data-compartment="0">PaymentCollected &lt;&lt;Model&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(842, 76)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="PaymentCollected &lt;&lt;Model&gt;&gt;" data-compartment="1">
+									<g data-name="⟦billing:dee⟧ PaymentCollected &lt;&lt;DomainEvent&gt;&gt;">
+										<g fill="#CCFFFF" stroke="#33322E" data-name="⟦billing:dee⟧ PaymentCollected &lt;&lt;DomainEvent&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="427.0" data-name="⟦billing:dee⟧ PaymentCollected &lt;&lt;DomainEvent&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦billing:dee⟧ PaymentCollected &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦billing:dee⟧ PaymentCollected &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+												<text x="205.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦billing:dee⟧ PaymentCollected &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">⟦billing:dee⟧ PaymentCollected &lt;&lt;DomainEvent&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="OrderPlaced &lt;&lt;Model&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;">
+							<rect x="1365.0" y="44.0" height="120.0" width="435.0" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;"></rect>
+							<path d="M1365.0 76.0 L1565.0 76.0 L1581.0 60.0 L1581.0 44.0" fill="none" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1365, 44)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;" data-compartment="0">OrderPlaced &lt;&lt;Model&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1365, 76)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="OrderPlaced &lt;&lt;Model&gt;&gt;" data-compartment="1">
+									<g data-name="⟦sales:dee⟧ OrderPlaced &lt;&lt;DomainEvent&gt;&gt;">
+										<g fill="#CCFFFF" stroke="#33322E" data-name="⟦sales:dee⟧ OrderPlaced &lt;&lt;DomainEvent&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="379.0" data-name="⟦sales:dee⟧ OrderPlaced &lt;&lt;DomainEvent&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦sales:dee⟧ OrderPlaced &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦sales:dee⟧ OrderPlaced &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+												<text x="181.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦sales:dee⟧ OrderPlaced &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">⟦sales:dee⟧ OrderPlaced &lt;&lt;DomainEvent&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;">
+							<rect x="1840.0" y="44.0" height="120.0" width="498.0" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;"></rect>
+							<path d="M1840.0 76.0 L2078.0 76.0 L2094.0 60.0 L2094.0 44.0" fill="none" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1840, 44)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;" data-compartment="0">DeliveryPrepared &lt;&lt;Model&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1840, 76)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="DeliveryPrepared &lt;&lt;Model&gt;&gt;" data-compartment="1">
+									<g data-name="⟦shipping:dee⟧ DeliveryPrepared &lt;&lt;DomainEvent&gt;&gt;">
+										<g fill="#CCFFFF" stroke="#33322E" data-name="⟦shipping:dee⟧ DeliveryPrepared &lt;&lt;DomainEvent&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="442.0" data-name="⟦shipping:dee⟧ DeliveryPrepared &lt;&lt;DomainEvent&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦shipping:dee⟧ DeliveryPrepared &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦shipping:dee⟧ DeliveryPrepared &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+												<text x="213.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦shipping:dee⟧ DeliveryPrepared &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">⟦shipping:dee⟧ DeliveryPrepared &lt;&lt;DomainEvent&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;">
+							<rect x="2378.0" y="44.0" height="120.0" width="514.0" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;"></rect>
+							<path d="M2378.0 76.0 L2632.0 76.0 L2648.0 60.0 L2648.0 44.0" fill="none" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2378, 44)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;" data-compartment="0">DeliveryDispatched &lt;&lt;Model&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2378, 76)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="DeliveryDispatched &lt;&lt;Model&gt;&gt;" data-compartment="1">
+									<g data-name="⟦shipping:dee⟧ DeliveryDispatched &lt;&lt;DomainEvent&gt;&gt;">
+										<g fill="#CCFFFF" stroke="#33322E" data-name="⟦shipping:dee⟧ DeliveryDispatched &lt;&lt;DomainEvent&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="458.0" data-name="⟦shipping:dee⟧ DeliveryDispatched &lt;&lt;DomainEvent&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦shipping:dee⟧ DeliveryDispatched &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦shipping:dee⟧ DeliveryDispatched &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+												<text x="221.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦shipping:dee⟧ DeliveryDispatched &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">⟦shipping:dee⟧ DeliveryDispatched &lt;&lt;DomainEvent&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="GoodsFetched &lt;&lt;Model&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;">
+							<rect x="2932.0" y="44.0" height="120.0" width="497.0" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;"></rect>
+							<path d="M2932.0 76.0 L3149.0 76.0 L3165.0 60.0 L3165.0 44.0" fill="none" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2932, 44)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;" data-compartment="0">GoodsFetched &lt;&lt;Model&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2932, 76)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="GoodsFetched &lt;&lt;Model&gt;&gt;" data-compartment="1">
+									<g data-name="⟦warehouse:dee⟧ GoodsFetched &lt;&lt;DomainEvent&gt;&gt;">
+										<g fill="#CCFFFF" stroke="#33322E" data-name="⟦warehouse:dee⟧ GoodsFetched &lt;&lt;DomainEvent&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="441.0" data-name="⟦warehouse:dee⟧ GoodsFetched &lt;&lt;DomainEvent&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦warehouse:dee⟧ GoodsFetched &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦warehouse:dee⟧ GoodsFetched &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+												<text x="212.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦warehouse:dee⟧ GoodsFetched &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">⟦warehouse:dee⟧ GoodsFetched &lt;&lt;DomainEvent&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="GoodsMissed &lt;&lt;Model&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;">
+							<rect x="3469.0" y="44.0" height="120.0" width="489.0" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;"></rect>
+							<path d="M3469.0 76.0 L3678.0 76.0 L3694.0 60.0 L3694.0 44.0" fill="none" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;"></path>
+						</g>
+						<g transform="translate(3469, 44)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;" data-compartment="0">GoodsMissed &lt;&lt;Model&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3469, 76)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="GoodsMissed &lt;&lt;Model&gt;&gt;" data-compartment="1">
+									<g data-name="⟦warehouse:dee⟧ GoodsMissed &lt;&lt;DomainEvent&gt;&gt;">
+										<g fill="#CCFFFF" stroke="#33322E" data-name="⟦warehouse:dee⟧ GoodsMissed &lt;&lt;DomainEvent&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="433.0" data-name="⟦warehouse:dee⟧ GoodsMissed &lt;&lt;DomainEvent&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦warehouse:dee⟧ GoodsMissed &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦warehouse:dee⟧ GoodsMissed &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">
+												<text x="208.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦warehouse:dee⟧ GoodsMissed &lt;&lt;DomainEvent&gt;&gt;" data-compartment="0">⟦warehouse:dee⟧ GoodsMissed &lt;&lt;DomainEvent&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

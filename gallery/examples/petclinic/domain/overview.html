@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Overview</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic 4.0.0-SNAPSHOT · dddlens 0.1.0</footer>
+<script type="text/plain" id="source">// versions: petclinic 4.0.0-SNAPSHOT · dddlens 0.1.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<R> Repository]
+]
+[<LGS> Layers |
+owner — owner
+vet — vet
+]
+[<LGS> Modules |
+sp — spring-petclinic
+]
+]
+// !!! org.springframework.samples.petclinic.owner.OwnerRepository !!!
+[<R> ⟦owner:sp⟧ OwnerRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.owner.PetTypeRepository !!!
+[<R> ⟦owner:sp⟧ PetTypeRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.vet.VetRepository !!!
+[<R> ⟦vet:sp⟧ VetRepository <<Repository>> ]
+[<AF> Owner <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.owner.Owner !!!
+[<AR> ⟦owner:sp⟧ Owner <<AggregateRoot>> ]
+// !!! org.springframework.samples.petclinic.owner.Pet !!!
+[<E> ⟦owner:sp⟧ Pet <<Entity>> ]
+// !!! org.springframework.samples.petclinic.owner.Visit !!!
+[<E> ⟦owner:sp⟧ Visit <<Entity>> ]
+[<AR>⟦owner:sp⟧ Owner <<AggregateRoot>>]  +-[<label> pets 0..*] - [<E>⟦owner:sp⟧ Pet <<Entity>>]
+[<E>⟦owner:sp⟧ Pet <<Entity>>]  +-[<label> visits 0..*] - [<E>⟦owner:sp⟧ Visit <<Entity>>]
+]
+[<AF> PetType <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.owner.PetType !!!
+[<AR> ⟦owner:sp⟧ PetType <<AggregateRoot>> ]
+]
+[<AF> Vet <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.vet.Vet !!!
+[<AR> ⟦vet:sp⟧ Vet <<AggregateRoot>> ]
+// !!! org.springframework.samples.petclinic.vet.Specialty !!!
+[<E> ⟦vet:sp⟧ Specialty <<Entity>> ]
+[<AR>⟦vet:sp⟧ Vet <<AggregateRoot>>]  +-[<label> specialties 0..*] - [<E>⟦vet:sp⟧ Specialty <<Entity>>]
+]
+[<R>⟦owner:sp⟧ OwnerRepository <<Repository>>]  --> [<AF> Owner <<Aggregate>>]
+[<R>⟦owner:sp⟧ PetTypeRepository <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦vet:sp⟧ VetRepository <<Repository>>]  --> [<AF> Vet <<Aggregate>>]
+</script>
+<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>
