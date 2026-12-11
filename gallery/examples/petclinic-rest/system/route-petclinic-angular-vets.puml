@@ -1,0 +1,74 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title petclinic-angular /vets
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Component>> #DAE8FC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Endpoint>> #F8CECC
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<FrontendService>> #EEE8D5
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<Operation>> #FFF2CC
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Route>> #D5E8D4
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "petclinic-angular" as F_petclinic_angular <<Frontend>> {
+  class "/vets" as C_petclinic_angular___vets <<Route>> {
+    {field} VetListComponent
+  }
+  class "VetListComponent" as C_petclinic_angular__VetListComponent <<Component>>
+  class "AppComponent" as C_petclinic_angular__AppComponent <<Component>>
+  class "router-outlet" as C_petclinic_angular__router_outlet <<Component>> {
+    {field} external
+  }
+  class "VetService" as C_petclinic_angular__VetService <<FrontendService>>
+}
+package "petclinic-rest" as F_petclinic_rest <<Application>> {
+  class "GET /petclinic/api/vets" as C_petclinic_rest__GET__petclinic_api_vets <<Operation>> {
+    {field} listVets
+  }
+  class "VetRestControllerV1.listVets" as C_petclinic_rest__VetRestControllerV1_listVets <<Endpoint>>
+  class "DELETE /petclinic/api/vets/{vetId}" as C_petclinic_rest__DELETE__petclinic_api_vets__vetId_ <<Operation>> {
+    {field} deleteVet
+  }
+  class "VetRestControllerV1.deleteVet" as C_petclinic_rest__VetRestControllerV1_deleteVet <<Endpoint>>
+}
+C_petclinic_angular___vets --> C_petclinic_angular__VetListComponent
+C_petclinic_angular__AppComponent *-- C_petclinic_angular__router_outlet
+C_petclinic_angular__VetListComponent --> C_petclinic_angular__VetService
+C_petclinic_rest__GET__petclinic_api_vets --> C_petclinic_rest__VetRestControllerV1_listVets
+C_petclinic_angular__VetService --> C_petclinic_rest__GET__petclinic_api_vets : getVets
+C_petclinic_rest__DELETE__petclinic_api_vets__vetId_ --> C_petclinic_rest__VetRestControllerV1_deleteVet
+C_petclinic_angular__VetService --> C_petclinic_rest__DELETE__petclinic_api_vets__vetId_ : deleteVet
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "springwolf-amqp" as p1 #D5E8D4
+queue "CRUD-topic-exchange-1" as q1
+q1 --> p1 : queue-update
+queue "CRUD-topic-exchange-2" as q2
+q2 --> p1 : queue-read
+queue "another-queue" as q3
+q3 --> p1
+queue "example-queue" as q4
+q4 --> p1
+queue "example-topic-exchange" as q5
+p1 --> q5
+q5 --> p1 : example-bindings-queue
+queue "multi-payload-queue" as q6
+q6 --> p1
+queue "queue-create" as q7
+q7 --> p1
+queue "queue-delete" as q8
+q8 --> p1
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+| message channel: sender -> channel -> receiver |
+endlegend
+@enduml

@@ -5,6 +5,7 @@
 #.notanalysed: fill=#F8CECC bold dashed
 #.frontend: fill=#DAE8FC bold
 #.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
 #.LG:fill=#FFFFFF italic
 [<LG> Legend |
 [<application> analysed application]
@@ -20,4 +21,4 @@
 [petclinic] - [<lollipop> WelcomeController (web)]
 [petclinic] - [<lollipop> VetController]
 [<database> petclinic database]
-[petclinic] JPA, Spring Data -> [petclinic database]
+[petclinic] -> JPA, Spring Data [petclinic database]

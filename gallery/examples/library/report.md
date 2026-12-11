@@ -12,34 +12,37 @@
 | DOMAIN_COMMAND | 3 |
 | SECONDARY_PORT | 2 |
 | ERROR | 0 |
-| WARNING | 30 |
+| WARNING | 29 |
 | INFO | 1 |
+| Source files | 85 |
+| Lines of code (without blank lines) | 2731 |
+| Largest classes (lines) | `io.pillopl.library.lending.patron.model.PatronEvent` (209), `io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel` (162), `io.pillopl.library.lending.patronprofile.web.PatronProfileController` (158), `io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository` (126), `io.pillopl.library.lending.book.application.PatronEventsHandler` (96) |
 
 ## Types and roles
 
 | Type | DDD role | Hexagonal role | Source | Overruled |
 |---|---|---|---|---|
-| `io.pillopl.library.catalogue.BookInstanceAddedToCatalogue` | DOMAIN_EVENT |  | YAML_CLASS classes[catalogue.BookInstanceAddedToCatalogue] |  |
+| `io.pillopl.library.catalogue.BookInstanceAddedToCatalogue` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal |  |
 | `io.pillopl.library.lending.book.model.AvailableBook` | AGGREGATE_ROOT |  | YAML_CLASS classes[lending.book.model.AvailableBook] |  |
 | `io.pillopl.library.lending.book.model.BookDuplicateHoldFound` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  |
 | `io.pillopl.library.lending.book.model.BookOnHold` | AGGREGATE_ROOT |  | YAML_CLASS classes[lending.book.model.BookOnHold] |  |
 | `io.pillopl.library.lending.book.model.CheckedOutBook` | AGGREGATE_ROOT |  | YAML_CLASS classes[lending.book.model.CheckedOutBook] |  |
-| `io.pillopl.library.lending.dailysheet.model.CheckoutsToOverdueSheet` | DOMAIN_SERVICE |  | YAML_RULE domain-services (priority 0) |  |
+| `io.pillopl.library.lending.dailysheet.model.CheckoutsToOverdueSheet` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
 | `io.pillopl.library.lending.dailysheet.model.ExpiredHold` | AGGREGATE_ROOT |  | YAML_CLASS classes[lending.dailysheet.model.ExpiredHold] |  |
-| `io.pillopl.library.lending.dailysheet.model.HoldsToExpireSheet` | DOMAIN_SERVICE |  | YAML_RULE domain-services (priority 0) |  |
+| `io.pillopl.library.lending.dailysheet.model.HoldsToExpireSheet` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
 | `io.pillopl.library.lending.dailysheet.model.OverdueCheckout` | AGGREGATE_ROOT |  | YAML_CLASS classes[lending.dailysheet.model.OverdueCheckout] |  |
-| `io.pillopl.library.lending.librarybranch.model.LibraryBranchId` | IDENTITY |  | YAML_RULE identities (priority 0) |  |
-| `io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand` | DOMAIN_COMMAND |  | YAML_RULE commands (priority 0) |  |
-| `io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold` | APPLICATION_SERVICE |  | YAML_CLASS classes[lending.patron.application.checkout.CheckingOutBookOnHold] |  |
-| `io.pillopl.library.lending.patron.application.hold.CancelHoldCommand` | DOMAIN_COMMAND |  | YAML_RULE commands (priority 0) |  |
-| `io.pillopl.library.lending.patron.application.hold.CancelingHold` | APPLICATION_SERVICE |  | YAML_CLASS classes[lending.patron.application.hold.CancelingHold] |  |
-| `io.pillopl.library.lending.patron.application.hold.FindAvailableBook` |  | SECONDARY_PORT | YAML_RULE outbound-ports (priority 0) |  |
-| `io.pillopl.library.lending.patron.application.hold.FindBookOnHold` |  | SECONDARY_PORT | YAML_RULE outbound-ports (priority 0) |  |
-| `io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand` | DOMAIN_COMMAND |  | YAML_RULE commands (priority 0) |  |
-| `io.pillopl.library.lending.patron.application.hold.PlacingOnHold` | APPLICATION_SERVICE |  | YAML_CLASS classes[lending.patron.application.hold.PlacingOnHold] |  |
-| `io.pillopl.library.lending.patron.model.Allowance` | DOMAIN_SERVICE |  | YAML_CLASS classes[lending.patron.model.Allowance] |  |
+| `io.pillopl.library.lending.librarybranch.model.LibraryBranchId` | IDENTITY |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand` | DOMAIN_COMMAND |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold` | APPLICATION_SERVICE |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.application.hold.CancelHoldCommand` | DOMAIN_COMMAND |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.application.hold.CancelingHold` | APPLICATION_SERVICE |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.application.hold.FindAvailableBook` |  | SECONDARY_PORT | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.application.hold.FindBookOnHold` |  | SECONDARY_PORT | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand` | DOMAIN_COMMAND |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.application.hold.PlacingOnHold` | APPLICATION_SERVICE |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.model.Allowance` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
 | `io.pillopl.library.lending.patron.model.Hold` | AGGREGATE_ROOT |  | YAML_CLASS classes[lending.patron.model.Hold] |  |
-| `io.pillopl.library.lending.patron.model.Patron` | DOMAIN_SERVICE |  | YAML_CLASS classes[lending.patron.model.Patron] |  |
+| `io.pillopl.library.lending.patron.model.Patron` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
 | `io.pillopl.library.lending.patron.model.PatronEvent` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  |
 | `io.pillopl.library.lending.patron.model.PatronEvent$BookCheckedOut` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  |
 | `io.pillopl.library.lending.patron.model.PatronEvent$BookCheckingOutFailed` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  |
@@ -53,14 +56,14 @@
 | `io.pillopl.library.lending.patron.model.PatronEvent$MaximumNumberOhHoldsReached` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  |
 | `io.pillopl.library.lending.patron.model.PatronEvent$OverdueCheckoutRegistered` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  |
 | `io.pillopl.library.lending.patron.model.PatronEvent$PatronCreated` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  |
-| `io.pillopl.library.lending.patron.model.PatronFactory` | DOMAIN_SERVICE |  | YAML_CLASS classes[lending.patron.model.PatronFactory] |  |
-| `io.pillopl.library.lending.patron.model.PatronHolds` | DOMAIN_SERVICE |  | YAML_CLASS classes[lending.patron.model.PatronHolds] |  |
-| `io.pillopl.library.lending.patron.model.PatronId` | IDENTITY |  | YAML_RULE identities (priority 0) |  |
+| `io.pillopl.library.lending.patron.model.PatronFactory` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.model.PatronHolds` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patron.model.PatronId` | IDENTITY |  | CONVENTION profileRules:hexagonal |  |
 | `io.pillopl.library.lending.patron.model.PatronInformation` | AGGREGATE_ROOT |  | YAML_CLASS classes[lending.patron.model.PatronInformation] |  |
-| `io.pillopl.library.lending.patron.model.Rejection` | DOMAIN_SERVICE |  | YAML_CLASS classes[lending.patron.model.Rejection] |  |
-| `io.pillopl.library.lending.patronprofile.model.CheckoutsView` | DOMAIN_SERVICE |  | YAML_RULE domain-services-2 (priority 0) |  |
-| `io.pillopl.library.lending.patronprofile.model.HoldsView` | DOMAIN_SERVICE |  | YAML_RULE domain-services-2 (priority 0) |  |
-| `io.pillopl.library.lending.patronprofile.model.PatronProfile` | DOMAIN_SERVICE |  | YAML_CLASS classes[lending.patronprofile.model.PatronProfile] |  |
+| `io.pillopl.library.lending.patron.model.Rejection` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patronprofile.model.CheckoutsView` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patronprofile.model.HoldsView` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
+| `io.pillopl.library.lending.patronprofile.model.PatronProfile` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal |  |
 
 ## Use cases
 
@@ -102,7 +105,6 @@ Everything each use case touches; one diagram per use case in use-cases/. Use ca
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 io.pillopl.library.lending.patron.model.OverdueCheckouts has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 io.pillopl.library.lending.patron.model.Patrons has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 io.pillopl.library.lending.patron.model.Rejection$Reason has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Checkout has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Hold has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 io.pillopl.library.lending.patronprofile.model.PatronProfiles has no role. |
@@ -325,3 +327,10 @@ These types are referred to but exist neither in the project nor in a dependency
 - `io.pillopl.library.lending.patronprofile.web.PatronProfileController#resourceWithLinkToCheckoutSelf`
 - `io.pillopl.library.lending.patronprofile.web.PatronProfileController#resourceWithLinkToHoldSelf`
 - `io.pillopl.library.lending.patronprofile.web.PlaceHoldRequest#<init>`
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 21 | `Allowance`, `BookInstanceAddedToCatalogue`, `CancelHoldCommand`, `CancelingHold`, `CheckOutBookCommand` |
+| `nestedTypes` | 1 | `Rejection.Reason` |

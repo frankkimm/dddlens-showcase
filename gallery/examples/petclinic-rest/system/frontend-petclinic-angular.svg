@@ -1,0 +1,1789 @@
+<svg version="1.1" baseProfile="full" width="23207.8" height="672.0" viewBox="0 0 23207.75 672" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#.AF:visual=frame align=left
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;ND&gt; petclinic-angular &lt;&lt;Frontend&gt;&gt;|
+	[&lt;CT&gt; /owners &lt;&lt;Route&gt;&gt; |
+	1 operation
+	]
+	[&lt;CT&gt; /owners/add &lt;&lt;Route&gt;&gt; |
+	1 operation
+	]
+	[&lt;CT&gt; /owners/:id &lt;&lt;Route&gt;&gt; |
+	3 operations
+	]
+	[&lt;CT&gt; /owners/:id/edit &lt;&lt;Route&gt;&gt; |
+	2 operations
+	]
+	[&lt;CT&gt; /owners/:id/pets/add &lt;&lt;Route&gt;&gt; |
+	2 operations
+	]
+	[&lt;CT&gt; /pets &lt;&lt;Route&gt;&gt; |
+	2 operations
+	]
+	[&lt;CT&gt; /pets/add &lt;&lt;Route&gt;&gt; |
+	2 operations
+	]
+	[&lt;CT&gt; /pets/:id/edit &lt;&lt;Route&gt;&gt; |
+	4 operations
+	]
+	[&lt;CT&gt; /pets/:id/visits/add &lt;&lt;Route&gt;&gt; |
+	3 operations
+	]
+	[&lt;CT&gt; /visits &lt;&lt;Route&gt;&gt; |
+	1 operation
+	]
+	[&lt;CT&gt; /visits/add &lt;&lt;Route&gt;&gt; |
+	3 operations
+	]
+	[&lt;CT&gt; /visits/:id/edit &lt;&lt;Route&gt;&gt; |
+	4 operations
+	]
+	[&lt;CT&gt; /pettypes &lt;&lt;Route&gt;&gt; |
+	3 operations
+	]
+	[&lt;CT&gt; /pettypes/add &lt;&lt;Route&gt;&gt; |
+	1 operation
+	]
+	[&lt;CT&gt; /pettypes/:id/edit &lt;&lt;Route&gt;&gt; |
+	2 operations
+	]
+	[&lt;CT&gt; /vets &lt;&lt;Route&gt;&gt; |
+	2 operations
+	]
+	[&lt;CT&gt; /vets/add &lt;&lt;Route&gt;&gt; |
+	2 operations
+	]
+	[&lt;CT&gt; /vets/:id/edit &lt;&lt;Route&gt;&gt; |
+	1 operation
+	]
+	[&lt;CT&gt; /specialties &lt;&lt;Route&gt;&gt; |
+	3 operations
+	]
+	[&lt;CT&gt; /specialties/:id/edit &lt;&lt;Route&gt;&gt; |
+	2 operations
+	]
+	[&lt;CT&gt; /welcome &lt;&lt;Route&gt;&gt; |
+	0 operations
+	]
+	[&lt;CT&gt; / &lt;&lt;Route&gt;&gt; |
+	0 operations
+	]
+	[&lt;CT&gt; /** &lt;&lt;Route&gt;&gt; |
+	0 operations
+	]
+	[&lt;AM&gt; AppComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; OwnerAddComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; OwnerDetailComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; OwnerEditComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; OwnerListComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; PageNotFoundComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; WelcomeComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; PetAddComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; PetEditComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; PetListComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; PettypeAddComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; PettypeEditComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; PettypeListComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; SpecialtyAddComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; SpecialtyEditComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; SpecialtyListComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; VetAddComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; VetEditComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; VetListComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; VisitAddComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; VisitEditComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; VisitListComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AS&gt; HttpErrorHandler &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; OwnerService &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; PetService &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; PetTypeService &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; SpecResolver &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; SpecialtyService &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; RouterStub &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; ActivatedRouteStub &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; VetResolver &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; VetService &lt;&lt;FrontendService&gt;&gt; ]
+	[&lt;AS&gt; VisitService &lt;&lt;FrontendService&gt;&gt; ]
+	]
+	[&lt;ND&gt; petclinic-rest &lt;&lt;Application&gt;&gt; |
+	backend
+	]
+	[&lt;CT&gt;/owners &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;OwnerListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/owners/add &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;OwnerAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/owners/:id &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;OwnerDetailComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/owners/:id/edit &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;OwnerEditComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/owners/:id/pets/add &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PetAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/pets &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PetListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/pets/add &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PetAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/pets/:id/edit &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PetEditComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/pets/:id/visits/add &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;VisitAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/visits &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;VisitListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/visits/add &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;VisitAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/visits/:id/edit &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;VisitEditComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/pettypes &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PettypeListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/pettypes/add &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PettypeAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/pettypes/:id/edit &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PettypeEditComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/vets &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;VetListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/vets/add &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;VetAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/vets/:id/edit &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;VetEditComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/specialties &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;SpecialtyListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/specialties/:id/edit &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;SpecialtyEditComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/welcome &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;WelcomeComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/ &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;WelcomeComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;CT&gt;/** &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PageNotFoundComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;OwnerAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;OwnerDetailComponent &lt;&lt;Component&gt;&gt;]  +- [&lt;AM&gt;PetListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;OwnerDetailComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;OwnerEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;OwnerListComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PetAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PetAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PetAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PetEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PetEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PetEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PetListComponent &lt;&lt;Component&gt;&gt;]  +- [&lt;AM&gt;VisitListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;PetListComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PettypeAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PettypeEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;PettypeListComponent &lt;&lt;Component&gt;&gt;]  +- [&lt;AM&gt;PettypeAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;PettypeListComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;SpecialtyAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;SpecialtyEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;SpecialtyListComponent &lt;&lt;Component&gt;&gt;]  +- [&lt;AM&gt;SpecialtyAddComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;SpecialtyListComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VetAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VetAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VetEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VetListComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VisitAddComponent &lt;&lt;Component&gt;&gt;]  +- [&lt;AM&gt;VisitListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;VisitAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;VisitService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VisitAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VisitAddComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VisitEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;VisitService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VisitEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VisitEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AM&gt;VisitListComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;VisitService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]  -&gt; [&lt;AS&gt;HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;PetService &lt;&lt;FrontendService&gt;&gt;]  -&gt; [&lt;AS&gt;HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]  -&gt; [&lt;AS&gt;HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;SpecResolver &lt;&lt;FrontendService&gt;&gt;]  -&gt; [&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]  -&gt; [&lt;AS&gt;HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;VetResolver &lt;&lt;FrontendService&gt;&gt;]  -&gt; [&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]  -&gt; [&lt;AS&gt;HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;VisitService &lt;&lt;FrontendService&gt;&gt;]  -&gt; [&lt;AS&gt;HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;AS&gt;OwnerService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; 5 operations] -&gt; [&lt;ND&gt;petclinic-rest &lt;&lt;Application&gt;&gt;]
+	[&lt;AS&gt;PetService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; 4 operations] -&gt; [&lt;ND&gt;petclinic-rest &lt;&lt;Application&gt;&gt;]
+	[&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; 5 operations] -&gt; [&lt;ND&gt;petclinic-rest &lt;&lt;Application&gt;&gt;]
+	[&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; 5 operations] -&gt; [&lt;ND&gt;petclinic-rest &lt;&lt;Application&gt;&gt;]
+	[&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; 5 operations] -&gt; [&lt;ND&gt;petclinic-rest &lt;&lt;Application&gt;&gt;]
+	[&lt;AS&gt;VisitService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; 4 operations] -&gt; [&lt;ND&gt;petclinic-rest &lt;&lt;Application&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="672.0" width="23207.8" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M14914.8 296.0 L14914.75 316 L14914.75 329.3333333333333 L14914.8 329.3 " fill="none"></path>
+					<path d="M14909.4 322.7 L14914.8 329.3 L14920.1 322.7 L14914.8 336.0 Z"></path>
+					<path d="M15971.0 296.0 L15971 316 L15971 329.3333333333333 L15971.0 329.3 " fill="none"></path>
+					<path d="M15965.7 322.7 L15971.0 329.3 L15976.3 322.7 L15971.0 336.0 Z"></path>
+					<path d="M17152.0 92.0 L17152 172 L17152 185.33333333333334 L17152.0 185.3 " fill="none"></path>
+					<path d="M17146.7 178.7 L17152.0 185.3 L17157.3 178.7 L17152.0 192.0 Z"></path>
+					<path d="M16335.5 296.0 L16335.5 316 L16335.5 329.3333333333333 L16335.5 329.3 " fill="none"></path>
+					<path d="M16330.2 322.7 L16335.5 329.3 L16340.8 322.7 L16335.5 336.0 Z"></path>
+					<path d="M16623.5 296.0 L16623.5 316 L16830.865700833558 336.5086956868354 L16830.9 336.5 " fill="none"></path>
+					<path d="M16823.7 341.2 L16830.9 336.5 L16824.8 330.5 L16837.5 337.2 Z"></path>
+					<path d="M18096.3 224.0 L18096.25 244 L17858.88880065574 265.7707087296648 L17858.9 265.8 " fill="none"></path>
+					<path d="M17865.0 259.9 L17858.9 265.8 L17866.0 270.5 L17852.3 266.4 Z"></path>
+					<path d="M16987.5 296.0 L16987.5 316 L16987.5 329.3333333333333 L16987.5 329.3 " fill="none"></path>
+					<path d="M16982.2 322.7 L16987.5 329.3 L16992.8 322.7 L16987.5 336.0 Z"></path>
+					<path d="M17327.0 296.0 L17327 316 L17327 329.3333333333333 L17327.0 329.3 " fill="none"></path>
+					<path d="M17321.7 322.7 L17327.0 329.3 L17332.3 322.7 L17327.0 336.0 Z"></path>
+					<path d="M18335.3 224.0 L18335.25 244 L18491.133259927243 263.1856319910452 L18491.1 263.2 " fill="none"></path>
+					<path d="M18483.9 267.7 L18491.1 263.2 L18485.2 257.1 L18497.8 264.0 Z"></path>
+					<path d="M17968.8 296.0 L17968.75 316 L18038.13708828331 334.2998914153786 L18038.1 334.3 " fill="none"></path>
+					<path d="M18030.3 337.8 L18038.1 334.3 L18033.1 327.4 L18044.6 336.0 Z"></path>
+					<path d="M19991.3 224.0 L19991.25 244 L18787.914344216122 275.77123843653806 L18787.9 275.8 " fill="none"></path>
+					<path d="M18794.4 270.3 L18787.9 275.8 L18794.7 280.9 L18781.3 275.9 Z"></path>
+					<path d="M18190.8 296.0 L18190.75 316 L17919.893478470665 338.6500227062859 L17919.9 338.7 " fill="none"></path>
+					<path d="M17926.1 332.8 L17919.9 338.7 L17927.0 343.4 L17913.3 339.2 Z"></path>
+					<path d="M21579.3 224.0 L21579.25 244 L21579.25 257.3333333333333 L21579.3 257.3 " fill="none"></path>
+					<path d="M21573.9 250.7 L21579.3 257.3 L21584.6 250.7 L21579.3 264.0 Z"></path>
+					<path d="M19632.5 296.0 L19632.5 316 L20617.836547014278 346.605794385258 L20617.8 346.6 " fill="none"></path>
+					<path d="M20611.0 351.7 L20617.8 346.6 L20611.3 341.1 L20624.5 346.8 Z"></path>
+					<path d="M19900.0 296.0 L19900 316 L19246.16035918432 344.4621850899208 L19246.2 344.5 " fill="none"></path>
+					<path d="M19252.6 338.8 L19246.2 344.5 L19253.1 349.5 L19239.5 344.8 Z"></path>
+					<path d="M20193.8 296.0 L20193.75 316 L19583.159311533218 344.7055367741484 L19583.2 344.7 " fill="none"></path>
+					<path d="M19589.6 339.1 L19583.2 344.7 L19590.1 349.7 L19576.5 345.0 Z"></path>
+					<path d="M20798.8 296.0 L20798.75 316 L20591.134343259033 336.5193236586817 L20591.1 336.5 " fill="none"></path>
+					<path d="M20597.2 330.6 L20591.1 336.5 L20598.3 341.2 L20584.5 337.2 Z"></path>
+					<path d="M21271.8 296.0 L21271.75 316 L21271.75 329.3333333333333 L21271.8 329.3 " fill="none"></path>
+					<path d="M21266.4 322.7 L21271.8 329.3 L21277.1 322.7 L21271.8 336.0 Z"></path>
+					<path d="M22294.5 224.0 L22294.5 244 L22294.5 257.3333333333333 L22294.5 257.3 " fill="none"></path>
+					<path d="M22289.2 250.7 L22294.5 257.3 L22299.8 250.7 L22294.5 264.0 Z"></path>
+					<path d="M21912.3 296.0 L21912.25 316 L21912.25 329.3333333333333 L21912.3 329.3 " fill="none"></path>
+					<path d="M21906.9 322.7 L21912.3 329.3 L21917.6 322.7 L21912.3 336.0 Z"></path>
+					<path d="M22684.8 92.0 L22684.75 172 L22638.89025302724 189.61014283754065 L22638.9 189.6 " fill="none"></path>
+					<path d="M22643.2 182.2 L22638.9 189.6 L22647.0 192.2 L22632.7 192.0 Z"></path>
+					<path d="M20131.0 92.0 L20131 172 L22426.33404707949 205.59025434750475 L22426.3 205.6 " fill="none"></path>
+					<path d="M22419.6 210.8 L22426.3 205.6 L22419.7 200.2 L22433.0 205.7 Z"></path>
+					<path d="M22971.3 92.0 L22971.25 172 L22971.25 185.33333333333334 L22971.3 185.3 " fill="none"></path>
+					<path d="M22965.9 178.7 L22971.3 185.3 L22976.6 178.7 L22971.3 192.0 Z"></path>
+					<path d="M15971.0 368.0 L15971 388 L16735.338414884427 417.8602093715023 L16735.3 417.9 " fill="none"></path>
+					<path d="M16728.5 422.9 L16735.3 417.9 L16728.9 412.3 L16742.0 418.1 Z"></path>
+					<path d="M17340.1 224.5 L17562.25 244 L17640.86111111111 264 L17640.9 264.0 " fill="none"></path>
+					<g fill="#33322E">
+						<path d="M17331.3 218.4 L17340.1 224.5 L17330.3 229.0 L17321.5 222.9 Z"></path>
+					</g>
+					<path d="M16994.4 224.0 L16797.5 244 L16797.5 280 L16797.5 280 L16797.5 316 L16797.5 316 L16797.5 352 L16797.5 352 L16797.5 388 L16797.5 388 L16844.043710896833 405.63761676090525 L16844.0 405.6 " fill="none"></path>
+					<path d="M16835.9 408.3 L16844.0 405.6 L16839.7 398.3 L16850.3 408.0 Z"></path>
+					<path d="M16335.5 368.0 L16335.5 388 L16735.347214159778 413.84290791696947 L16735.3 413.8 " fill="none"></path>
+					<path d="M16728.4 418.7 L16735.3 413.8 L16729.0 408.1 L16742.0 414.3 Z"></path>
+					<path d="M14914.8 368.0 L14914.75 388 L16735.334437495992 421.1391934015198 L16735.3 421.1 " fill="none"></path>
+					<path d="M16728.6 426.4 L16735.3 421.1 L16728.8 415.7 L16742.0 421.3 Z"></path>
+					<path d="M17045.2 368.0 L17117.25 388 L16998.971643563775 406.9455876827769 L16999.0 406.9 " fill="none"></path>
+					<path d="M17004.7 400.6 L16999.0 406.9 L17006.4 411.2 L16992.4 408.0 Z"></path>
+					<path d="M16963.1 368.0 L16932.5 388 L17406.094606678897 415.576879644869 L17406.1 415.6 " fill="none"></path>
+					<path d="M17399.1 420.5 L17406.1 415.6 L17399.7 409.9 L17412.8 416.0 Z"></path>
+					<path d="M16945.3 368.0 L16892.5 388 L18742.834397587107 421.0662885644755 L18742.8 421.1 " fill="none"></path>
+					<path d="M18736.1 426.3 L18742.8 421.1 L18736.3 415.6 L18749.5 421.2 Z"></path>
+					<path d="M17382.8 368.0 L17452.5 388 L17500.823643239775 405.7063730954911 L17500.8 405.7 " fill="none"></path>
+					<path d="M17492.7 408.4 L17500.8 405.7 L17496.4 398.4 L17507.1 408.0 Z"></path>
+					<path d="M17269.3 368.0 L17197.25 388 L18742.834810651864 420.5433853975535 L18742.8 420.5 " fill="none"></path>
+					<path d="M18736.1 425.7 L18742.8 420.5 L18736.3 415.1 L18749.5 420.7 Z"></path>
+					<path d="M17251.6 368.0 L17157.25 388 L17016.772542271498 407.101750625972 L17016.8 407.1 " fill="none"></path>
+					<path d="M17022.7 400.9 L17016.8 407.1 L17024.1 411.5 L17010.2 408.0 Z"></path>
+					<path d="M17771.5 301.7 L17816.25 316 L17976.805555555555 336 L17976.8 336.0 " fill="none"></path>
+					<g fill="#33322E">
+						<path d="M17764.3 293.8 L17771.5 301.7 L17761.0 303.9 L17753.8 296.0 Z"></path>
+					</g>
+					<path d="M17643.1 296.0 L17567.25 316 L17567.25 352 L17567.25 352 L17567.25 388 L17567.25 388 L17560.86103140329 401.93956784737156 L17560.9 401.9 " fill="none"></path>
+					<path d="M17558.8 393.7 L17560.9 401.9 L17568.5 398.1 L17558.1 408.0 Z"></path>
+					<path d="M20791.5 368.0 L20791.5 388 L19071.165450557346 420.86391285748766 L19071.2 420.9 " fill="none"></path>
+					<path d="M19077.7 415.4 L19071.2 420.9 L19077.9 426.1 L19064.5 421.0 Z"></path>
+					<path d="M19073.0 368.0 L19073 388 L18987.29299450842 406.58706143190886 L18987.3 406.6 " fill="none"></path>
+					<path d="M18992.7 400.0 L18987.3 406.6 L18994.9 410.4 L18980.8 408.0 Z"></path>
+					<path d="M21662.5 300.5 L21725.75 316 L20958.5 345.56489162429756 L20958.5 345.6 " fill="none"></path>
+					<g fill="#33322E">
+						<path d="M21654.7 293.0 L21662.5 300.5 L21652.2 303.4 L21644.4 296.0 Z"></path>
+					</g>
+					<path d="M21553.0 296.0 L21520.25 316 L21520.25 352 L21520.25 352 L21520.25 388 L21520.25 388 L19071.16603416741 421.73845700563413 L19071.2 421.7 " fill="none"></path>
+					<path d="M19077.8 416.3 L19071.2 421.7 L19077.9 427.0 L19064.5 421.8 Z"></path>
+					<path d="M22401.0 368.0 L22401 388 L21923.906298856862 414.63881076565013 L21923.9 414.6 " fill="none"></path>
+					<path d="M21930.3 408.9 L21923.9 414.6 L21930.9 419.6 L21917.3 415.0 Z"></path>
+					<path d="M21912.3 368.0 L21912.25 388 L21832.079274637963 406.5009366220083 L21832.1 406.5 " fill="none"></path>
+					<path d="M21837.4 399.8 L21832.1 406.5 L21839.8 410.2 L21825.6 408.0 Z"></path>
+					<path d="M22359.5 302.0 L22401 316 L22401 336 L22401.0 336.0 " fill="none"></path>
+					<g fill="#33322E">
+						<path d="M22352.4 293.9 L22359.5 302.0 L22349.0 304.0 L22341.8 296.0 Z"></path>
+					</g>
+					<path d="M22247.2 296.0 L22188 316 L22188 352 L22188 352 L22188 388 L22188 388 L21923.893611850264 410.02160966622 L21923.9 410.0 " fill="none"></path>
+					<path d="M21930.1 404.2 L21923.9 410.0 L21931.0 414.8 L21917.3 410.6 Z"></path>
+					<path d="M20504.9 368.0 L20593 388 L21588.586523591268 418.8111883509869 L21588.6 418.8 " fill="none"></path>
+					<path d="M21581.8 423.9 L21588.6 418.8 L21582.1 413.3 L21595.3 419.0 Z"></path>
+					<path d="M20369.3 368.0 L20287.75 388 L20208.409406059935 406.48712868506385 L20208.4 406.5 " fill="none"></path>
+					<path d="M20213.7 399.8 L20208.4 406.5 L20216.1 410.2 L20201.9 408.0 Z"></path>
+					<path d="M21271.8 368.0 L21271.75 388 L20277.913336299232 419.4256652553602 L20277.9 419.4 " fill="none"></path>
+					<path d="M20284.4 413.9 L20277.9 419.4 L20284.7 424.5 L20271.3 419.6 Z"></path>
+					<path d="M19428.0 368.0 L19428 388 L19988.592001951012 416.61582711128875 L19988.6 416.6 " fill="none"></path>
+					<path d="M19981.7 421.6 L19988.6 416.6 L19982.2 410.9 L19995.3 417.0 Z"></path>
+					<path d="M18712.9 300.3 L18778.5 316 L18257.25 343.87226141849237 L18257.3 343.9 " fill="none"></path>
+					<g fill="#33322E">
+						<path d="M18705.1 293.0 L18712.9 300.3 L18702.6 303.4 L18694.8 296.0 Z"></path>
+					</g>
+					<path d="M18653.3 296.0 L18685.25 316 L18685.25 352 L18685.25 352 L18685.25 388 L18685.25 388 L18127.658010303578 416.44252444785144 L18127.7 416.4 " fill="none"></path>
+					<path d="M18134.0 410.8 L18127.7 416.4 L18134.6 421.4 L18121.0 416.8 Z"></path>
+					<path d="M18587.3 296.0 L18536.75 316 L18536.75 352 L18536.75 352 L18536.75 388 L18536.75 388 L17695.41222755597 418.71821481540076 L17695.4 418.7 " fill="none"></path>
+					<path d="M17701.9 413.1 L17695.4 418.7 L17702.3 423.8 L17688.8 419.0 Z"></path>
+					<path d="M18561.8 296.0 L18479.25 316 L18479.25 352 L18479.25 352 L18479.25 388 L18479.25 388 L17049.664951528503 420.4342598046157 L17049.7 420.4 " fill="none"></path>
+					<path d="M17056.2 415.0 L17049.7 420.4 L17056.5 425.6 L17043.0 420.6 Z"></path>
+					<path d="M17828.0 368.0 L17912.75 388 L17943.965644306314 404.8354036708214 L17944.0 404.8 " fill="none"></path>
+					<path d="M17935.6 406.4 L17944.0 404.8 L17940.6 397.0 L17949.8 408.0 Z"></path>
+					<path d="M17735.1 368.0 L17703.75 388 L17625.239447788892 406.47307110849636 L17625.2 406.5 " fill="none"></path>
+					<path d="M17630.5 399.8 L17625.2 406.5 L17633.0 410.1 L17618.8 408.0 Z"></path>
+					<path d="M17717.4 368.0 L17663.75 388 L17049.65941589174 416.66419582223324 L17049.7 416.7 " fill="none"></path>
+					<path d="M17056.1 411.0 L17049.7 416.7 L17056.6 421.7 L17043.0 417.0 Z"></path>
+					<path d="M18105.3 368.0 L18105.25 388 L18041.798086000144 406.165160270337 L18041.8 406.2 " fill="none"></path>
+					<path d="M18046.7 399.2 L18041.8 406.2 L18049.7 409.5 L18035.4 408.0 Z"></path>
+					<path d="M16994.5 440.0 L17122 460 L19232.334164932086 493.3356866772949 L19232.3 493.3 " fill="none"></path>
+					<path d="M19225.6 498.6 L19232.3 493.3 L19225.8 487.9 L19239.0 493.4 Z"></path>
+					<path d="M17550.8 440.0 L17550.75 460 L19232.334594869295 492.71830585882697 L19232.3 492.7 " fill="none"></path>
+					<path d="M19225.6 497.9 L19232.3 492.7 L19225.8 487.3 L19239.0 492.8 Z"></path>
+					<path d="M19064.5 428.8 L20093.25 460 L19569.657670074947 487.22907024528996 L19569.7 487.2 " fill="none"></path>
+					<path d="M19576.0 481.6 L19569.7 487.2 L19576.6 492.2 L19563.0 487.6 Z"></path>
+					<path d="M19767.0 368.0 L19767 388 L21588.584424769528 420.9657103389232 L21588.6 421.0 " fill="none"></path>
+					<path d="M21581.8 426.2 L21588.6 421.0 L21582.0 415.5 L21595.3 421.1 Z"></path>
+					<path d="M21756.3 440.0 L21756.25 460 L19569.66588803219 493.42194163288025 L19569.7 493.4 " fill="none"></path>
+					<path d="M19576.3 488.0 L19569.7 493.4 L19576.4 498.7 L19563.0 493.5 Z"></path>
+					<path d="M20101.0 368.0 L20101 388 L20114.468344522767 403.03443109517974 L20114.5 403.0 " fill="none"></path>
+					<path d="M20106.0 401.6 L20114.5 403.0 L20114.0 394.5 L20118.9 408.0 Z"></path>
+					<path d="M20271.3 432.8 L20700 460 L19569.664107990262 491.3257060141267 L19569.7 491.3 " fill="none"></path>
+					<path d="M19576.2 485.8 L19569.7 491.3 L19576.5 496.5 L19563.0 491.5 Z"></path>
+					<path d="M17979.5 440.0 L17979.5 460 L19232.335470218437 491.72850997387525 L19232.3 491.7 " fill="none"></path>
+					<path d="M19225.5 496.9 L19232.3 491.7 L19225.8 486.2 L19239.0 491.9 Z"></path>
+					<path d="M16883.6 440.0 L16872.5 460 L18635.25 494.8627935723115 L18635.3 494.9 " fill="none"></path>
+					<path d="M18719.4 512.0 L18752.75 532 L18720.20324021336 548.9243150890535 L18720.2 548.9 " fill="none"></path>
+					<path d="M18723.7 541.1 L18720.2 548.9 L18728.6 550.6 L18714.3 552.0 Z"></path>
+					<path d="M17412.8 436.8 L17162 460 L17758.75 492.83607183798244 L17758.8 492.8 " fill="none"></path>
+					<path d="M17871.0 512.0 L17939.5 532 L18521.600980491974 574.4384871862358 L18521.6 574.4 " fill="none"></path>
+					<path d="M18514.6 579.3 L18521.6 574.4 L18515.3 568.6 L18528.3 574.9 Z"></path>
+					<path d="M18749.5 430.7 L18059.5 460 L18635.25 492.73114883537306 L18635.3 492.7 " fill="none"></path>
+					<path d="M18701.6 512.0 L18712.75 532 L18694.711004141678 547.6337964105476 L18694.7 547.6 " fill="none"></path>
+					<path d="M18696.3 539.2 L18694.7 547.6 L18703.2 547.3 L18689.7 552.0 Z"></path>
+					<path d="M21595.3 429.7 L20740 460 L18750.25 494.9888875320552 L18750.3 495.0 " fill="none"></path>
+					<path d="M18635.3 499.1 L18019.5 532 L18521.605697125266 573.2309455199586 L18521.6 573.2 " fill="none"></path>
+					<path d="M18514.5 578.0 L18521.6 573.2 L18515.4 567.4 L18528.3 573.8 Z"></path>
+					<path d="M20133.3 440.0 L20133.25 460 L18750.25 494.5629989586949 L18750.3 494.6 " fill="none"></path>
+					<path d="M18635.3 498.9 L17979.5 532 L18521.60313012814 573.8705722490356 L18521.6 573.9 " fill="none"></path>
+					<path d="M18514.5 578.7 L18521.6 573.9 L18515.4 568.0 L18528.3 574.4 Z"></path>
+					<path d="M17961.7 440.0 L17939.5 460 L17871.027777777777 480 L17871.0 480.0 " fill="none"></path>
+					<path d="M17807.4 512.0 L17796.25 532 L18521.595586042462 576.0373268817373 L18521.6 576.0 " fill="none"></path>
+					<path d="M18514.6 581.0 L18521.6 576.0 L18515.3 570.3 L18528.3 576.4 Z"></path>
+					<g data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;">
+							<rect x="0.0" y="0.0" height="152.0" width="17015.0" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;"></rect>
+							<path d="M0.0 32.0 L17015.0 32.0" fill="none" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">
+								<text x="8499.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">petclinic-angular &lt;&lt;Frontend&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+									<g data-name="/owners &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/owners &lt;&lt;Route&gt;&gt;">
+											<rect x="0.0" y="0.0" height="64.0" width="170.0" data-name="/owners &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L170.0 32.0" fill="none" data-name="/owners &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="77.0" y="14.1" stroke="none" text-anchor="middle" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="1">1 operation</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/owners/add &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/owners/add &lt;&lt;Route&gt;&gt;">
+											<rect x="210.0" y="0.0" height="64.0" width="205.0" data-name="/owners/add &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M210.0 32.0 L415.0 32.0" fill="none" data-name="/owners/add &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(210, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="94.5" y="14.1" stroke="none" text-anchor="middle" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners/add &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(210, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="1">1 operation</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/owners/:id &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/owners/:id &lt;&lt;Route&gt;&gt;">
+											<rect x="455.0" y="0.0" height="64.0" width="194.0" data-name="/owners/:id &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M455.0 32.0 L649.0 32.0" fill="none" data-name="/owners/:id &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(455, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="89.0" y="14.1" stroke="none" text-anchor="middle" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners/:id &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(455, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="1">3 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;">
+											<rect x="689.0" y="0.0" height="64.0" width="228.0" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M689.0 32.0 L917.0 32.0" fill="none" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(689, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="106.0" y="14.1" stroke="none" text-anchor="middle" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners/:id/edit &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(689, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">2 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;">
+											<rect x="957.0" y="0.0" height="64.0" width="268.0" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M957.0 32.0 L1225.0 32.0" fill="none" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(957, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="126.0" y="14.1" stroke="none" text-anchor="middle" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners/:id/pets/add &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(957, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">2 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/pets &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/pets &lt;&lt;Route&gt;&gt;">
+											<rect x="1265.0" y="0.0" height="64.0" width="147.0" data-name="/pets &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M1265.0 32.0 L1412.0 32.0" fill="none" data-name="/pets &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(1265, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="65.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="0">/pets &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(1265, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="1">2 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/pets/add &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/pets/add &lt;&lt;Route&gt;&gt;">
+											<rect x="1452.0" y="0.0" height="64.0" width="182.0" data-name="/pets/add &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M1452.0 32.0 L1634.0 32.0" fill="none" data-name="/pets/add &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(1452, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="83.0" y="14.1" stroke="none" text-anchor="middle" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/pets/add &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(1452, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">2 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;">
+											<rect x="1674.0" y="0.0" height="64.0" width="205.0" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M1674.0 32.0 L1879.0 32.0" fill="none" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(1674, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="94.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/pets/:id/edit &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(1674, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">4 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;">
+											<rect x="1919.0" y="0.0" height="64.0" width="251.0" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M1919.0 32.0 L2170.0 32.0" fill="none" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(1919, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="117.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/pets/:id/visits/add &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(1919, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="1">3 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/visits &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/visits &lt;&lt;Route&gt;&gt;">
+											<rect x="2210.0" y="0.0" height="64.0" width="153.0" data-name="/visits &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M2210.0 32.0 L2363.0 32.0" fill="none" data-name="/visits &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(2210, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="68.5" y="14.1" stroke="none" text-anchor="middle" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="0">/visits &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(2210, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="1">1 operation</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/visits/add &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/visits/add &lt;&lt;Route&gt;&gt;">
+											<rect x="2403.0" y="0.0" height="64.0" width="188.0" data-name="/visits/add &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M2403.0 32.0 L2591.0 32.0" fill="none" data-name="/visits/add &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(2403, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="86.0" y="14.1" stroke="none" text-anchor="middle" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/visits/add &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(2403, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="1">3 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;">
+											<rect x="2631.0" y="0.0" height="64.0" width="211.0" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M2631.0 32.0 L2842.0 32.0" fill="none" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(2631, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="97.5" y="14.1" stroke="none" text-anchor="middle" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/visits/:id/edit &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(2631, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">4 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/pettypes &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/pettypes &lt;&lt;Route&gt;&gt;">
+											<rect x="2882.0" y="0.0" height="64.0" width="181.0" data-name="/pettypes &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M2882.0 32.0 L3063.0 32.0" fill="none" data-name="/pettypes &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(2882, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="0">/pettypes &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(2882, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="1">3 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/pettypes/add &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;">
+											<rect x="3103.0" y="0.0" height="64.0" width="216.0" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M3103.0 32.0 L3319.0 32.0" fill="none" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(3103, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="100.0" y="14.1" stroke="none" text-anchor="middle" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/pettypes/add &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(3103, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="1">1 operation</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;">
+											<rect x="3359.0" y="0.0" height="64.0" width="239.0" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M3359.0 32.0 L3598.0 32.0" fill="none" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(3359, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="111.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/pettypes/:id/edit &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(3359, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">2 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/vets &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/vets &lt;&lt;Route&gt;&gt;">
+											<rect x="3638.0" y="0.0" height="64.0" width="146.0" data-name="/vets &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M3638.0 32.0 L3784.0 32.0" fill="none" data-name="/vets &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(3638, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="65.0" y="14.1" stroke="none" text-anchor="middle" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">/vets &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(3638, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="1">2 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/vets/add &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/vets/add &lt;&lt;Route&gt;&gt;">
+											<rect x="3824.0" y="0.0" height="64.0" width="181.0" data-name="/vets/add &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M3824.0 32.0 L4005.0 32.0" fill="none" data-name="/vets/add &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(3824, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/vets/add &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(3824, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="1">2 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;">
+											<rect x="4045.0" y="0.0" height="64.0" width="204.0" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M4045.0 32.0 L4249.0 32.0" fill="none" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(4045, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="94.0" y="14.1" stroke="none" text-anchor="middle" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/vets/:id/edit &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(4045, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">1 operation</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/specialties &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/specialties &lt;&lt;Route&gt;&gt;">
+											<rect x="4289.0" y="0.0" height="64.0" width="197.0" data-name="/specialties &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M4289.0 32.0 L4486.0 32.0" fill="none" data-name="/specialties &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(4289, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="90.5" y="14.1" stroke="none" text-anchor="middle" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="0">/specialties &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(4289, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="1">3 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;">
+											<rect x="4526.0" y="0.0" height="64.0" width="255.0" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M4526.0 32.0 L4781.0 32.0" fill="none" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(4526, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="119.5" y="14.1" stroke="none" text-anchor="middle" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/specialties/:id/edit &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(4526, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">2 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/welcome &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/welcome &lt;&lt;Route&gt;&gt;">
+											<rect x="4821.0" y="0.0" height="64.0" width="182.0" data-name="/welcome &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M4821.0 32.0 L5003.0 32.0" fill="none" data-name="/welcome &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(4821, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="83.0" y="14.1" stroke="none" text-anchor="middle" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="0">/welcome &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(4821, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="1">0 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/ &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/ &lt;&lt;Route&gt;&gt;">
+											<rect x="5043.0" y="0.0" height="64.0" width="115.0" data-name="/ &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M5043.0 32.0 L5158.0 32.0" fill="none" data-name="/ &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(5043, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="49.5" y="14.1" stroke="none" text-anchor="middle" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="0">/ &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(5043, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="1">0 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="/** &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/** &lt;&lt;Route&gt;&gt;">
+											<rect x="5198.0" y="0.0" height="64.0" width="127.0" data-name="/** &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M5198.0 32.0 L5325.0 32.0" fill="none" data-name="/** &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(5198, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="55.5" y="14.1" stroke="none" text-anchor="middle" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="0">/** &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(5198, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="1">0 operations</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="5365.0" y="16.0" height="32.0" width="274.0" data-name="AppComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(5365, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="129.0" y="14.1" stroke="none" text-anchor="middle" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">AppComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="5679.0" y="16.0" height="32.0" width="325.0" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(5679, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="154.5" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">OwnerAddComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="6044.0" y="16.0" height="32.0" width="339.0" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(6044, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="161.5" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">OwnerDetailComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="6423.0" y="16.0" height="32.0" width="324.0" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(6423, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="154.0" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">OwnerEditComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="6787.0" y="16.0" height="32.0" width="322.0" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(6787, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="153.0" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">OwnerListComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="7149.0" y="16.0" height="32.0" width="361.0" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(7149, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="172.5" y="14.1" stroke="none" text-anchor="middle" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PageNotFoundComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="7550.0" y="16.0" height="32.0" width="316.0" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(7550, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="150.0" y="14.1" stroke="none" text-anchor="middle" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">WelcomeComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PetAddComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="7906.0" y="16.0" height="32.0" width="300.0" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(7906, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="142.0" y="14.1" stroke="none" text-anchor="middle" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PetAddComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PetEditComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="8246.0" y="16.0" height="32.0" width="299.0" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(8246, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="141.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PetEditComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PetListComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="PetListComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="8585.0" y="16.0" height="32.0" width="297.0" data-name="PetListComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(8585, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="140.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PetListComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="8922.0" y="16.0" height="32.0" width="334.0" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(8922, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="159.0" y="14.1" stroke="none" text-anchor="middle" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PettypeAddComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="9296.0" y="16.0" height="32.0" width="333.0" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(9296, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="158.5" y="14.1" stroke="none" text-anchor="middle" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PettypeEditComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="9669.0" y="16.0" height="32.0" width="331.0" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(9669, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="157.5" y="14.1" stroke="none" text-anchor="middle" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PettypeListComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="10040.0" y="16.0" height="32.0" width="346.0" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(10040, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="165.0" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">SpecialtyAddComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="10426.0" y="16.0" height="32.0" width="345.0" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(10426, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="164.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">SpecialtyEditComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="10811.0" y="16.0" height="32.0" width="343.0" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(10811, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="163.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">SpecialtyListComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetAddComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="11194.0" y="16.0" height="32.0" width="300.0" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(11194, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="142.0" y="14.1" stroke="none" text-anchor="middle" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VetAddComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetEditComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="11534.0" y="16.0" height="32.0" width="299.0" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(11534, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="141.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VetEditComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetListComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="VetListComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="11873.0" y="16.0" height="32.0" width="297.0" data-name="VetListComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(11873, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="140.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VetListComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="12210.0" y="16.0" height="32.0" width="307.0" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(12210, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="145.5" y="14.1" stroke="none" text-anchor="middle" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VisitAddComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="12557.0" y="16.0" height="32.0" width="306.0" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(12557, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="145.0" y="14.1" stroke="none" text-anchor="middle" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VisitEditComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VisitListComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="12903.0" y="16.0" height="32.0" width="304.0" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(12903, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="144.0" y="14.1" stroke="none" text-anchor="middle" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VisitListComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="13247.0" y="16.0" height="32.0" width="324.0" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(13247, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="154.0" y="14.1" stroke="none" text-anchor="middle" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="13611.0" y="16.0" height="32.0" width="301.0" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(13611, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="142.5" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">OwnerService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PetService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="PetService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="13952.0" y="16.0" height="32.0" width="276.0" data-name="PetService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(13952, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="130.0" y="14.1" stroke="none" text-anchor="middle" data-name="PetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">PetService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="14268.0" y="16.0" height="32.0" width="315.0" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(14268, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="149.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">PetTypeService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="14623.0" y="16.0" height="32.0" width="301.0" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(14623, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="142.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">SpecResolver &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="14964.0" y="16.0" height="32.0" width="322.0" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(14964, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="153.0" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">SpecialtyService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="RouterStub &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="RouterStub &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="15326.0" y="16.0" height="32.0" width="280.0" data-name="RouterStub &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(15326, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="RouterStub &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="RouterStub &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="132.0" y="14.1" stroke="none" text-anchor="middle" data-name="RouterStub &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">RouterStub &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="ActivatedRouteStub &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="ActivatedRouteStub &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="15646.0" y="16.0" height="32.0" width="347.0" data-name="ActivatedRouteStub &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(15646, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ActivatedRouteStub &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ActivatedRouteStub &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="165.5" y="14.1" stroke="none" text-anchor="middle" data-name="ActivatedRouteStub &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">ActivatedRouteStub &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="16033.0" y="16.0" height="32.0" width="287.0" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(16033, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="135.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">VetResolver &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="VetService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="16360.0" y="16.0" height="32.0" width="276.0" data-name="VetService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(16360, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="130.0" y="14.1" stroke="none" text-anchor="middle" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">VetService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VisitService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="16676.0" y="16.0" height="32.0" width="283.0" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(16676, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="133.5" y="14.1" stroke="none" text-anchor="middle" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">VisitService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="petclinic-rest &lt;&lt;Application&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;">
+							<rect x="18528.3" y="552.0" height="64.0" width="249.0" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;"></rect>
+							<path d="M18528.3 584.0 L18777.3 584.0" fill="none" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;"></path>
+						</g>
+						<g transform="translate(18528.25, 552)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">
+								<text x="116.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">petclinic-rest &lt;&lt;Application&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(18528.25, 584)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">backend</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/owners &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/owners &lt;&lt;Route&gt;&gt;">
+							<rect x="14829.8" y="264.0" height="32.0" width="170.0" data-name="/owners &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(14829.75, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="77.0" y="14.1" stroke="none" text-anchor="middle" data-name="/owners &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="14753.8" y="336.0" height="32.0" width="322.0" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(14753.75, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="153.0" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">OwnerListComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/owners/add &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/owners/add &lt;&lt;Route&gt;&gt;">
+							<rect x="15868.5" y="264.0" height="32.0" width="205.0" data-name="/owners/add &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(15868.5, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="94.5" y="14.1" stroke="none" text-anchor="middle" data-name="/owners/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners/add &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="15808.5" y="336.0" height="32.0" width="325.0" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(15808.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="154.5" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">OwnerAddComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/owners/:id &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/owners/:id &lt;&lt;Route&gt;&gt;">
+							<rect x="17055.0" y="60.0" height="32.0" width="194.0" data-name="/owners/:id &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17055, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="89.0" y="14.1" stroke="none" text-anchor="middle" data-name="/owners/:id &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners/:id &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="16982.5" y="192.0" height="32.0" width="339.0" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(16982.5, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="161.5" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerDetailComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">OwnerDetailComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;">
+							<rect x="16221.5" y="264.0" height="32.0" width="228.0" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(16221.5, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="106.0" y="14.1" stroke="none" text-anchor="middle" data-name="/owners/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners/:id/edit &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="16173.5" y="336.0" height="32.0" width="324.0" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(16173.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="154.0" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">OwnerEditComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;">
+							<rect x="16489.5" y="264.0" height="32.0" width="268.0" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(16489.5, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="126.0" y="14.1" stroke="none" text-anchor="middle" data-name="/owners/:id/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/owners/:id/pets/add &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetAddComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="16837.5" y="336.0" height="32.0" width="300.0" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(16837.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="142.0" y="14.1" stroke="none" text-anchor="middle" data-name="PetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PetAddComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/pets &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/pets &lt;&lt;Route&gt;&gt;">
+							<rect x="18022.8" y="192.0" height="32.0" width="147.0" data-name="/pets &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(18022.75, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="65.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pets &lt;&lt;Route&gt;&gt;" data-compartment="0">/pets &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetListComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="PetListComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="17555.3" y="264.0" height="32.0" width="297.0" data-name="PetListComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17555.25, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="140.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PetListComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/pets/add &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/pets/add &lt;&lt;Route&gt;&gt;">
+							<rect x="16896.5" y="264.0" height="32.0" width="182.0" data-name="/pets/add &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(16896.5, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="83.0" y="14.1" stroke="none" text-anchor="middle" data-name="/pets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/pets/add &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;">
+							<rect x="17224.5" y="264.0" height="32.0" width="205.0" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17224.5, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="94.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/pets/:id/edit &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetEditComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="17177.5" y="336.0" height="32.0" width="299.0" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17177.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="141.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PetEditComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;">
+							<rect x="18209.8" y="192.0" height="32.0" width="251.0" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(18209.75, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="117.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pets/:id/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/pets/:id/visits/add &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="18474.3" y="264.0" height="32.0" width="307.0" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(18474.25, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="145.5" y="14.1" stroke="none" text-anchor="middle" data-name="VisitAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VisitAddComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/visits &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/visits &lt;&lt;Route&gt;&gt;">
+							<rect x="17892.3" y="264.0" height="32.0" width="153.0" data-name="/visits &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17892.25, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="68.5" y="14.1" stroke="none" text-anchor="middle" data-name="/visits &lt;&lt;Route&gt;&gt;" data-compartment="0">/visits &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VisitListComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="17953.3" y="336.0" height="32.0" width="304.0" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17953.25, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="144.0" y="14.1" stroke="none" text-anchor="middle" data-name="VisitListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VisitListComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/visits/add &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/visits/add &lt;&lt;Route&gt;&gt;">
+							<rect x="19897.3" y="192.0" height="32.0" width="188.0" data-name="/visits/add &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(19897.25, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="86.0" y="14.1" stroke="none" text-anchor="middle" data-name="/visits/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/visits/add &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;">
+							<rect x="18085.3" y="264.0" height="32.0" width="211.0" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(18085.25, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="97.5" y="14.1" stroke="none" text-anchor="middle" data-name="/visits/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/visits/:id/edit &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="17607.3" y="336.0" height="32.0" width="306.0" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17607.25, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="145.0" y="14.1" stroke="none" text-anchor="middle" data-name="VisitEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VisitEditComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/pettypes &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/pettypes &lt;&lt;Route&gt;&gt;">
+							<rect x="21488.8" y="192.0" height="32.0" width="181.0" data-name="/pettypes &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(21488.75, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pettypes &lt;&lt;Route&gt;&gt;" data-compartment="0">/pettypes &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="21413.8" y="264.0" height="32.0" width="331.0" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(21413.75, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="157.5" y="14.1" stroke="none" text-anchor="middle" data-name="PettypeListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PettypeListComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/pettypes/add &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;">
+							<rect x="19524.5" y="264.0" height="32.0" width="216.0" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(19524.5, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="100.0" y="14.1" stroke="none" text-anchor="middle" data-name="/pettypes/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/pettypes/add &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="20624.5" y="336.0" height="32.0" width="334.0" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(20624.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="159.0" y="14.1" stroke="none" text-anchor="middle" data-name="PettypeAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PettypeAddComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;">
+							<rect x="19780.5" y="264.0" height="32.0" width="239.0" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(19780.5, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="111.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/pettypes/:id/edit &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="18906.5" y="336.0" height="32.0" width="333.0" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(18906.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="158.5" y="14.1" stroke="none" text-anchor="middle" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PettypeEditComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/vets &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/vets &lt;&lt;Route&gt;&gt;">
+							<rect x="20120.8" y="264.0" height="32.0" width="146.0" data-name="/vets &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(20120.75, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="65.0" y="14.1" stroke="none" text-anchor="middle" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">/vets &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetListComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="VetListComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="19279.5" y="336.0" height="32.0" width="297.0" data-name="VetListComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(19279.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="140.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VetListComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/vets/add &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/vets/add &lt;&lt;Route&gt;&gt;">
+							<rect x="20708.3" y="264.0" height="32.0" width="181.0" data-name="/vets/add &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(20708.25, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="/vets/add &lt;&lt;Route&gt;&gt;" data-compartment="0">/vets/add &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetAddComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="20284.5" y="336.0" height="32.0" width="300.0" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(20284.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="142.0" y="14.1" stroke="none" text-anchor="middle" data-name="VetAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VetAddComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;">
+							<rect x="21169.8" y="264.0" height="32.0" width="204.0" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(21169.75, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="94.0" y="14.1" stroke="none" text-anchor="middle" data-name="/vets/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/vets/:id/edit &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetEditComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="21122.3" y="336.0" height="32.0" width="299.0" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(21122.25, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="141.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VetEditComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/specialties &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/specialties &lt;&lt;Route&gt;&gt;">
+							<rect x="22196.0" y="192.0" height="32.0" width="197.0" data-name="/specialties &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(22196, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="90.5" y="14.1" stroke="none" text-anchor="middle" data-name="/specialties &lt;&lt;Route&gt;&gt;" data-compartment="0">/specialties &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="22123.0" y="264.0" height="32.0" width="343.0" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(22123, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="163.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">SpecialtyListComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;">
+							<rect x="21784.8" y="264.0" height="32.0" width="255.0" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(21784.75, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="119.5" y="14.1" stroke="none" text-anchor="middle" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/specialties/:id/edit &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="21739.8" y="336.0" height="32.0" width="345.0" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(21739.75, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="164.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">SpecialtyEditComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/welcome &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/welcome &lt;&lt;Route&gt;&gt;">
+							<rect x="22593.8" y="60.0" height="32.0" width="182.0" data-name="/welcome &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(22593.75, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="83.0" y="14.1" stroke="none" text-anchor="middle" data-name="/welcome &lt;&lt;Route&gt;&gt;" data-compartment="0">/welcome &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="22433.0" y="192.0" height="32.0" width="316.0" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(22433, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="150.0" y="14.1" stroke="none" text-anchor="middle" data-name="WelcomeComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">WelcomeComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/ &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/ &lt;&lt;Route&gt;&gt;">
+							<rect x="20074.5" y="60.0" height="32.0" width="113.0" data-name="/ &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(20074.5, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="48.5" y="14.1" stroke="none" text-anchor="middle" data-name="/ &lt;&lt;Route&gt;&gt;" data-compartment="0">/ &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="/** &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/** &lt;&lt;Route&gt;&gt;">
+							<rect x="22907.8" y="60.0" height="32.0" width="127.0" data-name="/** &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(22907.75, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="55.5" y="14.1" stroke="none" text-anchor="middle" data-name="/** &lt;&lt;Route&gt;&gt;" data-compartment="0">/** &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="22790.8" y="192.0" height="32.0" width="361.0" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(22790.75, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="172.5" y="14.1" stroke="none" text-anchor="middle" data-name="PageNotFoundComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PageNotFoundComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="16742.0" y="408.0" height="32.0" width="301.0" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(16742, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="142.5" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">OwnerService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="PetService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="17412.8" y="408.0" height="32.0" width="276.0" data-name="PetService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17412.75, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="130.0" y="14.1" stroke="none" text-anchor="middle" data-name="PetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">PetService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="18749.5" y="408.0" height="32.0" width="315.0" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(18749.5, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="149.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">PetTypeService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="22228.0" y="336.0" height="32.0" width="346.0" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(22228, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="165.0" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyAddComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">SpecialtyAddComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="21595.3" y="408.0" height="32.0" width="322.0" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(21595.25, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="153.0" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">SpecialtyService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="VetService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="19995.3" y="408.0" height="32.0" width="276.0" data-name="VetService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(19995.25, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="130.0" y="14.1" stroke="none" text-anchor="middle" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">VetService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VisitService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="17838.0" y="408.0" height="32.0" width="283.0" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(17838, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="133.5" y="14.1" stroke="none" text-anchor="middle" data-name="VisitService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">VisitService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="19239.0" y="480.0" height="32.0" width="324.0" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(19239, 480)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="154.0" y="14.1" stroke="none" text-anchor="middle" data-name="HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">HttpErrorHandler &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="19616.5" y="336.0" height="32.0" width="301.0" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(19616.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="142.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">SpecResolver &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="19957.5" y="336.0" height="32.0" width="287.0" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(19957.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="135.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetResolver &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">VetResolver &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="5 operations">
+						
+						<g transform="translate(18635.25, 480)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="5 operations" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="5 operations" data-compartment="0">
+								<text x="49.5" y="14.1" stroke="none" text-anchor="middle" data-name="5 operations" data-compartment="0">5 operations</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="4 operations">
+						
+						<g transform="translate(17758.75, 480)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="4 operations" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="4 operations" data-compartment="0">
+								<text x="49.5" y="14.1" stroke="none" text-anchor="middle" data-name="4 operations" data-compartment="0">4 operations</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

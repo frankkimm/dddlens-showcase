@@ -1,0 +1,206 @@
+// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+model — model
+repository — repository
+service — service
+]
+[<LGS> Modules |
+spr — spring-petclinic-rest
+]
+]
+// !!! org.springframework.samples.petclinic.service.ClinicServiceImpl !!!
+[<AS> ⟦service:spr⟧ ClinicService <<ApplicationService>> |
++ void deleteOwner(Owner)
++ void deletePet(Pet)
++ void deletePetType(PetType)
++ void deleteSpecialty(Specialty)
++ void deleteVet(Vet)
++ void deleteVisit(Visit)
++ Collection<Owner> findAllOwners()
++ Collection<PetType> findAllPetTypes()
++ Collection<Pet> findAllPets()
++ Collection<Specialty> findAllSpecialties()
++ Collection<Vet> findAllVets()
++ Collection<Visit> findAllVisits()
++ Owner findOwnerById(int)
++ Collection<Owner> findOwnerByLastName(String)
++ Page<Owner> findOwners(String, Pageable)
++ Pet findPetById(int)
++ PetType findPetTypeById(int)
++ Collection<PetType> findPetTypes()
++ Page<Pet> findPets(Pageable)
++ List<Specialty> findSpecialtiesByNameIn(Set)
++ Specialty findSpecialtyById(int)
++ Vet findVetById(int)
++ Collection<Vet> findVets()
++ Visit findVisitById(int)
++ Collection<Visit> findVisitsByPetId(int)
++ void saveOwner(Owner)
++ void savePet(Pet)
++ void savePetType(PetType)
++ void saveSpecialty(Specialty)
++ void saveVet(Vet)
++ void saveVisit(Visit)
+]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>> |
++ void delete(Owner)
++ Collection<Owner> findAll()
++ Page<Owner> findAll(Pageable)
++ Owner findById(int)
++ Page<Owner> findByLastName(String, Pageable)
++ Collection<Owner> findByLastName(String)
++ Collection<PetType> getPetTypes()
++ void loadPetsAndVisits(Owner)
++ void save(Owner)
+]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>> |
++ void delete(Pet)
++ Collection<Pet> findAll()
++ Page<Pet> findAll(Pageable)
++ Pet findById(int)
++ List<PetType> findPetTypes()
++ void save(Pet)
+]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>> |
++ void delete(PetType)
++ Collection<PetType> findAll()
++ PetType findById(int)
++ PetType findByName(String)
++ void save(PetType)
+]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Repository>> |
++ void delete(Visit)
++ Collection<Visit> findAll()
++ Visit findById(int)
++ List<Visit> findByPetId(Integer)
++ void save(Visit)
+]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>> |
++ void delete(Pet)
++ Collection<Pet> findAll()
++ Page<Pet> findAll(Pageable)
++ Pet findById(int)
++ List<PetType> findPetTypes()
++ void save(Pet)
+]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>> |
++ void delete(PetType)
++ Collection<PetType> findAll()
++ PetType findById(int)
++ PetType findByName(String)
++ void save(PetType)
+]
+// !!! org.springframework.samples.petclinic.repository.OwnerRepository !!!
+[<R> ⟦repository:spr⟧ OwnerRepository <<Repository>> |
++ void delete(Owner)
++ Collection<Owner> findAll()
++ Page<Owner> findAll(Pageable)
++ Owner findById(int)
++ Page<Owner> findByLastName(String, Pageable)
++ Collection<Owner> findByLastName(String)
++ void save(Owner)
+]
+// !!! org.springframework.samples.petclinic.repository.PetRepository !!!
+[<R> ⟦repository:spr⟧ PetRepository <<Repository>> |
++ void delete(Pet)
++ Collection<Pet> findAll()
++ Page<Pet> findAll(Pageable)
++ Pet findById(int)
++ List<PetType> findPetTypes()
++ void save(Pet)
+]
+// !!! org.springframework.samples.petclinic.repository.PetTypeRepository !!!
+[<R> ⟦repository:spr⟧ PetTypeRepository <<Repository>> |
++ void delete(PetType)
++ Collection<PetType> findAll()
++ PetType findById(int)
++ PetType findByName(String)
++ void save(PetType)
+]
+// !!! org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository !!!
+[<R> ⟦repository:spr⟧ SpringDataPetRepository <<Repository>> |
++ Page<Pet> findAll(Pageable)
++ List<PetType> findPetTypes()
+]
+// !!! org.springframework.samples.petclinic.repository.VisitRepository !!!
+[<R> ⟦repository:spr⟧ VisitRepository <<Repository>> |
++ void delete(Visit)
++ Collection<Visit> findAll()
++ Visit findById(int)
++ List<Visit> findByPetId(Integer)
++ void save(Visit)
+]
+[<AF> Pet <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.Pet !!!
+[<AR> ⟦model:spr⟧ Pet <<AggregateRoot>> |
+birthDate: LocalDate
+type: PetType
+owner: Owner
+visits: Set<Visit>
+|
++ void addVisit(Visit)
++ void setBirthDate(LocalDate)
++ void setOwner(Owner)
++ void setType(PetType)
++ void setVisits(List)
+]
+]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  -> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ VisitRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId, Pet.getVisits] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getBirthDate, Pet.getId, Pet.getName, …] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId, Pet.getVisits] --> [<AF> Pet <<Aggregate>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  --[<label> <<calls>> Pet.getType, Pet.setType] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ PetRepository <<Repository>>]  --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>>]  --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataPetRepository <<Repository>>]  --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ VisitRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
+[<R>⟦repository:spr⟧ SpringDataPetRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]

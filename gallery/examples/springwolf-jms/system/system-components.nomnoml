@@ -1,0 +1,20 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.application: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<application> analysed application]
+|
+message channel: sender -> channel -> receiver
+]
+[<application> springwolf-jms]
+[<pipe> another-queue]
+[springwolf-jms] -> [<pipe> another-queue]
+[<pipe> another-queue] -> [springwolf-jms]
+[<pipe> example-queue]
+[<pipe> example-queue] -> [springwolf-jms]

@@ -6,19 +6,22 @@
 |---|---:|
 | DOMAIN_EVENT | 6 |
 | ERROR | 0 |
-| WARNING | 52 |
+| WARNING | 45 |
 | INFO | 0 |
+| Source files | 120 |
+| Lines of code (without blank lines) | 3328 |
+| Largest classes (lines) | `com.ttulka.ecommerce.billing.payment.jdbc.PaymentJdbc` (89), `com.ttulka.ecommerce.sales.cart.jdbc.CartJdbc` (85), `com.ttulka.ecommerce.sales.order.jdbc.OrderJdbc` (78), `com.ttulka.ecommerce.shipping.delivery.jdbc.DeliveryJdbc` (77), `com.ttulka.ecommerce.portal.web.OrderController` (73) |
 
 ## Types and roles
 
 | Type | DDD role | Hexagonal role | Source | Overruled | Bounded context |
 |---|---|---|---|---|---|
-| `com.ttulka.ecommerce.billing.payment.PaymentCollected` | DOMAIN_EVENT |  | YAML_CLASS classes[billing.payment.PaymentCollected] |  | billing (package com.ttulka.ecommerce.billing..) |
-| `com.ttulka.ecommerce.sales.order.OrderPlaced` | DOMAIN_EVENT |  | YAML_CLASS classes[sales.order.OrderPlaced] |  | – |
-| `com.ttulka.ecommerce.shipping.delivery.DeliveryPrepared` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  | shipping (package com.ttulka.ecommerce.shipping..) |
-| `com.ttulka.ecommerce.shipping.dispatching.DeliveryDispatched` | DOMAIN_EVENT |  | YAML_RULE events (priority 0) |  | shipping (package com.ttulka.ecommerce.shipping..) |
-| `com.ttulka.ecommerce.warehouse.GoodsFetched` | DOMAIN_EVENT |  | YAML_RULE events-2 (priority 0) |  | warehouse (package com.ttulka.ecommerce.warehouse..) |
-| `com.ttulka.ecommerce.warehouse.GoodsMissed` | DOMAIN_EVENT |  | YAML_RULE events-2 (priority 0) |  | warehouse (package com.ttulka.ecommerce.warehouse..) |
+| `com.ttulka.ecommerce.billing.payment.PaymentCollected` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | billing (package com.ttulka.ecommerce.billing..) |
+| `com.ttulka.ecommerce.sales.order.OrderPlaced` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | – |
+| `com.ttulka.ecommerce.shipping.delivery.DeliveryPrepared` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | shipping (package com.ttulka.ecommerce.shipping..) |
+| `com.ttulka.ecommerce.shipping.dispatching.DeliveryDispatched` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | shipping (package com.ttulka.ecommerce.shipping..) |
+| `com.ttulka.ecommerce.warehouse.GoodsFetched` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | warehouse (package com.ttulka.ecommerce.warehouse..) |
+| `com.ttulka.ecommerce.warehouse.GoodsMissed` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | warehouse (package com.ttulka.ecommerce.warehouse..) |
 
 ## Bounded contexts
 
@@ -53,9 +56,6 @@
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.CollectPayment has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.FindPayments has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.PaymentId has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payments has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.ReferenceId has no role. |
@@ -63,17 +63,13 @@
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.FindOrders has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.Order has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.OrderId has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceOrder has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.item.OrderItem has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.item.ProductId has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Address has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryId has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfo has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfos has no role. |
@@ -114,3 +110,10 @@
 ### Methods that could not be compiled (no calls)
 
 - `com.ttulka.ecommerce.shipping.delivery.jdbc.FindDeliveriesJdbc#toDelivery`
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 6 | `DeliveryDispatched`, `DeliveryPrepared`, `GoodsFetched`, `GoodsMissed`, `OrderPlaced` |
+| `nestedTypes` | 7 | `Delivery.DeliveryAlreadyDispatchedException`, `Delivery.DeliveryAlreadyPreparedException`, `Order.OrderHasNoItemsException`, `Payment.PaymentAlreadyCollectedException`, `Payment.PaymentAlreadyRequestedException` |

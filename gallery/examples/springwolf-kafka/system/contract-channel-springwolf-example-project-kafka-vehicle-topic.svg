@@ -1,0 +1,74 @@
+<svg version="1.1" baseProfile="full" width="1313.0" height="168.0" viewBox="0 0 1313 168" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.participant: fill=#D5E8D4 bold
+	#.usecase: fill=#FFF2CC
+	[&lt;pipe&gt; vehicle-topic]
+	[&lt;note&gt; Address: vehicle-topic;Messages: io.github.springwolf.examples.kafka.dtos.discriminator.VehicleBase] -- [&lt;pipe&gt; vehicle-topic]
+	[&lt;pipe&gt; vehicle-topic] -&gt;  [&lt;participant&gt; springwolf-kafka|DiscriminatorConsumer]
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="168.0" width="1313.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 16)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M653.0 48.0 L713 48 L773 48 L773.0 48.0 " fill="none"></path>
+					</g>
+					<path d="M905.0 48.0 L965 48 L1005 48 L1005.0 48.0 " fill="none"></path>
+					<path d="M985.0 64.0 L1005.0 48.0 L985.0 32.0 L1025.0 48.0 Z"></path>
+					<g data-name="vehicle-topic">
+						<g fill="#eee8d5" stroke="#33322E" data-name="vehicle-topic">
+							<rect x="773.0" y="24.0" height="48.0" width="132.0" stroke="none" data-name="vehicle-topic"></rect>
+							<path d="M773.0 24.0 L905.0 24.0" fill="none" data-name="vehicle-topic"></path>
+							<path d="M773.0 72.0 L905.0 72.0" fill="none" data-name="vehicle-topic"></path>
+							<ellipse cx="905.0" cy="48.0" rx="12.0" ry="24.0" data-name="vehicle-topic"></ellipse>
+							<path d="M773.0 72.0 L772.4 72.0 L771.8 71.9 L771.2 71.7 L770.6 71.5 L770.0 71.3 L769.5 70.9 L768.9 70.6 L768.3 70.1 L767.8 69.6 L767.3 69.1 L766.7 68.5 L766.2 67.8 L765.8 67.1 L765.3 66.4 L764.8 65.6 L764.4 64.8 L764.0 63.9 L763.6 63.0 L763.3 62.0 L762.9 61.0 L762.6 60.0 L762.3 58.9 L762.1 57.9 L761.8 56.8 L761.6 55.6 L761.4 54.5 L761.3 53.3 L761.2 52.2 L761.1 51.0 L761.0 49.8 L761.0 48.6 L761.0 47.4 L761.0 46.2 L761.1 45.0 L761.2 43.8 L761.3 42.7 L761.4 41.5 L761.6 40.4 L761.8 39.2 L762.1 38.1 L762.3 37.1 L762.6 36.0 L762.9 35.0 L763.3 34.0 L763.6 33.0 L764.0 32.1 L764.4 31.2 L764.8 30.4 L765.3 29.6 L765.8 28.9 L766.2 28.2 L766.7 27.5 L767.3 26.9 L767.8 26.4 L768.3 25.9 L768.9 25.4 L769.5 25.1 L770.0 24.7 L770.6 24.5 L771.2 24.3 L771.8 24.1 L772.4 24.0 L773.0 24.0" data-name="vehicle-topic"></path>
+						</g>
+						<g transform="translate(765, 24)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="vehicle-topic" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="vehicle-topic" data-compartment="0">
+								<text x="50.0" y="14.1" stroke="none" text-anchor="middle" data-name="vehicle-topic" data-compartment="0">vehicle-topic</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Address: vehicle-topic">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Address: vehicle-topic">
+							<path d="M0.0 16.0 L637.0 16.0 L653.0 32.0 L653.0 80.0 L0.0 80.0 L0.0 16.0 Z" data-name="Address: vehicle-topic"></path>
+							<path d="M637.0 16.0 L637.0 32.0 L653.0 32.0" fill="none" data-name="Address: vehicle-topic"></path>
+						</g>
+						<g transform="translate(0, 16)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Address: vehicle-topic" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="Address: vehicle-topic" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Address: vehicle-topic" data-compartment="0">Address: vehicle-topic</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Address: vehicle-topic" data-compartment="0">Messages: io.github.springwolf.examples.kafka.dtos.discriminator.VehicleBase</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="springwolf-kafka">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="springwolf-kafka">
+							<rect x="1025.0" y="0.0" height="96.0" width="216.0" data-name="springwolf-kafka"></rect>
+							<path d="M1025.0 48.0 L1241.0 48.0" fill="none" data-name="springwolf-kafka"></path>
+						</g>
+						<g transform="translate(1025, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="springwolf-kafka" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="springwolf-kafka" data-compartment="0">
+								<text x="92.0" y="14.1" stroke="none" text-anchor="middle" data-name="springwolf-kafka" data-compartment="0">springwolf-kafka</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1025, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="springwolf-kafka" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="springwolf-kafka" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="springwolf-kafka" data-compartment="1">DiscriminatorConsumer</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

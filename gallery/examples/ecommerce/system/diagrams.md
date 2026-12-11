@@ -1,6 +1,6 @@
 # System – diagrams
 
-dddlens 0.1.0
+dddlens 0.2.0
 
 - [System – components](#system--components)
 - [System – context map](#system--context-map)

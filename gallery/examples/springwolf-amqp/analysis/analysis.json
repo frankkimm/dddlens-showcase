@@ -1,0 +1,164 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.2.0"
+  },
+  "application": {
+    "name": "springwolf-amqp",
+    "version": "unspecified"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 9,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AmqpAsyncOperationBinding": [
+        "io.github.springwolf.examples.amqp.producers.AnotherProducer"
+      ],
+      "AsyncOperation": [
+        "io.github.springwolf.examples.amqp.producers.AnotherProducer"
+      ],
+      "AsyncPublisher": [
+        "io.github.springwolf.examples.amqp.producers.AnotherProducer"
+      ],
+      "io.github.springwolf.bindings": [
+        "io.github.springwolf.examples.amqp.producers.AnotherProducer"
+      ],
+      "io.github.springwolf.core": [
+        "io.github.springwolf.examples.amqp.producers.AnotherProducer"
+      ]
+    },
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [
+      "io.github.springwolf:springwolf-amqp (Gradle project :springwolf-plugins:springwolf-amqp outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-asyncapi (Gradle project :springwolf-asyncapi outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-bindings (Gradle project :springwolf-bindings outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-core (Gradle project :springwolf-core outside the analysed folder without a known version)"
+    ],
+    "lombok": {
+      "mode": "agent",
+      "version": "1.18.48"
+    },
+    "repository": {
+      "url": "https://github.com/springwolf/springwolf-core",
+      "requested": "95a3962e28b48e6b88a7f02f23de2669e3477e83",
+      "commit": "95a3962e28b48e6b88a7f02f23de2669e3477e83"
+    }
+  },
+  "status": "partial",
+  "basePackage": "io.github.springwolf.examples.amqp",
+  "profile": {
+    "selected": "hexagonal",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "no domain package"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 0 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "0 domain types with an identity held by no other"
+        }
+      ]
+    },
+    {
+      "name": "layered",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 repositories"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": null
+  },
+  "rules": [],
+  "classes": [],
+  "open": [],
+  "typesInScope": 0,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-110",
+      "severity": "INFO",
+      "type": null,
+      "arguments": []
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 0,
+    "matching": 0,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

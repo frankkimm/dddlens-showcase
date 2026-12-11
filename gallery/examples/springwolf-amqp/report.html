@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">0</td></tr>
+<tr><td>INFO</td><td style="text-align: right">1</td></tr>
+<tr><td>Source files</td><td style="text-align: right">9</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">353</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer</code> (122), <code>io.github.springwolf.examples.amqp.configuration.RabbitConfiguration</code> (60), <code>io.github.springwolf.examples.amqp.configuration.RabbitMqReadinessVerifier</code> (39), <code>io.github.springwolf.examples.amqp.AmqpConstants</code> (34), <code>io.github.springwolf.examples.amqp.producers.AnotherProducer</code> (28)</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+</table>
+<h2>Use cases</h2>
+<p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
+<table>
+<tr><th>Use case</th><th>Kind</th><th>Input</th><th>Callers</th><th>Parts</th><th>Aggregates</th><th>Endpoints</th><th>Open ends</th></tr>
+<tr><td>ExampleConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<h2>Channels</h2>
+<p>Message channels the application sends to or receives from, with the key of the configuration that names them and its values per profile.</p>
+<table>
+<tr><th>Channel</th><th>Technology</th><th>Direction</th><th>Class</th><th>Key</th><th>Values per profile</th><th>Target</th><th>Distribution</th><th>Basis</th></tr>
+<tr><td><code>CRUD-topic-exchange-1</code></td><td>rabbit</td><td>receives</td><td><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#bindingsUpdate</code></td><td>–</td><td>–</td><td><code>CRUD-topic-exchange-1 / queue-update</code></td><td>default: to every subscription</td><td>code</td></tr>
+<tr><td><code>CRUD-topic-exchange-2</code></td><td>rabbit</td><td>receives</td><td><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#bindingsRead</code></td><td>–</td><td>–</td><td><code>CRUD-topic-exchange-2 / queue-read</code></td><td>default: to every subscription</td><td>code</td></tr>
+<tr><td><code>another-queue</code></td><td>rabbit</td><td>receives</td><td><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#receiveAnotherPayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>example-queue</code></td><td>rabbit</td><td>receives</td><td><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#receiveExamplePayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>example-topic-exchange</code></td><td>rabbit</td><td>receives</td><td><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#bindingsExample</code></td><td>–</td><td>–</td><td><code>example-topic-exchange / example-bindings-queue</code></td><td>default: to every subscription</td><td>code</td></tr>
+<tr><td><code>example-topic-exchange</code></td><td>rabbit</td><td>sends</td><td><code>io.github.springwolf.examples.amqp.producers.AnotherProducer#sendMessage</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>multi-payload-queue</code></td><td>rabbit</td><td>receives</td><td><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#bindingsBeanExample</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>queue-create</code></td><td>rabbit</td><td>receives</td><td><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#queuesToDeclareCreate</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>queue-delete</code></td><td>rabbit</td><td>receives</td><td><code>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#queuesToDeclareDelete</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>INFO</td><td>NO_ROLES_AT_ALL</td><td>DDDLENS-110 No type has a role; no diagram is rendered.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/springwolf/springwolf-core @ <code>95a3962e28b48e6b88a7f02f23de2669e3477e83</code></li>
+<li>9 source file(s) compiled, 0 skipped, 5 type(s) not available</li>
+<li>Lombok 1.18.48: generated members through its agent</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>AmqpAsyncOperationBinding</code></td><td><code>io.github.springwolf.examples.amqp.producers.AnotherProducer</code></td></tr>
+<tr><td><code>AsyncOperation</code></td><td><code>io.github.springwolf.examples.amqp.producers.AnotherProducer</code></td></tr>
+<tr><td><code>AsyncPublisher</code></td><td><code>io.github.springwolf.examples.amqp.producers.AnotherProducer</code></td></tr>
+<tr><td><code>io.github.springwolf.bindings</code></td><td><code>io.github.springwolf.examples.amqp.producers.AnotherProducer</code></td></tr>
+<tr><td><code>io.github.springwolf.core</code></td><td><code>io.github.springwolf.examples.amqp.producers.AnotherProducer</code></td></tr>
+</table>
+<h3>Dependencies that could not be resolved</h3>
+<ul>
+<li><code>io.github.springwolf:springwolf-amqp (Gradle project :springwolf-plugins:springwolf-amqp outside the analysed folder without a known version)</code></li>
+<li><code>io.github.springwolf:springwolf-asyncapi (Gradle project :springwolf-asyncapi outside the analysed folder without a known version)</code></li>
+<li><code>io.github.springwolf:springwolf-bindings (Gradle project :springwolf-bindings outside the analysed folder without a known version)</code></li>
+<li><code>io.github.springwolf:springwolf-core (Gradle project :springwolf-core outside the analysed folder without a known version)</code></li>
+</ul>
+
+</body>
+</html>

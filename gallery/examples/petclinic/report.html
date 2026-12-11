@@ -32,24 +32,27 @@
 <tr><td>ERROR</td><td style="text-align: right">0</td></tr>
 <tr><td>WARNING</td><td style="text-align: right">3</td></tr>
 <tr><td>INFO</td><td style="text-align: right">0</td></tr>
+<tr><td>Source files</td><td style="text-align: right">30</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">1644</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>org.springframework.samples.petclinic.owner.PetController</code> (175), <code>org.springframework.samples.petclinic.owner.Owner</code> (162), <code>org.springframework.samples.petclinic.owner.OwnerController</code> (161), <code>org.springframework.samples.petclinic.owner.VisitController</code> (98), <code>org.springframework.samples.petclinic.owner.Pet</code> (71)</td></tr>
 </table>
 <h2>Types and roles</h2>
 <table>
 <tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
 <tr><td><code>org.springframework.samples.petclinic.owner.Owner</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[owner.Owner]</td><td></td></tr>
-<tr><td><code>org.springframework.samples.petclinic.owner.OwnerController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.OwnerController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:layered</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.owner.OwnerRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[owner.OwnerRepository]</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.owner.Pet</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[owner.Pet]</td><td></td></tr>
-<tr><td><code>org.springframework.samples.petclinic.owner.PetController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.PetController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:layered</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.owner.PetType</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[owner.PetType]</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.owner.PetTypeRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[owner.PetTypeRepository]</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.owner.Visit</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[owner.Visit]</td><td></td></tr>
-<tr><td><code>org.springframework.samples.petclinic.owner.VisitController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.owner.VisitController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:layered</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.system.CrashController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters-2 (priority 0)</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.system.WelcomeController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters-2 (priority 0)</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.vet.Specialty</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[vet.Specialty]</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.vet.Vet</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[vet.Vet]</td><td></td></tr>
-<tr><td><code>org.springframework.samples.petclinic.vet.VetController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_CLASS classes[vet.VetController]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.vet.VetController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:layered</td><td></td></tr>
 <tr><td><code>org.springframework.samples.petclinic.vet.VetRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[vet.VetRepository]</td><td></td></tr>
 </table>
 <h2>Findings</h2>
@@ -65,6 +68,11 @@
 <li>Repository: https://github.com/spring-projects/spring-petclinic @ <code>500158f732419217507c7656904b8e6aa1bcc0d6</code></li>
 <li>30 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
 </ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>4</td><td><code>OwnerController</code>, <code>PetController</code>, <code>VetController</code>, <code>VisitController</code></td></tr>
+</table>
 
 </body>
 </html>

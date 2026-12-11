@@ -17,7 +17,7 @@
 
 | System | Kind | Description | State |
 |---|---|---|---|
-| library database | database | found in the code: Spring Data | in use |
+| library database | database | found in the code: Spring Data, JDBC | in use |
 
 <a id="applications"></a>
 

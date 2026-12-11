@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "CRUD-topic-exchange-2" as channel
+note bottom of channel
+  Address: CRUD-topic-exchange-2
+  Messages: io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto
+end note
+component "springwolf-amqp\nExampleConsumer" as p1
+channel --> p1 : queue-read
+@enduml

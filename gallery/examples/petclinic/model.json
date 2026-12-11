@@ -1,7 +1,191 @@
 {
   "formatVersion": 1,
   "generator": {
-    "dddlens": "0.1.0"
+    "dddlens": "0.2.0",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
   },
   "language": "en",
   "application": {
@@ -15,6 +199,32 @@
     "revision": {
       "commit": "500158f732419217507c7656904b8e6aa1bcc0d6",
       "dirty": false
+    },
+    "code": {
+      "files": 30,
+      "lines": 1644,
+      "largest": [
+        {
+          "type": "org.springframework.samples.petclinic.owner.PetController",
+          "lines": 175
+        },
+        {
+          "type": "org.springframework.samples.petclinic.owner.Owner",
+          "lines": 162
+        },
+        {
+          "type": "org.springframework.samples.petclinic.owner.OwnerController",
+          "lines": 161
+        },
+        {
+          "type": "org.springframework.samples.petclinic.owner.VisitController",
+          "lines": 98
+        },
+        {
+          "type": "org.springframework.samples.petclinic.owner.Pet",
+          "lines": 71
+        }
+      ]
     }
   },
   "basis": {
@@ -72,8 +282,8 @@
           "family": "HEXAGONAL",
           "role": "PRIMARY_ADAPTER",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "primary-adapters",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -156,8 +366,8 @@
           "family": "HEXAGONAL",
           "role": "PRIMARY_ADAPTER",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "primary-adapters",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -293,8 +503,8 @@
           "family": "HEXAGONAL",
           "role": "PRIMARY_ADAPTER",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "primary-adapters",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -423,8 +633,8 @@
           "family": "HEXAGONAL",
           "role": "PRIMARY_ADAPTER",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[vet.VetController]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},

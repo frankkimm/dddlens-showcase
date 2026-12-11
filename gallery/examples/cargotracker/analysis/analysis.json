@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generator": {
     "name": "dddlens",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "application": {
     "name": "cargotracker",
@@ -687,7 +687,6 @@
     "org.eclipse.cargotracker.domain.model.location.SampleLocations",
     "org.eclipse.cargotracker.domain.model.voyage.SampleVoyages",
     "org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated",
-    "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer",
     "org.eclipse.cargotracker.interfaces.Coordinates",
     "org.eclipse.cargotracker.interfaces.CoordinatesFactory",
     "org.eclipse.cargotracker.interfaces.FacesConfiguration",
@@ -698,7 +697,7 @@
     "org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger",
     "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport"
   ],
-  "typesInScope": 49,
+  "typesInScope": 48,
   "codeRoles": 0,
   "findings": [
     {
@@ -739,14 +738,6 @@
       "type": "org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated",
       "arguments": [
         "org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer",
-      "arguments": [
-        "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer"
       ]
     },
     {

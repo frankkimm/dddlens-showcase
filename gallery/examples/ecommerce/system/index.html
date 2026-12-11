@@ -22,7 +22,7 @@
 <body>
 <h1>System – report</h1>
 <h2>Summary</h2>
-<p>1 application(s), 0 external system(s), 0 connection(s), 0 relationship(s), 0 error(s), 0 warning(s), 6 note(s)</p>
+<p>1 application(s), 1 external system(s), 0 connection(s), 0 relationship(s), 0 error(s), 0 warning(s), 6 note(s)</p>
 <h2>Diagrams</h2>
 <p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
 <h3>System – components</h3>
@@ -49,6 +49,7 @@
 <table>
 <tr><th>Name</th><th>Kind</th><th>Status</th><th>Bounded contexts</th><th>offers</th><th>uses</th></tr>
 <tr><td>ecommerce</td><td>application</td><td>analysed</td><td>billing, portal, shipping, warehouse</td><td><ul><li>com.ttulka.ecommerce.billing.payment.rest.PaymentController</li><li>com.ttulka.ecommerce.portal.web.CartController</li><li>com.ttulka.ecommerce.portal.web.CatalogController</li><li>com.ttulka.ecommerce.portal.web.OrderController</li><li>com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController</li><li>com.ttulka.ecommerce.warehouse.rest.WarehouseController</li></ul></td><td></td></tr>
+<tr><td>ecommerce database</td><td>database</td><td>found in the code: JDBC</td><td></td><td></td><td></td></tr>
 </table>
 <h2>Offered HTTP interfaces</h2>
 <table>
@@ -59,6 +60,11 @@
 <tr><td>ecommerce</td><td>com.ttulka.ecommerce.portal.web.OrderController</td><td>web</td><td><ul><li>GET /order (web)</li><li>POST /order (web)</li><li>GET /order/success (web)</li><li>GET /order/error (web)</li></ul></td></tr>
 <tr><td>ecommerce</td><td>com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController</td><td>rest</td><td><ul><li>GET /delivery</li><li>GET /delivery/order/{orderId}</li></ul></td></tr>
 <tr><td>ecommerce</td><td>com.ttulka.ecommerce.warehouse.rest.WarehouseController</td><td>rest</td><td><ul><li>GET /warehouse/stock/{productId}</li></ul></td></tr>
+</table>
+<h2>Databases</h2>
+<table>
+<tr><th>application</th><th>Name</th><th>Access</th><th>Evidence</th></tr>
+<tr><td>ecommerce</td><td>ecommerce database</td><td>JDBC</td><td>CollectPaymentJdbc, FindPaymentsJdbc, PaymentJdbc</td></tr>
 </table>
 <h2>Connections</h2>
 <table>

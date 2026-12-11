@@ -1,0 +1,327 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.2.0",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "io.github.springwolf.examples.jms",
+    "version": "unspecified",
+    "scope": [],
+    "ignoredPackages": [
+      "config.."
+    ],
+    "revision": {
+      "commit": "95a3962e28b48e6b88a7f02f23de2669e3477e83",
+      "dirty": false
+    },
+    "code": {
+      "files": 6,
+      "lines": 127,
+      "largest": [
+        {
+          "type": "io.github.springwolf.examples.jms.producers.AnotherProducer",
+          "lines": 28
+        },
+        {
+          "type": "io.github.springwolf.examples.jms.consumers.ExampleConsumer",
+          "lines": 27
+        },
+        {
+          "type": "io.github.springwolf.examples.jms.dtos.ExamplePayloadDto",
+          "lines": 27
+        },
+        {
+          "type": "io.github.springwolf.examples.jms.dtos.AnotherPayloadDto",
+          "lines": 18
+        },
+        {
+          "type": "io.github.springwolf.examples.jms.config.ConverterConfig",
+          "lines": 17
+        }
+      ]
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 6,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AsyncGenericOperationBinding": [
+        "io.github.springwolf.examples.jms.producers.AnotherProducer"
+      ],
+      "AsyncOperation": [
+        "io.github.springwolf.examples.jms.producers.AnotherProducer"
+      ],
+      "AsyncPublisher": [
+        "io.github.springwolf.examples.jms.producers.AnotherProducer"
+      ],
+      "JmsAsyncOperationBinding": [
+        "io.github.springwolf.examples.jms.producers.AnotherProducer"
+      ],
+      "io.github.springwolf.bindings": [
+        "io.github.springwolf.examples.jms.producers.AnotherProducer"
+      ],
+      "io.github.springwolf.core": [
+        "io.github.springwolf.examples.jms.producers.AnotherProducer"
+      ]
+    },
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [
+      "io.github.springwolf:springwolf-asyncapi (Gradle project :springwolf-asyncapi outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-bindings (Gradle project :springwolf-bindings outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-core (Gradle project :springwolf-core outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-jms (Gradle project :springwolf-plugins:springwolf-jms outside the analysed folder without a known version)"
+    ],
+    "lombok": {
+      "mode": "agent",
+      "version": "1.18.48"
+    },
+    "repository": {
+      "url": "https://github.com/springwolf/springwolf-core",
+      "requested": "95a3962e28b48e6b88a7f02f23de2669e3477e83",
+      "commit": "95a3962e28b48e6b88a7f02f23de2669e3477e83"
+    }
+  },
+  "types": [],
+  "relations": [],
+  "findings": [
+    {
+      "category": "NO_ROLES_AT_ALL",
+      "code": "DDDLENS-110",
+      "severity": "INFO",
+      "type": null,
+      "message": "No type has a role; no diagram is rendered."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "io.github.springwolf.examples.jms.consumers.ExampleConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "useCases": [
+    {
+      "entry": "io.github.springwolf.examples.jms.consumers.ExampleConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "another-queue, example-queue",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.jms.consumers.ExampleConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    }
+  ],
+  "diagrams": [
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-ExampleConsumer",
+      "title": "Use case ExampleConsumer",
+      "subject": "io.github.springwolf.examples.jms.consumers.ExampleConsumer",
+      "nomnoml": "use-cases/use-case-ExampleConsumer.svg",
+      "plantUml": "use-cases/use-case-ExampleConsumer.plantuml.svg"
+    }
+  ]
+}

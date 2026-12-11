@@ -1,0 +1,893 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "springwolf-kafka",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "springwolf-kafka",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [],
+      "clients": [],
+      "channels": [
+        {
+          "name": "another-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.ExampleConsumer",
+          "method": "receiveAnotherPayloadBatched",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "another-topic",
+          "basis": "address"
+        },
+        {
+          "name": "avro-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+          "method": "receiveExampleAvroPayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "avro-topic",
+          "basis": "address"
+        },
+        {
+          "name": "bean-ref-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.BeanRefConsumer",
+          "method": "listen",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "bean-ref-topic",
+          "basis": "address"
+        },
+        {
+          "name": "example-producer-topic",
+          "technology": "kafka",
+          "direction": "out",
+          "adapter": "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+          "method": "sendMessage",
+          "messageTypes": [
+            "io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto"
+          ]
+        },
+        {
+          "name": "example-producer-topic",
+          "technology": "kafka",
+          "direction": "out",
+          "adapter": "io.github.springwolf.examples.kafka.producers.NestedProducer",
+          "method": "sendMessage",
+          "messageTypes": [
+            "io.github.springwolf.examples.kafka.dtos.NestedPayloadDto"
+          ]
+        },
+        {
+          "name": "example-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.ExampleConsumer",
+          "method": "receiveExamplePayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "example-topic",
+          "basis": "address"
+        },
+        {
+          "name": "integer-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.IntegerConsumer",
+          "method": "receiveIntegerPayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "integer-topic",
+          "basis": "address"
+        },
+        {
+          "name": "multi-payload-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+          "method": "receiveAnotherPayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "multi-payload-topic",
+          "basis": "address"
+        },
+        {
+          "name": "multi-payload-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+          "method": "receiveExamplePayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "multi-payload-topic",
+          "basis": "address"
+        },
+        {
+          "name": "multi-payload-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+          "method": "receiveMonetaryAmount",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "multi-payload-topic",
+          "basis": "address"
+        },
+        {
+          "name": "no-payload-used-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.NoPayloadUsedConsumer",
+          "method": "receiveExamplePayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "no-payload-used-topic",
+          "basis": "address"
+        },
+        {
+          "name": "nullable-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+          "method": "receiveNullablePayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "nullable-topic",
+          "basis": "address"
+        },
+        {
+          "name": "protobuf-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer",
+          "method": "receiveExampleProtobufPayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "protobuf-topic",
+          "basis": "address"
+        },
+        {
+          "name": "string-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+          "method": "receiveStringPayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "string-topic",
+          "basis": "address"
+        },
+        {
+          "name": "vehicle-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.DiscriminatorConsumer",
+          "method": "receiveExamplePayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "vehicle-topic",
+          "basis": "address"
+        },
+        {
+          "name": "xml-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+          "method": "receiveExamplePayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "xml-topic",
+          "basis": "address"
+        },
+        {
+          "name": "yaml-topic",
+          "technology": "kafka",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+          "method": "receiveExamplePayload",
+          "specification": "Springwolf example project - Kafka",
+          "contractChannel": "yaml-topic",
+          "basis": "address"
+        }
+      ]
+    }
+  ],
+  "contractChannels": [
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "another-topic",
+      "address": "another-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto",
+          "title": "AnotherPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto",
+          "headerSchema": "SpringKafkaDefaultHeaders-AnotherTopic"
+        }
+      ],
+      "operations": [
+        {
+          "name": "another-topic_receive_receiveAnotherPayloadBatched",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto"
+          ]
+        },
+        {
+          "name": "another-topic_send_sendMessage",
+          "direction": "send",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "another-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "avro-topic",
+      "address": "avro-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dto.avro.AnotherPayloadAvroDto",
+          "title": "AnotherPayloadAvroDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dto.avro.AnotherPayloadAvroDto",
+          "headerSchema": "HeadersNotDocumented"
+        }
+      ],
+      "operations": [
+        {
+          "name": "avro-topic_receive_receiveExampleAvroPayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dto.avro.AnotherPayloadAvroDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "avro-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.AvroConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "bean-ref-topic",
+      "address": "bean-ref-topic",
+      "messages": [
+        {
+          "name": "java.lang.Object",
+          "title": "Object",
+          "headerSchema": "SpringKafkaDefaultHeaders-Object"
+        }
+      ],
+      "operations": [
+        {
+          "name": "bean-ref-topic_receive_listen",
+          "direction": "receive",
+          "messages": [
+            "java.lang.Object"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "bean-ref-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.BeanRefConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "example-topic",
+      "address": "example-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto",
+          "title": "ExamplePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto",
+          "headerSchema": "SpringKafkaDefaultHeaders-ExamplePayloadDto-1810898840"
+        }
+      ],
+      "operations": [
+        {
+          "name": "example-topic_receive_receiveExamplePayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "example-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "integer-topic",
+      "address": "integer-topic",
+      "messages": [
+        {
+          "name": "java.lang.Integer",
+          "title": "integer",
+          "headerSchema": "SpringKafkaDefaultHeaders-integer"
+        }
+      ],
+      "operations": [
+        {
+          "name": "integer-topic_receive_receiveIntegerPayload",
+          "direction": "receive",
+          "messages": [
+            "java.lang.Integer"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "integer-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.IntegerConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "multi-payload-topic",
+      "address": "multi-payload-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto",
+          "title": "AnotherPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto",
+          "headerSchema": "SpringKafkaDefaultHeaders-AnotherTopic"
+        },
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto",
+          "title": "ExamplePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto",
+          "headerSchema": "SpringKafkaDefaultHeaders-ExamplePayloadDto-1810898840"
+        },
+        {
+          "name": "javax.money.MonetaryAmount",
+          "title": "MonetaryAmount",
+          "payloadSchema": "javax.money.MonetaryAmount",
+          "headerSchema": "SpringKafkaDefaultHeaders-MonetaryAmount"
+        }
+      ],
+      "operations": [
+        {
+          "name": "multi-payload-topic_receive_ExampleClassLevelKafkaListener",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto",
+            "io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto",
+            "javax.money.MonetaryAmount"
+          ]
+        },
+        {
+          "name": "multi-payload-topic_receive_receiveMonetaryAmount",
+          "direction": "receive",
+          "messages": [
+            "javax.money.MonetaryAmount"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "multi-payload-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "no-payload-used-topic",
+      "address": "no-payload-used-topic",
+      "messages": [
+        {
+          "name": "PayloadNotUsed",
+          "title": "PayloadNotUsed",
+          "payloadSchema": "PayloadNotUsed",
+          "headerSchema": "SpringKafkaDefaultHeaders-PayloadNotUsed"
+        }
+      ],
+      "operations": [
+        {
+          "name": "no-payload-used-topic_receive_receiveExamplePayload",
+          "direction": "receive",
+          "messages": [
+            "PayloadNotUsed"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "no-payload-used-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.NoPayloadUsedConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "nullable-topic",
+      "address": "nullable-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.RequiredAndNullablePayloadDto",
+          "title": "RequiredAndNullablePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.RequiredAndNullablePayloadDto",
+          "headerSchema": "SpringKafkaDefaultHeaders-RequiredAndNullablePayloadDto"
+        }
+      ],
+      "operations": [
+        {
+          "name": "nullable-topic_receive_receiveNullablePayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.RequiredAndNullablePayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "nullable-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "protobuf-topic",
+      "address": "protobuf-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dto.proto.ExamplePayloadProtobufDto.Message",
+          "title": "Message",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dto.proto.ExamplePayloadProtobufDto.Message",
+          "headerSchema": "SpringKafkaDefaultHeaders-Message"
+        }
+      ],
+      "operations": [
+        {
+          "name": "protobuf-topic_receive_receiveExampleProtobufPayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dto.proto.ExamplePayloadProtobufDto.Message"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "protobuf-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "string-topic",
+      "address": "string-topic",
+      "messages": [
+        {
+          "name": "StringPayload",
+          "title": "StringEnvelope",
+          "payloadSchema": "io.github.springwolf.examples.kafka.consumers.StringConsumer.StringEnvelope",
+          "headerSchema": "HeadersNotUsed"
+        },
+        {
+          "name": "java.lang.String",
+          "title": "string",
+          "headerSchema": "SpringKafkaDefaultHeaders-string"
+        }
+      ],
+      "operations": [
+        {
+          "name": "string-topic_receive_receiveStringPayload",
+          "direction": "receive",
+          "messages": [
+            "StringPayload",
+            "java.lang.String"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "string-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.StringConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "topic-defined-via-asyncPublisher-annotation",
+      "address": "topic-defined-via-asyncPublisher-annotation",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.NestedPayloadDto",
+          "title": "NestedPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.NestedPayloadDto",
+          "headerSchema": "SpringDefaultHeaderAndCloudEvent"
+        }
+      ],
+      "operations": [
+        {
+          "name": "topic-defined-via-asyncPublisher-annotation_send_sendMessage",
+          "direction": "send",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.NestedPayloadDto"
+          ]
+        }
+      ],
+      "assigned": [],
+      "drawing": {
+        "senders": [],
+        "receivers": [],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "vehicle-topic",
+      "address": "vehicle-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.discriminator.VehicleBase",
+          "title": "VehicleBase",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.discriminator.VehicleBase",
+          "headerSchema": "SpringKafkaDefaultHeaders-VehicleBase"
+        }
+      ],
+      "operations": [
+        {
+          "name": "vehicle-topic_receive_receiveExamplePayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.discriminator.VehicleBase"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "vehicle-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.DiscriminatorConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "xml-topic",
+      "address": "xml-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.XmlPayloadDto",
+          "title": "XmlPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.XmlPayloadDto",
+          "headerSchema": "HeadersNotDocumented"
+        }
+      ],
+      "operations": [
+        {
+          "name": "xml-topic_receive_receiveExamplePayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.XmlPayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "xml-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.XmlConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - Kafka",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json",
+      "name": "yaml-topic",
+      "address": "yaml-topic",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.kafka.dtos.YamlPayloadDto",
+          "title": "YamlPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.kafka.dtos.YamlPayloadDto",
+          "headerSchema": "HeadersNotDocumented"
+        }
+      ],
+      "operations": [
+        {
+          "name": "yaml-topic_receive_receiveExamplePayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.kafka.dtos.YamlPayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-kafka",
+          "channel": "yaml-topic",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-kafka",
+            "adapter": "io.github.springwolf.examples.kafka.consumers.YamlConsumer"
+          }
+        ],
+        "steps": []
+      }
+    }
+  ],
+  "channelChoices": [
+    {
+      "application": "springwolf-kafka",
+      "channel": "example-producer-topic",
+      "candidates": [
+        "another-topic",
+        "topic-defined-via-asyncPublisher-annotation"
+      ]
+    }
+  ],
+  "interfaceRelations": [],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "warning",
+      "category": "channel-ambiguous",
+      "participant": "springwolf-kafka",
+      "subject": "example-producer-topic",
+      "message": "the channel example-producer-topic fits the contract channels [another-topic, topic-defined-via-asyncPublisher-annotation]; it is assigned to none, the workspace can name one"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "another-topic",
+      "message": "springwolf-kafka offers another-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "avro-topic",
+      "message": "springwolf-kafka offers avro-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "bean-ref-topic",
+      "message": "springwolf-kafka offers bean-ref-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "example-topic",
+      "message": "springwolf-kafka offers example-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "integer-topic",
+      "message": "springwolf-kafka offers integer-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "multi-payload-topic",
+      "message": "springwolf-kafka offers multi-payload-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "no-payload-used-topic",
+      "message": "springwolf-kafka offers no-payload-used-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "nullable-topic",
+      "message": "springwolf-kafka offers nullable-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "protobuf-topic",
+      "message": "springwolf-kafka offers protobuf-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "string-topic",
+      "message": "springwolf-kafka offers string-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "vehicle-topic",
+      "message": "springwolf-kafka offers vehicle-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "xml-topic",
+      "message": "springwolf-kafka offers xml-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-kafka",
+      "subject": "yaml-topic",
+      "message": "springwolf-kafka offers yaml-topic, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "contract-channel-unused",
+      "participant": "springwolf-kafka",
+      "subject": "Springwolf example project - Kafka#topic-defined-via-asyncPublisher-annotation",
+      "message": "the contract channel topic-defined-via-asyncPublisher-annotation of Springwolf example project - Kafka is used by no application and no external system"
+    }
+  ]
+}

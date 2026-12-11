@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generator": {
     "name": "dddlens",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "application": {
     "name": "library",
@@ -917,7 +917,6 @@
     "io.pillopl.library.lending.patron.model.OverdueCheckouts",
     "io.pillopl.library.lending.patron.model.Patrons",
     "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy",
-    "io.pillopl.library.lending.patron.model.Rejection$Reason",
     "io.pillopl.library.lending.patronprofile.model.Checkout",
     "io.pillopl.library.lending.patronprofile.model.Hold",
     "io.pillopl.library.lending.patronprofile.model.PatronProfiles"
@@ -1131,14 +1130,6 @@
       "type": "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy",
       "arguments": [
         "io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "io.pillopl.library.lending.patron.model.Rejection$Reason",
-      "arguments": [
-        "io.pillopl.library.lending.patron.model.Rejection$Reason"
       ]
     },
     {

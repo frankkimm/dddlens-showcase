@@ -1,4 +1,4 @@
-// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 #.CT:fill=#D5E8D4 bold
 #.API:fill=#EEE8D5 bold
 #.AM:fill=#DAE8FC bold
@@ -21,6 +21,7 @@
 #.QH:fill=#C0C0C0 bold
 #.RM:fill=#FFCCE5 bold
 #.ND:fill=#EAEAEA
+#.MC:fill=#E6F2FF bold
 #.LG:fill=#FFFFFF italic
 #.LGS:fill=#FFFFFF
 #font: Helvetica
@@ -29,6 +30,7 @@
 [<LG> Legend |
 [<LGS> Roles |
 [<CT> Controller]
+[<MC> Channel]
 ]
 [<LGS> Layers |
 infrastructure — infrastructure
@@ -42,4 +44,6 @@ car — cargotracker
 |
 + void onMessage(Message)
 ]
+[<MC> java:app/jms/DeliveredCargoQueue <<Channel>> ]
 
+[<MC>java:app/jms/DeliveredCargoQueue <<Channel>>]  -[<label> receives] -> [<CT>⟦infrastructure:car⟧ DeliveredCargoConsumer <<Controller>>]

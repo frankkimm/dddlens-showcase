@@ -6,7 +6,7 @@ component "library" as p1 #D5E8D4
 interface "PatronProfileController" as i1
 p1 -- i1
 database "library database" as p2 #FFF2CC
-p1 --> p2 : Spring Data
+p1 --> p2 : Spring Data, JDBC
 legend top left
 |= Legend |
 |<#D5E8D4> analysed application |

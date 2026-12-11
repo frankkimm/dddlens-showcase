@@ -6,6 +6,7 @@
 	#.notanalysed: fill=#F8CECC bold dashed
 	#.frontend: fill=#DAE8FC bold
 	#.partner: fill=#EAEAEA bold
+	#.client: fill=#FFFFFF
 	#.LG:fill=#FFFFFF italic
 	[&lt;LG&gt; Legend |
 	[&lt;application&gt; analysed application]
@@ -14,7 +15,7 @@
 	[&lt;application&gt; library]
 	[library] - [&lt;lollipop&gt; PatronProfileController]
 	[&lt;database&gt; library database]
-	[library] Spring Data -&gt; [library database]
+	[library] -&gt; Spring Data, JDBC [library database]
 	
 	#background: #ffffff
 	</desc>
@@ -26,7 +27,7 @@
 			<g transform="translate(16, 16)" fill="#33322E">
 				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
 					<path d="M500.0 337.4 L979 259.5 L1110 259.5 L1110.0 259.5 " fill="none"></path>
-					<text x="391.0" y="378.6" stroke="none">Spring Data</text>
+					<text x="876.0" y="456.5" stroke="none">Spring Data, JDBC</text>
 					<path d="M500.0 350.6 L979 428.5 L1019 428.5 L1019.0 428.5 " fill="none"></path>
 					<path d="M999.0 444.5 L1019.0 428.5 L999.0 412.5 L1039.0 428.5 Z"></path>
 					<g data-name="Legend">

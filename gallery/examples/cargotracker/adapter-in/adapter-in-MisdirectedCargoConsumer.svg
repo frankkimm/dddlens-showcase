@@ -1,5 +1,5 @@
-<svg version="1.1" baseProfile="full" width="1330.0" height="264.0" viewBox="0 0 1330 264" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
-	<desc >// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+<svg version="1.1" baseProfile="full" width="1399.0" height="448.0" viewBox="0 0 1399 448" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 	#.CT:fill=#D5E8D4 bold
 	#.API:fill=#EEE8D5 bold
 	#.AM:fill=#DAE8FC bold
@@ -22,6 +22,7 @@
 	#.QH:fill=#C0C0C0 bold
 	#.RM:fill=#FFCCE5 bold
 	#.ND:fill=#EAEAEA
+	#.MC:fill=#E6F2FF bold
 	#.LG:fill=#FFFFFF italic
 	#.LGS:fill=#FFFFFF
 	#font: Helvetica
@@ -30,6 +31,7 @@
 	[&lt;LG&gt; Legend |
 	[&lt;LGS&gt; Roles |
 	[&lt;CT&gt; Controller]
+	[&lt;MC&gt; Channel]
 	]
 	[&lt;LGS&gt; Layers |
 	infrastructure — infrastructure
@@ -43,25 +45,30 @@
 	|
 	+ void onMessage(Message)
 	]
+	[&lt;MC&gt; java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt; ]
 	
+	[&lt;MC&gt;java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt;]  -[&lt;label&gt; receives] -&gt; [&lt;CT&gt;⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;]
 	
 	#background: #ffffff
 	</desc>
-	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
 		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
 			<g stroke="transparent" fill="#ffffff">
-				<rect x="0.0" y="0.0" height="264.0" width="1330.0" stroke="none"></rect>
+				<rect x="0.0" y="0.0" height="448.0" width="1399.0" stroke="none"></rect>
 			</g>
 			<g transform="translate(8, 8)" fill="#33322E">
-				<g transform="translate(20, 20)">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1078.0 120.0 L1078 228 L1078 248 L1078.0 248.0 " fill="none"></path>
+					<path d="M1078.0 280.0 L1078 300 L1078 313.3333333333333 L1078.0 313.3 " fill="none"></path>
+					<path d="M1072.7 306.7 L1078.0 313.3 L1083.3 306.7 L1078.0 320.0 Z"></path>
 					<g data-name="Legend">
 						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
-							<rect x="0.0" y="0.0" height="208.0" width="704.0" data-name="Legend"></rect>
-							<path d="M0.0 32.0 L704.0 32.0" fill="none" data-name="Legend"></path>
+							<rect x="0.0" y="0.0" height="208.0" width="826.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L826.0 32.0" fill="none" data-name="Legend"></path>
 						</g>
 						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
 							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
-								<text x="344.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								<text x="405.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
 								
 							</g>
 						</g>
@@ -70,12 +77,12 @@
 								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
 									<g data-name="Roles">
 										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
-											<rect x="0.0" y="0.0" height="120.0" width="149.0" data-name="Roles"></rect>
-											<path d="M0.0 32.0 L149.0 32.0" fill="none" data-name="Roles"></path>
+											<rect x="0.0" y="0.0" height="120.0" width="271.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L271.0 32.0" fill="none" data-name="Roles"></path>
 										</g>
 										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
 											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
-												<text x="66.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												<text x="127.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
 												
 											</g>
 										</g>
@@ -93,22 +100,33 @@
 															</g>
 														</g>
 													</g>
+													<g data-name="Channel">
+														<g fill="#E6F2FF" stroke="#33322E" data-name="Channel">
+															<rect x="133.0" y="0.0" height="32.0" width="82.0" data-name="Channel"></rect>
+														</g>
+														<g transform="translate(133, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Channel" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Channel" data-compartment="0">
+																<text x="33.0" y="14.1" stroke="none" text-anchor="middle" data-name="Channel" data-compartment="0">Channel</text>
+																
+															</g>
+														</g>
+													</g>
 												</g>
 											</g>
 										</g>
 									</g>
 									<g data-name="Layers">
 										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
-											<rect x="189.0" y="28.0" height="64.0" width="252.0" data-name="Layers"></rect>
-											<path d="M189.0 60.0 L441.0 60.0" fill="none" data-name="Layers"></path>
+											<rect x="311.0" y="28.0" height="64.0" width="252.0" data-name="Layers"></rect>
+											<path d="M311.0 60.0 L563.0 60.0" fill="none" data-name="Layers"></path>
 										</g>
-										<g transform="translate(189, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+										<g transform="translate(311, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
 											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
 												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
 												
 											</g>
 										</g>
-										<g transform="translate(189, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+										<g transform="translate(311, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
 											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
 												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">infrastructure — infrastructure</text>
 												
@@ -117,16 +135,16 @@
 									</g>
 									<g data-name="Modules">
 										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
-											<rect x="481.0" y="28.0" height="64.0" width="167.0" data-name="Modules"></rect>
-											<path d="M481.0 60.0 L648.0 60.0" fill="none" data-name="Modules"></path>
+											<rect x="603.0" y="28.0" height="64.0" width="167.0" data-name="Modules"></rect>
+											<path d="M603.0 60.0 L770.0 60.0" fill="none" data-name="Modules"></path>
 										</g>
-										<g transform="translate(481, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+										<g transform="translate(603, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
 											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
 												<text x="75.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
 												
 											</g>
 										</g>
-										<g transform="translate(481, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+										<g transform="translate(603, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
 											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
 												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">car — cargotracker</text>
 												
@@ -139,24 +157,44 @@
 					</g>
 					<g data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;">
 						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;">
-							<rect x="744.0" y="68.0" height="72.0" width="530.0" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;"></rect>
-							<path d="M744.0 100.0 L1274.0 100.0" fill="none" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;"></path>
-							<path d="M744.0 108.0 L1274.0 108.0" fill="none" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;"></path>
+							<rect x="813.0" y="320.0" height="72.0" width="530.0" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M813.0 352.0 L1343.0 352.0" fill="none" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M813.0 360.0 L1343.0 360.0" fill="none" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;"></path>
 						</g>
-						<g transform="translate(744, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+						<g transform="translate(813, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
 							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">
 								<text x="257.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;</text>
 								
 							</g>
 						</g>
-						<g transform="translate(744, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+						<g transform="translate(813, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="1">
 							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="1">
 								
 							</g>
 						</g>
-						<g transform="translate(744, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+						<g transform="translate(813, 360)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="2">
 							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="2">
 								<text x="0.0" y="14.1" stroke="none" data-name="⟦infrastructure:car⟧ MisdirectedCargoConsumer &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void onMessage(Message)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt;">
+						<g fill="#E6F2FF" stroke="#33322E" data-name="java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt;">
+							<rect x="866.0" y="88.0" height="32.0" width="424.0" data-name="java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(866, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt;" data-compartment="0">
+								<text x="204.0" y="14.1" stroke="none" text-anchor="middle" data-name="java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt;" data-compartment="0">java:app/jms/MisdirectedCargoQueue &lt;&lt;Channel&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="receives">
+						
+						<g transform="translate(1036.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="receives" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="receives" data-compartment="0">
+								<text x="33.5" y="14.1" stroke="none" text-anchor="middle" data-name="receives" data-compartment="0">receives</text>
 								
 							</g>
 						</g>

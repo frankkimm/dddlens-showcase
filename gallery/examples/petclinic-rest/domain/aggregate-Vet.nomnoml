@@ -1,0 +1,114 @@
+// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+model — model
+repository — repository
+service — service
+]
+[<LGS> Modules |
+spr — spring-petclinic-rest
+]
+]
+// !!! org.springframework.samples.petclinic.service.ClinicServiceImpl !!!
+[<AS> ⟦service:spr⟧ ClinicService <<ApplicationService>> |
++ void deleteOwner(Owner)
++ void deletePet(Pet)
++ void deletePetType(PetType)
++ void deleteSpecialty(Specialty)
++ void deleteVet(Vet)
++ void deleteVisit(Visit)
++ Collection<Owner> findAllOwners()
++ Collection<PetType> findAllPetTypes()
++ Collection<Pet> findAllPets()
++ Collection<Specialty> findAllSpecialties()
++ Collection<Vet> findAllVets()
++ Collection<Visit> findAllVisits()
++ Owner findOwnerById(int)
++ Collection<Owner> findOwnerByLastName(String)
++ Page<Owner> findOwners(String, Pageable)
++ Pet findPetById(int)
++ PetType findPetTypeById(int)
++ Collection<PetType> findPetTypes()
++ Page<Pet> findPets(Pageable)
++ List<Specialty> findSpecialtiesByNameIn(Set)
++ Specialty findSpecialtyById(int)
++ Vet findVetById(int)
++ Collection<Vet> findVets()
++ Visit findVisitById(int)
++ Collection<Visit> findVisitsByPetId(int)
++ void saveOwner(Owner)
++ void savePet(Pet)
++ void savePetType(PetType)
++ void saveSpecialty(Specialty)
++ void saveVet(Vet)
++ void saveVisit(Visit)
+]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>> |
++ void delete(Vet)
++ Collection<Vet> findAll()
++ Vet findById(int)
++ void save(Vet)
+]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaVetRepositoryImpl <<Repository>> |
++ void delete(Vet)
++ Collection<Vet> findAll()
++ Vet findById(int)
++ void save(Vet)
+]
+// !!! org.springframework.samples.petclinic.repository.VetRepository !!!
+[<R> ⟦repository:spr⟧ VetRepository <<Repository>> |
++ void delete(Vet)
++ Collection<Vet> findAll()
++ Vet findById(int)
++ void save(Vet)
+]
+[<AF> Vet <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.Vet !!!
+[<AR> ⟦model:spr⟧ Vet <<AggregateRoot>> |
+specialties: Set<Specialty>
+|
++ void addSpecialty(Specialty)
++ void clearSpecialties()
++ int getNrOfSpecialties()
++ void setSpecialties(List)
+]
+]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Vet.addSpecialty, Vet.getId, Vet.getSpecialties, …] --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaVetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Vet.getId] --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ VetRepository <<Repository>>]  --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaVetRepositoryImpl <<Repository>>]  --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaVetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]

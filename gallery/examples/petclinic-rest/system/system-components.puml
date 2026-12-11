@@ -1,0 +1,53 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "petclinic-angular" as p1 #D5E8D4
+component "petclinic-rest" as p2 #D5E8D4
+interface "OwnerRestControllerV1" as i1
+p2 -- i1
+interface "PetRestControllerV1" as i2
+p2 -- i2
+interface "PetTypeRestControllerV1" as i3
+p2 -- i3
+interface "RootRestControllerV1" as i4
+p2 -- i4
+interface "SpecialtyRestControllerV1" as i5
+p2 -- i5
+interface "UserRestControllerV1" as i6
+p2 -- i6
+interface "VetRestControllerV1" as i7
+p2 -- i7
+interface "VisitRestControllerV1" as i8
+p2 -- i8
+interface "OwnerRestControllerV2" as i9
+p2 -- i9
+interface "PetRestControllerV2" as i10
+p2 -- i10
+database "petclinic-rest database" as p3 #FFF2CC
+component "OwnerService" <<client>> as c1
+p1 -- c1
+c1 --> i1
+component "PetService" <<client>> as c2
+p1 -- c2
+c2 --> i2
+component "PetTypeService" <<client>> as c3
+p1 -- c3
+c3 --> i3
+component "SpecialtyService" <<client>> as c4
+p1 -- c4
+c4 --> i5
+component "VetService" <<client>> as c5
+p1 -- c5
+c5 --> i7
+component "VisitService" <<client>> as c6
+p1 -- c6
+c6 --> i8
+p2 --> p3 : JPA, Spring Data, JDBC
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+|<#FFF2CC> database (found in the code: kind of access on the connection) |
+| -> derived from the code |
+endlegend
+@enduml

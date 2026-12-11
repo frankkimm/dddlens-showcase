@@ -1,0 +1,637 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "springwolf-amqp",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "springwolf-amqp",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [],
+      "clients": [],
+      "channels": [
+        {
+          "name": "CRUD-topic-exchange-1",
+          "technology": "rabbit",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+          "method": "bindingsUpdate",
+          "destination": {
+            "address": "CRUD-topic-exchange-1",
+            "distribution": {
+              "": "publish-subscribe"
+            },
+            "subscription": "queue-update"
+          },
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "CRUD-topic-exchange-1",
+          "basis": "address"
+        },
+        {
+          "name": "CRUD-topic-exchange-2",
+          "technology": "rabbit",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+          "method": "bindingsRead",
+          "destination": {
+            "address": "CRUD-topic-exchange-2",
+            "distribution": {
+              "": "publish-subscribe"
+            },
+            "subscription": "queue-read"
+          },
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "CRUD-topic-exchange-2",
+          "basis": "address"
+        },
+        {
+          "name": "another-queue",
+          "technology": "rabbit",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+          "method": "receiveAnotherPayload",
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "another-queue",
+          "basis": "address"
+        },
+        {
+          "name": "example-queue",
+          "technology": "rabbit",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+          "method": "receiveExamplePayload",
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "example-queue",
+          "basis": "address"
+        },
+        {
+          "name": "example-topic-exchange",
+          "technology": "rabbit",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+          "method": "bindingsExample",
+          "destination": {
+            "address": "example-topic-exchange",
+            "distribution": {
+              "": "publish-subscribe"
+            },
+            "subscription": "example-bindings-queue"
+          },
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "example-topic-exchange",
+          "basis": "address"
+        },
+        {
+          "name": "example-topic-exchange",
+          "technology": "rabbit",
+          "direction": "out",
+          "adapter": "io.github.springwolf.examples.amqp.producers.AnotherProducer",
+          "method": "sendMessage",
+          "messageTypes": [
+            "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto"
+          ],
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "example-topic-exchange",
+          "basis": "address"
+        },
+        {
+          "name": "multi-payload-queue",
+          "technology": "rabbit",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+          "method": "bindingsBeanExample",
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "multi-payload-queue",
+          "basis": "address"
+        },
+        {
+          "name": "queue-create",
+          "technology": "rabbit",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+          "method": "queuesToDeclareCreate",
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "queue-create",
+          "basis": "address"
+        },
+        {
+          "name": "queue-delete",
+          "technology": "rabbit",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+          "method": "queuesToDeclareDelete",
+          "specification": "Springwolf example project - AMQP",
+          "contractChannel": "queue-delete",
+          "basis": "address"
+        }
+      ]
+    }
+  ],
+  "contractChannels": [
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "CRUD-topic-exchange-1",
+      "address": "CRUD-topic-exchange-1",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoIo.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "title": "GenericPayloadDtoExamplePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoIo.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "headerSchema": "SpringRabbitListenerDefaultHeaders"
+        }
+      ],
+      "operations": [
+        {
+          "name": "CRUD-topic-exchange-1_receive_bindingsUpdate",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoIo.github.springwolf.examples.amqp.dtos.ExamplePayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-amqp",
+          "channel": "CRUD-topic-exchange-1",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+            "details": [
+              "queue-update"
+            ]
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "CRUD-topic-exchange-2",
+      "address": "CRUD-topic-exchange-2",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "title": "ExamplePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "headerSchema": "SpringRabbitListenerDefaultHeaders"
+        }
+      ],
+      "operations": [
+        {
+          "name": "CRUD-topic-exchange-2_receive_bindingsRead",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-amqp",
+          "channel": "CRUD-topic-exchange-2",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+            "details": [
+              "queue-read"
+            ]
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "another-queue",
+      "address": "another-queue",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto",
+          "title": "AnotherPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto",
+          "headerSchema": "HeadersNotDocumented"
+        }
+      ],
+      "operations": [
+        {
+          "name": "another-queue_receive_receiveAnotherPayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-amqp",
+          "channel": "another-queue",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "example-bindings-queue",
+      "address": "example-bindings-queue",
+      "messages": [],
+      "operations": [],
+      "assigned": [],
+      "drawing": {
+        "senders": [],
+        "receivers": [],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "example-queue",
+      "address": "example-queue",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "title": "ExamplePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "headerSchema": "SpringRabbitListenerDefaultHeaders"
+        }
+      ],
+      "operations": [
+        {
+          "name": "example-queue_receive_receiveExamplePayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-amqp",
+          "channel": "example-queue",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "example-topic-exchange",
+      "address": "example-topic-exchange",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto",
+          "title": "AnotherPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto",
+          "headerSchema": "HeadersNotDocumented"
+        }
+      ],
+      "operations": [
+        {
+          "name": "example-topic-exchange_send_sendMessage",
+          "direction": "send",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-amqp",
+          "channel": "example-topic-exchange",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.producers.AnotherProducer"
+          }
+        ],
+        "receivers": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer",
+            "details": [
+              "example-bindings-queue"
+            ]
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "example-topic-exchange_example-topic-routing-key",
+      "address": "example-topic-exchange_example-topic-routing-key",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "title": "ExamplePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "headerSchema": "SpringRabbitListenerDefaultHeaders"
+        }
+      ],
+      "operations": [
+        {
+          "name": "example-topic-exchange_example-topic-routing-key_receive_bindingsExample",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto"
+          ]
+        }
+      ],
+      "assigned": [],
+      "drawing": {
+        "senders": [],
+        "receivers": [],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "multi-payload-queue",
+      "address": "multi-payload-queue",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto",
+          "title": "AnotherPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto",
+          "headerSchema": "HeadersNotDocumented"
+        },
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "title": "ExamplePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto",
+          "headerSchema": "SpringRabbitListenerDefaultHeaders"
+        }
+      ],
+      "operations": [
+        {
+          "name": "multi-payload-queue_receive_bindingsBeanExample",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto",
+            "io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-amqp",
+          "channel": "multi-payload-queue",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "queue-create",
+      "address": "queue-create",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.String",
+          "title": "GenericPayloadDtoString",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.String",
+          "headerSchema": "SpringRabbitListenerDefaultHeaders"
+        }
+      ],
+      "operations": [
+        {
+          "name": "queue-create_receive_queuesToDeclareCreate",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.String"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-amqp",
+          "channel": "queue-create",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "queue-delete",
+      "address": "queue-delete",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.Long",
+          "title": "GenericPayloadDtoLong",
+          "payloadSchema": "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.Long",
+          "headerSchema": "SpringRabbitListenerDefaultHeaders"
+        }
+      ],
+      "operations": [
+        {
+          "name": "queue-delete_receive_queuesToDeclareDelete",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.Long"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-amqp",
+          "channel": "queue-delete",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-amqp",
+            "adapter": "io.github.springwolf.examples.amqp.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "queue-read",
+      "address": "queue-read",
+      "messages": [],
+      "operations": [],
+      "assigned": [],
+      "drawing": {
+        "senders": [],
+        "receivers": [],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - AMQP",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json",
+      "name": "queue-update",
+      "address": "queue-update",
+      "messages": [],
+      "operations": [],
+      "assigned": [],
+      "drawing": {
+        "senders": [],
+        "receivers": [],
+        "steps": []
+      }
+    }
+  ],
+  "interfaceRelations": [],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-amqp",
+      "subject": "CRUD-topic-exchange-1",
+      "message": "springwolf-amqp offers CRUD-topic-exchange-1, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-amqp",
+      "subject": "CRUD-topic-exchange-2",
+      "message": "springwolf-amqp offers CRUD-topic-exchange-2, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-amqp",
+      "subject": "another-queue",
+      "message": "springwolf-amqp offers another-queue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-amqp",
+      "subject": "example-queue",
+      "message": "springwolf-amqp offers example-queue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-amqp",
+      "subject": "example-topic-exchange",
+      "message": "springwolf-amqp offers example-topic-exchange, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-amqp",
+      "subject": "multi-payload-queue",
+      "message": "springwolf-amqp offers multi-payload-queue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-amqp",
+      "subject": "queue-create",
+      "message": "springwolf-amqp offers queue-create, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-amqp",
+      "subject": "queue-delete",
+      "message": "springwolf-amqp offers queue-delete, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "contract-channel-unused",
+      "participant": "springwolf-amqp",
+      "subject": "Springwolf example project - AMQP#example-bindings-queue",
+      "message": "the contract channel example-bindings-queue of Springwolf example project - AMQP is used by no application and no external system"
+    },
+    {
+      "severity": "info",
+      "category": "contract-channel-unused",
+      "participant": "springwolf-amqp",
+      "subject": "Springwolf example project - AMQP#example-topic-exchange_example-topic-routing-key",
+      "message": "the contract channel example-topic-exchange_example-topic-routing-key of Springwolf example project - AMQP is used by no application and no external system"
+    },
+    {
+      "severity": "info",
+      "category": "contract-channel-unused",
+      "participant": "springwolf-amqp",
+      "subject": "Springwolf example project - AMQP#queue-read",
+      "message": "the contract channel queue-read of Springwolf example project - AMQP is used by no application and no external system"
+    },
+    {
+      "severity": "info",
+      "category": "contract-channel-unused",
+      "participant": "springwolf-amqp",
+      "subject": "Springwolf example project - AMQP#queue-update",
+      "message": "the contract channel queue-update of Springwolf example project - AMQP is used by no application and no external system"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 
 ## Overview
 
-jmolecules-jpa · dddlens 0.1.0
+jmolecules-jpa · dddlens 0.2.0
 
 | Metric | Value |
 |---|---|
@@ -17,6 +17,9 @@ jmolecules-jpa · dddlens 0.1.0
 | Inbound / outbound adapters | 0 / 0 |
 | Types / with role | 14 / 13 |
 | Findings (error / warning / info) | 0 / 0 / 0 |
+| Source files | 8 |
+| Lines of code (without blank lines) | 261 |
+| Largest classes (lines) | Customer (43), Order (42), LineItem (36), Address (32), CustomerManagement (31) |
 
 <a id="domain"></a>
 

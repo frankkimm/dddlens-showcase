@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "string-topic" as channel
+note bottom of channel
+  Address: string-topic
+  Messages: StringPayload, java.lang.String
+end note
+component "springwolf-kafka\nStringConsumer" as p1
+channel --> p1
+@enduml

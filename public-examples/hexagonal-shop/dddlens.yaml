@@ -3,6 +3,7 @@
 # Rules marked "uncertain" rest on weak evidence; check them first.
 version: 1
 basePackage: eu.happycoders.shop
+profile: hexagonal
 
 scope:
   packages: [application.., model..]
@@ -25,16 +26,7 @@ classes:
   - { class: model.money.Money, role: VALUE_OBJECT }
   - { class: model.product.Product, role: AGGREGATE_ROOT, identity: id }
 
-adapters:
-  in:
-    package: adapter.in..
-  out:
-    package: adapter.out..
-    portPackage: application.port.out..
-
-diagrams:
-  adapters: true
-  sequences: true
+adapters: {}   # in adapter.in.. and adapter.out.., ports in application..port.out..
 
 output:
   formats: [nomnoml, plantuml, html, svg]

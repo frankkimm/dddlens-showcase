@@ -1,0 +1,368 @@
+<svg version="1.1" baseProfile="full" width="2215.0" height="592.0" viewBox="0 0 2215 592" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: library 0.0.1-SNAPSHOT · dddlens 0.2.0
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;V&gt; Enum]
+	[&lt;DC&gt; DomainCommand]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;CT&gt; Controller]
+	]
+	[&lt;LGS&gt; Layers |
+	commons — commons
+	lending — lending
+	]
+	[&lt;LGS&gt; Modules |
+	lib — library
+	]
+	]
+	
+	[&lt;CT&gt; ⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt; ]
+	[&lt;AS&gt; ⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ Try&lt;Result&gt; placeOnHold(PlaceOnHoldCommand)
+	]
+	[&lt;DC&gt; ⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt; |
+	timestamp: Instant
+	patronId: PatronId
+	libraryId: LibraryBranchId
+	bookId: BookId
+	noOfDays: Option&lt;Integer&gt;
+	]
+	[&lt;V&gt; ⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt; ]
+	[&lt;AS&gt; ⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ Try&lt;Result&gt; cancelHold(CancelHoldCommand)
+	]
+	[&lt;DC&gt; ⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt; |
+	timestamp: Instant
+	patronId: PatronId
+	bookId: BookId
+	]
+	
+	[&lt;CT&gt;⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;DC&gt;⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;V&gt;⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;]
+	[&lt;CT&gt;⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;DC&gt;⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;V&gt;⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="592.0" width="2215.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M990.5 280.0 L968.25 300 L973.1506144962027 313.72172058936775 L973.2 313.7 " fill="none"></path>
+					<path d="M965.9 309.2 L973.2 313.7 L975.9 305.6 L975.4 320.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1378.0 168.5 L1378 228 L1555.5 251.84328358208955 L1555.5 251.8 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1555.5 277.5 L1405.5 300 L1215.8574228777668 325.45232910448186 L1215.9 325.5 " fill="none"></path>
+					</g>
+					<path d="M1221.8 319.3 L1215.9 325.5 L1223.2 329.9 L1209.3 326.3 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M988.3 392.0 L988.25 412 L1186.75 441.71309771309774 L1186.8 441.7 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1219.9 464.0 L1208.75 484 L1216.6234915699201 498.1722848258564 L1216.6 498.2 " fill="none"></path>
+					</g>
+					<path d="M1208.7 494.9 L1216.6 498.2 L1218.0 489.8 L1219.9 504.0 Z"></path>
+					<path d="M1202.6 280.0 L1445.5 300 L1517.7884615384614 318.35897435897436 L1517.8 318.4 " fill="none"></path>
+					<path d="M1510.0 321.9 L1517.8 318.4 L1512.6 311.5 L1524.3 320.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1914.0 152.5 L1914 228 L1736.5 251.84328358208955 L1736.5 251.8 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1663.8 280.0 L1686 300 L1681.0993855037973 313.72172058936775 L1681.1 313.7 " fill="none"></path>
+					</g>
+					<path d="M1678.3 305.6 L1681.1 313.7 L1688.4 309.2 L1678.9 320.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1666.0 392.0 L1666 412 L1270.75 444.54202401372214 L1270.8 444.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1237.6 464.0 L1248.75 484 L1240.8765084300799 498.1722848258564 L1240.9 498.2 " fill="none"></path>
+					</g>
+					<path d="M1239.5 489.8 L1240.9 498.2 L1248.8 494.9 L1237.6 504.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1087.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1087.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="535.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="648.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L648.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="316.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="Enum">
+														<g fill="#FFFFCC" stroke="#33322E" data-name="Enum">
+															<rect x="0.0" y="0.0" height="32.0" width="61.0" data-name="Enum"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Enum" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Enum" data-compartment="0">
+																<text x="22.5" y="14.1" stroke="none" text-anchor="middle" data-name="Enum" data-compartment="0">Enum</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="DomainCommand">
+														<g fill="#FFB266" stroke="#33322E" data-name="DomainCommand">
+															<rect x="101.0" y="0.0" height="32.0" width="156.0" data-name="DomainCommand"></rect>
+														</g>
+														<g transform="translate(101, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainCommand" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainCommand" data-compartment="0">
+																<text x="70.0" y="14.1" stroke="none" text-anchor="middle" data-name="DomainCommand" data-compartment="0">DomainCommand</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="297.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(297, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="499.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(499, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="688.0" y="20.0" height="80.0" width="194.0" data-name="Layers"></rect>
+											<path d="M688.0 52.0 L882.0 52.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(688, 20)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="89.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(688, 52)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">commons — commons</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">lending — lending</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="922.0" y="28.0" height="64.0" width="109.0" data-name="Modules"></rect>
+											<path d="M922.0 60.0 L1031.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(922, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="46.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(922, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">lib — library</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;">
+							<rect x="790.8" y="248.0" height="32.0" width="435.0" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(790.75, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="209.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦lending:lib⟧ PatronProfileController &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="767.3" y="320.0" height="72.0" width="442.0" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M767.3 352.0 L1209.3 352.0" fill="none" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M767.3 360.0 L1209.3 360.0" fill="none" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(767.25, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="213.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(767.25, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(767.25, 360)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦lending:lib⟧ PlacingOnHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Try&lt;Result&gt; placeOnHold(PlaceOnHoldCommand)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;">
+						<g fill="#FFB266" stroke="#33322E" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;">
+							<rect x="1127.0" y="39.5" height="129.0" width="502.0" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;"></rect>
+							<path d="M1127.0 71.5 L1629.0 71.5" fill="none" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1127, 39.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">
+								<text x="243.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1127, 71.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">timestamp: Instant</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">patronId: PatronId</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">libraryId: LibraryBranchId</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">bookId: BookId</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦lending:lib⟧ PlaceOnHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">noOfDays: Option&lt;Integer&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;">
+						<g fill="#FFFFCC" stroke="#33322E" data-name="⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;">
+							<rect x="1082.8" y="504.0" height="32.0" width="292.0" data-name="⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(1082.75, 504)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;" data-compartment="0">
+								<text x="138.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;" data-compartment="0">⟦commons:lib⟧ Result &lt;&lt;Enum&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1446.0" y="320.0" height="72.0" width="440.0" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1446.0 352.0 L1886.0 352.0" fill="none" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M1446.0 360.0 L1886.0 360.0" fill="none" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1446, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="212.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1446, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1446, 360)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦lending:lib⟧ CancelingHold &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Try&lt;Result&gt; cancelHold(CancelHoldCommand)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;">
+						<g fill="#FFB266" stroke="#33322E" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;">
+							<rect x="1669.0" y="55.5" height="97.0" width="490.0" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;"></rect>
+							<path d="M1669.0 87.5 L2159.0 87.5" fill="none" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1669, 55.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">
+								<text x="237.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1669, 87.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">timestamp: Instant</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">patronId: PatronId</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦lending:lib⟧ CancelHoldCommand &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">bookId: BookId</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;is processed by&gt;&gt;">
+						
+						<g transform="translate(1555.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">&lt;&lt;is processed by&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="provides">
+						
+						<g transform="translate(1186.75, 432)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="provides" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="provides" data-compartment="0">
+								<text x="34.0" y="14.1" stroke="none" text-anchor="middle" data-name="provides" data-compartment="0">provides</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

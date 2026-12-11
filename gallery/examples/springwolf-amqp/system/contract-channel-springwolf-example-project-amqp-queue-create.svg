@@ -1,0 +1,74 @@
+<svg version="1.1" baseProfile="full" width="1362.0" height="168.0" viewBox="0 0 1362 168" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.participant: fill=#D5E8D4 bold
+	#.usecase: fill=#FFF2CC
+	[&lt;pipe&gt; queue-create]
+	[&lt;note&gt; Address: queue-create;Messages: io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.String] -- [&lt;pipe&gt; queue-create]
+	[&lt;pipe&gt; queue-create] -&gt;  [&lt;participant&gt; springwolf-amqp|ExampleConsumer]
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="168.0" width="1362.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 16)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M731.0 48.0 L791 48 L851 48 L851.0 48.0 " fill="none"></path>
+					</g>
+					<path d="M989.0 48.0 L1049 48 L1089 48 L1089.0 48.0 " fill="none"></path>
+					<path d="M1069.0 64.0 L1089.0 48.0 L1069.0 32.0 L1109.0 48.0 Z"></path>
+					<g data-name="queue-create">
+						<g fill="#eee8d5" stroke="#33322E" data-name="queue-create">
+							<rect x="851.0" y="24.0" height="48.0" width="138.0" stroke="none" data-name="queue-create"></rect>
+							<path d="M851.0 24.0 L989.0 24.0" fill="none" data-name="queue-create"></path>
+							<path d="M851.0 72.0 L989.0 72.0" fill="none" data-name="queue-create"></path>
+							<ellipse cx="989.0" cy="48.0" rx="12.0" ry="24.0" data-name="queue-create"></ellipse>
+							<path d="M851.0 72.0 L850.4 72.0 L849.8 71.9 L849.2 71.7 L848.6 71.5 L848.0 71.3 L847.5 70.9 L846.9 70.6 L846.3 70.1 L845.8 69.6 L845.3 69.1 L844.7 68.5 L844.2 67.8 L843.8 67.1 L843.3 66.4 L842.8 65.6 L842.4 64.8 L842.0 63.9 L841.6 63.0 L841.3 62.0 L840.9 61.0 L840.6 60.0 L840.3 58.9 L840.1 57.9 L839.8 56.8 L839.6 55.6 L839.4 54.5 L839.3 53.3 L839.2 52.2 L839.1 51.0 L839.0 49.8 L839.0 48.6 L839.0 47.4 L839.0 46.2 L839.1 45.0 L839.2 43.8 L839.3 42.7 L839.4 41.5 L839.6 40.4 L839.8 39.2 L840.1 38.1 L840.3 37.1 L840.6 36.0 L840.9 35.0 L841.3 34.0 L841.6 33.0 L842.0 32.1 L842.4 31.2 L842.8 30.4 L843.3 29.6 L843.8 28.9 L844.2 28.2 L844.7 27.5 L845.3 26.9 L845.8 26.4 L846.3 25.9 L846.9 25.4 L847.5 25.1 L848.0 24.7 L848.6 24.5 L849.2 24.3 L849.8 24.1 L850.4 24.0 L851.0 24.0" data-name="queue-create"></path>
+						</g>
+						<g transform="translate(843, 24)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="queue-create" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="queue-create" data-compartment="0">
+								<text x="53.0" y="14.1" stroke="none" text-anchor="middle" data-name="queue-create" data-compartment="0">queue-create</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Address: queue-create">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Address: queue-create">
+							<path d="M0.0 16.0 L715.0 16.0 L731.0 32.0 L731.0 80.0 L0.0 80.0 L0.0 16.0 Z" data-name="Address: queue-create"></path>
+							<path d="M715.0 16.0 L715.0 32.0 L731.0 32.0" fill="none" data-name="Address: queue-create"></path>
+						</g>
+						<g transform="translate(0, 16)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Address: queue-create" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="Address: queue-create" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Address: queue-create" data-compartment="0">Address: queue-create</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Address: queue-create" data-compartment="0">Messages: io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.String</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="springwolf-amqp">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="springwolf-amqp">
+							<rect x="1109.0" y="0.0" height="96.0" width="181.0" data-name="springwolf-amqp"></rect>
+							<path d="M1109.0 48.0 L1290.0 48.0" fill="none" data-name="springwolf-amqp"></path>
+						</g>
+						<g transform="translate(1109, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="springwolf-amqp" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="springwolf-amqp" data-compartment="0">
+								<text x="74.5" y="14.1" stroke="none" text-anchor="middle" data-name="springwolf-amqp" data-compartment="0">springwolf-amqp</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1109, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="springwolf-amqp" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="springwolf-amqp" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="springwolf-amqp" data-compartment="1">ExampleConsumer</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

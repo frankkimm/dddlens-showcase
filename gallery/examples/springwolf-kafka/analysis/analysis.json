@@ -1,0 +1,252 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.2.0"
+  },
+  "application": {
+    "name": "springwolf-kafka",
+    "version": "unspecified"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 31,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AnotherPayloadAvroDto": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer"
+      ],
+      "AsyncApiPayload": [
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer"
+      ],
+      "AsyncListener": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer"
+      ],
+      "AsyncMessage": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer"
+      ],
+      "AsyncOperation": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "AsyncPublisher": [
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "ExamplePayloadProtobufDto": [
+        "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer"
+      ],
+      "KafkaAsyncChannelBinding": [
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener"
+      ],
+      "KafkaAsyncOperationBinding": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "SpringwolfConfigProperties": [
+        "io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration"
+      ],
+      "SpringwolfKafkaTemplateFromProperties": [
+        "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher"
+      ],
+      "SpringwolfKafkaTemplateProvider": [
+        "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher"
+      ],
+      "StandaloneConfiguration": [
+        "io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration"
+      ],
+      "io.github.springwolf.asyncapi": [
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "io.github.springwolf.bindings": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "io.github.springwolf.core": [
+        "io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration",
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "io.github.springwolf.examples.kafka.dto": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer"
+      ],
+      "io.github.springwolf.plugins": [
+        "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher"
+      ]
+    },
+    "uncompilableMethods": [
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#<init>",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#createAvroKafkaTemplate",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#createProtobufKafkaTemplate",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#customize",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#get",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#isPresent",
+      "io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration#protobufModelConverter",
+      "io.github.springwolf.examples.kafka.consumers.AvroConsumer#receiveExampleAvroPayload",
+      "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer#receiveExampleProtobufPayload"
+    ],
+    "unresolvedDependencies": [
+      "io.github.springwolf:springwolf-asyncapi (Gradle project :springwolf-asyncapi outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-bindings (Gradle project :springwolf-bindings outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-core (Gradle project :springwolf-core outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-kafka (Gradle project :springwolf-plugins:springwolf-kafka outside the analysed folder without a known version)",
+      "org.javamoney:moneta:jar:1.4.5",
+      "org.jetbrains.kotlin:kotlin-stdlib-common:jar:2.4.21"
+    ],
+    "lombok": {
+      "mode": "agent",
+      "version": "1.18.48"
+    },
+    "repository": {
+      "url": "https://github.com/springwolf/springwolf-core",
+      "requested": "95a3962e28b48e6b88a7f02f23de2669e3477e83",
+      "commit": "95a3962e28b48e6b88a7f02f23de2669e3477e83"
+    }
+  },
+  "status": "partial",
+  "basePackage": "io.github.springwolf.examples.kafka",
+  "profile": {
+    "selected": "hexagonal",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "no domain package"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 0 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "0 domain types with an identity held by no other"
+        }
+      ]
+    },
+    {
+      "name": "layered",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 repositories"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": null
+  },
+  "rules": [],
+  "classes": [],
+  "open": [],
+  "typesInScope": 0,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-110",
+      "severity": "INFO",
+      "type": null,
+      "arguments": []
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 0,
+    "matching": 0,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

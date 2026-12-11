@@ -1,6 +1,6 @@
 # library – diagrams
 
-library 0.0.1-SNAPSHOT · dddlens 0.1.0
+library 0.0.1-SNAPSHOT · dddlens 0.2.0
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence CheckingOutBookOnHold](#sequence-checkingoutbookonhold)
@@ -15,6 +15,9 @@ library 0.0.1-SNAPSHOT · dddlens 0.1.0
   - [Aggregate OverdueCheckout](#aggregate-overduecheckout)
   - [Aggregate Hold](#aggregate-hold)
   - [Aggregate PatronInformation](#aggregate-patroninformation)
+- [Inbound adapters](#inbound-adapters)
+  - [Inbound adapter overview](#inbound-adapter-overview)
+  - [Inbound adapter PatronProfileController](#inbound-adapter-patronprofilecontroller)
 - [Outbound adapters](#outbound-adapters)
   - [Outbound adapter overview](#outbound-adapter-overview)
   - [Outbound adapter other](#outbound-adapter-other)
@@ -92,6 +95,20 @@ library 0.0.1-SNAPSHOT · dddlens 0.1.0
 [![Aggregate PatronInformation](domain/aggregate-PatronInformation.plantuml.svg)](domain/aggregate-PatronInformation.plantuml.svg)
 
 [PlantUML](domain/aggregate-PatronInformation.puml)
+
+## Inbound adapters
+
+### Inbound adapter overview
+
+[![Inbound adapter overview](adapter-in/adapter-in-overview.plantuml.svg)](adapter-in/adapter-in-overview.plantuml.svg)
+
+[PlantUML](adapter-in/adapter-in-overview.puml)
+
+### Inbound adapter PatronProfileController
+
+[![Inbound adapter PatronProfileController](adapter-in/adapter-in-PatronProfileController.plantuml.svg)](adapter-in/adapter-in-PatronProfileController.plantuml.svg)
+
+[PlantUML](adapter-in/adapter-in-PatronProfileController.puml)
 
 ## Outbound adapters
 

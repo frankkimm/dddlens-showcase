@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> xml-topic]
+[<note> Address: xml-topic;Messages: io.github.springwolf.examples.kafka.dtos.XmlPayloadDto] -- [<pipe> xml-topic]
+[<pipe> xml-topic] ->  [<participant> springwolf-kafka|XmlConsumer]

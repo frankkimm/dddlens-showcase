@@ -1,7 +1,191 @@
 {
   "formatVersion": 1,
   "generator": {
-    "dddlens": "0.1.0"
+    "dddlens": "0.2.0",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
   },
   "language": "en",
   "application": {
@@ -14,18 +198,45 @@
       "interfaces.."
     ],
     "ignoredPackages": [
-      "application.util..",
       "domain.shared..",
       "infrastructure.messaging.jms..",
       "interfaces.booking.facade.dto..",
       "interfaces.booking.facade.internal.assembler..",
       "interfaces.booking.web..",
       "interfaces.handling.file..",
-      "interfaces.tracking.web.."
+      "interfaces.tracking.web..",
+      "infrastructure.logging..",
+      "application.util.."
     ],
     "revision": {
       "commit": "4d26b8fd59a7f0bac6e42d5d19a8cd1b379353b5",
       "dirty": false
+    },
+    "code": {
+      "files": 103,
+      "lines": 5977,
+      "largest": [
+        {
+          "type": "org.eclipse.cargotracker.domain.model.cargo.Delivery",
+          "lines": 315
+        },
+        {
+          "type": "org.eclipse.cargotracker.application.util.SampleDataGenerator",
+          "lines": 302
+        },
+        {
+          "type": "org.eclipse.cargotracker.domain.model.voyage.SampleVoyages",
+          "lines": 291
+        },
+        {
+          "type": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent",
+          "lines": 254
+        },
+        {
+          "type": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "lines": 170
+        }
+      ]
     }
   },
   "basis": {
@@ -63,8 +274,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "services",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -87,8 +298,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "services",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -111,8 +322,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "services",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -135,8 +346,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "services",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -165,8 +376,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "services",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -195,8 +406,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "services",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -232,16 +443,7 @@
           "details": {
             "identityField": "id"
           },
-          "overruled": [
-            {
-              "role": "VALUE_OBJECT",
-              "source": {
-                "kind": "YAML_RULE",
-                "ref": "values",
-                "priority": 0
-              }
-            }
-          ]
+          "overruled": []
         }
       ],
       "placement": {
@@ -294,8 +496,8 @@
           "family": "DDD",
           "role": "VALUE_OBJECT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "values",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -330,8 +532,8 @@
           "family": "DDD",
           "role": "VALUE_OBJECT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "values",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -359,8 +561,8 @@
           "family": "DDD",
           "role": "VALUE_OBJECT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "values",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -393,16 +595,7 @@
           "details": {
             "identityField": "id"
           },
-          "overruled": [
-            {
-              "role": "VALUE_OBJECT",
-              "source": {
-                "kind": "YAML_RULE",
-                "ref": "values",
-                "priority": 0
-              }
-            }
-          ]
+          "overruled": []
         }
       ],
       "placement": {
@@ -429,8 +622,8 @@
           "family": "DDD",
           "role": "VALUE_OBJECT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "values",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -470,8 +663,8 @@
           "family": "DDD",
           "role": "VALUE_OBJECT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "values",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -572,8 +765,8 @@
           "family": "DDD",
           "role": "DOMAIN_SERVICE",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[domain.model.handling.HandlingEventFactory]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -756,8 +949,8 @@
           "family": "DDD",
           "role": "VALUE_OBJECT",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[domain.model.location.UnLocode]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -828,8 +1021,8 @@
           "family": "DDD",
           "role": "VALUE_OBJECT",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[domain.model.voyage.Schedule]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -903,8 +1096,8 @@
           "family": "DDD",
           "role": "VALUE_OBJECT",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[domain.model.voyage.VoyageNumber]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -956,8 +1149,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[domain.service.RoutingService]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -975,18 +1168,6 @@
     {
       "name": "org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated",
       "kind": "ANNOTATION",
-      "roles": [],
-      "placement": {
-        "layer": {
-          "name": "infrastructure",
-          "abbreviation": "infrastructure"
-        },
-        "module": "cargotracker"
-      }
-    },
-    {
-      "name": "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer",
-      "kind": "CLASS",
       "roles": [],
       "placement": {
         "layer": {
@@ -1122,8 +1303,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[infrastructure.routing.ExternalRoutingService]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -1206,8 +1387,8 @@
           "family": "DDD",
           "role": "APPLICATION_SERVICE",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[interfaces.booking.facade.internal.DefaultBookingServiceFacade]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -1256,8 +1437,8 @@
           "family": "HEXAGONAL",
           "role": "PRIMARY_ADAPTER",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "primary-adapters",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -1367,8 +1548,8 @@
           "family": "HEXAGONAL",
           "role": "PRIMARY_ADAPTER",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "primary-adapters",
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
             "priority": 0
           },
           "details": {},
@@ -2038,13 +2219,6 @@
       "category": "UNASSIGNED_IN_SCOPE",
       "code": "DDDLENS-103",
       "severity": "WARNING",
-      "type": "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer",
-      "message": "org.eclipse.cargotracker.infrastructure.logging.LoggerProducer has no role."
-    },
-    {
-      "category": "UNASSIGNED_IN_SCOPE",
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
       "type": "org.eclipse.cargotracker.interfaces.Coordinates",
       "message": "org.eclipse.cargotracker.interfaces.Coordinates has no role."
     },
@@ -2103,27 +2277,6 @@
       "severity": "WARNING",
       "type": "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport",
       "message": "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport has no role."
-    },
-    {
-      "category": "USE_CASE_CHAIN_OPEN",
-      "code": "DDDLENS-117",
-      "severity": "INFO",
-      "type": "org.eclipse.cargotracker.application.BookingService",
-      "message": "Use case BookingService: the chain ends at TransitEdge (unassigned type)."
-    },
-    {
-      "category": "USE_CASE_CHAIN_OPEN",
-      "code": "DDDLENS-117",
-      "severity": "INFO",
-      "type": "org.eclipse.cargotracker.application.BookingService",
-      "message": "Use case BookingService: the chain ends at TransitPath (unassigned type)."
-    },
-    {
-      "category": "USE_CASE_CHAIN_OPEN",
-      "code": "DDDLENS-117",
-      "severity": "INFO",
-      "type": "org.eclipse.cargotracker.infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer",
-      "message": "Use case HandlingEventRegistrationAttemptConsumer: the chain ends at HandlingEventRegistrationAttempt (unassigned type)."
     }
   ],
   "adapters": {
@@ -2660,27 +2813,282 @@
         {
           "kind": "TABLE",
           "name": "cargo",
-          "access": "WRITE"
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "location",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "voyage",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         }
       ],
-      "openEnds": [
+      "openEnds": [],
+      "edges": [
         {
-          "at": "org.eclipse.pathfinder.api.TransitEdge",
-          "reason": "UNASSIGNED_TYPE"
+          "from": "org.eclipse.cargotracker.application.BookingService",
+          "to": "org.eclipse.cargotracker.application.internal.DefaultBookingService"
         },
         {
-          "at": "org.eclipse.pathfinder.api.TransitPath",
-          "reason": "UNASSIGNED_TYPE"
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "to": "org.eclipse.cargotracker.domain.service.RoutingService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.service.RoutingService",
+          "to": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository",
+          "to": "TABLE:cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository",
+          "to": "TABLE:location"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository",
+          "to": "TABLE:voyage"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Leg"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "to": "org.eclipse.cargotracker.domain.model.location.Location"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "to": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.interfaces.booking.facade.internal.DefaultBookingServiceFacade",
+          "to": "org.eclipse.cargotracker.application.BookingService"
+        }
+      ],
+      "steps": [
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "assignCargoToRoute",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "assignToRoute",
+          "line": 61
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "bookNewCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "<init>",
+          "line": 37
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "bookNewCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getTrackingId",
+          "line": 41
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDeadline",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getOrigin",
+          "line": 91
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDeadline",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getRouteSpecification",
+          "line": 91
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDeadline",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "specifyNewRoute",
+          "line": 92
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDestination",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getOrigin",
+          "line": 74
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDestination",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getRouteSpecification",
+          "line": 74
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDestination",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "specifyNewRoute",
+          "line": 75
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "requestPossibleRoutesForCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getRouteSpecification",
+          "line": 54
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "assignCargoToRoute",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "find",
+          "line": 59
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "assignCargoToRoute",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "store",
+          "line": 62
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "bookNewCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "nextTrackingId",
+          "line": 31
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "bookNewCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "store",
+          "line": 39
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDeadline",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "find",
+          "line": 87
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDeadline",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "store",
+          "line": 94
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDestination",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "find",
+          "line": 69
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDestination",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "store",
+          "line": 77
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "requestPossibleRoutesForCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "find",
+          "line": 48
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "bookNewCargo",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+          "called": "find",
+          "line": 32
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "changeDestination",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+          "called": "find",
+          "line": 70
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultBookingService",
+          "method": "requestPossibleRoutesForCargo",
+          "to": "org.eclipse.cargotracker.domain.service.RoutingService",
+          "called": "fetchRoutesForSpecification",
+          "line": 54
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "method": "toLeg",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Leg",
+          "called": "<init>",
+          "line": 91
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "method": "fetchRoutesForSpecification",
+          "to": "org.eclipse.cargotracker.domain.model.location.Location",
+          "called": "getUnLocode",
+          "line": 58
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "method": "toLeg",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+          "called": "find",
+          "line": 93
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.routing.ExternalRoutingService",
+          "method": "toLeg",
+          "to": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository",
+          "called": "find",
+          "line": 92
         }
       ]
     },
@@ -2754,15 +3162,137 @@
         {
           "kind": "TABLE",
           "name": "cargo",
-          "access": "WRITE"
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "handlingevent",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         }
       ],
-      "openEnds": []
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "to": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.CargoInspectionService",
+          "to": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.CargoHandledConsumer",
+          "to": "org.eclipse.cargotracker.application.CargoInspectionService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository",
+          "to": "TABLE:cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository",
+          "to": "TABLE:handlingevent"
+        }
+      ],
+      "steps": [
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "called": "cargoHasArrived",
+          "line": 42
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "called": "cargoWasMisdirected",
+          "line": 38
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "deriveDeliveryProgress",
+          "line": 35
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getDelivery",
+          "line": 37
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "find",
+          "line": 25
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "store",
+          "line": 45
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+          "called": "lookupHandlingHistoryOfCargo",
+          "line": 33
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoHasArrived",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getTrackingId",
+          "line": 68
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoWasMisdirected",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getTrackingId",
+          "line": 57
+        }
+      ]
     },
     {
       "entry": "org.eclipse.cargotracker.application.HandlingEventService",
@@ -2872,25 +3402,184 @@
         {
           "kind": "TABLE",
           "name": "cargo",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "handlingevent",
-          "access": "WRITE"
+          "access": "WRITE",
+          "uses": [
+            "INSERTS"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "location",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "voyage",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         }
       ],
-      "openEnds": []
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "to": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.HandlingEventService",
+          "to": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "to": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer",
+          "to": "org.eclipse.cargotracker.application.HandlingEventService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository",
+          "to": "TABLE:cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository",
+          "to": "TABLE:handlingevent"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository",
+          "to": "TABLE:location"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository",
+          "to": "TABLE:voyage"
+        }
+      ],
+      "steps": [
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "method": "registerHandlingEvent",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "called": "cargoWasHandled",
+          "line": 52
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "method": "registerHandlingEvent",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "called": "createHandlingEvent",
+          "line": 41
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "method": "registerHandlingEvent",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+          "called": "store",
+          "line": 49
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "method": "findCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "find",
+          "line": 64
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "method": "createHandlingEvent",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent",
+          "called": "<init>",
+          "line": 54
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "method": "findLocation",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+          "called": "find",
+          "line": 88
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "method": "findVoyage",
+          "to": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository",
+          "called": "find",
+          "line": 78
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoWasHandled",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getTrackingId",
+          "line": 46
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoWasHandled",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent",
+          "called": "getCargo",
+          "line": 39
+        }
+      ]
     },
     {
       "entry": "org.eclipse.cargotracker.infrastructure.messaging.jms.CargoHandledConsumer",
@@ -2963,15 +3652,143 @@
         {
           "kind": "TABLE",
           "name": "cargo",
-          "access": "WRITE"
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "handlingevent",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         }
       ],
-      "openEnds": []
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "to": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.CargoInspectionService",
+          "to": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.CargoHandledConsumer",
+          "to": "org.eclipse.cargotracker.application.CargoInspectionService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository",
+          "to": "TABLE:cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository",
+          "to": "TABLE:handlingevent"
+        }
+      ],
+      "steps": [
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "called": "cargoHasArrived",
+          "line": 42
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "called": "cargoWasMisdirected",
+          "line": 38
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "deriveDeliveryProgress",
+          "line": 35
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getDelivery",
+          "line": 37
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "find",
+          "line": 25
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "store",
+          "line": 45
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultCargoInspectionService",
+          "method": "inspectCargo",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+          "called": "lookupHandlingHistoryOfCargo",
+          "line": 33
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.CargoHandledConsumer",
+          "method": "",
+          "to": "org.eclipse.cargotracker.application.CargoInspectionService",
+          "called": "inspectCargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoHasArrived",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getTrackingId",
+          "line": 68
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoWasMisdirected",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getTrackingId",
+          "line": 57
+        }
+      ]
     },
     {
       "entry": "org.eclipse.cargotracker.infrastructure.messaging.jms.DeliveredCargoConsumer",
@@ -3098,28 +3915,188 @@
         {
           "kind": "TABLE",
           "name": "cargo",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "handlingevent",
-          "access": "WRITE"
+          "access": "WRITE",
+          "uses": [
+            "INSERTS"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "location",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         },
         {
           "kind": "TABLE",
           "name": "voyage",
-          "access": "READ"
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
         }
       ],
-      "openEnds": [
+      "openEnds": [],
+      "edges": [
         {
-          "at": "org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt",
-          "reason": "UNASSIGNED_TYPE"
+          "from": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "to": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.HandlingEventService",
+          "to": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory"
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "to": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository",
+          "to": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer",
+          "to": "org.eclipse.cargotracker.application.HandlingEventService"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaCargoRepository",
+          "to": "TABLE:cargo"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaHandlingEventRepository",
+          "to": "TABLE:handlingevent"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaLocationRepository",
+          "to": "TABLE:location"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.persistence.jpa.JpaVoyageRepository",
+          "to": "TABLE:voyage"
+        }
+      ],
+      "steps": [
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "method": "registerHandlingEvent",
+          "to": "org.eclipse.cargotracker.application.ApplicationEvents",
+          "called": "cargoWasHandled",
+          "line": 52
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "method": "registerHandlingEvent",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "called": "createHandlingEvent",
+          "line": 41
+        },
+        {
+          "from": "org.eclipse.cargotracker.application.internal.DefaultHandlingEventService",
+          "method": "registerHandlingEvent",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEventRepository",
+          "called": "store",
+          "line": 49
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "method": "findCargo",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.CargoRepository",
+          "called": "find",
+          "line": 64
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "method": "createHandlingEvent",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent",
+          "called": "<init>",
+          "line": 54
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "method": "findLocation",
+          "to": "org.eclipse.cargotracker.domain.model.location.LocationRepository",
+          "called": "find",
+          "line": 88
+        },
+        {
+          "from": "org.eclipse.cargotracker.domain.model.handling.HandlingEventFactory",
+          "method": "findVoyage",
+          "to": "org.eclipse.cargotracker.domain.model.voyage.VoyageRepository",
+          "called": "find",
+          "line": 78
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer",
+          "method": "",
+          "to": "org.eclipse.cargotracker.application.HandlingEventService",
+          "called": "registerHandlingEvent"
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoWasHandled",
+          "to": "org.eclipse.cargotracker.domain.model.cargo.Cargo",
+          "called": "getTrackingId",
+          "line": 46
+        },
+        {
+          "from": "org.eclipse.cargotracker.infrastructure.messaging.jms.JmsApplicationEvents",
+          "method": "cargoWasHandled",
+          "to": "org.eclipse.cargotracker.domain.model.handling.HandlingEvent",
+          "called": "getCargo",
+          "line": 39
         }
       ]
     },
@@ -3290,6 +4267,13 @@
       "subject": "org.eclipse.cargotracker.interfaces.handling.rest.HandlingReportService",
       "nomnoml": "adapter-in/adapter-in-HandlingReportService.svg",
       "plantUml": "adapter-in/adapter-in-HandlingReportService.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_OVERVIEW",
+      "id": "adapter-out-overview",
+      "title": "Outbound adapter overview",
+      "nomnoml": "adapter-out/adapter-out-overview.svg",
+      "plantUml": "adapter-out/adapter-out-overview.plantuml.svg"
     },
     {
       "kind": "USE_CASE",

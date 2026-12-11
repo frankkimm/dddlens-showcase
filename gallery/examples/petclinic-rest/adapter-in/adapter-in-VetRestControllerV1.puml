@@ -1,0 +1,135 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Inbound adapter VetRestControllerV1
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<PrimaryAdapter>> #DAE8FC
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+class "⟦rest:spr⟧ VetRestControllerV1" as C_VetRestControllerV1 <<PrimaryAdapter>>
+class "⟦service:spr⟧ ClinicService" as C_ClinicService <<ApplicationService>> {
+  --
+  {method} +Pet findPetById(id: int)
+  {method} +Collection<Pet> findAllPets()
+  {method} +Page<Pet> findPets(Pageable)
+  {method} +void savePet(Pet)
+  {method} +void deletePet(Pet)
+  {method} +Collection<Visit> findVisitsByPetId(petId: int)
+  {method} +Visit findVisitById(visitId: int)
+  {method} +Collection<Visit> findAllVisits()
+  {method} +void saveVisit(Visit)
+  {method} +void deleteVisit(Visit)
+  {method} +Vet findVetById(id: int)
+  {method} +Collection<Vet> findVets()
+  {method} +Collection<Vet> findAllVets()
+  {method} +void saveVet(Vet)
+  {method} +void deleteVet(Vet)
+  {method} +Owner findOwnerById(id: int)
+  {method} +Collection<Owner> findAllOwners()
+  {method} +Page<Owner> findOwners(lastName: String, Pageable)
+  {method} +void saveOwner(Owner)
+  {method} +void deleteOwner(Owner)
+  {method} +Collection<Owner> findOwnerByLastName(lastName: String)
+  {method} +PetType findPetTypeById(petTypeId: int)
+  {method} +Collection<PetType> findAllPetTypes()
+  {method} +Collection<PetType> findPetTypes()
+  {method} +void savePetType(PetType)
+  {method} +void deletePetType(PetType)
+  {method} +Specialty findSpecialtyById(specialtyId: int)
+  {method} +Collection<Specialty> findAllSpecialties()
+  {method} +void saveSpecialty(Specialty)
+  {method} +void deleteSpecialty(Specialty)
+  {method} +List<Specialty> findSpecialtiesByNameIn(Set<String>)
+}
+class "⟦model:spr⟧ Pet" as C_Pet <<AggregateRoot>> {
+  {field} birthDate: LocalDate
+  {field} type: PetType
+  {field} owner: Owner
+  {field} visits: Set<Visit>
+  {field} name: String
+  {field} id: Integer
+}
+class "⟦model:spr⟧ Visit" as C_Visit <<AggregateRoot>> {
+  {field} date: LocalDate
+  {field} description: String
+  {field} pet: Pet
+  {field} id: Integer
+}
+class "⟦model:spr⟧ Vet" as C_Vet <<AggregateRoot>> {
+  {field} specialties: Set<Specialty>
+  {field} firstName: String
+  {field} lastName: String
+  {field} id: Integer
+}
+class "⟦model:spr⟧ Owner" as C_Owner <<AggregateRoot>> {
+  {field} address: String
+  {field} city: String
+  {field} telephone: String
+  {field} pets: Set<Pet>
+  {field} firstName: String
+  {field} lastName: String
+  {field} id: Integer
+}
+class "⟦model:spr⟧ PetType" as C_PetType <<AggregateRoot>> {
+  {field} name: String
+  {field} id: Integer
+}
+class "⟦model:spr⟧ Specialty" as C_Specialty <<AggregateRoot>> {
+  {field} name: String
+  {field} id: Integer
+}
+C_VetRestControllerV1 --> C_ClinicService
+C_ClinicService ..> C_Pet : provides
+C_Pet ..> C_ClinicService : «is processed by»
+C_ClinicService ..> C_Visit : provides
+C_Visit ..> C_ClinicService : «is processed by»
+C_ClinicService ..> C_Vet : provides
+C_Vet ..> C_ClinicService : «is processed by»
+C_ClinicService ..> C_Owner : provides
+C_Owner ..> C_ClinicService : «is processed by»
+C_ClinicService ..> C_PetType : provides
+C_PetType ..> C_ClinicService : «is processed by»
+C_ClinicService ..> C_Specialty : provides
+C_Specialty ..> C_ClinicService : «is processed by»
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | spr — spring-petclinic-rest |
+|<#EEE8D5> ApplicationService | rest — rest |  |
+|<#DAE8FC> PrimaryAdapter | service — service |  |
+endlegend
+right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+@enduml

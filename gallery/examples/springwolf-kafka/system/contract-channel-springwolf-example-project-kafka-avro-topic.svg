@@ -1,0 +1,74 @@
+<svg version="1.1" baseProfile="full" width="1253.0" height="168.0" viewBox="0 0 1253 168" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.participant: fill=#D5E8D4 bold
+	#.usecase: fill=#FFF2CC
+	[&lt;pipe&gt; avro-topic]
+	[&lt;note&gt; Address: avro-topic;Messages: io.github.springwolf.examples.kafka.dto.avro.AnotherPayloadAvroDto] -- [&lt;pipe&gt; avro-topic]
+	[&lt;pipe&gt; avro-topic] -&gt;  [&lt;participant&gt; springwolf-kafka|AvroConsumer]
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="168.0" width="1253.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 16)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M669.0 48.0 L729 48 L789 48 L789.0 48.0 " fill="none"></path>
+					</g>
+					<path d="M900.0 48.0 L960 48 L1000 48 L1000.0 48.0 " fill="none"></path>
+					<path d="M980.0 64.0 L1000.0 48.0 L980.0 32.0 L1020.0 48.0 Z"></path>
+					<g data-name="avro-topic">
+						<g fill="#eee8d5" stroke="#33322E" data-name="avro-topic">
+							<rect x="789.0" y="24.0" height="48.0" width="111.0" stroke="none" data-name="avro-topic"></rect>
+							<path d="M789.0 24.0 L900.0 24.0" fill="none" data-name="avro-topic"></path>
+							<path d="M789.0 72.0 L900.0 72.0" fill="none" data-name="avro-topic"></path>
+							<ellipse cx="900.0" cy="48.0" rx="12.0" ry="24.0" data-name="avro-topic"></ellipse>
+							<path d="M789.0 72.0 L788.4 72.0 L787.8 71.9 L787.2 71.7 L786.6 71.5 L786.0 71.3 L785.5 70.9 L784.9 70.6 L784.3 70.1 L783.8 69.6 L783.3 69.1 L782.7 68.5 L782.2 67.8 L781.8 67.1 L781.3 66.4 L780.8 65.6 L780.4 64.8 L780.0 63.9 L779.6 63.0 L779.3 62.0 L778.9 61.0 L778.6 60.0 L778.3 58.9 L778.1 57.9 L777.8 56.8 L777.6 55.6 L777.4 54.5 L777.3 53.3 L777.2 52.2 L777.1 51.0 L777.0 49.8 L777.0 48.6 L777.0 47.4 L777.0 46.2 L777.1 45.0 L777.2 43.8 L777.3 42.7 L777.4 41.5 L777.6 40.4 L777.8 39.2 L778.1 38.1 L778.3 37.1 L778.6 36.0 L778.9 35.0 L779.3 34.0 L779.6 33.0 L780.0 32.1 L780.4 31.2 L780.8 30.4 L781.3 29.6 L781.8 28.9 L782.2 28.2 L782.7 27.5 L783.3 26.9 L783.8 26.4 L784.3 25.9 L784.9 25.4 L785.5 25.1 L786.0 24.7 L786.6 24.5 L787.2 24.3 L787.8 24.1 L788.4 24.0 L789.0 24.0" data-name="avro-topic"></path>
+						</g>
+						<g transform="translate(781, 24)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="avro-topic" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="avro-topic" data-compartment="0">
+								<text x="39.5" y="14.1" stroke="none" text-anchor="middle" data-name="avro-topic" data-compartment="0">avro-topic</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Address: avro-topic">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Address: avro-topic">
+							<path d="M0.0 16.0 L653.0 16.0 L669.0 32.0 L669.0 80.0 L0.0 80.0 L0.0 16.0 Z" data-name="Address: avro-topic"></path>
+							<path d="M653.0 16.0 L653.0 32.0 L669.0 32.0" fill="none" data-name="Address: avro-topic"></path>
+						</g>
+						<g transform="translate(0, 16)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Address: avro-topic" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="Address: avro-topic" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Address: avro-topic" data-compartment="0">Address: avro-topic</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Address: avro-topic" data-compartment="0">Messages: io.github.springwolf.examples.kafka.dto.avro.AnotherPayloadAvroDto</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="springwolf-kafka">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="springwolf-kafka">
+							<rect x="1020.0" y="0.0" height="96.0" width="161.0" data-name="springwolf-kafka"></rect>
+							<path d="M1020.0 48.0 L1181.0 48.0" fill="none" data-name="springwolf-kafka"></path>
+						</g>
+						<g transform="translate(1020, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="springwolf-kafka" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="springwolf-kafka" data-compartment="0">
+								<text x="64.5" y="14.1" stroke="none" text-anchor="middle" data-name="springwolf-kafka" data-compartment="0">springwolf-kafka</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1020, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="springwolf-kafka" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="springwolf-kafka" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="springwolf-kafka" data-compartment="1">AvroConsumer</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

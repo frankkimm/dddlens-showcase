@@ -29,11 +29,14 @@
 <tr><td>ERROR</td><td style="text-align: right">0</td></tr>
 <tr><td>WARNING</td><td style="text-align: right">8</td></tr>
 <tr><td>INFO</td><td style="text-align: right">0</td></tr>
+<tr><td>Source files</td><td style="text-align: right">25</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">3481</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>org.mybatis.jpetstore.domain.Order</code> (613), <code>org.mybatis.jpetstore.domain.Account</code> (366), <code>org.mybatis.jpetstore.domain.Item</code> (257), <code>org.mybatis.jpetstore.web.controllers.AccountController</code> (223), <code>org.mybatis.jpetstore.web.controllers.OrderController</code> (221)</td></tr>
 </table>
 <h2>Types and roles</h2>
 <table>
 <tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
-<tr><td><code>org.mybatis.jpetstore.domain.Cart</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[domain.Cart]</td><td></td></tr>
+<tr><td><code>org.mybatis.jpetstore.domain.Cart</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal-application</td><td></td></tr>
 </table>
 <h2>Findings</h2>
 <table>
@@ -53,6 +56,12 @@
 <li>Repository: https://github.com/mybatis/jpetstore-6 @ <code>c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23</code></li>
 <li>25 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
 </ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>1</td><td><code>Cart</code></td></tr>
+<tr><td><code>technicalPackages</code></td><td>1</td><td><code>mapper..</code></td></tr>
+</table>
 
 </body>
 </html>

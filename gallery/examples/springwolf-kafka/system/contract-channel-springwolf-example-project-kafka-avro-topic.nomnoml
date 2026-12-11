@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> avro-topic]
+[<note> Address: avro-topic;Messages: io.github.springwolf.examples.kafka.dto.avro.AnotherPayloadAvroDto] -- [<pipe> avro-topic]
+[<pipe> avro-topic] ->  [<participant> springwolf-kafka|AvroConsumer]

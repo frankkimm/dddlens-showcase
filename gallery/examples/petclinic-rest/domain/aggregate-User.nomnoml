@@ -1,0 +1,90 @@
+// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+model — model
+repository — repository
+service — service
+]
+[<LGS> Modules |
+spr — spring-petclinic-rest
+]
+]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcUserRepositoryImpl <<Repository>> |
++ void save(User)
+]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaUserRepositoryImpl <<Repository>> |
++ void save(User)
+]
+// !!! org.springframework.samples.petclinic.repository.UserRepository !!!
+[<R> ⟦repository:spr⟧ UserRepository <<Repository>> |
++ void save(User)
+]
+// !!! org.springframework.samples.petclinic.service.UserServiceImpl !!!
+[<AS> ⟦service:spr⟧ UserService <<ApplicationService>> |
++ void saveUser(User)
+]
+[<AF> User <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.User !!!
+[<AR> ⟦model:spr⟧ User <<AggregateRoot>> |
+username: String
+password: String
+enabled: Boolean
+roles: Set<Role>
+|
++ void addRole(String)
++ void setEnabled(Boolean)
++ void setPassword(String)
++ void setRoles(Set)
++ void setUsername(String)
+]
+// !!! org.springframework.samples.petclinic.model.Role !!!
+[<E> ⟦model:spr⟧ Role <<Entity>> |
+user: User
+name: String
+|
++ void setName(String)
++ void setUser(User)
+]
+[<AR>⟦model:spr⟧ User <<AggregateRoot>>]  +-[<label> roles 0..*] - [<E>⟦model:spr⟧ Role <<Entity>>]
+]
+[<AS>⟦service:spr⟧ UserService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ UserRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcUserRepositoryImpl <<Repository>>]  --[<label> <<calls>> Role.getName, User.getRoles, User.getUsername] --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaUserRepositoryImpl <<Repository>>]  --[<label> <<calls>> User.getUsername] --> [<AF> User <<Aggregate>>]
+[<AS>⟦service:spr⟧ UserService <<ApplicationService>>]  --[<label> <<calls>> Role.getName, Role.getUser, Role.setName, …] --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ UserRepository <<Repository>>]  --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcUserRepositoryImpl <<Repository>>]  --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaUserRepositoryImpl <<Repository>>]  --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcUserRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ UserRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaUserRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ UserRepository <<Repository>>]

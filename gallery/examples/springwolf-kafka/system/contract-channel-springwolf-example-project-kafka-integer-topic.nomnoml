@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> integer-topic]
+[<note> Address: integer-topic;Messages: java.lang.Integer] -- [<pipe> integer-topic]
+[<pipe> integer-topic] ->  [<participant> springwolf-kafka|IntegerConsumer]

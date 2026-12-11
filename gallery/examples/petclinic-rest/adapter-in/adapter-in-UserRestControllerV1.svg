@@ -1,0 +1,256 @@
+<svg version="1.1" baseProfile="full" width="1514.0" height="448.0" viewBox="0 0 1514 448" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.PA:fill=#DAE8FC bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;PA&gt; PrimaryAdapter]
+	]
+	[&lt;LGS&gt; Layers |
+	model — model
+	rest — rest
+	service — service
+	]
+	[&lt;LGS&gt; Modules |
+	spr — spring-petclinic-rest
+	]
+	]
+	
+	[&lt;PA&gt; ⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;AS&gt; ⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void saveUser(User)
+	]
+	[&lt;AR&gt; ⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt; |
+	username: String
+	password: String
+	enabled: Boolean
+	roles: Set&lt;Role&gt;
+	]
+	
+	[&lt;PA&gt;⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AR&gt;⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="448.0" width="1514.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M936.0 280.0 L936 300 L993.2120546752001 317.99929810006296 L993.2 318.0 " fill="none"></path>
+					<path d="M985.3 321.1 L993.2 318.0 L988.5 310.9 L999.6 320.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1292.0 160.5 L1292 228 L1292 248 L1292.0 248.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1292.0 280.0 L1292 300 L1234.7879453248 317.99929810006296 L1234.8 318.0 " fill="none"></path>
+					</g>
+					<path d="M1239.5 310.9 L1234.8 318.0 L1242.7 321.1 L1228.4 320.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1086.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1086.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="535.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="571.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L571.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="277.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#88FF88" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="175.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="PrimaryAdapter">
+														<g fill="#DAE8FC" stroke="#33322E" data-name="PrimaryAdapter">
+															<rect x="377.0" y="0.0" height="32.0" width="138.0" data-name="PrimaryAdapter"></rect>
+														</g>
+														<g transform="translate(377, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PrimaryAdapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PrimaryAdapter" data-compartment="0">
+																<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="PrimaryAdapter" data-compartment="0">PrimaryAdapter</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="611.0" y="11.5" height="97.0" width="156.0" data-name="Layers"></rect>
+											<path d="M611.0 43.5 L767.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(611, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="70.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(611, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">model — model</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">rest — rest</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">service — service</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="807.0" y="28.0" height="64.0" width="223.0" data-name="Modules"></rect>
+											<path d="M807.0 60.0 L1030.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(807, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="103.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(807, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">spr — spring-petclinic-rest</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="710.5" y="248.0" height="32.0" width="451.0" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(710.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="217.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="900.5" y="320.0" height="72.0" width="427.0" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M900.5 352.0 L1327.5 352.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M900.5 360.0 L1327.5 360.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(900.5, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="205.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(900.5, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(900.5, 360)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveUser(User)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;">
+						<g fill="#88FF88" stroke="#33322E" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;">
+							<rect x="1126.0" y="47.5" height="113.0" width="332.0" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+							<path d="M1126.0 79.5 L1458.0 79.5" fill="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1126, 47.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+								<text x="158.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1126, 79.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">username: String</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">password: String</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">enabled: Boolean</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">roles: Set&lt;Role&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;is processed by&gt;&gt;">
+						
+						<g transform="translate(1201.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">&lt;&lt;is processed by&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

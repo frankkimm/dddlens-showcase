@@ -1,0 +1,74 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title petclinic-angular /owners/:id/edit
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Component>> #DAE8FC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Endpoint>> #F8CECC
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<FrontendService>> #EEE8D5
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<Operation>> #FFF2CC
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Route>> #D5E8D4
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "petclinic-angular" as F_petclinic_angular <<Frontend>> {
+  class "/owners/:id/edit" as C_petclinic_angular___owners__id_edit <<Route>> {
+    {field} OwnerEditComponent
+  }
+  class "OwnerEditComponent" as C_petclinic_angular__OwnerEditComponent <<Component>>
+  class "AppComponent" as C_petclinic_angular__AppComponent <<Component>>
+  class "router-outlet" as C_petclinic_angular__router_outlet <<Component>> {
+    {field} external
+  }
+  class "OwnerService" as C_petclinic_angular__OwnerService <<FrontendService>>
+}
+package "petclinic-rest" as F_petclinic_rest <<Application>> {
+  class "GET /petclinic/api/owners/{ownerId}" as C_petclinic_rest__GET__petclinic_api_owners__ownerId_ <<Operation>> {
+    {field} getOwner
+  }
+  class "OwnerRestControllerV1.getOwner" as C_petclinic_rest__OwnerRestControllerV1_getOwner <<Endpoint>>
+  class "PUT /petclinic/api/owners/{ownerId}" as C_petclinic_rest__PUT__petclinic_api_owners__ownerId_ <<Operation>> {
+    {field} updateOwner
+  }
+  class "OwnerRestControllerV1.updateOwner" as C_petclinic_rest__OwnerRestControllerV1_updateOwner <<Endpoint>>
+}
+C_petclinic_angular___owners__id_edit --> C_petclinic_angular__OwnerEditComponent
+C_petclinic_angular__AppComponent *-- C_petclinic_angular__router_outlet
+C_petclinic_angular__OwnerEditComponent --> C_petclinic_angular__OwnerService
+C_petclinic_rest__GET__petclinic_api_owners__ownerId_ --> C_petclinic_rest__OwnerRestControllerV1_getOwner
+C_petclinic_angular__OwnerService --> C_petclinic_rest__GET__petclinic_api_owners__ownerId_ : getOwnerById
+C_petclinic_rest__PUT__petclinic_api_owners__ownerId_ --> C_petclinic_rest__OwnerRestControllerV1_updateOwner
+C_petclinic_angular__OwnerService --> C_petclinic_rest__PUT__petclinic_api_owners__ownerId_ : updateOwner
+@enduml

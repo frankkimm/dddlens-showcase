@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System – report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>System – report</h1>
+<h2>Summary</h2>
+<p>1 application(s), 0 external system(s), 0 connection(s), 0 relationship(s), 0 error(s), 1 warning(s), 14 note(s)</p>
+<h2>Diagrams</h2>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<h3>System – components</h3>
+<div class="figure">
+<a href="system-components.plantuml.svg" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"><img src="system-components.plantuml.svg" alt="System – components" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"></a>
+<p><a href="system-components.puml">PlantUML</a> · <a href="system-components.html">interactive (nomnoml)</a></p>
+</div>
+<h3>System – context map</h3>
+<div class="figure">
+<a href="system-context-map.plantuml.svg" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"><img src="system-context-map.plantuml.svg" alt="System – context map" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"></a>
+<p><a href="system-context-map.puml">PlantUML</a> · <a href="system-context-map.html">interactive (nomnoml)</a></p>
+</div>
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+<h2>Participants</h2>
+<table>
+<tr><th>Name</th><th>Kind</th><th>Status</th><th>Bounded contexts</th><th>offers</th><th>uses</th></tr>
+<tr><td>springwolf-kafka</td><td>application</td><td>analysed</td><td>springwolf-kafka</td><td></td><td></td></tr>
+</table>
+<h2>Message channels</h2>
+<table>
+<tr><th>application</th><th>Name</th><th>Technology</th><th>Direction</th><th>Contract channel</th><th>Location</th></tr>
+<tr><td>springwolf-kafka</td><td>another-topic</td><td>kafka</td><td>receives</td><td>another-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.ExampleConsumer#receiveAnotherPayloadBatched</td></tr>
+<tr><td>springwolf-kafka</td><td>avro-topic</td><td>kafka</td><td>receives</td><td>avro-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.AvroConsumer#receiveExampleAvroPayload</td></tr>
+<tr><td>springwolf-kafka</td><td>bean-ref-topic</td><td>kafka</td><td>receives</td><td>bean-ref-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.BeanRefConsumer#listen</td></tr>
+<tr><td>springwolf-kafka</td><td>example-producer-topic</td><td>kafka</td><td>sends</td><td></td><td>io.github.springwolf.examples.kafka.producers.AnotherProducer#sendMessage</td></tr>
+<tr><td>springwolf-kafka</td><td>example-producer-topic</td><td>kafka</td><td>sends</td><td></td><td>io.github.springwolf.examples.kafka.producers.NestedProducer#sendMessage</td></tr>
+<tr><td>springwolf-kafka</td><td>example-topic</td><td>kafka</td><td>receives</td><td>example-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.ExampleConsumer#receiveExamplePayload</td></tr>
+<tr><td>springwolf-kafka</td><td>integer-topic</td><td>kafka</td><td>receives</td><td>integer-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.IntegerConsumer#receiveIntegerPayload</td></tr>
+<tr><td>springwolf-kafka</td><td>multi-payload-topic</td><td>kafka</td><td>receives</td><td>multi-payload-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener#receiveAnotherPayload</td></tr>
+<tr><td>springwolf-kafka</td><td>multi-payload-topic</td><td>kafka</td><td>receives</td><td>multi-payload-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener#receiveExamplePayload</td></tr>
+<tr><td>springwolf-kafka</td><td>multi-payload-topic</td><td>kafka</td><td>receives</td><td>multi-payload-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener#receiveMonetaryAmount</td></tr>
+<tr><td>springwolf-kafka</td><td>no-payload-used-topic</td><td>kafka</td><td>receives</td><td>no-payload-used-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.NoPayloadUsedConsumer#receiveExamplePayload</td></tr>
+<tr><td>springwolf-kafka</td><td>nullable-topic</td><td>kafka</td><td>receives</td><td>nullable-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer#receiveNullablePayload</td></tr>
+<tr><td>springwolf-kafka</td><td>protobuf-topic</td><td>kafka</td><td>receives</td><td>protobuf-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.ProtobufConsumer#receiveExampleProtobufPayload</td></tr>
+<tr><td>springwolf-kafka</td><td>string-topic</td><td>kafka</td><td>receives</td><td>string-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.StringConsumer#receiveStringPayload</td></tr>
+<tr><td>springwolf-kafka</td><td>vehicle-topic</td><td>kafka</td><td>receives</td><td>vehicle-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.DiscriminatorConsumer#receiveExamplePayload</td></tr>
+<tr><td>springwolf-kafka</td><td>xml-topic</td><td>kafka</td><td>receives</td><td>xml-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.XmlConsumer#receiveExamplePayload</td></tr>
+<tr><td>springwolf-kafka</td><td>yaml-topic</td><td>kafka</td><td>receives</td><td>yaml-topic (address)</td><td>io.github.springwolf.examples.kafka.consumers.YamlConsumer#receiveExamplePayload</td></tr>
+</table>
+<h2>Contracts</h2>
+<table>
+<tr><th>Description</th><th>Contract channel</th><th>Address</th><th>Messages</th><th>Operations</th><th>Channels in the code</th></tr>
+<tr><td>Springwolf example project - Kafka</td><td>another-topic</td><td>another-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto</li></ul></td><td><ul><li>another-topic_receive_receiveAnotherPayloadBatched: receives</li><li>another-topic_send_sendMessage: sends</li></ul></td><td><ul><li>springwolf-kafka: another-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>avro-topic</td><td>avro-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dto.avro.AnotherPayloadAvroDto</li></ul></td><td><ul><li>avro-topic_receive_receiveExampleAvroPayload: receives</li></ul></td><td><ul><li>springwolf-kafka: avro-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>bean-ref-topic</td><td>bean-ref-topic</td><td><ul><li>java.lang.Object</li></ul></td><td><ul><li>bean-ref-topic_receive_listen: receives</li></ul></td><td><ul><li>springwolf-kafka: bean-ref-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>example-topic</td><td>example-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto</li></ul></td><td><ul><li>example-topic_receive_receiveExamplePayload: receives</li></ul></td><td><ul><li>springwolf-kafka: example-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>integer-topic</td><td>integer-topic</td><td><ul><li>java.lang.Integer</li></ul></td><td><ul><li>integer-topic_receive_receiveIntegerPayload: receives</li></ul></td><td><ul><li>springwolf-kafka: integer-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>multi-payload-topic</td><td>multi-payload-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto</li><li>io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto</li><li>javax.money.MonetaryAmount</li></ul></td><td><ul><li>multi-payload-topic_receive_ExampleClassLevelKafkaListener: receives</li><li>multi-payload-topic_receive_receiveMonetaryAmount: receives</li></ul></td><td><ul><li>springwolf-kafka: multi-payload-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>no-payload-used-topic</td><td>no-payload-used-topic</td><td><ul><li>PayloadNotUsed</li></ul></td><td><ul><li>no-payload-used-topic_receive_receiveExamplePayload: receives</li></ul></td><td><ul><li>springwolf-kafka: no-payload-used-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>nullable-topic</td><td>nullable-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dtos.RequiredAndNullablePayloadDto</li></ul></td><td><ul><li>nullable-topic_receive_receiveNullablePayload: receives</li></ul></td><td><ul><li>springwolf-kafka: nullable-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>protobuf-topic</td><td>protobuf-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dto.proto.ExamplePayloadProtobufDto.Message</li></ul></td><td><ul><li>protobuf-topic_receive_receiveExampleProtobufPayload: receives</li></ul></td><td><ul><li>springwolf-kafka: protobuf-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>string-topic</td><td>string-topic</td><td><ul><li>StringPayload (io.github.springwolf.examples.kafka.consumers.StringConsumer.StringEnvelope)</li><li>java.lang.String</li></ul></td><td><ul><li>string-topic_receive_receiveStringPayload: receives</li></ul></td><td><ul><li>springwolf-kafka: string-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>topic-defined-via-asyncPublisher-annotation</td><td>topic-defined-via-asyncPublisher-annotation</td><td><ul><li>io.github.springwolf.examples.kafka.dtos.NestedPayloadDto</li></ul></td><td><ul><li>topic-defined-via-asyncPublisher-annotation_send_sendMessage: sends</li></ul></td><td></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>vehicle-topic</td><td>vehicle-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dtos.discriminator.VehicleBase</li></ul></td><td><ul><li>vehicle-topic_receive_receiveExamplePayload: receives</li></ul></td><td><ul><li>springwolf-kafka: vehicle-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>xml-topic</td><td>xml-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dtos.XmlPayloadDto</li></ul></td><td><ul><li>xml-topic_receive_receiveExamplePayload: receives</li></ul></td><td><ul><li>springwolf-kafka: xml-topic (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - Kafka</td><td>yaml-topic</td><td>yaml-topic</td><td><ul><li>io.github.springwolf.examples.kafka.dtos.YamlPayloadDto</li></ul></td><td><ul><li>yaml-topic_receive_receiveExamplePayload: receives</li></ul></td><td><ul><li>springwolf-kafka: yaml-topic (address)</li></ul></td></tr>
+</table>
+<h2>Connections</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Source</th></tr>
+</table>
+<h2>Relationships of the context map</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Kind</th><th>Origin</th><th>Evidence</th><th>overridden</th></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>application</th><th>Subject</th><th>Message</th></tr>
+<tr><td>warning</td><td>channel-ambiguous</td><td>springwolf-kafka</td><td>example-producer-topic</td><td>the channel example-producer-topic fits the contract channels [another-topic, topic-defined-via-asyncPublisher-annotation]; it is assigned to none, the workspace can name one</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>another-topic</td><td>springwolf-kafka offers another-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>avro-topic</td><td>springwolf-kafka offers avro-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>bean-ref-topic</td><td>springwolf-kafka offers bean-ref-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>example-topic</td><td>springwolf-kafka offers example-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>integer-topic</td><td>springwolf-kafka offers integer-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>multi-payload-topic</td><td>springwolf-kafka offers multi-payload-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>no-payload-used-topic</td><td>springwolf-kafka offers no-payload-used-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>nullable-topic</td><td>springwolf-kafka offers nullable-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>protobuf-topic</td><td>springwolf-kafka offers protobuf-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>string-topic</td><td>springwolf-kafka offers string-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>vehicle-topic</td><td>springwolf-kafka offers vehicle-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>xml-topic</td><td>springwolf-kafka offers xml-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-kafka</td><td>yaml-topic</td><td>springwolf-kafka offers yaml-topic, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>contract-channel-unused</td><td>springwolf-kafka</td><td>Springwolf example project - Kafka#topic-defined-via-asyncPublisher-annotation</td><td>the contract channel topic-defined-via-asyncPublisher-annotation of Springwolf example project - Kafka is used by no application and no external system</td></tr>
+</table>
+
+</body>
+</html>

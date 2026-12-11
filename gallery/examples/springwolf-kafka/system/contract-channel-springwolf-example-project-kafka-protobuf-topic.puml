@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "protobuf-topic" as channel
+note bottom of channel
+  Address: protobuf-topic
+  Messages: io.github.springwolf.examples.kafka.dto.proto.ExamplePayloadProtobufDto.Message
+end note
+component "springwolf-kafka\nProtobufConsumer" as p1
+channel --> p1
+@enduml

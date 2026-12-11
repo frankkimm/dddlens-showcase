@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Application | dddsample 2.0-SNAPSHOT |
-| dddlens | 0.1.0 |
+| dddlens | 0.2.0 |
 | Status | complete |
 | Profile | layered (determined) |
 | Base package | `se.citerus.dddsample` |
-| Types in scope | 40 |
+| Types in scope | 39 |
 | with a role from the proposal | 33 |
 | with a role from the code | 0 |
-| without a role (open) | 7 |
+| without a role (open) | 6 |
 | Files written | `dddlens.proposed.yaml`, `analysis-report.md`, `analysis.json` |
 
 ## Profiles
@@ -82,7 +82,6 @@ No bounded contexts proposed: cut by layers first
 
 Types without a role:
 - `se.citerus.dddsample.application.ApplicationEvents`
-- `se.citerus.dddsample.application.util.DateUtils`
 - `se.citerus.dddsample.domain.shared.AbstractSpecification`
 - `se.citerus.dddsample.domain.shared.AndSpecification`
 - `se.citerus.dddsample.domain.shared.NotSpecification`
@@ -91,7 +90,6 @@ Types without a role:
 
 Findings of the self-check:
 - WARNING DDDLENS-103 se.citerus.dddsample.application.ApplicationEvents has no role.
-- WARNING DDDLENS-103 se.citerus.dddsample.application.util.DateUtils has no role.
 - WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.AbstractSpecification has no role.
 - WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.AndSpecification has no role.
 - WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.NotSpecification has no role.
@@ -101,6 +99,14 @@ Findings of the self-check:
 ## Deviations
 
 Agreement with the existing configuration: 100.0 % (56 of 56 types).
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 19 | `BookingService`, `BookingServiceImpl`, `CargoFactory`, `CargoInspectionService`, `CargoInspectionServiceImpl` |
+| `technicalPackages` | 3 | `application.util..`, `com.pathfinder.config..`, `config..` |
+| `nestedTypes` | 2 | `HandlingEvent.Type`, `Voyage.Builder` |
 
 ## Next steps
 

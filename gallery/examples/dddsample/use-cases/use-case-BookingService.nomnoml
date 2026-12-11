@@ -1,4 +1,4 @@
-// versions: dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+// versions: dddsample 2.0-SNAPSHOT · dddlens 0.2.0
 #.AF:visual=frame align=left
 #.CT:fill=#D5E8D4 bold
 #.API:fill=#EEE8D5 bold
@@ -39,7 +39,6 @@
 [<CT> Controller]
 [<AD> Adapter]
 [<TB> Table]
-[<ND> open]
 ]
 [<LGS> Layers |
 d — Domain
@@ -87,8 +86,6 @@ dc — dddsample-core
 [<TB> location (R) <<Table>> ]
 [<TB> voyage (R) <<Table>> ]
 ]
-[<ND> open: TransitEdge – unassigned type <<open>> ]
-[<ND> open: TransitPath – unassigned type <<open>> ]
 [<AS>⟦dc⟧ GraphTraversalService <<ApplicationService>>]  -> [<AS>⟦dc⟧ GraphTraversalServiceImpl <<ApplicationService>>]
 [<AS>⟦dc⟧ GraphDAO <<ApplicationService>>]  -> [<AS>⟦dc⟧ GraphDAOStub <<ApplicationService>>]
 [<AS>⟦dc⟧ GraphTraversalServiceImpl <<ApplicationService>>]  -> [<AS>⟦dc⟧ GraphDAO <<ApplicationService>>]

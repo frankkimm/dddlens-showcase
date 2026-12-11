@@ -1,0 +1,368 @@
+<svg version="1.1" baseProfile="full" width="4298.8" height="568.0" viewBox="0 0 4298.75 568" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#.AF:visual=frame align=left
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;ND&gt; petclinic-angular &lt;&lt;Frontend&gt;&gt;|
+	[&lt;CT&gt; /pettypes/:id/edit &lt;&lt;Route&gt;&gt; |
+	PettypeEditComponent
+	]
+	[&lt;AM&gt; PettypeEditComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; AppComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; router-outlet &lt;&lt;Component&gt;&gt; |
+	external
+	]
+	[&lt;AS&gt; PetTypeService &lt;&lt;FrontendService&gt;&gt; ]
+	]
+	[&lt;ND&gt; petclinic-rest &lt;&lt;Application&gt;&gt;|
+	[&lt;JK&gt; GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt; |
+	getPetType
+	]
+	[&lt;AD&gt; PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt; ]
+	[&lt;JK&gt; PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt; |
+	updatePetType
+	]
+	[&lt;AD&gt; PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt; ]
+	]
+	[&lt;CT&gt;/pettypes/:id/edit &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;PettypeEditComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;AppComponent &lt;&lt;Component&gt;&gt;]  +- [&lt;AM&gt;router-outlet &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;PettypeEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;JK&gt;GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;]  -&gt; [&lt;AD&gt;PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;]
+	[&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; getPetTypeById] -&gt; [&lt;JK&gt;GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;]
+	[&lt;JK&gt;PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;]  -&gt; [&lt;AD&gt;PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;]
+	[&lt;AS&gt;PetTypeService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; updatePetType] -&gt; [&lt;JK&gt;PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="568.0" width="4298.8" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M3772.5 92.0 L3772.5 172 L3772.5 185.33333333333334 L3772.5 185.3 " fill="none"></path>
+					<path d="M3767.2 178.7 L3772.5 185.3 L3777.8 178.7 L3772.5 192.0 Z"></path>
+					<path d="M4103.5 110.7 L4103.5 172 L4103.5 192 L4103.5 192.0 " fill="none"></path>
+					<g fill="#33322E">
+						<path d="M4108.8 101.3 L4103.5 110.7 L4098.2 101.3 L4103.5 92.0 Z"></path>
+					</g>
+					<path d="M3772.5 224.0 L3772.5 244 L3772.5 257.3333333333333 L3772.5 257.3 " fill="none"></path>
+					<path d="M3767.2 250.7 L3772.5 257.3 L3777.8 250.7 L3772.5 264.0 Z"></path>
+					<path d="M3529.8 440.0 L3529.75 460 L3529.75 473.3333333333333 L3529.8 473.3 " fill="none"></path>
+					<path d="M3524.4 466.7 L3529.8 473.3 L3535.1 466.7 L3529.8 480.0 Z"></path>
+					<path d="M3664.6 296.0 L3529.75 316 L3529.75 336 L3529.8 336.0 " fill="none"></path>
+					<path d="M3529.8 368.0 L3529.75 388 L3529.75 401.3333333333333 L3529.8 401.3 " fill="none"></path>
+					<path d="M3524.4 394.7 L3529.8 401.3 L3535.1 394.7 L3529.8 408.0 Z"></path>
+					<path d="M4015.3 440.0 L4015.25 460 L4015.25 473.3333333333333 L4015.3 473.3 " fill="none"></path>
+					<path d="M4009.9 466.7 L4015.3 473.3 L4020.6 466.7 L4015.3 480.0 Z"></path>
+					<path d="M3880.4 296.0 L4015.25 316 L4015.25 336 L4015.3 336.0 " fill="none"></path>
+					<path d="M4015.3 368.0 L4015.25 388 L4015.25 401.3333333333333 L4015.3 401.3 " fill="none"></path>
+					<path d="M4009.9 394.7 L4015.3 401.3 L4020.6 394.7 L4015.3 408.0 Z"></path>
+					<g data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;">
+							<rect x="0.0" y="0.0" height="152.0" width="1626.0" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;"></rect>
+							<path d="M0.0 32.0 L1626.0 32.0" fill="none" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">
+								<text x="805.0" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">petclinic-angular &lt;&lt;Frontend&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+									<g data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;">
+											<rect x="0.0" y="0.0" height="64.0" width="239.0" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L239.0 32.0" fill="none" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="111.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/pettypes/:id/edit &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">PettypeEditComponent</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="279.0" y="16.0" height="32.0" width="333.0" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(279, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="158.5" y="14.1" stroke="none" text-anchor="middle" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PettypeEditComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="652.0" y="16.0" height="32.0" width="274.0" data-name="AppComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(652, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="129.0" y="14.1" stroke="none" text-anchor="middle" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">AppComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+											<rect x="966.0" y="0.0" height="64.0" width="249.0" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></rect>
+											<path d="M966.0 32.0 L1215.0 32.0" fill="none" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></path>
+										</g>
+										<g transform="translate(966, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="116.5" y="14.1" stroke="none" text-anchor="middle" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">router-outlet &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(966, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">external</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="1255.0" y="16.0" height="32.0" width="315.0" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(1255, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="149.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">PetTypeService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="petclinic-rest &lt;&lt;Application&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;">
+							<rect x="1666.0" y="0.0" height="152.0" width="1947.0" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;"></rect>
+							<path d="M1666.0 32.0 L3613.0 32.0" fill="none" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1666, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">
+								<text x="965.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">petclinic-rest &lt;&lt;Application&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1666, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+									<g data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;">
+										<g fill="#FFF2CC" stroke="#33322E" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;">
+											<rect x="0.0" y="0.0" height="64.0" width="446.0" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L446.0 32.0" fill="none" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+												<text x="215.0" y="14.1" stroke="none" text-anchor="middle" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">getPetType</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;">
+										<g fill="#F8CECC" stroke="#33322E" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;">
+											<rect x="486.0" y="16.0" height="32.0" width="425.0" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(486, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+												<text x="204.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;">
+										<g fill="#FFF2CC" stroke="#33322E" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;">
+											<rect x="951.0" y="0.0" height="64.0" width="445.0" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;"></rect>
+											<path d="M951.0 32.0 L1396.0 32.0" fill="none" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;"></path>
+										</g>
+										<g transform="translate(951, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+												<text x="214.5" y="14.1" stroke="none" text-anchor="middle" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(951, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">updatePetType</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;">
+										<g fill="#F8CECC" stroke="#33322E" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;">
+											<rect x="1436.0" y="16.0" height="32.0" width="455.0" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(1436, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+												<text x="219.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;">
+							<rect x="3653.0" y="60.0" height="32.0" width="239.0" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3653, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="111.5" y="14.1" stroke="none" text-anchor="middle" data-name="/pettypes/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/pettypes/:id/edit &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="3606.0" y="192.0" height="32.0" width="333.0" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3606, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="158.5" y="14.1" stroke="none" text-anchor="middle" data-name="PettypeEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">PettypeEditComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="3966.5" y="60.0" height="32.0" width="274.0" data-name="AppComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3966.5, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="129.0" y="14.1" stroke="none" text-anchor="middle" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">AppComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+							<rect x="3979.0" y="192.0" height="32.0" width="249.0" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3979, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="116.5" y="14.1" stroke="none" text-anchor="middle" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">router-outlet &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="3615.0" y="264.0" height="32.0" width="315.0" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3615, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="149.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">PetTypeService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;">
+						<g fill="#FFF2CC" stroke="#33322E" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;">
+							<rect x="3306.8" y="408.0" height="32.0" width="446.0" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3306.75, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+								<text x="215.0" y="14.1" stroke="none" text-anchor="middle" data-name="GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">GET /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;">
+							<rect x="3317.3" y="480.0" height="32.0" width="425.0" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3317.25, 480)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+								<text x="204.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">PetTypeRestControllerV1.getPetType &lt;&lt;Endpoint&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="getPetTypeById">
+						
+						<g transform="translate(3459.25, 336)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="getPetTypeById" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="getPetTypeById" data-compartment="0">
+								<text x="62.5" y="14.1" stroke="none" text-anchor="middle" data-name="getPetTypeById" data-compartment="0">getPetTypeById</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;">
+						<g fill="#FFF2CC" stroke="#33322E" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;">
+							<rect x="3792.8" y="408.0" height="32.0" width="445.0" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3792.75, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+								<text x="214.5" y="14.1" stroke="none" text-anchor="middle" data-name="PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">PUT /petclinic/api/pettypes/{petTypeId} &lt;&lt;Operation&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;">
+							<rect x="3787.8" y="480.0" height="32.0" width="455.0" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3787.75, 480)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+								<text x="219.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">PetTypeRestControllerV1.updatePetType &lt;&lt;Endpoint&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="updatePetType">
+						
+						<g transform="translate(3947.25, 336)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="updatePetType" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="updatePetType" data-compartment="0">
+								<text x="60.0" y="14.1" stroke="none" text-anchor="middle" data-name="updatePetType" data-compartment="0">updatePetType</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

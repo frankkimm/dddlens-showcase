@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "no-payload-used-topic" as channel
+note bottom of channel
+  Address: no-payload-used-topic
+  Messages: PayloadNotUsed
+end note
+component "springwolf-kafka\nNoPayloadUsedConsumer" as p1
+channel --> p1
+@enduml

@@ -1,0 +1,191 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Visit
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Visit" as F_Visit <<Aggregate>> {
+  class "⟦model:spr⟧ Visit" as C_Visit__Visit <<AggregateRoot>> {
+    {field} date: LocalDate
+    {field} description: String
+    {field} pet: Pet
+    --
+    {method} +void setDate(LocalDate)
+    {method} +void setDescription(String)
+    {method} +void setPet(Pet)
+  }
+}
+class "⟦service:spr⟧ ClinicService" as C_ClinicService <<ApplicationService>> {
+  {field} + void deleteOwner(Owner)
+  {field} + void deletePet(Pet)
+  {field} + void deletePetType(PetType)
+  {field} + void deleteSpecialty(Specialty)
+  {field} + void deleteVet(Vet)
+  {field} + void deleteVisit(Visit)
+  {field} + Collection<Owner> findAllOwners()
+  {field} + Collection<PetType> findAllPetTypes()
+  {field} + Collection<Pet> findAllPets()
+  {field} + Collection<Specialty> findAllSpecialties()
+  {field} + Collection<Vet> findAllVets()
+  {field} + Collection<Visit> findAllVisits()
+  {field} + Owner findOwnerById(int)
+  {field} + Collection<Owner> findOwnerByLastName(String)
+  {field} + Page<Owner> findOwners(String, Pageable)
+  {field} + Pet findPetById(int)
+  {field} + PetType findPetTypeById(int)
+  {field} + Collection<PetType> findPetTypes()
+  {field} + Page<Pet> findPets(Pageable)
+  {field} + List<Specialty> findSpecialtiesByNameIn(Set)
+  {field} + Specialty findSpecialtyById(int)
+  {field} + Vet findVetById(int)
+  {field} + Collection<Vet> findVets()
+  {field} + Visit findVisitById(int)
+  {field} + Collection<Visit> findVisitsByPetId(int)
+  {field} + void saveOwner(Owner)
+  {field} + void savePet(Pet)
+  {field} + void savePetType(PetType)
+  {field} + void saveSpecialty(Specialty)
+  {field} + void saveVet(Vet)
+  {field} + void saveVisit(Visit)
+}
+class "⟦repository:spr⟧ JdbcOwnerRepositoryImpl" as C_JdbcOwnerRepositoryImpl <<Repository>> {
+  {field} + void delete(Owner)
+  {field} + Collection<Owner> findAll()
+  {field} + Page<Owner> findAll(Pageable)
+  {field} + Owner findById(int)
+  {field} + Page<Owner> findByLastName(String, Pageable)
+  {field} + Collection<Owner> findByLastName(String)
+  {field} + Collection<PetType> getPetTypes()
+  {field} + void loadPetsAndVisits(Owner)
+  {field} + void save(Owner)
+}
+class "⟦repository:spr⟧ JdbcPetRepositoryImpl" as C_JdbcPetRepositoryImpl <<Repository>> {
+  {field} + void delete(Pet)
+  {field} + Collection<Pet> findAll()
+  {field} + Page<Pet> findAll(Pageable)
+  {field} + Pet findById(int)
+  {field} + List<PetType> findPetTypes()
+  {field} + void save(Pet)
+}
+class "⟦repository:spr⟧ JdbcPetTypeRepositoryImpl" as C_JdbcPetTypeRepositoryImpl <<Repository>> {
+  {field} + void delete(PetType)
+  {field} + Collection<PetType> findAll()
+  {field} + PetType findById(int)
+  {field} + PetType findByName(String)
+  {field} + void save(PetType)
+}
+class "⟦repository:spr⟧ JdbcVisitRepositoryImpl" as C_JdbcVisitRepositoryImpl <<Repository>> {
+  {field} + void delete(Visit)
+  {field} + Collection<Visit> findAll()
+  {field} + Visit findById(int)
+  {field} + List<Visit> findByPetId(Integer)
+  {field} + void save(Visit)
+}
+class "⟦repository:spr⟧ JpaPetTypeRepositoryImpl" as C_JpaPetTypeRepositoryImpl <<Repository>> {
+  {field} + void delete(PetType)
+  {field} + Collection<PetType> findAll()
+  {field} + PetType findById(int)
+  {field} + PetType findByName(String)
+  {field} + void save(PetType)
+}
+class "⟦repository:spr⟧ JpaVisitRepositoryImpl" as C_JpaVisitRepositoryImpl <<Repository>> {
+  {field} + void delete(Visit)
+  {field} + Collection<Visit> findAll()
+  {field} + Visit findById(int)
+  {field} + List<Visit> findByPetId(Integer)
+  {field} + void save(Visit)
+}
+class "⟦repository:spr⟧ OwnerRepository" as C_OwnerRepository <<Repository>> {
+  {field} + void delete(Owner)
+  {field} + Collection<Owner> findAll()
+  {field} + Page<Owner> findAll(Pageable)
+  {field} + Owner findById(int)
+  {field} + Page<Owner> findByLastName(String, Pageable)
+  {field} + Collection<Owner> findByLastName(String)
+  {field} + void save(Owner)
+}
+class "⟦repository:spr⟧ PetRepository" as C_PetRepository <<Repository>> {
+  {field} + void delete(Pet)
+  {field} + Collection<Pet> findAll()
+  {field} + Page<Pet> findAll(Pageable)
+  {field} + Pet findById(int)
+  {field} + List<PetType> findPetTypes()
+  {field} + void save(Pet)
+}
+class "⟦repository:spr⟧ PetTypeRepository" as C_PetTypeRepository <<Repository>> {
+  {field} + void delete(PetType)
+  {field} + Collection<PetType> findAll()
+  {field} + PetType findById(int)
+  {field} + PetType findByName(String)
+  {field} + void save(PetType)
+}
+class "⟦repository:spr⟧ VisitRepository" as C_VisitRepository <<Repository>> {
+  {field} + void delete(Visit)
+  {field} + Collection<Visit> findAll()
+  {field} + Visit findById(int)
+  {field} + List<Visit> findByPetId(Integer)
+  {field} + void save(Visit)
+}
+C_JdbcPetRepositoryImpl --> C_OwnerRepository
+C_ClinicService --> C_OwnerRepository
+C_ClinicService --> C_PetRepository
+C_ClinicService --> C_PetTypeRepository
+C_ClinicService --> C_VisitRepository
+C_JdbcOwnerRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_JdbcPetRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_JdbcPetTypeRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_JdbcVisitRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getDate, Visit.getDescription, Visit.getId, …
+C_JpaPetTypeRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_JpaVisitRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_VisitRepository ..> C_Visit__Visit
+C_JdbcVisitRepositoryImpl ..> C_Visit__Visit
+C_JpaVisitRepositoryImpl ..> C_Visit__Visit
+C_JdbcOwnerRepositoryImpl ..|> C_OwnerRepository
+C_JdbcPetRepositoryImpl ..|> C_PetRepository
+C_JdbcPetTypeRepositoryImpl ..|> C_PetTypeRepository
+C_JdbcVisitRepositoryImpl ..|> C_VisitRepository
+C_JpaPetTypeRepositoryImpl ..|> C_PetTypeRepository
+C_JpaVisitRepositoryImpl ..|> C_VisitRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | spr — spring-petclinic-rest |
+|<#EEE8D5> ApplicationService | repository — repository |  |
+|<#C0C0C0> Repository | service — service |  |
+endlegend
+right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+@enduml

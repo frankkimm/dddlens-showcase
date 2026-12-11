@@ -1,0 +1,149 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Use case ClinicService
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<PrimaryPort>> #D5E8D4
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Callers" as F_Callers <<Layer>> {
+  class "⟦rest:spr⟧ OwnerRestControllerV1" as C_Callers__OwnerRestControllerV1 <<Controller>>
+  class "⟦rest:spr⟧ OwnerRestControllerV2" as C_Callers__OwnerRestControllerV2 <<Controller>>
+  class "⟦rest:spr⟧ PetRestControllerV1" as C_Callers__PetRestControllerV1 <<Controller>>
+  class "⟦rest:spr⟧ PetRestControllerV2" as C_Callers__PetRestControllerV2 <<Controller>>
+  class "⟦rest:spr⟧ PetTypeRestControllerV1" as C_Callers__PetTypeRestControllerV1 <<Controller>>
+  class "⟦rest:spr⟧ SpecialtyRestControllerV1" as C_Callers__SpecialtyRestControllerV1 <<Controller>>
+  class "⟦rest:spr⟧ VetRestControllerV1" as C_Callers__VetRestControllerV1 <<Controller>>
+  class "⟦rest:spr⟧ VisitRestControllerV1" as C_Callers__VisitRestControllerV1 <<Controller>>
+}
+package "Use case" as F_Use_case <<Layer>> {
+  class "⟦service:spr⟧ ClinicService" as C_Use_case__ClinicService <<PrimaryPort>>
+}
+package "Application" as F_Application <<Layer>> {
+  class "⟦service:spr⟧ ClinicServiceImpl" as C_Application__ClinicServiceImpl <<ApplicationService>>
+}
+package "Domain" as F_Domain <<Layer>> {
+  class "⟦model:spr⟧ Pet" as C_Domain__Pet <<AggregateRoot>>
+  class "⟦model:spr⟧ PetType" as C_Domain__PetType <<AggregateRoot>>
+}
+package "Outbound ports" as F_Outbound_ports <<Layer>> {
+  class "⟦repository:spr⟧ OwnerRepository" as C_Outbound_ports__OwnerRepository <<Repository>>
+  class "⟦repository:spr⟧ PetRepository" as C_Outbound_ports__PetRepository <<Repository>>
+  class "⟦repository:spr⟧ PetTypeRepository" as C_Outbound_ports__PetTypeRepository <<Repository>>
+  class "⟦repository:spr⟧ SpecialtyRepository" as C_Outbound_ports__SpecialtyRepository <<Repository>>
+  class "⟦repository:spr⟧ VetRepository" as C_Outbound_ports__VetRepository <<Repository>>
+  class "⟦repository:spr⟧ VisitRepository" as C_Outbound_ports__VisitRepository <<Repository>>
+}
+package "Outbound adapters" as F_Outbound_adapters <<Layer>> {
+  class "⟦repository:spr⟧ JdbcOwnerRepositoryImpl" as C_Outbound_adapters__JdbcOwnerRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JdbcPetRepositoryImpl" as C_Outbound_adapters__JdbcPetRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JdbcPetTypeRepositoryImpl" as C_Outbound_adapters__JdbcPetTypeRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl" as C_Outbound_adapters__JdbcSpecialtyRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JdbcVetRepositoryImpl" as C_Outbound_adapters__JdbcVetRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JdbcVisitRepositoryImpl" as C_Outbound_adapters__JdbcVisitRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JpaOwnerRepositoryImpl" as C_Outbound_adapters__JpaOwnerRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JpaPetRepositoryImpl" as C_Outbound_adapters__JpaPetRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JpaPetTypeRepositoryImpl" as C_Outbound_adapters__JpaPetTypeRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JpaSpecialtyRepositoryImpl" as C_Outbound_adapters__JpaSpecialtyRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JpaVetRepositoryImpl" as C_Outbound_adapters__JpaVetRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ JpaVisitRepositoryImpl" as C_Outbound_adapters__JpaVisitRepositoryImpl <<Adapter>>
+  class "⟦repository:spr⟧ SpringDataOwnerRepository" as C_Outbound_adapters__SpringDataOwnerRepository <<Adapter>>
+  class "⟦repository:spr⟧ SpringDataPetRepository" as C_Outbound_adapters__SpringDataPetRepository <<Adapter>>
+  class "⟦repository:spr⟧ SpringDataPetTypeRepository" as C_Outbound_adapters__SpringDataPetTypeRepository <<Adapter>>
+}
+package "Endpoints" as F_Endpoints <<Layer>> {
+}
+C_Outbound_ports__OwnerRepository --> C_Outbound_adapters__JdbcOwnerRepositoryImpl
+C_Outbound_ports__OwnerRepository --> C_Outbound_adapters__JpaOwnerRepositoryImpl
+C_Outbound_ports__OwnerRepository --> C_Outbound_adapters__SpringDataOwnerRepository
+C_Outbound_ports__PetRepository --> C_Outbound_adapters__JdbcPetRepositoryImpl
+C_Outbound_ports__PetRepository --> C_Outbound_adapters__JpaPetRepositoryImpl
+C_Outbound_ports__PetRepository --> C_Outbound_adapters__SpringDataPetRepository
+C_Outbound_ports__PetTypeRepository --> C_Outbound_adapters__JdbcPetTypeRepositoryImpl
+C_Outbound_ports__PetTypeRepository --> C_Outbound_adapters__JpaPetTypeRepositoryImpl
+C_Outbound_ports__PetTypeRepository --> C_Outbound_adapters__SpringDataPetTypeRepository
+C_Outbound_ports__SpecialtyRepository --> C_Outbound_adapters__JdbcSpecialtyRepositoryImpl
+C_Outbound_ports__SpecialtyRepository --> C_Outbound_adapters__JpaSpecialtyRepositoryImpl
+C_Outbound_ports__VetRepository --> C_Outbound_adapters__JdbcVetRepositoryImpl
+C_Outbound_ports__VetRepository --> C_Outbound_adapters__JpaVetRepositoryImpl
+C_Outbound_ports__VisitRepository --> C_Outbound_adapters__JdbcVisitRepositoryImpl
+C_Outbound_ports__VisitRepository --> C_Outbound_adapters__JpaVisitRepositoryImpl
+C_Outbound_adapters__JdbcOwnerRepositoryImpl --> C_owners__W_
+C_Outbound_adapters__JdbcPetRepositoryImpl --> C_pets__W_
+C_Outbound_adapters__JdbcPetTypeRepositoryImpl --> C_types__W_
+C_Outbound_adapters__JdbcSpecialtyRepositoryImpl --> C_specialties__W_
+C_Outbound_adapters__JdbcVetRepositoryImpl --> C_vets__W_
+C_Outbound_adapters__JdbcVisitRepositoryImpl --> C_visits__W_
+C_Outbound_adapters__JpaOwnerRepositoryImpl --> C_owners__W_
+C_Outbound_adapters__JpaPetRepositoryImpl --> C_pets__W_
+C_Outbound_adapters__JpaPetTypeRepositoryImpl --> C_types__W_
+C_Outbound_adapters__JpaSpecialtyRepositoryImpl --> C_specialties__W_
+C_Outbound_adapters__JpaVetRepositoryImpl --> C_vets__W_
+C_Outbound_adapters__JpaVisitRepositoryImpl --> C_visits__W_
+C_Outbound_adapters__SpringDataOwnerRepository --> C_owners__W_
+C_Outbound_adapters__SpringDataPetRepository --> C_pets__W_
+C_Outbound_adapters__SpringDataPetTypeRepository --> C_types__W_
+C_Callers__OwnerRestControllerV1 --> C_Use_case__ClinicService
+C_Callers__PetRestControllerV1 --> C_Use_case__ClinicService
+C_Callers__PetTypeRestControllerV1 --> C_Use_case__ClinicService
+C_Callers__SpecialtyRestControllerV1 --> C_Use_case__ClinicService
+C_Callers__VetRestControllerV1 --> C_Use_case__ClinicService
+C_Callers__VisitRestControllerV1 --> C_Use_case__ClinicService
+C_Callers__OwnerRestControllerV2 --> C_Use_case__ClinicService
+C_Callers__PetRestControllerV2 --> C_Use_case__ClinicService
+C_Use_case__ClinicService --> C_Application__ClinicServiceImpl
+C_Application__ClinicServiceImpl --> C_Domain__Pet
+C_Application__ClinicServiceImpl --> C_Domain__PetType
+C_Application__ClinicServiceImpl --> C_Outbound_ports__OwnerRepository
+C_Application__ClinicServiceImpl --> C_Outbound_ports__PetRepository
+C_Application__ClinicServiceImpl --> C_Outbound_ports__PetTypeRepository
+C_Application__ClinicServiceImpl --> C_Outbound_ports__SpecialtyRepository
+C_Application__ClinicServiceImpl --> C_Outbound_ports__VetRepository
+C_Application__ClinicServiceImpl --> C_Outbound_ports__VisitRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | spr — spring-petclinic-rest |
+|<#EEE8D5> ApplicationService | repository — repository |  |
+|<#C0C0C0> Repository | rest — rest |  |
+|<#D5E8D4> PrimaryPort | service — service |  |
+|<#D5E8D4> Controller |  |  |
+|<#F8CECC> Adapter |  |  |
+|<#FFF2CC> Table |  |  |
+|<#FFFFFF> More |  |  |
+endlegend
+right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+@enduml

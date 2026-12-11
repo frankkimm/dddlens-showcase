@@ -26,14 +26,14 @@
 <table>
 <tr><th></th><th></th></tr>
 <tr><td>Application</td><td>library 0.0.1-SNAPSHOT</td></tr>
-<tr><td>dddlens</td><td>0.1.0</td></tr>
+<tr><td>dddlens</td><td>0.2.0</td></tr>
 <tr><td>Status</td><td>partial</td></tr>
 <tr><td>Profile</td><td>hexagonal (determined)</td></tr>
 <tr><td>Base package</td><td><code>io.pillopl.library</code></td></tr>
 <tr><td>Types in scope</td><td>72</td></tr>
-<tr><td>with a role from the proposal</td><td>42</td></tr>
+<tr><td>with a role from the proposal</td><td>43</td></tr>
 <tr><td>with a role from the code</td><td>0</td></tr>
-<tr><td>without a role (open)</td><td>30</td></tr>
+<tr><td>without a role (open)</td><td>29</td></tr>
 <tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
 </table>
 <h2>Profiles</h2>
@@ -113,7 +113,6 @@
 <li><code>io.pillopl.library.lending.patron.model.OverdueCheckouts</code></li>
 <li><code>io.pillopl.library.lending.patron.model.Patrons</code></li>
 <li><code>io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy</code></li>
-<li><code>io.pillopl.library.lending.patron.model.Rejection$Reason</code></li>
 <li><code>io.pillopl.library.lending.patronprofile.model.Checkout</code></li>
 <li><code>io.pillopl.library.lending.patronprofile.model.Hold</code></li>
 <li><code>io.pillopl.library.lending.patronprofile.model.PatronProfiles</code></li>
@@ -146,13 +145,18 @@
 <li>WARNING DDDLENS-103 io.pillopl.library.lending.patron.model.OverdueCheckouts has no role.</li>
 <li>WARNING DDDLENS-103 io.pillopl.library.lending.patron.model.Patrons has no role.</li>
 <li>WARNING DDDLENS-103 io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy has no role.</li>
-<li>WARNING DDDLENS-103 io.pillopl.library.lending.patron.model.Rejection$Reason has no role.</li>
 <li>WARNING DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Checkout has no role.</li>
 <li>WARNING DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Hold has no role.</li>
 <li>WARNING DDDLENS-103 io.pillopl.library.lending.patronprofile.model.PatronProfiles has no role.</li>
 </ul>
 <h2>Deviations</h2>
 <p>Agreement with the existing configuration: 100.0 % (72 of 72 types).</p>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>21</td><td><code>Allowance</code>, <code>BookInstanceAddedToCatalogue</code>, <code>CancelHoldCommand</code>, <code>CancelingHold</code>, <code>CheckOutBookCommand</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>1</td><td><code>Rejection.Reason</code></td></tr>
+</table>
 <h2>Next steps</h2>
 <ul>
 <li>Check the rules and single assignments marked uncertain and the open types.</li>

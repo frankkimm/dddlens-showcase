@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> vehicle-topic]
+[<note> Address: vehicle-topic;Messages: io.github.springwolf.examples.kafka.dtos.discriminator.VehicleBase] -- [<pipe> vehicle-topic]
+[<pipe> vehicle-topic] ->  [<participant> springwolf-kafka|DiscriminatorConsumer]

@@ -7,7 +7,7 @@
 
 ## Overview
 
-cargotracker · dddlens 0.1.0
+cargotracker · dddlens 0.2.0
 
 | Metric | Value |
 |---|---|
@@ -16,7 +16,10 @@ cargotracker · dddlens 0.1.0
 | Inbound / outbound ports | 0 / 4 |
 | Inbound / outbound adapters | 8 / 0 |
 | Types / with role | 106 / 34 |
-| Findings (error / warning / info) | 0 / 15 / 3 |
+| Findings (error / warning / info) | 0 / 14 / 0 |
+| Source files | 103 |
+| Lines of code (without blank lines) | 5977 |
+| Largest classes (lines) | Delivery (315), SampleDataGenerator (302), SampleVoyages (291), HandlingEvent (254), Cargo (170) |
 
 <a id="domain"></a>
 
@@ -145,6 +148,8 @@ cargotracker · dddlens 0.1.0
 
 ### Outbound
 
+![Outbound adapter overview](../adapter-out/adapter-out-overview.plantuml.svg)
+
 | Port | Role | Adapter | Target |
 |---|---|---|---|
 | `domain.model.cargo.CargoRepository` | Repository | no adapter found |  |
@@ -228,7 +233,6 @@ cargotracker · dddlens 0.1.0
 | warning | `DDDLENS-103` | `domain.model.location.SampleLocations` | org.eclipse.cargotracker.domain.model.location.SampleLocations has no role. |
 | warning | `DDDLENS-103` | `domain.model.voyage.SampleVoyages` | org.eclipse.cargotracker.domain.model.voyage.SampleVoyages has no role. |
 | warning | `DDDLENS-103` | `infrastructure.events.cdi.CargoUpdated` | org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated has no role. |
-| warning | `DDDLENS-103` | `infrastructure.logging.LoggerProducer` | org.eclipse.cargotracker.infrastructure.logging.LoggerProducer has no role. |
 | warning | `DDDLENS-103` | `interfaces.Coordinates` | org.eclipse.cargotracker.interfaces.Coordinates has no role. |
 | warning | `DDDLENS-103` | `interfaces.CoordinatesFactory` | org.eclipse.cargotracker.interfaces.CoordinatesFactory has no role. |
 | warning | `DDDLENS-103` | `interfaces.FacesConfiguration` | org.eclipse.cargotracker.interfaces.FacesConfiguration has no role. |
@@ -238,6 +242,3 @@ cargotracker · dddlens 0.1.0
 | warning | `DDDLENS-103` | `interfaces.handling.HandlingEventRegistrationAttempt` | org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt has no role. |
 | warning | `DDDLENS-103` | `interfaces.handling.mobile.EventLogger` | org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger has no role. |
 | warning | `DDDLENS-103` | `interfaces.handling.rest.HandlingReport` | org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport has no role. |
-| info | `DDDLENS-117` | `application.BookingService` | Use case BookingService: the chain ends at TransitEdge (unassigned type). |
-| info | `DDDLENS-117` | `application.BookingService` | Use case BookingService: the chain ends at TransitPath (unassigned type). |
-| info | `DDDLENS-117` | `infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer` | Use case HandlingEventRegistrationAttemptConsumer: the chain ends at HandlingEventRegistrationAttempt (unassigned type). |

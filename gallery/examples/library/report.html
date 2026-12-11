@@ -33,33 +33,36 @@
 <tr><td>DOMAIN_COMMAND</td><td style="text-align: right">3</td></tr>
 <tr><td>SECONDARY_PORT</td><td style="text-align: right">2</td></tr>
 <tr><td>ERROR</td><td style="text-align: right">0</td></tr>
-<tr><td>WARNING</td><td style="text-align: right">30</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">29</td></tr>
 <tr><td>INFO</td><td style="text-align: right">1</td></tr>
+<tr><td>Source files</td><td style="text-align: right">85</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">2731</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>io.pillopl.library.lending.patron.model.PatronEvent</code> (209), <code>io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel</code> (162), <code>io.pillopl.library.lending.patronprofile.web.PatronProfileController</code> (158), <code>io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository</code> (126), <code>io.pillopl.library.lending.book.application.PatronEventsHandler</code> (96)</td></tr>
 </table>
 <h2>Types and roles</h2>
 <table>
 <tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
-<tr><td><code>io.pillopl.library.catalogue.BookInstanceAddedToCatalogue</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_CLASS classes[catalogue.BookInstanceAddedToCatalogue]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.catalogue.BookInstanceAddedToCatalogue</code></td><td>DOMAIN_EVENT</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.book.model.AvailableBook</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.book.model.AvailableBook]</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.book.model.BookDuplicateHoldFound</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.book.model.BookOnHold</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.book.model.BookOnHold]</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.book.model.CheckedOutBook</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.book.model.CheckedOutBook]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.dailysheet.model.CheckoutsToOverdueSheet</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.dailysheet.model.CheckoutsToOverdueSheet</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.dailysheet.model.ExpiredHold</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.dailysheet.model.ExpiredHold]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.dailysheet.model.HoldsToExpireSheet</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.dailysheet.model.HoldsToExpireSheet</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.dailysheet.model.OverdueCheckout</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.dailysheet.model.OverdueCheckout]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.librarybranch.model.LibraryBranchId</code></td><td>IDENTITY</td><td></td><td>YAML_RULE identities (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>YAML_RULE commands (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.application.checkout.CheckingOutBookOnHold]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.application.hold.CancelHoldCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>YAML_RULE commands (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.application.hold.CancelingHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.application.hold.CancelingHold]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.application.hold.FindAvailableBook</code></td><td></td><td>SECONDARY_PORT</td><td>YAML_RULE outbound-ports (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.application.hold.FindBookOnHold</code></td><td></td><td>SECONDARY_PORT</td><td>YAML_RULE outbound-ports (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>YAML_RULE commands (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.application.hold.PlacingOnHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.application.hold.PlacingOnHold]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.model.Allowance</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.Allowance]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.librarybranch.model.LibraryBranchId</code></td><td>IDENTITY</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.checkout.CheckOutBookCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.checkout.CheckingOutBookOnHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.CancelHoldCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.CancelingHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.FindAvailableBook</code></td><td></td><td>SECONDARY_PORT</td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.FindBookOnHold</code></td><td></td><td>SECONDARY_PORT</td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.PlaceOnHoldCommand</code></td><td>DOMAIN_COMMAND</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.application.hold.PlacingOnHold</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.Allowance</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.patron.model.Hold</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.patron.model.Hold]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.model.Patron</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.Patron]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.Patron</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookCheckedOut</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$BookCheckingOutFailed</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
@@ -73,14 +76,14 @@
 <tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$MaximumNumberOhHoldsReached</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$OverdueCheckoutRegistered</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.patron.model.PatronEvent$PatronCreated</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.model.PatronFactory</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.PatronFactory]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.model.PatronHolds</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.PatronHolds]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.model.PatronId</code></td><td>IDENTITY</td><td></td><td>YAML_RULE identities (priority 0)</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronFactory</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronHolds</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.PatronId</code></td><td>IDENTITY</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
 <tr><td><code>io.pillopl.library.lending.patron.model.PatronInformation</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[lending.patron.model.PatronInformation]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patron.model.Rejection</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patron.model.Rejection]</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patronprofile.model.CheckoutsView</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services-2 (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patronprofile.model.HoldsView</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_RULE domain-services-2 (priority 0)</td><td></td></tr>
-<tr><td><code>io.pillopl.library.lending.patronprofile.model.PatronProfile</code></td><td>DOMAIN_SERVICE</td><td></td><td>YAML_CLASS classes[lending.patronprofile.model.PatronProfile]</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patron.model.Rejection</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patronprofile.model.CheckoutsView</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patronprofile.model.HoldsView</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
+<tr><td><code>io.pillopl.library.lending.patronprofile.model.PatronProfile</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal</td><td></td></tr>
 </table>
 <h2>Use cases</h2>
 <p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
@@ -119,7 +122,6 @@
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.OverdueCheckouts has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.Patrons has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy has no role.</td></tr>
-<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patron.model.Rejection$Reason has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Checkout has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Hold has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 io.pillopl.library.lending.patronprofile.model.PatronProfiles has no role.</td></tr>
@@ -340,6 +342,12 @@
 <li><code>io.pillopl.library.lending.patronprofile.web.PatronProfileController#resourceWithLinkToHoldSelf</code></li>
 <li><code>io.pillopl.library.lending.patronprofile.web.PlaceHoldRequest#&lt;init&gt;</code></li>
 </ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>21</td><td><code>Allowance</code>, <code>BookInstanceAddedToCatalogue</code>, <code>CancelHoldCommand</code>, <code>CancelingHold</code>, <code>CheckOutBookCommand</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>1</td><td><code>Rejection.Reason</code></td></tr>
+</table>
 
 </body>
 </html>

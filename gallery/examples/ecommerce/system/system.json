@@ -167,7 +167,24 @@
           ]
         }
       ],
-      "clients": []
+      "clients": [],
+      "database": {
+        "name": "ecommerce database",
+        "access": [
+          "jdbc"
+        ],
+        "evidence": [
+          "com.ttulka.ecommerce.billing.payment.jdbc.CollectPaymentJdbc",
+          "com.ttulka.ecommerce.billing.payment.jdbc.FindPaymentsJdbc",
+          "com.ttulka.ecommerce.billing.payment.jdbc.PaymentJdbc"
+        ]
+      }
+    },
+    {
+      "name": "ecommerce database",
+      "type": "external",
+      "kind": "database",
+      "description": "found in the code: JDBC"
     }
   ],
   "interfaceRelations": [],

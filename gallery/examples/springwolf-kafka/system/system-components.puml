@@ -1,0 +1,39 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "springwolf-kafka" as p1 #D5E8D4
+queue "example-producer-topic" as q1
+p1 --> q1
+queue "another-topic" as q2
+q2 --> p1
+queue "avro-topic" as q3
+q3 --> p1
+queue "bean-ref-topic" as q4
+q4 --> p1
+queue "example-topic" as q5
+q5 --> p1
+queue "integer-topic" as q6
+q6 --> p1
+queue "multi-payload-topic" as q7
+q7 --> p1
+queue "no-payload-used-topic" as q8
+q8 --> p1
+queue "nullable-topic" as q9
+q9 --> p1
+queue "protobuf-topic" as q10
+q10 --> p1
+queue "string-topic" as q11
+q11 --> p1
+queue "vehicle-topic" as q12
+q12 --> p1
+queue "xml-topic" as q13
+q13 --> p1
+queue "yaml-topic" as q14
+q14 --> p1
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+| message channel: sender -> channel -> receiver |
+endlegend
+@enduml

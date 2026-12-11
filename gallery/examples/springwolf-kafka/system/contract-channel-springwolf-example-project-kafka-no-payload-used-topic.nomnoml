@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> no-payload-used-topic]
+[<note> Address: no-payload-used-topic;Messages: PayloadNotUsed] -- [<pipe> no-payload-used-topic]
+[<pipe> no-payload-used-topic] ->  [<participant> springwolf-kafka|NoPayloadUsedConsumer]

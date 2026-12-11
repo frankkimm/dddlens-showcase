@@ -1,0 +1,352 @@
+<svg version="1.1" baseProfile="full" width="1606.0" height="2207.0" viewBox="0 0 1606 2207" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.application: fill=#D5E8D4 bold
+	#.notanalysed: fill=#F8CECC bold dashed
+	#.frontend: fill=#DAE8FC bold
+	#.partner: fill=#EAEAEA bold
+	#.client: fill=#FFFFFF
+	#.LG:fill=#FFFFFF italic
+	[&lt;LG&gt; Legend |
+	[&lt;application&gt; analysed application]
+	[&lt;database&gt; database (found in the code: kind of access on the connection)]
+	|
+	-&gt; derived from the code
+	]
+	[&lt;application&gt; petclinic-angular]
+	[&lt;application&gt; petclinic-rest]
+	[petclinic-rest] - [&lt;lollipop&gt; OwnerRestControllerV1]
+	[petclinic-rest] - [&lt;lollipop&gt; PetRestControllerV1]
+	[petclinic-rest] - [&lt;lollipop&gt; PetTypeRestControllerV1]
+	[petclinic-rest] - [&lt;lollipop&gt; RootRestControllerV1]
+	[petclinic-rest] - [&lt;lollipop&gt; SpecialtyRestControllerV1]
+	[petclinic-rest] - [&lt;lollipop&gt; UserRestControllerV1]
+	[petclinic-rest] - [&lt;lollipop&gt; VetRestControllerV1]
+	[petclinic-rest] - [&lt;lollipop&gt; VisitRestControllerV1]
+	[petclinic-rest] - [&lt;lollipop&gt; OwnerRestControllerV2]
+	[petclinic-rest] - [&lt;lollipop&gt; PetRestControllerV2]
+	[&lt;database&gt; petclinic-rest database]
+	[petclinic-angular] - [&lt;client&gt; OwnerService]
+	[&lt;client&gt; OwnerService] -&gt; [&lt;lollipop&gt; OwnerRestControllerV1]
+	[petclinic-angular] - [&lt;client&gt; PetService]
+	[&lt;client&gt; PetService] -&gt; [&lt;lollipop&gt; PetRestControllerV1]
+	[petclinic-angular] - [&lt;client&gt; PetTypeService]
+	[&lt;client&gt; PetTypeService] -&gt; [&lt;lollipop&gt; PetTypeRestControllerV1]
+	[petclinic-angular] - [&lt;client&gt; SpecialtyService]
+	[&lt;client&gt; SpecialtyService] -&gt; [&lt;lollipop&gt; SpecialtyRestControllerV1]
+	[petclinic-angular] - [&lt;client&gt; VetService]
+	[&lt;client&gt; VetService] -&gt; [&lt;lollipop&gt; VetRestControllerV1]
+	[petclinic-angular] - [&lt;client&gt; VisitService]
+	[&lt;client&gt; VisitService] -&gt; [&lt;lollipop&gt; VisitRestControllerV1]
+	[petclinic-rest] -&gt; JPA, Spring Data, JDBC [petclinic-rest database]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="2207.0" width="1606.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 16)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1123.6 926.0 L1262 1991 L1419 2087.4698795180725 L1419.0 2087.5 " fill="none"></path>
+					<path d="M1124.5 926.0 L1262 1751 L1419 1807.7469879518073 L1419.0 1807.7 " fill="none"></path>
+					<path d="M1126.1 926.0 L1262 1511 L1419 1567.7469879518073 L1419.0 1567.7 " fill="none"></path>
+					<path d="M1187.0 902.0 L1262 902 L1419 902 L1419.0 902.0 " fill="none"></path>
+					<path d="M1129.7 926.0 L1262 1271 L1419 1327.7469879518073 L1419.0 1327.7 " fill="none"></path>
+					<path d="M1128.6 878.0 L1262 485 L1419 485 L1419.0 485.0 " fill="none"></path>
+					<path d="M1146.8 926.0 L1262 1031 L1419 1087.7469879518073 L1419.0 1087.7 " fill="none"></path>
+					<path d="M1132.3 878.0 L1262 614 L1419 670.7469879518072 L1419.0 670.7 " fill="none"></path>
+					<path d="M1126.6 878.0 L1262 347 L1419 347 L1419.0 347.0 " fill="none"></path>
+					<path d="M1125.4 878.0 L1262 209 L1419 209 L1419.0 209.0 " fill="none"></path>
+					<path d="M480.3 1535.0 L979 2111 L1049.5 2111 L1049.5 2111.0 " fill="none"></path>
+					<path d="M1191.5 2111.0 L1262 2111 L1399.1165519475057 2096.1319401502706 L1399.1 2096.1 " fill="none"></path>
+					<path d="M1381.0 2114.2 L1399.1 2096.1 L1377.5 2082.4 L1419.0 2094.0 Z"></path>
+					<path d="M491.0 1535.0 L979 1907 L1062 1907 L1062.0 1907.0 " fill="none"></path>
+					<path d="M1179.0 1892.1 L1262 1871 L1400.1909337507868 1821.0514697286312 L1400.2 1821.1 " fill="none"></path>
+					<path d="M1386.8 1842.9 L1400.2 1821.1 L1375.9 1812.8 L1419.0 1814.3 Z"></path>
+					<path d="M524.4 1535.0 L979 1703 L1042.5 1703 L1042.5 1703.0 " fill="none"></path>
+					<path d="M1167.7 1679.0 L1262 1631 L1400.1909337507868 1581.0514697286312 L1400.2 1581.1 " fill="none"></path>
+					<path d="M1386.8 1602.9 L1400.2 1581.1 L1375.9 1572.8 L1419.0 1574.3 Z"></path>
+					<path d="M541.0 1509.1 L979 1499 L1039 1499 L1039.0 1499.0 " fill="none"></path>
+					<path d="M1151.9 1475.0 L1262 1391 L1400.1909337507868 1341.0514697286312 L1400.2 1341.1 " fill="none"></path>
+					<path d="M1386.8 1362.9 L1400.2 1341.1 L1375.9 1332.8 L1419.0 1334.3 Z"></path>
+					<path d="M517.2 1487.0 L979 1295 L1062 1295 L1062.0 1295.0 " fill="none"></path>
+					<path d="M1144.1 1271.0 L1262 1151 L1400.1909337507868 1101.0514697286312 L1400.2 1101.1 " fill="none"></path>
+					<path d="M1386.8 1122.9 L1400.2 1101.1 L1375.9 1092.8 L1419.0 1094.3 Z"></path>
+					<path d="M472.0 1487.0 L979 516.5 L1058.5 516.5 L1058.5 516.5 " fill="none"></path>
+					<path d="M1136.1 540.5 L1262 734 L1400.1909337507868 684.0514697286312 L1400.2 684.1 " fill="none"></path>
+					<path d="M1386.8 705.9 L1400.2 684.1 L1375.9 675.8 L1419.0 677.3 Z"></path>
+					<text x="1118.0" y="24.0" stroke="none">JPA, Spring Data, JDBC</text>
+					<path d="M1124.4 878.0 L1262 40 L1302 40 L1302.0 40.0 " fill="none"></path>
+					<path d="M1282.0 56.0 L1302.0 40.0 L1282.0 24.0 L1322.0 40.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="1119.0" height="248.0" width="919.0" data-name="Legend"></rect>
+							<path d="M0.0 1167.0 L919.0 1167.0" fill="none" data-name="Legend"></path>
+							<path d="M0.0 1319.0 L919.0 1319.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 1119)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="443.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 1167)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="analysed application">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="analysed application">
+											<rect x="0.0" y="16.0" height="48.0" width="195.0" data-name="analysed application"></rect>
+										</g>
+										<g transform="translate(0, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="analysed application" data-compartment="0">
+											<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="analysed application" data-compartment="0">
+												<text x="81.5" y="14.1" stroke="none" text-anchor="middle" data-name="analysed application" data-compartment="0">analysed application</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="database (found in the code: kind of access on the connection)">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="database (found in the code: kind of access on the connection)">
+											<rect x="315.0" y="16.0" height="48.0" width="532.0" stroke="none" data-name="database (found in the code: kind of access on the connection)"></rect>
+											<path d="M315.0 16.0 L315.0 64.0" fill="none" data-name="database (found in the code: kind of access on the connection)"></path>
+											<path d="M847.0 16.0 L847.0 64.0" fill="none" data-name="database (found in the code: kind of access on the connection)"></path>
+											<ellipse cx="581.0" cy="16.0" rx="266.0" ry="12.0" data-name="database (found in the code: kind of access on the connection)"></ellipse>
+											<path d="M847.0 64.0 L846.7 64.6 L845.7 65.2 L844.0 65.8 L841.7 66.4 L838.8 67.0 L835.2 67.5 L831.0 68.1 L826.1 68.7 L820.7 69.2 L814.6 69.7 L808.0 70.3 L800.8 70.8 L793.0 71.2 L784.8 71.7 L776.0 72.2 L766.7 72.6 L757.0 73.0 L746.8 73.4 L736.3 73.7 L725.3 74.1 L714.0 74.4 L702.4 74.7 L690.4 74.9 L678.2 75.2 L665.7 75.4 L653.0 75.6 L640.2 75.7 L627.2 75.8 L614.1 75.9 L600.9 76.0 L587.6 76.0 L574.4 76.0 L561.1 76.0 L547.9 75.9 L534.8 75.8 L521.8 75.7 L509.0 75.6 L496.3 75.4 L483.8 75.2 L471.6 74.9 L459.6 74.7 L448.0 74.4 L436.7 74.1 L425.7 73.7 L415.2 73.4 L405.0 73.0 L395.3 72.6 L386.0 72.2 L377.2 71.7 L369.0 71.2 L361.2 70.8 L354.0 70.3 L347.4 69.7 L341.3 69.2 L335.9 68.7 L331.0 68.1 L326.8 67.5 L323.2 67.0 L320.3 66.4 L318.0 65.8 L316.3 65.2 L315.3 64.6 L315.0 64.0" data-name="database (found in the code: kind of access on the connection)"></path>
+										</g>
+										<g transform="translate(315, 24)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="database (found in the code: kind of access on the connection)" data-compartment="0">
+											<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="database (found in the code: kind of access on the connection)" data-compartment="0">
+												<text x="250.0" y="14.1" stroke="none" text-anchor="middle" data-name="database (found in the code: kind of access on the connection)" data-compartment="0">database (found in the code: kind of access on the connection)</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+						<g transform="translate(0, 1319)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="2">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="Legend" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="Legend" data-compartment="2">-&gt; derived from the code</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="petclinic-angular">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="petclinic-angular">
+							<rect x="378.0" y="1487.0" height="48.0" width="163.0" data-name="petclinic-angular"></rect>
+						</g>
+						<g transform="translate(378, 1487)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="petclinic-angular" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="petclinic-angular" data-compartment="0">
+								<text x="65.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-angular" data-compartment="0">petclinic-angular</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="petclinic-rest">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="petclinic-rest">
+							<rect x="1054.0" y="878.0" height="48.0" width="133.0" data-name="petclinic-rest"></rect>
+						</g>
+						<g transform="translate(1054, 878)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="petclinic-rest" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="petclinic-rest" data-compartment="0">
+								<text x="50.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-rest" data-compartment="0">petclinic-rest</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="OwnerRestControllerV1">
+						<g fill="#eee8d5" stroke="#33322E" data-name="OwnerRestControllerV1">
+							<circle r="7.2" cx="1428.0" cy="2093.0" data-name="OwnerRestControllerV1"></circle>
+						</g>
+						<g transform="translate(1319.5, 2086)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="OwnerRestControllerV1" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="OwnerRestControllerV1" data-compartment="0">
+								<text x="92.5" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerRestControllerV1" data-compartment="0">OwnerRestControllerV1</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetRestControllerV1">
+						<g fill="#eee8d5" stroke="#33322E" data-name="PetRestControllerV1">
+							<circle r="7.2" cx="1428.0" cy="1811.0" data-name="PetRestControllerV1"></circle>
+						</g>
+						<g transform="translate(1332, 1804)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PetRestControllerV1" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="PetRestControllerV1" data-compartment="0">
+								<text x="80.0" y="14.1" stroke="none" text-anchor="middle" data-name="PetRestControllerV1" data-compartment="0">PetRestControllerV1</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetTypeRestControllerV1">
+						<g fill="#eee8d5" stroke="#33322E" data-name="PetTypeRestControllerV1">
+							<circle r="7.2" cx="1428.0" cy="1571.0" data-name="PetTypeRestControllerV1"></circle>
+						</g>
+						<g transform="translate(1312.5, 1564)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PetTypeRestControllerV1" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="PetTypeRestControllerV1" data-compartment="0">
+								<text x="99.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeRestControllerV1" data-compartment="0">PetTypeRestControllerV1</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="RootRestControllerV1">
+						<g fill="#eee8d5" stroke="#33322E" data-name="RootRestControllerV1">
+							<circle r="7.2" cx="1428.0" cy="902.0" data-name="RootRestControllerV1"></circle>
+						</g>
+						<g transform="translate(1326.5, 895)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="RootRestControllerV1" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="RootRestControllerV1" data-compartment="0">
+								<text x="85.5" y="14.1" stroke="none" text-anchor="middle" data-name="RootRestControllerV1" data-compartment="0">RootRestControllerV1</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyRestControllerV1">
+						<g fill="#eee8d5" stroke="#33322E" data-name="SpecialtyRestControllerV1">
+							<circle r="7.2" cx="1428.0" cy="1331.0" data-name="SpecialtyRestControllerV1"></circle>
+						</g>
+						<g transform="translate(1309, 1324)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SpecialtyRestControllerV1" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="SpecialtyRestControllerV1" data-compartment="0">
+								<text x="103.0" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyRestControllerV1" data-compartment="0">SpecialtyRestControllerV1</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="UserRestControllerV1">
+						<g fill="#eee8d5" stroke="#33322E" data-name="UserRestControllerV1">
+							<circle r="7.2" cx="1428.0" cy="485.0" data-name="UserRestControllerV1"></circle>
+						</g>
+						<g transform="translate(1326.5, 478)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="UserRestControllerV1" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="UserRestControllerV1" data-compartment="0">
+								<text x="85.5" y="14.1" stroke="none" text-anchor="middle" data-name="UserRestControllerV1" data-compartment="0">UserRestControllerV1</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetRestControllerV1">
+						<g fill="#eee8d5" stroke="#33322E" data-name="VetRestControllerV1">
+							<circle r="7.2" cx="1428.0" cy="1091.0" data-name="VetRestControllerV1"></circle>
+						</g>
+						<g transform="translate(1332, 1084)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="VetRestControllerV1" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="VetRestControllerV1" data-compartment="0">
+								<text x="80.0" y="14.1" stroke="none" text-anchor="middle" data-name="VetRestControllerV1" data-compartment="0">VetRestControllerV1</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VisitRestControllerV1">
+						<g fill="#eee8d5" stroke="#33322E" data-name="VisitRestControllerV1">
+							<circle r="7.2" cx="1428.0" cy="674.0" data-name="VisitRestControllerV1"></circle>
+						</g>
+						<g transform="translate(1328.5, 667)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="VisitRestControllerV1" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="VisitRestControllerV1" data-compartment="0">
+								<text x="83.5" y="14.1" stroke="none" text-anchor="middle" data-name="VisitRestControllerV1" data-compartment="0">VisitRestControllerV1</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="OwnerRestControllerV2">
+						<g fill="#eee8d5" stroke="#33322E" data-name="OwnerRestControllerV2">
+							<circle r="7.2" cx="1428.0" cy="347.0" data-name="OwnerRestControllerV2"></circle>
+						</g>
+						<g transform="translate(1319.5, 340)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="OwnerRestControllerV2" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="OwnerRestControllerV2" data-compartment="0">
+								<text x="92.5" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerRestControllerV2" data-compartment="0">OwnerRestControllerV2</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetRestControllerV2">
+						<g fill="#eee8d5" stroke="#33322E" data-name="PetRestControllerV2">
+							<circle r="7.2" cx="1428.0" cy="209.0" data-name="PetRestControllerV2"></circle>
+						</g>
+						<g transform="translate(1332, 202)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PetRestControllerV2" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="PetRestControllerV2" data-compartment="0">
+								<text x="80.0" y="14.1" stroke="none" text-anchor="middle" data-name="PetRestControllerV2" data-compartment="0">PetRestControllerV2</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="petclinic-rest database">
+						<g fill="#eee8d5" stroke="#33322E" data-name="petclinic-rest database">
+							<rect x="1322.0" y="16.0" height="48.0" width="212.0" stroke="none" data-name="petclinic-rest database"></rect>
+							<path d="M1322.0 16.0 L1322.0 64.0" fill="none" data-name="petclinic-rest database"></path>
+							<path d="M1534.0 16.0 L1534.0 64.0" fill="none" data-name="petclinic-rest database"></path>
+							<ellipse cx="1428.0" cy="16.0" rx="106.0" ry="12.0" data-name="petclinic-rest database"></ellipse>
+							<path d="M1534.0 64.0 L1533.9 64.6 L1533.5 65.2 L1532.8 65.8 L1531.9 66.4 L1530.7 67.0 L1529.3 67.5 L1527.6 68.1 L1525.7 68.7 L1523.5 69.2 L1521.1 69.7 L1518.4 70.3 L1515.6 70.8 L1512.5 71.2 L1509.2 71.7 L1505.7 72.2 L1502.0 72.6 L1498.1 73.0 L1494.1 73.4 L1489.9 73.7 L1485.5 74.1 L1481.0 74.4 L1476.4 74.7 L1471.6 74.9 L1466.7 75.2 L1461.8 75.4 L1456.7 75.6 L1451.6 75.7 L1446.4 75.8 L1441.2 75.9 L1435.9 76.0 L1430.6 76.0 L1425.4 76.0 L1420.1 76.0 L1414.8 75.9 L1409.6 75.8 L1404.4 75.7 L1399.3 75.6 L1394.2 75.4 L1389.3 75.2 L1384.4 74.9 L1379.6 74.7 L1375.0 74.4 L1370.5 74.1 L1366.1 73.7 L1361.9 73.4 L1357.9 73.0 L1354.0 72.6 L1350.3 72.2 L1346.8 71.7 L1343.5 71.2 L1340.4 70.8 L1337.6 70.3 L1334.9 69.7 L1332.5 69.2 L1330.3 68.7 L1328.4 68.1 L1326.7 67.5 L1325.3 67.0 L1324.1 66.4 L1323.2 65.8 L1322.5 65.2 L1322.1 64.6 L1322.0 64.0" data-name="petclinic-rest database"></path>
+						</g>
+						<g transform="translate(1322, 24)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="petclinic-rest database" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="petclinic-rest database" data-compartment="0">
+								<text x="90.0" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-rest database" data-compartment="0">petclinic-rest database</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="OwnerService">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="OwnerService">
+							<rect x="1049.5" y="2087.0" height="48.0" width="142.0" data-name="OwnerService"></rect>
+						</g>
+						<g transform="translate(1049.5, 2087)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="OwnerService" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="OwnerService" data-compartment="0">
+								<text x="55.0" y="14.1" stroke="none" text-anchor="middle" data-name="OwnerService" data-compartment="0">OwnerService</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetService">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="PetService">
+							<rect x="1062.0" y="1883.0" height="48.0" width="117.0" data-name="PetService"></rect>
+						</g>
+						<g transform="translate(1062, 1883)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PetService" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="PetService" data-compartment="0">
+								<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="PetService" data-compartment="0">PetService</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PetTypeService">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="PetTypeService">
+							<rect x="1042.5" y="1679.0" height="48.0" width="156.0" data-name="PetTypeService"></rect>
+						</g>
+						<g transform="translate(1042.5, 1679)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PetTypeService" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="PetTypeService" data-compartment="0">
+								<text x="62.0" y="14.1" stroke="none" text-anchor="middle" data-name="PetTypeService" data-compartment="0">PetTypeService</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyService">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="SpecialtyService">
+							<rect x="1039.0" y="1475.0" height="48.0" width="163.0" data-name="SpecialtyService"></rect>
+						</g>
+						<g transform="translate(1039, 1475)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SpecialtyService" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="SpecialtyService" data-compartment="0">
+								<text x="65.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyService" data-compartment="0">SpecialtyService</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetService">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="VetService">
+							<rect x="1062.0" y="1271.0" height="48.0" width="117.0" data-name="VetService"></rect>
+						</g>
+						<g transform="translate(1062, 1271)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="VetService" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="VetService" data-compartment="0">
+								<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetService" data-compartment="0">VetService</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VisitService">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="VisitService">
+							<rect x="1058.5" y="492.5" height="48.0" width="124.0" data-name="VisitService"></rect>
+						</g>
+						<g transform="translate(1058.5, 492.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="VisitService" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="VisitService" data-compartment="0">
+								<text x="46.0" y="14.1" stroke="none" text-anchor="middle" data-name="VisitService" data-compartment="0">VisitService</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

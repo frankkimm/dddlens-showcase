@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+queue "example-topic-exchange_example-topic-routing-key" as channel
+note bottom of channel
+  Address: example-topic-exchange_example-topic-routing-key
+  Messages: io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto
+end note
+@enduml

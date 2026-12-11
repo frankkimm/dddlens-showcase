@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generator": {
     "name": "dddlens",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "application": {
     "name": "ecommerce",
@@ -301,9 +301,6 @@
     "com.ttulka.ecommerce.billing.payment.CollectPayment",
     "com.ttulka.ecommerce.billing.payment.FindPayments",
     "com.ttulka.ecommerce.billing.payment.Payment",
-    "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException",
-    "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException",
-    "com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException",
     "com.ttulka.ecommerce.billing.payment.PaymentId",
     "com.ttulka.ecommerce.billing.payment.Payments",
     "com.ttulka.ecommerce.billing.payment.ReferenceId",
@@ -311,17 +308,13 @@
     "com.ttulka.ecommerce.billing.payment.rest.PaymentController",
     "com.ttulka.ecommerce.sales.order.FindOrders",
     "com.ttulka.ecommerce.sales.order.Order",
-    "com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException",
     "com.ttulka.ecommerce.sales.order.OrderId",
     "com.ttulka.ecommerce.sales.order.PlaceOrder",
     "com.ttulka.ecommerce.sales.order.PlaceableOrder",
-    "com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException",
     "com.ttulka.ecommerce.sales.order.item.OrderItem",
     "com.ttulka.ecommerce.sales.order.item.ProductId",
     "com.ttulka.ecommerce.shipping.delivery.Address",
     "com.ttulka.ecommerce.shipping.delivery.Delivery",
-    "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException",
-    "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException",
     "com.ttulka.ecommerce.shipping.delivery.DeliveryId",
     "com.ttulka.ecommerce.shipping.delivery.DeliveryInfo",
     "com.ttulka.ecommerce.shipping.delivery.DeliveryInfos",
@@ -374,30 +367,6 @@
       "type": "com.ttulka.ecommerce.billing.payment.Payment",
       "arguments": [
         "com.ttulka.ecommerce.billing.payment.Payment"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException",
-      "arguments": [
-        "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException",
-      "arguments": [
-        "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException",
-      "arguments": [
-        "com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException"
       ]
     },
     {
@@ -459,14 +428,6 @@
     {
       "code": "DDDLENS-103",
       "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException",
-      "arguments": [
-        "com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
       "type": "com.ttulka.ecommerce.sales.order.OrderId",
       "arguments": [
         "com.ttulka.ecommerce.sales.order.OrderId"
@@ -486,14 +447,6 @@
       "type": "com.ttulka.ecommerce.sales.order.PlaceableOrder",
       "arguments": [
         "com.ttulka.ecommerce.sales.order.PlaceableOrder"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException",
-      "arguments": [
-        "com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException"
       ]
     },
     {
@@ -526,22 +479,6 @@
       "type": "com.ttulka.ecommerce.shipping.delivery.Delivery",
       "arguments": [
         "com.ttulka.ecommerce.shipping.delivery.Delivery"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException",
-      "arguments": [
-        "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException",
-      "arguments": [
-        "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException"
       ]
     },
     {

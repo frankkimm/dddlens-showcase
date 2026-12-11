@@ -1,6 +1,6 @@
 # cargotracker – diagrams
 
-cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence DefaultBooking](#sequence-defaultbooking)
@@ -22,6 +22,8 @@ cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
   - [Inbound adapter DefaultBookingServiceFacade](#inbound-adapter-defaultbookingservicefacade)
   - [Inbound adapter RealtimeCargoTrackingService](#inbound-adapter-realtimecargotrackingservice)
   - [Inbound adapter HandlingReportService](#inbound-adapter-handlingreportservice)
+- [Outbound adapters](#outbound-adapters)
+  - [Outbound adapter overview](#outbound-adapter-overview)
 - [Use cases](#use-cases)
   - [Use case BookingService](#use-case-bookingservice)
   - [Use case CargoInspectionService](#use-case-cargoinspectionservice)
@@ -139,6 +141,14 @@ cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
 [![Inbound adapter HandlingReportService](adapter-in/adapter-in-HandlingReportService.plantuml.svg)](adapter-in/adapter-in-HandlingReportService.plantuml.svg)
 
 [PlantUML](adapter-in/adapter-in-HandlingReportService.puml)
+
+## Outbound adapters
+
+### Outbound adapter overview
+
+[![Outbound adapter overview](adapter-out/adapter-out-overview.plantuml.svg)](adapter-out/adapter-out-overview.plantuml.svg)
+
+[PlantUML](adapter-out/adapter-out-overview.puml)
 
 ## Use cases
 

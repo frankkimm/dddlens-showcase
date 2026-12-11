@@ -3,6 +3,7 @@
 # Rules marked "uncertain" rest on weak evidence; check them first.
 version: 1
 basePackage: pl.com.bottega.ecommerce
+profile: layered
 
 scope:
   packages: [businessprocess.., canonicalmodel.., crm.domain.., crm.infrastructure.., sales.application.., sales.domain.., sales.infrastructure.., sharedkernel.., shipping.., shipping.domain..]
@@ -17,35 +18,24 @@ scope:
     - shipping.readmodel..  # uncertain: 3 types without a role
 
 classes:
-  - { class: canonicalmodel.publishedlanguage.AggregateId, role: IDENTITY }
-  - { class: canonicalmodel.publishedlanguage.ClientData, role: VALUE_OBJECT }
   - { class: crm.domain.Customer, role: AGGREGATE_ROOT, identity: aggregateId }
   - { class: crm.domain.CustomerRepository, role: REPOSITORY, aggregate: crm.domain.Customer }
   - { class: crm.infrastructure.repositories.jpa.JpaCustomerRepository, role: REPOSITORY,
       aggregate: crm.domain.Customer }
-  - { class: sales.application.api.service.OrderingService, role: APPLICATION_SERVICE }
-  - { class: sales.application.impl.OrderingServiceImpl, role: APPLICATION_SERVICE }
   - { class: sales.domain.client.Client, role: AGGREGATE_ROOT, identity: aggregateId }
   - { class: sales.domain.client.ClientRepository, role: REPOSITORY, aggregate: sales.domain.client.Client }
-  - { class: sales.domain.equivalent.SuggestionService, role: APPLICATION_SERVICE }
   - { class: sales.domain.invoicing.Invoice, role: AGGREGATE_ROOT, identity: aggregateId }
-  - { class: sales.domain.invoicing.InvoiceFactory, role: DOMAIN_SERVICE }
   - { class: sales.domain.invoicing.InvoiceLine, role: ENTITY, identity: entityId }
   - { class: sales.domain.invoicing.InvoiceRepository, role: REPOSITORY, aggregate: sales.domain.invoicing.Invoice }
-  - { class: sales.domain.invoicing.Tax, role: VALUE_OBJECT }
   - { class: sales.domain.payment.Payment, role: AGGREGATE_ROOT, identity: aggregateId }
-  - { class: sales.domain.payment.PaymentFactory, role: DOMAIN_SERVICE }
   - { class: sales.domain.payment.PaymentRepository, role: REPOSITORY, aggregate: sales.domain.payment.Payment }
   - { class: sales.domain.productscatalog.Product, role: AGGREGATE_ROOT, identity: aggregateId }
-  - { class: sales.domain.productscatalog.ProductData, role: VALUE_OBJECT }
   - { class: sales.domain.productscatalog.ProductRepository, role: REPOSITORY,
       aggregate: sales.domain.productscatalog.Product }
   - { class: sales.domain.purchase.Purchase, role: AGGREGATE_ROOT, identity: aggregateId }
-  - { class: sales.domain.purchase.PurchaseFactory, role: DOMAIN_SERVICE }
   - { class: sales.domain.purchase.PurchaseItem, role: ENTITY, identity: entityId }
   - { class: sales.domain.purchase.PurchaseRepository, role: REPOSITORY, aggregate: sales.domain.purchase.Purchase }
   - { class: sales.domain.reservation.Reservation, role: AGGREGATE_ROOT, identity: aggregateId }
-  - { class: sales.domain.reservation.ReservationFactory, role: DOMAIN_SERVICE }
   - { class: sales.domain.reservation.ReservationItem, role: ENTITY, identity: entityId }
   - { class: sales.domain.reservation.ReservationRepository, role: REPOSITORY,
       aggregate: sales.domain.reservation.Reservation }
@@ -61,12 +51,9 @@ classes:
       aggregate: sales.domain.purchase.Purchase }
   - { class: sales.infrastructure.repo.impl.JpaReservationRepository, role: REPOSITORY,
       aggregate: sales.domain.reservation.Reservation }
-  - { class: sharedkernel.Money, role: VALUE_OBJECT }
   - { class: shipping.domain.Shipment, role: AGGREGATE_ROOT, identity: aggregateId }
-  - { class: shipping.domain.ShipmentFactory, role: DOMAIN_SERVICE }
   - { class: shipping.domain.ShipmentRepository, role: REPOSITORY, aggregate: shipping.domain.Shipment }
   - { class: shipping.intrastructure.JpaShipmentRepository, role: REPOSITORY, aggregate: shipping.domain.Shipment }
-  - { class: shipping.webui.ShipmentsListController, role: PRIMARY_ADAPTER }
 
 adapters:
   in:
@@ -86,10 +73,6 @@ partitions:
   # proposed by the analysis: own layer packages: application, infrastructure
   - name: system
     packages: [system..]
-
-diagrams:
-  adapters: true
-  sequences: true
 
 output:
   formats: [nomnoml, plantuml, html, svg]

@@ -15,9 +15,12 @@ interface "DeliveryController" as i5
 p1 -- i5
 interface "WarehouseController" as i6
 p1 -- i6
+database "ecommerce database" as p2 #FFF2CC
+p1 --> p2 : JDBC
 legend top left
 |= Legend |
 |<#D5E8D4> analysed application |
+|<#FFF2CC> database (found in the code: kind of access on the connection) |
 | (web) — web user interface, delivers HTML pages |
 endlegend
 @enduml

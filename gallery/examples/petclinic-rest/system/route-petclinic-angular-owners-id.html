@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>petclinic-angular /owners/:id</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>petclinic-angular /owners/:id</h1><a href="index.html">Back to the report</a> · <a id="plantuml" href="route-petclinic-angular-owners-id.puml" data-image="route-petclinic-angular-owners-id.plantuml.svg">PlantUML</a><script>(function () { var link = document.getElementById('plantuml'); fetch(link.dataset.image, { method: 'HEAD' }).then(function (response) { if (response.ok) { link.href = link.dataset.image; } }).catch(function () {}); })();</script></header>
+<div id="diagram">Drawing the diagram …</div>
+<script type="text/plain" id="source">#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#font: Helvetica
+#direction: down
+#background: transparent
+[<ND> petclinic-angular <<Frontend>>|
+[<CT> /owners/:id <<Route>> |
+OwnerDetailComponent
+]
+[<AM> OwnerDetailComponent <<Component>> ]
+[<AM> AppComponent <<Component>> ]
+[<AM> PetListComponent <<Component>> ]
+[<AM> router-outlet <<Component>> |
+external
+]
+[<AM> VisitListComponent <<Component>> ]
+[<AS> OwnerService <<FrontendService>> ]
+[<AS> PetService <<FrontendService>> ]
+[<AS> VisitService <<FrontendService>> ]
+]
+[<ND> petclinic-rest <<Application>>|
+[<JK> GET /petclinic/api/owners/{ownerId} <<Operation>> |
+getOwner
+]
+[<AD> OwnerRestControllerV1.getOwner <<Endpoint>> ]
+[<JK> DELETE /petclinic/api/pets/{petId} <<Operation>> |
+deletePet
+]
+[<AD> PetRestControllerV1.deletePet <<Endpoint>> ]
+[<JK> DELETE /petclinic/api/visits/{visitId} <<Operation>> |
+deleteVisit
+]
+[<AD> VisitRestControllerV1.deleteVisit <<Endpoint>> ]
+]
+[<CT>/owners/:id <<Route>>]  -> [<AM>OwnerDetailComponent <<Component>>]
+[<AM>OwnerDetailComponent <<Component>>]  +- [<AM>PetListComponent <<Component>>]
+[<AM>AppComponent <<Component>>]  +- [<AM>router-outlet <<Component>>]
+[<AM>PetListComponent <<Component>>]  +- [<AM>VisitListComponent <<Component>>]
+[<AM>OwnerDetailComponent <<Component>>]  -> [<AS>OwnerService <<FrontendService>>]
+[<AM>PetListComponent <<Component>>]  -> [<AS>PetService <<FrontendService>>]
+[<AM>VisitListComponent <<Component>>]  -> [<AS>VisitService <<FrontendService>>]
+[<JK>GET /petclinic/api/owners/{ownerId} <<Operation>>]  -> [<AD>OwnerRestControllerV1.getOwner <<Endpoint>>]
+[<AS>OwnerService <<FrontendService>>]  -[<label> getOwnerById] -> [<JK>GET /petclinic/api/owners/{ownerId} <<Operation>>]
+[<JK>DELETE /petclinic/api/pets/{petId} <<Operation>>]  -> [<AD>PetRestControllerV1.deletePet <<Endpoint>>]
+[<AS>PetService <<FrontendService>>]  -[<label> deletePet] -> [<JK>DELETE /petclinic/api/pets/{petId} <<Operation>>]
+[<JK>DELETE /petclinic/api/visits/{visitId} <<Operation>>]  -> [<AD>VisitRestControllerV1.deleteVisit <<Endpoint>>]
+[<AS>VisitService <<FrontendService>>]  -[<label> deleteVisit] -> [<JK>DELETE /petclinic/api/visits/{visitId} <<Operation>>]
+</script>
+<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+    var links = {"petclinic-angular": "frontend-petclinic-angular.html"};
+    document.querySelectorAll('#diagram svg text').forEach(function (text) {
+      var target = links[text.textContent.replace(/^\u27E6[^\u27E7]*\u27E7\s*/, '').trim()];
+      if (target) {
+        text.setAttribute('fill', '#0b5cad');
+        text.style.cursor = 'pointer';
+        text.style.textDecoration = 'underline';
+        text.addEventListener('click', function () { window.location.href = target; });
+      }
+    });
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be drawn: ' + e;
+  }
+</script>
+</body>
+</html>

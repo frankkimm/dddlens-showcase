@@ -1,0 +1,80 @@
+@startuml
+title Sequence ClinicServiceImpl
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam participant {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<EntityManager>> #C0C0C0
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<Repository>> #C0C0C0
+}
+participant "⟦service:spr⟧ ClinicServiceImpl" as P1 <<ApplicationService>>
+[-> P1 : findAllPets()
+[-> P1 : findPets(Pageable)
+[-> P1 : deletePet(Pet)
+[-> P1 : findVisitById(int)
+activate P1
+note right of P1 : internal: findEntityById
+deactivate P1
+[-> P1 : findAllVisits()
+[-> P1 : deleteVisit(Visit)
+[-> P1 : findVetById(int)
+activate P1
+note right of P1 : internal: findEntityById
+deactivate P1
+[-> P1 : findAllVets()
+[-> P1 : saveVet(Vet)
+[-> P1 : deleteVet(Vet)
+[-> P1 : findAllOwners()
+[-> P1 : findOwners(String, Pageable)
+[-> P1 : deleteOwner(Owner)
+[-> P1 : findPetTypeById(int)
+activate P1
+note right of P1 : internal: findEntityById
+deactivate P1
+[-> P1 : findAllPetTypes()
+[-> P1 : savePetType(PetType)
+[-> P1 : deletePetType(PetType)
+[-> P1 : findSpecialtyById(int)
+activate P1
+note right of P1 : internal: findEntityById
+deactivate P1
+[-> P1 : findAllSpecialties()
+[-> P1 : saveSpecialty(Specialty)
+[-> P1 : deleteSpecialty(Specialty)
+[-> P1 : findPetTypes()
+[-> P1 : findOwnerById(int)
+activate P1
+note right of P1 : internal: findEntityById
+deactivate P1
+[-> P1 : findPetById(int)
+activate P1
+note right of P1 : internal: findEntityById
+deactivate P1
+[-> P1 : savePet(Pet)
+activate P1
+note right of P1 : internal: findPetTypeById
+deactivate P1
+[-> P1 : saveVisit(Visit)
+[-> P1 : findVets()
+[-> P1 : saveOwner(Owner)
+[-> P1 : findOwnerByLastName(String)
+[-> P1 : findVisitsByPetId(int)
+[-> P1 : findSpecialtiesByNameIn(String)
+activate P1
+note right of P1 : internal: findEntityById
+deactivate P1
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#EEE8D5> ApplicationService | service — service | spr — spring-petclinic-rest |
+endlegend
+right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+@enduml

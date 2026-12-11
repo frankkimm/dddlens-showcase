@@ -74,9 +74,13 @@
       "database": {
         "name": "library database",
         "access": [
-          "spring-data"
+          "spring-data",
+          "jdbc"
         ],
         "evidence": [
+          "io.pillopl.library.catalogue.CatalogueDatabase",
+          "io.pillopl.library.lending.book.infrastructure.BookDatabaseRepository",
+          "io.pillopl.library.lending.dailysheet.infrastructure.SheetsReadModel",
           "io.pillopl.library.lending.patron.infrastructure.PatronEntityRepository"
         ]
       }
@@ -85,7 +89,7 @@
       "name": "library database",
       "type": "external",
       "kind": "database",
-      "description": "found in the code: Spring Data"
+      "description": "found in the code: Spring Data, JDBC"
     }
   ],
   "interfaceRelations": [],

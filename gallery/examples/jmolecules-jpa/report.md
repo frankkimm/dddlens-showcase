@@ -14,6 +14,9 @@
 | ERROR | 0 |
 | WARNING | 0 |
 | INFO | 0 |
+| Source files | 8 |
+| Lines of code (without blank lines) | 261 |
+| Largest classes (lines) | `org.jmolecules.examples.jpa.customer.Customer` (43), `org.jmolecules.examples.jpa.order.Order` (42), `org.jmolecules.examples.jpa.order.LineItem` (36), `org.jmolecules.examples.jpa.customer.Address` (32), `org.jmolecules.examples.jpa.customer.CustomerManagement` (31) |
 
 ## Types and roles
 

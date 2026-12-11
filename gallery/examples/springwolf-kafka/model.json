@@ -1,0 +1,751 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.2.0",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "io.github.springwolf.examples.kafka",
+    "version": "unspecified",
+    "scope": [],
+    "ignoredPackages": [],
+    "revision": {
+      "commit": "95a3962e28b48e6b88a7f02f23de2669e3477e83",
+      "dirty": false
+    },
+    "code": {
+      "files": 31,
+      "lines": 1040,
+      "largest": [
+        {
+          "type": "io.github.springwolf.examples.kafka.configuration.ProtobufModelConverter",
+          "lines": 154
+        },
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+          "lines": 77
+        },
+        {
+          "type": "io.github.springwolf.examples.kafka.producers.NestedProducer",
+          "lines": 75
+        },
+        {
+          "type": "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher",
+          "lines": 61
+        },
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+          "lines": 44
+        }
+      ]
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 31,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AnotherPayloadAvroDto": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer"
+      ],
+      "AsyncApiPayload": [
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer"
+      ],
+      "AsyncListener": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer"
+      ],
+      "AsyncMessage": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer"
+      ],
+      "AsyncOperation": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "AsyncPublisher": [
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "ExamplePayloadProtobufDto": [
+        "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer"
+      ],
+      "KafkaAsyncChannelBinding": [
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener"
+      ],
+      "KafkaAsyncOperationBinding": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "SpringwolfConfigProperties": [
+        "io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration"
+      ],
+      "SpringwolfKafkaTemplateFromProperties": [
+        "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher"
+      ],
+      "SpringwolfKafkaTemplateProvider": [
+        "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher"
+      ],
+      "StandaloneConfiguration": [
+        "io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration"
+      ],
+      "io.github.springwolf.asyncapi": [
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "io.github.springwolf.bindings": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "io.github.springwolf.core": [
+        "io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration",
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "io.github.springwolf.examples.kafka.producers.AnotherProducer",
+        "io.github.springwolf.examples.kafka.producers.NestedProducer"
+      ],
+      "io.github.springwolf.examples.kafka.dto": [
+        "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer"
+      ],
+      "io.github.springwolf.plugins": [
+        "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher"
+      ]
+    },
+    "uncompilableMethods": [
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#<init>",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#createAvroKafkaTemplate",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#createProtobufKafkaTemplate",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#customize",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#get",
+      "io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#isPresent",
+      "io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration#protobufModelConverter",
+      "io.github.springwolf.examples.kafka.consumers.AvroConsumer#receiveExampleAvroPayload",
+      "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer#receiveExampleProtobufPayload"
+    ],
+    "unresolvedDependencies": [
+      "io.github.springwolf:springwolf-asyncapi (Gradle project :springwolf-asyncapi outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-bindings (Gradle project :springwolf-bindings outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-core (Gradle project :springwolf-core outside the analysed folder without a known version)",
+      "io.github.springwolf:springwolf-kafka (Gradle project :springwolf-plugins:springwolf-kafka outside the analysed folder without a known version)",
+      "org.javamoney:moneta:jar:1.4.5",
+      "org.jetbrains.kotlin:kotlin-stdlib-common:jar:2.4.21"
+    ],
+    "lombok": {
+      "mode": "agent",
+      "version": "1.18.48"
+    },
+    "repository": {
+      "url": "https://github.com/springwolf/springwolf-core",
+      "requested": "95a3962e28b48e6b88a7f02f23de2669e3477e83",
+      "commit": "95a3962e28b48e6b88a7f02f23de2669e3477e83"
+    }
+  },
+  "types": [],
+  "relations": [],
+  "findings": [
+    {
+      "category": "NO_ROLES_AT_ALL",
+      "code": "DDDLENS-110",
+      "severity": "INFO",
+      "type": null,
+      "message": "No type has a role; no diagram is rendered."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.BeanRefConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.DiscriminatorConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.ExampleConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.IntegerConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.NoPayloadUsedConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "useCases": [
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "avro-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.BeanRefConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "bean-ref-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.BeanRefConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.DiscriminatorConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "vehicle-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.DiscriminatorConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "multi-payload-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.ExampleConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "another-topic, example-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.ExampleConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.IntegerConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "integer-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.IntegerConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.NoPayloadUsedConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "no-payload-used-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.NoPayloadUsedConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "protobuf-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "nullable-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "string-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "xml-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    },
+    {
+      "entry": "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+      "entryKind": "MESSAGE_RECEIVER",
+      "channel": "yaml-topic",
+      "kind": "UNKNOWN",
+      "participants": [
+        {
+          "type": "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [],
+      "endpoints": [],
+      "openEnds": []
+    }
+  ],
+  "diagrams": [
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-AvroConsumer",
+      "title": "Use case AvroConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.AvroConsumer",
+      "nomnoml": "use-cases/use-case-AvroConsumer.svg",
+      "plantUml": "use-cases/use-case-AvroConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-BeanRefConsumer",
+      "title": "Use case BeanRefConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.BeanRefConsumer",
+      "nomnoml": "use-cases/use-case-BeanRefConsumer.svg",
+      "plantUml": "use-cases/use-case-BeanRefConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-DiscriminatorConsumer",
+      "title": "Use case DiscriminatorConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.DiscriminatorConsumer",
+      "nomnoml": "use-cases/use-case-DiscriminatorConsumer.svg",
+      "plantUml": "use-cases/use-case-DiscriminatorConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-ExampleClassLevelKafkaListener",
+      "title": "Use case ExampleClassLevelKafkaListener",
+      "subject": "io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener",
+      "nomnoml": "use-cases/use-case-ExampleClassLevelKafkaListener.svg",
+      "plantUml": "use-cases/use-case-ExampleClassLevelKafkaListener.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-ExampleConsumer",
+      "title": "Use case ExampleConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.ExampleConsumer",
+      "nomnoml": "use-cases/use-case-ExampleConsumer.svg",
+      "plantUml": "use-cases/use-case-ExampleConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-IntegerConsumer",
+      "title": "Use case IntegerConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.IntegerConsumer",
+      "nomnoml": "use-cases/use-case-IntegerConsumer.svg",
+      "plantUml": "use-cases/use-case-IntegerConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-NoPayloadUsedConsumer",
+      "title": "Use case NoPayloadUsedConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.NoPayloadUsedConsumer",
+      "nomnoml": "use-cases/use-case-NoPayloadUsedConsumer.svg",
+      "plantUml": "use-cases/use-case-NoPayloadUsedConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-ProtobufConsumer",
+      "title": "Use case ProtobufConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.ProtobufConsumer",
+      "nomnoml": "use-cases/use-case-ProtobufConsumer.svg",
+      "plantUml": "use-cases/use-case-ProtobufConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-RequiredAndNullableConsumer",
+      "title": "Use case RequiredAndNullableConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer",
+      "nomnoml": "use-cases/use-case-RequiredAndNullableConsumer.svg",
+      "plantUml": "use-cases/use-case-RequiredAndNullableConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-StringConsumer",
+      "title": "Use case StringConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.StringConsumer",
+      "nomnoml": "use-cases/use-case-StringConsumer.svg",
+      "plantUml": "use-cases/use-case-StringConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-XmlConsumer",
+      "title": "Use case XmlConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.XmlConsumer",
+      "nomnoml": "use-cases/use-case-XmlConsumer.svg",
+      "plantUml": "use-cases/use-case-XmlConsumer.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-YamlConsumer",
+      "title": "Use case YamlConsumer",
+      "subject": "io.github.springwolf.examples.kafka.consumers.YamlConsumer",
+      "nomnoml": "use-cases/use-case-YamlConsumer.svg",
+      "plantUml": "use-cases/use-case-YamlConsumer.plantuml.svg"
+    }
+  ]
+}

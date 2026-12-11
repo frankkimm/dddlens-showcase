@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+queue "another-queue" as channel
+note bottom of channel
+  Address: another-queue
+  Messages: io.github.springwolf.examples.jms.dtos.AnotherPayloadDto
+end note
+component "springwolf-jms\nAnotherProducer\nExampleConsumer" as p1
+p1 --> channel
+channel --> p1
+@enduml

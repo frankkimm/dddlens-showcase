@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "bean-ref-topic" as channel
+note bottom of channel
+  Address: bean-ref-topic
+  Messages: java.lang.Object
+end note
+component "springwolf-kafka\nBeanRefConsumer" as p1
+channel --> p1
+@enduml

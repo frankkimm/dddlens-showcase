@@ -1,0 +1,550 @@
+<svg version="1.1" baseProfile="full" width="2572.5" height="1207.0" viewBox="0 0 2572.5 1207" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.PA:fill=#DAE8FC bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;PA&gt; PrimaryAdapter]
+	]
+	[&lt;LGS&gt; Layers |
+	model — model
+	rest — rest
+	service — service
+	]
+	[&lt;LGS&gt; Modules |
+	spr — spring-petclinic-rest
+	]
+	]
+	
+	[&lt;PA&gt; ⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;AS&gt; ⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ Pet findPetById(id: int)
+	+ Collection&lt;Pet&gt; findAllPets()
+	+ Page&lt;Pet&gt; findPets(Pageable)
+	+ void savePet(Pet)
+	+ void deletePet(Pet)
+	+ Collection&lt;Visit&gt; findVisitsByPetId(petId: int)
+	+ Visit findVisitById(visitId: int)
+	+ Collection&lt;Visit&gt; findAllVisits()
+	+ void saveVisit(Visit)
+	+ void deleteVisit(Visit)
+	+ Vet findVetById(id: int)
+	+ Collection&lt;Vet&gt; findVets()
+	+ Collection&lt;Vet&gt; findAllVets()
+	+ void saveVet(Vet)
+	+ void deleteVet(Vet)
+	+ Owner findOwnerById(id: int)
+	+ Collection&lt;Owner&gt; findAllOwners()
+	+ Page&lt;Owner&gt; findOwners(lastName: String, Pageable)
+	+ void saveOwner(Owner)
+	+ void deleteOwner(Owner)
+	+ Collection&lt;Owner&gt; findOwnerByLastName(lastName: String)
+	+ PetType findPetTypeById(petTypeId: int)
+	+ Collection&lt;PetType&gt; findAllPetTypes()
+	+ Collection&lt;PetType&gt; findPetTypes()
+	+ void savePetType(PetType)
+	+ void deletePetType(PetType)
+	+ Specialty findSpecialtyById(specialtyId: int)
+	+ Collection&lt;Specialty&gt; findAllSpecialties()
+	+ void saveSpecialty(Specialty)
+	+ void deleteSpecialty(Specialty)
+	+ List&lt;Specialty&gt; findSpecialtiesByNameIn(Set&lt;String&gt;)
+	]
+	[&lt;AR&gt; ⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt; |
+	birthDate: LocalDate
+	type: PetType
+	owner: Owner
+	visits: Set&lt;Visit&gt;
+	name: String
+	id: Integer
+	]
+	[&lt;AR&gt; ⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt; |
+	date: LocalDate
+	description: String
+	pet: Pet
+	id: Integer
+	]
+	[&lt;AR&gt; ⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt; |
+	specialties: Set&lt;Specialty&gt;
+	firstName: String
+	lastName: String
+	id: Integer
+	]
+	[&lt;AR&gt; ⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt; |
+	address: String
+	city: String
+	telephone: String
+	pets: Set&lt;Pet&gt;
+	firstName: String
+	lastName: String
+	id: Integer
+	]
+	[&lt;AR&gt; ⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt; |
+	name: String
+	id: Integer
+	]
+	[&lt;AR&gt; ⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt; |
+	name: String
+	id: Integer
+	]
+	
+	[&lt;PA&gt;⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;AR&gt;⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;]
+	[&lt;AR&gt;⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;AR&gt;⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;]
+	[&lt;AR&gt;⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;AR&gt;⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;]
+	[&lt;AR&gt;⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;AR&gt;⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;]
+	[&lt;AR&gt;⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;AR&gt;⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;]
+	[&lt;AR&gt;⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;AR&gt;⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;]
+	[&lt;AR&gt;⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="1207.0" width="2572.5" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M2263.0 120.0 L2263 228 L2263 241.33333333333334 L2263.0 241.3 " fill="none"></path>
+					<path d="M2257.7 234.7 L2263.0 241.3 L2268.3 234.7 L2263.0 248.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2009.5 587.6 L1013.25 826 L1111.25 851.2 L1111.3 851.2 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1111.3 863.5 L160.5 898 L160.5 919.3333333333334 L160.5 919.3 " fill="none"></path>
+					</g>
+					<path d="M155.2 912.7 L160.5 919.3 L165.8 912.7 L160.5 926.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M160.5 1071.0 L160.5 1099 L2292.5 1133.534083239595 L2292.5 1133.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2338.6 1119.0 L2283 1099 L2283 998.5 L2283 998.5 L2283 898 L2283 898 L2283 862 L2283 862 L2283 826 L2283 826 L2282.1071439766683 812.6518024511922 L2282.1 812.7 " fill="none"></path>
+					</g>
+					<path d="M2287.9 818.9 L2282.1 812.7 L2277.2 819.7 L2281.7 806.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2009.5 632.0 L1541.25 826 L1195.25 858.1030927835052 L1195.3 858.1 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1111.3 864.4 L525 898 L525 935.3333333333334 L525.0 935.3 " fill="none"></path>
+					</g>
+					<path d="M519.7 928.7 L525.0 935.3 L530.3 928.7 L525.0 942.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M525.0 1055.0 L525 1099 L2292.5 1133.2465016146393 L2292.5 1133.2 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2356.3 1119.0 L2323 1099 L2323 998.5 L2323 998.5 L2323 898 L2323 898 L2323 862 L2323 862 L2323 826 L2323 826 L2320.2982666933126 812.5363623550081 L2320.3 812.5 " fill="none"></path>
+					</g>
+					<path d="M2326.8 818.0 L2320.3 812.5 L2316.4 820.1 L2319.0 806.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2009.5 638.2 L1581.25 826 L1195.25 858.4672897196261 L1195.3 858.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1111.3 867.7 L889.5 898 L889.5 935.3333333333334 L889.5 935.3 " fill="none"></path>
+					</g>
+					<path d="M884.2 928.7 L889.5 935.3 L894.8 928.7 L889.5 942.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M889.5 1055.0 L889.5 1099 L2292.5 1132.8185470371611 L2292.5 1132.8 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2374.1 1119.0 L2363 1099 L2363 998.5 L2363 998.5 L2363 898 L2363 898 L2363 862 L2363 862 L2363 826 L2363 826 L2358.4255644185196 812.322437611373 L2358.4 812.3 " fill="none"></path>
+					</g>
+					<path d="M2365.6 817.0 L2358.4 812.3 L2355.5 820.3 L2356.3 806.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2121.4 806.0 L2111.25 826 L1195.25 860.4217118997913 L1195.3 860.4 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1195.3 875.8 L1263 898 L1263 911.3333333333334 L1263.0 911.3 " fill="none"></path>
+					</g>
+					<path d="M1257.7 904.7 L1263.0 911.3 L1268.3 904.7 L1263.0 918.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1263.0 1079.0 L1263 1099 L2292.5 1132.0910714285715 L2292.5 1132.1 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2391.9 1119.0 L2403 1099 L2403 998.5 L2403 998.5 L2403 898 L2403 898 L2403 862 L2403 862 L2403 826 L2403 826 L2396.4624236904224 812.0376048816883 L2396.5 812.0 " fill="none"></path>
+					</g>
+					<path d="M2404.1 815.8 L2396.5 812.0 L2394.5 820.3 L2393.6 806.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2158.7 806.0 L2151.25 826 L1195.25 860.4849699398798 L1195.3 860.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1195.3 865.0 L1656 898 L1656 951.8333333333334 L1656.0 951.8 " fill="none"></path>
+					</g>
+					<path d="M1650.7 945.2 L1656.0 951.8 L1661.3 945.2 L1656.0 958.5 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1656.0 1038.5 L1656 1099 L2292.5 1130.5185694635488 L2292.5 1130.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2409.7 1119.0 L2443 1099 L2443 998.5 L2443 998.5 L2443 898 L2443 898 L2443 862 L2443 862 L2443 826 L2443 826 L2434.3982616362086 811.7115568290353 L2434.4 811.7 " fill="none"></path>
+					</g>
+					<path d="M2442.4 814.7 L2434.4 811.7 L2433.3 820.2 L2431.0 806.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2196.0 806.0 L2191.25 826 L1195.25 860.543352601156 L1195.3 860.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1195.3 863.7 L2059.5 898 L2059.5 951.8333333333334 L2059.5 951.8 " fill="none"></path>
+					</g>
+					<path d="M2054.2 945.2 L2059.5 951.8 L2064.8 945.2 L2059.5 958.5 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2059.5 1038.5 L2059.5 1099 L2292.5 1124.9289026275117 L2292.5 1124.9 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2427.4 1119.0 L2483 1099 L2483 998.5 L2483 998.5 L2483 898 L2483 898 L2483 862 L2483 862 L2483 826 L2483 826 L2472.2352646291083 811.369746018652 L2472.2 811.4 " fill="none"></path>
+					</g>
+					<path d="M2480.5 813.6 L2472.2 811.4 L2471.9 819.9 L2468.3 806.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="917.0" y="0.0" height="208.0" width="1086.0" data-name="Legend"></rect>
+							<path d="M917.0 32.0 L2003.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(917, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="535.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(917, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="571.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L571.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="277.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#88FF88" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="175.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="PrimaryAdapter">
+														<g fill="#DAE8FC" stroke="#33322E" data-name="PrimaryAdapter">
+															<rect x="377.0" y="0.0" height="32.0" width="138.0" data-name="PrimaryAdapter"></rect>
+														</g>
+														<g transform="translate(377, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PrimaryAdapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PrimaryAdapter" data-compartment="0">
+																<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="PrimaryAdapter" data-compartment="0">PrimaryAdapter</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="611.0" y="11.5" height="97.0" width="156.0" data-name="Layers"></rect>
+											<path d="M611.0 43.5 L767.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(611, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="70.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(611, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">model — model</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">rest — rest</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">service — service</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="807.0" y="28.0" height="64.0" width="223.0" data-name="Modules"></rect>
+											<path d="M807.0 60.0 L1030.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(807, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="103.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(807, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">spr — spring-petclinic-rest</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="2043.0" y="88.0" height="32.0" width="440.0" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2043, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="212.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="2009.5" y="248.0" height="558.0" width="507.0" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M2009.5 280.0 L2516.5 280.0" fill="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M2009.5 288.0 L2516.5 288.0" fill="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2009.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="245.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2009.5, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(2009.5, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Pet findPetById(id: int)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Pet&gt; findAllPets()</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Page&lt;Pet&gt; findPets(Pageable)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void savePet(Pet)</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deletePet(Pet)</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Visit&gt; findVisitsByPetId(petId: int)</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Visit findVisitById(visitId: int)</text>
+								<text x="0.0" y="127.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Visit&gt; findAllVisits()</text>
+								<text x="0.0" y="143.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveVisit(Visit)</text>
+								<text x="0.0" y="159.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deleteVisit(Visit)</text>
+								<text x="0.0" y="176.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Vet findVetById(id: int)</text>
+								<text x="0.0" y="192.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Vet&gt; findVets()</text>
+								<text x="0.0" y="208.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Vet&gt; findAllVets()</text>
+								<text x="0.0" y="224.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveVet(Vet)</text>
+								<text x="0.0" y="240.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deleteVet(Vet)</text>
+								<text x="0.0" y="257.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Owner findOwnerById(id: int)</text>
+								<text x="0.0" y="273.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Owner&gt; findAllOwners()</text>
+								<text x="0.0" y="289.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Page&lt;Owner&gt; findOwners(lastName: String, Pageable)</text>
+								<text x="0.0" y="305.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveOwner(Owner)</text>
+								<text x="0.0" y="321.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deleteOwner(Owner)</text>
+								<text x="0.0" y="338.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Owner&gt; findOwnerByLastName(lastName: String)</text>
+								<text x="0.0" y="354.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ PetType findPetTypeById(petTypeId: int)</text>
+								<text x="0.0" y="370.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;PetType&gt; findAllPetTypes()</text>
+								<text x="0.0" y="386.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;PetType&gt; findPetTypes()</text>
+								<text x="0.0" y="402.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void savePetType(PetType)</text>
+								<text x="0.0" y="419.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deletePetType(PetType)</text>
+								<text x="0.0" y="435.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Specialty findSpecialtyById(specialtyId: int)</text>
+								<text x="0.0" y="451.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Specialty&gt; findAllSpecialties()</text>
+								<text x="0.0" y="467.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveSpecialty(Specialty)</text>
+								<text x="0.0" y="483.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deleteSpecialty(Specialty)</text>
+								<text x="0.0" y="500.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ List&lt;Specialty&gt; findSpecialtiesByNameIn(Set&lt;String&gt;)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;">
+						<g fill="#88FF88" stroke="#33322E" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;">
+							<rect x="0.0" y="926.0" height="145.0" width="321.0" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+							<path d="M0.0 958.0 L321.0 958.0" fill="none" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;"></path>
+						</g>
+						<g transform="translate(0, 926)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+								<text x="152.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 958)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">birthDate: LocalDate</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">type: PetType</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">owner: Owner</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">visits: Set&lt;Visit&gt;</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">name: String</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="⟦model:spr⟧ Pet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Integer</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;">
+						<g fill="#88FF88" stroke="#33322E" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;">
+							<rect x="361.0" y="942.0" height="113.0" width="328.0" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+							<path d="M361.0 974.0 L689.0 974.0" fill="none" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;"></path>
+						</g>
+						<g transform="translate(361, 942)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+								<text x="156.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(361, 974)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">date: LocalDate</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">description: String</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">pet: Pet</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦model:spr⟧ Visit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Integer</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;">
+						<g fill="#88FF88" stroke="#33322E" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;">
+							<rect x="729.0" y="942.0" height="113.0" width="321.0" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+							<path d="M729.0 974.0 L1050.0 974.0" fill="none" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;"></path>
+						</g>
+						<g transform="translate(729, 942)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+								<text x="152.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(729, 974)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">specialties: Set&lt;Specialty&gt;</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">firstName: String</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">lastName: String</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦model:spr⟧ Vet &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Integer</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;">
+						<g fill="#88FF88" stroke="#33322E" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;">
+							<rect x="1090.0" y="918.0" height="161.0" width="346.0" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+							<path d="M1090.0 950.0 L1436.0 950.0" fill="none" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1090, 918)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+								<text x="165.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1090, 950)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">address: String</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">city: String</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">telephone: String</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">pets: Set&lt;Pet&gt;</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">firstName: String</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">lastName: String</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="⟦model:spr⟧ Owner &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Integer</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;">
+						<g fill="#88FF88" stroke="#33322E" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;">
+							<rect x="1476.0" y="958.5" height="80.0" width="360.0" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+							<path d="M1476.0 990.5 L1836.0 990.5" fill="none" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1476, 958.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+								<text x="172.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1476, 990.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">name: String</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ PetType &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Integer</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;">
+						<g fill="#88FF88" stroke="#33322E" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;">
+							<rect x="1876.0" y="958.5" height="80.0" width="367.0" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+							<path d="M1876.0 990.5 L2243.0 990.5" fill="none" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1876, 958.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+								<text x="175.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1876, 990.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">name: String</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ Specialty &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Integer</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="provides">
+						
+						<g transform="translate(1111.25, 846)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="provides" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="provides" data-compartment="0">
+								<text x="34.0" y="14.1" stroke="none" text-anchor="middle" data-name="provides" data-compartment="0">provides</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;is processed by&gt;&gt;">
+						
+						<g transform="translate(2292.5, 1119)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">&lt;&lt;is processed by&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

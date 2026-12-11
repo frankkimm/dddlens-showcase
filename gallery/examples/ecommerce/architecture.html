@@ -30,9 +30,9 @@ figcaption { color: var(--muted); font-size: 13px; }
 </head>
 <body>
 <h1>ecommerce – architecture</h1>
-<nav class="toc"><a href="#overview">Overview</a> · <a href="#parts">Parts</a> · <a href="#domain">Domain</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#findings">Findings</a></nav>
+<nav class="toc"><a href="#overview">Overview</a> · <a href="#parts">Parts</a> · <a href="#domain">Domain</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#persistence">Persistence</a> · <a href="#findings">Findings</a></nav>
 <h2 id="overview">Overview</h2>
-<p>ecommerce 1.0-SNAPSHOT · dddlens 0.1.0</p>
+<p>ecommerce 1.0-SNAPSHOT · dddlens 0.2.0</p>
 <table>
 <thead><tr><th>Metric</th><th>Value</th></tr></thead>
 <tbody>
@@ -41,7 +41,10 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td>Inbound / outbound ports</td><td>0 / 0</td></tr>
 <tr><td>Inbound / outbound adapters</td><td>6 / 0</td></tr>
 <tr><td>Types / with role</td><td>131 / 6</td></tr>
-<tr><td>Findings (error / warning / info)</td><td>0 / 52 / 0</td></tr>
+<tr><td>Findings (error / warning / info)</td><td>0 / 45 / 0</td></tr>
+<tr><td>Source files</td><td>120</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td>3328</td></tr>
+<tr><td>Largest classes (lines)</td><td>PaymentJdbc (89), CartJdbc (85), OrderJdbc (78), DeliveryJdbc (77), OrderController (73)</td></tr>
 </tbody>
 </table>
 <h2 id="parts">Parts</h2>
@@ -119,17 +122,16 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td><code>productsInStock</code></td><td>GET</td><td><code>/warehouse/stock/{productId}</code></td></tr>
 </tbody>
 </table>
+<h2 id="persistence">Persistence</h2>
+<blockquote>Database access (jdbc); the tables are unknown.</blockquote>
 <h2 id="findings">Findings</h2>
-<details><summary>52 rows</summary>
+<details><summary>45 rows</summary>
 <table>
 <thead><tr><th>Severity</th><th>Code</th><th>Type</th><th>Message</th></tr></thead>
 <tbody>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.CollectPayment</code></td><td>com.ttulka.ecommerce.billing.payment.CollectPayment has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.FindPayments</code></td><td>com.ttulka.ecommerce.billing.payment.FindPayments has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.Payment</code></td><td>com.ttulka.ecommerce.billing.payment.Payment has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.Payment$PaymentAlreadyCollectedException</code></td><td>com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.Payment$PaymentAlreadyRequestedException</code></td><td>com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.Payment$PaymentNotRequestedYetException</code></td><td>com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.PaymentId</code></td><td>com.ttulka.ecommerce.billing.payment.PaymentId has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.Payments</code></td><td>com.ttulka.ecommerce.billing.payment.Payments has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.ReferenceId</code></td><td>com.ttulka.ecommerce.billing.payment.ReferenceId has no role.</td></tr>
@@ -137,17 +139,13 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>billing.payment.rest.PaymentController</code></td><td>com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.FindOrders</code></td><td>com.ttulka.ecommerce.sales.order.FindOrders has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.Order</code></td><td>com.ttulka.ecommerce.sales.order.Order has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.Order$OrderHasNoItemsException</code></td><td>com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.OrderId</code></td><td>com.ttulka.ecommerce.sales.order.OrderId has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.PlaceOrder</code></td><td>com.ttulka.ecommerce.sales.order.PlaceOrder has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.PlaceableOrder</code></td><td>com.ttulka.ecommerce.sales.order.PlaceableOrder has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.PlaceableOrder$OrderAlreadyPlacedException</code></td><td>com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.item.OrderItem</code></td><td>com.ttulka.ecommerce.sales.order.item.OrderItem has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>sales.order.item.ProductId</code></td><td>com.ttulka.ecommerce.sales.order.item.ProductId has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>shipping.delivery.Address</code></td><td>com.ttulka.ecommerce.shipping.delivery.Address has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>shipping.delivery.Delivery</code></td><td>com.ttulka.ecommerce.shipping.delivery.Delivery has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>shipping.delivery.Delivery$DeliveryAlreadyDispatchedException</code></td><td>com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>shipping.delivery.Delivery$DeliveryAlreadyPreparedException</code></td><td>com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>shipping.delivery.DeliveryId</code></td><td>com.ttulka.ecommerce.shipping.delivery.DeliveryId has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>shipping.delivery.DeliveryInfo</code></td><td>com.ttulka.ecommerce.shipping.delivery.DeliveryInfo has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>shipping.delivery.DeliveryInfos</code></td><td>com.ttulka.ecommerce.shipping.delivery.DeliveryInfos has no role.</td></tr>

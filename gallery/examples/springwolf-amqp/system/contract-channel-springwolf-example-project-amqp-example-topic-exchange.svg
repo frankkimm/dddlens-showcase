@@ -1,0 +1,79 @@
+<svg version="1.1" baseProfile="full" width="1354.0" height="196.1" viewBox="0 0 1354 196.0797342192691" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.participant: fill=#D5E8D4 bold
+	#.usecase: fill=#FFF2CC
+	[&lt;pipe&gt; example-topic-exchange]
+	[&lt;note&gt; Address: example-topic-exchange;Messages: io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto] -- [&lt;pipe&gt; example-topic-exchange]
+	[&lt;participant&gt; springwolf-amqp|AnotherProducer;ExampleConsumer]  -&gt; [&lt;pipe&gt; example-topic-exchange]
+	[&lt;pipe&gt; example-topic-exchange] -&gt; example-bindings-queue [&lt;participant&gt; springwolf-amqp|AnotherProducer;ExampleConsumer]
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="196.1" width="1354.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 24.079734219269106)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M603.0 56.0 L663 56 L723 56 L723.0 56.0 " fill="none"></path>
+					</g>
+					<path d="M1070.0 92.1 L1010 116 L924.8016634816706 86.53659832219158 L924.8 86.5 " fill="none"></path>
+					<path d="M948.9 78.0 L924.8 86.5 L938.5 108.2 L905.9 80.0 Z"></path>
+					<text x="1086.0" y="3.9" stroke="none">example-bindings-queue</text>
+					<path d="M905.9 32.0 L1010 -4 L1051.4219651311862 12.513740251635696 L1051.4 12.5 " fill="none"></path>
+					<path d="M1026.9 20.0 L1051.4 12.5 L1038.8 -9.8 L1070.0 19.9 Z"></path>
+					<g data-name="example-topic-exchange">
+						<g fill="#eee8d5" stroke="#33322E" data-name="example-topic-exchange">
+							<rect x="723.0" y="32.0" height="48.0" width="227.0" stroke="none" data-name="example-topic-exchange"></rect>
+							<path d="M723.0 32.0 L950.0 32.0" fill="none" data-name="example-topic-exchange"></path>
+							<path d="M723.0 80.0 L950.0 80.0" fill="none" data-name="example-topic-exchange"></path>
+							<ellipse cx="950.0" cy="56.0" rx="12.0" ry="24.0" data-name="example-topic-exchange"></ellipse>
+							<path d="M723.0 80.0 L722.4 80.0 L721.8 79.9 L721.2 79.7 L720.6 79.5 L720.0 79.3 L719.5 78.9 L718.9 78.6 L718.3 78.1 L717.8 77.6 L717.3 77.1 L716.7 76.5 L716.2 75.8 L715.8 75.1 L715.3 74.4 L714.8 73.6 L714.4 72.8 L714.0 71.9 L713.6 71.0 L713.3 70.0 L712.9 69.0 L712.6 68.0 L712.3 66.9 L712.1 65.9 L711.8 64.8 L711.6 63.6 L711.4 62.5 L711.3 61.3 L711.2 60.2 L711.1 59.0 L711.0 57.8 L711.0 56.6 L711.0 55.4 L711.0 54.2 L711.1 53.0 L711.2 51.8 L711.3 50.7 L711.4 49.5 L711.6 48.4 L711.8 47.2 L712.1 46.1 L712.3 45.1 L712.6 44.0 L712.9 43.0 L713.3 42.0 L713.6 41.0 L714.0 40.1 L714.4 39.2 L714.8 38.4 L715.3 37.6 L715.8 36.9 L716.2 36.2 L716.7 35.5 L717.3 34.9 L717.8 34.4 L718.3 33.9 L718.9 33.4 L719.5 33.1 L720.0 32.7 L720.6 32.5 L721.2 32.3 L721.8 32.1 L722.4 32.0 L723.0 32.0" data-name="example-topic-exchange"></path>
+						</g>
+						<g transform="translate(715, 32)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="example-topic-exchange" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="example-topic-exchange" data-compartment="0">
+								<text x="97.5" y="14.1" stroke="none" text-anchor="middle" data-name="example-topic-exchange" data-compartment="0">example-topic-exchange</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Address: example-topic-exchange">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Address: example-topic-exchange">
+							<path d="M0.0 24.0 L587.0 24.0 L603.0 40.0 L603.0 88.0 L0.0 88.0 L0.0 24.0 Z" data-name="Address: example-topic-exchange"></path>
+							<path d="M587.0 24.0 L587.0 40.0 L603.0 40.0" fill="none" data-name="Address: example-topic-exchange"></path>
+						</g>
+						<g transform="translate(0, 24)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Address: example-topic-exchange" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="Address: example-topic-exchange" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Address: example-topic-exchange" data-compartment="0">Address: example-topic-exchange</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Address: example-topic-exchange" data-compartment="0">Messages: io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="springwolf-amqp">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="springwolf-amqp">
+							<rect x="1070.0" y="0.0" height="112.0" width="181.0" data-name="springwolf-amqp"></rect>
+							<path d="M1070.0 48.0 L1251.0 48.0" fill="none" data-name="springwolf-amqp"></path>
+						</g>
+						<g transform="translate(1070, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="springwolf-amqp" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="springwolf-amqp" data-compartment="0">
+								<text x="74.5" y="14.1" stroke="none" text-anchor="middle" data-name="springwolf-amqp" data-compartment="0">springwolf-amqp</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1070, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="springwolf-amqp" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="springwolf-amqp" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="springwolf-amqp" data-compartment="1">AnotherProducer</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="springwolf-amqp" data-compartment="1">ExampleConsumer</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

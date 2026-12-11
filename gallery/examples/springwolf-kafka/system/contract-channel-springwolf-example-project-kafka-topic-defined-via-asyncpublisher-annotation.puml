@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+queue "topic-defined-via-asyncPublisher-annotation" as channel
+note bottom of channel
+  Address: topic-defined-via-asyncPublisher-annotation
+  Messages: io.github.springwolf.examples.kafka.dtos.NestedPayloadDto
+end note
+@enduml

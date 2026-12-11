@@ -1,0 +1,43 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.application: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<application> analysed application]
+|
+message channel: sender -> channel -> receiver
+]
+[<application> springwolf-kafka]
+[<pipe> example-producer-topic]
+[springwolf-kafka] -> [<pipe> example-producer-topic]
+[<pipe> another-topic]
+[<pipe> another-topic] -> [springwolf-kafka]
+[<pipe> avro-topic]
+[<pipe> avro-topic] -> [springwolf-kafka]
+[<pipe> bean-ref-topic]
+[<pipe> bean-ref-topic] -> [springwolf-kafka]
+[<pipe> example-topic]
+[<pipe> example-topic] -> [springwolf-kafka]
+[<pipe> integer-topic]
+[<pipe> integer-topic] -> [springwolf-kafka]
+[<pipe> multi-payload-topic]
+[<pipe> multi-payload-topic] -> [springwolf-kafka]
+[<pipe> no-payload-used-topic]
+[<pipe> no-payload-used-topic] -> [springwolf-kafka]
+[<pipe> nullable-topic]
+[<pipe> nullable-topic] -> [springwolf-kafka]
+[<pipe> protobuf-topic]
+[<pipe> protobuf-topic] -> [springwolf-kafka]
+[<pipe> string-topic]
+[<pipe> string-topic] -> [springwolf-kafka]
+[<pipe> vehicle-topic]
+[<pipe> vehicle-topic] -> [springwolf-kafka]
+[<pipe> xml-topic]
+[<pipe> xml-topic] -> [springwolf-kafka]
+[<pipe> yaml-topic]
+[<pipe> yaml-topic] -> [springwolf-kafka]

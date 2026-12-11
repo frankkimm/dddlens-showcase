@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "vehicle-topic" as channel
+note bottom of channel
+  Address: vehicle-topic
+  Messages: io.github.springwolf.examples.kafka.dtos.discriminator.VehicleBase
+end note
+component "springwolf-kafka\nDiscriminatorConsumer" as p1
+channel --> p1
+@enduml

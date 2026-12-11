@@ -1,0 +1,457 @@
+<svg version="1.1" baseProfile="full" width="3343.0" height="946.0" viewBox="0 0 3343 946" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;E&gt; Entity]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;R&gt; Repository]
+	]
+	[&lt;LGS&gt; Layers |
+	model — model
+	repository — repository
+	service — service
+	]
+	[&lt;LGS&gt; Modules |
+	spr — spring-petclinic-rest
+	]
+	]
+	// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl !!!
+	[&lt;R&gt; ⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt; |
+	+ void save(User)
+	]
+	// !!! org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl !!!
+	[&lt;R&gt; ⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt; |
+	+ void save(User)
+	]
+	// !!! org.springframework.samples.petclinic.repository.UserRepository !!!
+	[&lt;R&gt; ⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt; |
+	+ void save(User)
+	]
+	// !!! org.springframework.samples.petclinic.service.UserServiceImpl !!!
+	[&lt;AS&gt; ⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt; |
+	+ void saveUser(User)
+	]
+	[&lt;AF&gt; User &lt;&lt;Aggregate&gt;&gt;|
+	// !!! org.springframework.samples.petclinic.model.User !!!
+	[&lt;AR&gt; ⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt; |
+	username: String
+	password: String
+	enabled: Boolean
+	roles: Set&lt;Role&gt;
+	|
+	+ void addRole(String)
+	+ void setEnabled(Boolean)
+	+ void setPassword(String)
+	+ void setRoles(Set)
+	+ void setUsername(String)
+	]
+	// !!! org.springframework.samples.petclinic.model.Role !!!
+	[&lt;E&gt; ⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt; |
+	user: User
+	name: String
+	|
+	+ void setName(String)
+	+ void setUser(User)
+	]
+	[&lt;AR&gt;⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; roles 0..*] - [&lt;E&gt;⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;]
+	]
+	[&lt;AS&gt;⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;R&gt;⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; Role.getName, User.getRoles, User.getUsername] --&gt; [&lt;AF&gt; User &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; User.getUsername] --&gt; [&lt;AF&gt; User &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;AS&gt;⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; Role.getName, Role.getUser, Role.setName, …] --&gt; [&lt;AF&gt; User &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; User &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; User &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; User &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;]  --:&gt; [&lt;R&gt;⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;R&gt;⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;]  --:&gt; [&lt;R&gt;⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="946.0" width="3343.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1441.3 136.0 L1426.5 228 L2303.3408998193554 269.81176230225265 L2303.3 269.8 " fill="none"></path>
+					<path d="M2296.4 274.8 L2303.3 269.8 L2296.9 264.2 L2310.0 270.1 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2196.6 136.0 L1985.5 228 L1985.5 264 L1985.5 264.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1985.5 296.0 L1985.5 332 L2194.0598367926555 479.72988439479775 L2194.1 479.7 " fill="none"></path>
+					</g>
+					<path d="M2185.5 480.2 L2194.1 479.7 L2191.7 471.5 L2199.5 483.6 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M3007.1 136.0 L2886.5 228 L2886.5 264 L2886.5 264.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2886.5 296.0 L2886.5 332 L2593.251319800651 503.9043987375494 L2593.3 503.9 " fill="none"></path>
+					</g>
+					<path d="M2596.3 495.9 L2593.3 503.9 L2601.7 505.1 L2587.5 507.3 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1451.7 136.0 L1466.5 228 L1466.5 264 L1466.5 264.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1466.5 296.0 L1466.5 332 L2193.1354577711104 558.5346788520507 L2193.1 558.5 " fill="none"></path>
+					</g>
+					<path d="M2185.2 561.6 L2193.1 558.5 L2188.4 551.5 L2199.5 560.5 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2517.0 312.0 L2517 332 L2511.0730141396994 345.869626830987 L2511.1 345.9 " fill="none"></path>
+					</g>
+					<path d="M2508.8 337.6 L2511.1 345.9 L2518.6 341.8 L2508.5 352.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2270.0 136.0 L2270 228 L2270 280 L2270 280 L2270 332 L2270 332 L2275.9269858603006 345.869626830987 L2275.9 345.9 " fill="none"></path>
+					</g>
+					<path d="M2268.4 341.8 L2275.9 345.9 L2278.2 337.6 L2278.5 352.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M3049.0 136.0 L3049 228 L3049 280 L3049 280 L3049 332 L3049 332 L2593.6001088444987 532.7788993805337 L2593.6 532.8 " fill="none"></path>
+					</g>
+					<path d="M2597.5 525.2 L2593.6 532.8 L2601.9 535.0 L2587.5 535.5 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2333.7 136.0 L2517 228 L2517 234.66666666666666 L2517.0 234.7 " fill="none"></path>
+					</g>
+					<path d="M2511.7 234.7 L2517.0 234.7 L2522.3 234.7 L2517.0 248.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M3059.3 136.0 L3089 228 L2737.278576086236 259.97467490125126 L2737.3 260.0 " fill="none"></path>
+					</g>
+					<path d="M2736.8 254.7 L2737.3 260.0 L2737.8 265.3 L2724.0 261.2 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1193.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1193.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="588.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="634.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L634.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="309.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Entity">
+														<g fill="#88AAFF" stroke="#33322E" data-name="Entity">
+															<rect x="175.0" y="0.0" height="32.0" width="60.0" data-name="Entity"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Entity" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Entity" data-compartment="0">
+																<text x="22.0" y="14.1" stroke="none" text-anchor="middle" data-name="Entity" data-compartment="0">Entity</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="275.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(275, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="477.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(477, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="674.0" y="11.5" height="97.0" width="200.0" data-name="Layers"></rect>
+											<path d="M674.0 43.5 L874.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(674, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="92.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(674, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">model — model</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">repository — repository</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">service — service</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="914.0" y="28.0" height="64.0" width="223.0" data-name="Modules"></rect>
+											<path d="M914.0 60.0 L1137.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(914, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="103.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(914, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">spr — spring-petclinic-rest</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;">
+							<rect x="2027.5" y="72.0" height="64.0" width="485.0" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M2027.5 104.0 L2512.5 104.0" fill="none" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2027.5, 72)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="234.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2027.5, 104)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦repository:spr⟧ JdbcUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ void save(User)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;">
+							<rect x="2811.0" y="72.0" height="64.0" width="476.0" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M2811.0 104.0 L3287.0 104.0" fill="none" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2811, 72)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="230.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2811, 104)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦repository:spr⟧ JpaUserRepositoryImpl &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ void save(User)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="2310.0" y="248.0" height="64.0" width="414.0" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M2310.0 280.0 L2724.0 280.0" fill="none" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2310, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="199.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2310, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦repository:spr⟧ UserRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ void save(User)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1233.0" y="72.0" height="64.0" width="427.0" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1233.0 104.0 L1660.0 104.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1233, 72)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="205.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1233, 104)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ void saveUser(User)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="User &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="User &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="2199.5" y="352.0" height="538.0" width="388.0" data-name="User &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M2199.5 384.0 L2371.5 384.0 L2387.5 368.0 L2387.5 352.0" fill="none" data-name="User &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2199.5, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">User &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2199.5, 384)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<path d="M166.0 228.7 L166 230 L166 250 L166.0 250.0 " fill="none" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M171.3 219.3 L166.0 228.7 L160.7 219.3 L166.0 210.0 Z" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M166.0 282.0 L166 302 L166 322 L166.0 322.0 " fill="none" data-name="User &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="210.0" width="332.0" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L332.0 32.0" fill="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;"></path>
+											<path d="M0.0 113.0 L332.0 113.0" fill="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="158.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">username: String</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">password: String</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">enabled: Boolean</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">roles: Set&lt;Role&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 113)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void addRole(String)</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setEnabled(Boolean)</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setPassword(String)</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setRoles(Set)</text>
+												<text x="0.0" y="78.9" stroke="none" data-name="⟦model:spr⟧ User &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setUsername(String)</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;">
+										<g fill="#88AAFF" stroke="#33322E" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;">
+											<rect x="38.0" y="322.0" height="128.0" width="256.0" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;"></rect>
+											<path d="M38.0 354.0 L294.0 354.0" fill="none" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;"></path>
+											<path d="M38.0 402.0 L294.0 402.0" fill="none" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;"></path>
+										</g>
+										<g transform="translate(38, 322)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+												<text x="120.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="0">⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(38, 354)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="1">user: User</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="1">name: String</text>
+												
+											</g>
+										</g>
+										<g transform="translate(38, 402)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="2">+ void setName(String)</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:spr⟧ Role &lt;&lt;Entity&gt;&gt;" data-compartment="2">+ void setUser(User)</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="roles 0..*">
+										
+										<g transform="translate(122.5, 250)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="roles 0..*" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="roles 0..*" data-compartment="0">
+												<text x="35.5" y="14.1" stroke="none" text-anchor="middle" data-name="roles 0..*" data-compartment="0">roles 0..*</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; Role.getName, User.getRoles, User.getUsername">
+						
+						<g transform="translate(1741, 264)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; Role.getName, User.getRoles, User.getUsername" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; Role.getName, User.getRoles, User.getUsername" data-compartment="0">
+								<text x="236.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; Role.getName, User.getRoles, User.getUsername" data-compartment="0">&lt;&lt;calls&gt;&gt; Role.getName, User.getRoles, User.getUsername</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; User.getUsername">
+						
+						<g transform="translate(2764, 264)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; User.getUsername" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; User.getUsername" data-compartment="0">
+								<text x="114.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; User.getUsername" data-compartment="0">&lt;&lt;calls&gt;&gt; User.getUsername</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; Role.getName, Role.getUser, Role.setName, …">
+						
+						<g transform="translate(1232, 264)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; Role.getName, Role.getUser, Role.setName, …" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; Role.getName, Role.getUser, Role.setName, …" data-compartment="0">
+								<text x="226.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; Role.getName, Role.getUser, Role.setName, …" data-compartment="0">&lt;&lt;calls&gt;&gt; Role.getName, Role.getUser, Role.setName, …</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

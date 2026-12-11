@@ -7,7 +7,7 @@
 
 ## Overview
 
-petclinic · dddlens 0.1.0
+petclinic · dddlens 0.2.0
 
 | Metric | Value |
 |---|---|
@@ -17,6 +17,9 @@ petclinic · dddlens 0.1.0
 | Inbound / outbound adapters | 6 / 0 |
 | Types / with role | 25 / 15 |
 | Findings (error / warning / info) | 0 / 3 / 0 |
+| Source files | 30 |
+| Lines of code (without blank lines) | 1644 |
+| Largest classes (lines) | PetController (175), Owner (162), OwnerController (161), VisitController (98), Pet (71) |
 
 <a id="domain"></a>
 

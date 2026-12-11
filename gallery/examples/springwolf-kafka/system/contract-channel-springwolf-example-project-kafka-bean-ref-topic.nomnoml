@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> bean-ref-topic]
+[<note> Address: bean-ref-topic;Messages: java.lang.Object] -- [<pipe> bean-ref-topic]
+[<pipe> bean-ref-topic] ->  [<participant> springwolf-kafka|BeanRefConsumer]

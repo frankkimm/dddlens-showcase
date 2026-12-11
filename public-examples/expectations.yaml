@@ -5,7 +5,8 @@
 # The share of types with a role is reported as a guide, not checked.
 # system: interfaces taken from the code of each project, not from a run of dddlens: offered controllers and resources
 # with their kind (rest, web, java-api) and some endpoints, used clients with their target (null: unknown), message
-# channels (name null: only known at run time) and the kinds of database access ([]: none). contexts: the bounded
+# channels (name null: only known at run time; contract: the contract channel it is assigned to, null: none) and the
+# kinds of database access ([]: none). contexts: the bounded
 # contexts the analysis should propose ([]: none). systemKnownLimit: a limit of the recognition of the system; the
 # deviations are reported, not checked.
 # useCases: use cases taken from the code of each project: entry (simple name) must have a view; reads: aggregates it
@@ -89,7 +90,8 @@ applications:
       offered:
         - { adapter: PatronProfileController, kind: rest, endpoints: ["GET /profiles/{patronId}",
             "POST /profiles/{patronId}/holds"] }
-      database: [spring-data]
+      # Besides Spring Data, repositories with a JdbcTemplate.
+      database: [jdbc, spring-data]
     # The documentation names lending and catalogue as bounded contexts.
     contexts: [catalogue, lending]
     # PlacingOnHold loads the patron and publishes its events through Patrons.publish.
@@ -234,7 +236,8 @@ applications:
         - { adapter: CartController, kind: web, endpoints: ["GET /cart"] }
         - { adapter: CatalogController, kind: web, endpoints: ["GET /"] }
         - { adapter: OrderController, kind: web, endpoints: ["GET /order"] }
-      database: []
+      # The services write with JdbcTemplate (…Jdbc).
+      database: [jdbc]
     # The documentation names sales, shipping, billing and warehouse as services (bounded contexts); portal is the UI.
     contexts: [billing, sales, shipping, warehouse]
     # PlaceOrder, implemented with JdbcTemplate (PlaceOrderJdbc).
@@ -256,3 +259,79 @@ applications:
     # them, is the shared kernel. portal-modules (use-cases and web) is proposed too: the web user interface that
     # brings the services together, not a bounded context of the documentation, a known limit of the rule.
     contexts: [cart, catalog, common, delivery, dispatching, order, payment, portal, warehouse]
+  petclinic-rest:
+    set: core
+    url: https://github.com/spring-petclinic/spring-petclinic-rest
+    license: Apache-2.0
+    gallery: true
+    profile: layered
+    # Owner, Pet, PetType, Specialty, Vet, Visit and User each have a repository of their own (in three
+    # implementations: JDBC, JPA, Spring Data JPA); Role belongs to User.
+    aggregates: [Owner, Pet, PetType, Specialty, User, Vet, Visit]
+    entities: [Role]
+    system:
+      database: [jdbc, jpa, spring-data]
+    # The JDBC implementation holds a NamedParameterJdbcTemplate. The endpoints of the controllers come from
+    # openapi.yml, which the frontend names; the system view and the views of the frontend show them complete.
+    useCases:
+      - { entry: ClinicService, tables: [owners, pets, visits, vets, specialties, types] }
+    # The pair: routes of the frontend, and calls through the operation of openapi.yml to the endpoint.
+    frontends:
+      - name: petclinic-angular
+        routes: [owners, owners/:id, vets, pettypes, specialties, welcome]
+        calls:
+          - { owner: OwnerService, member: getOwners, operation: listOwners,
+              endpoint: OwnerRestControllerV1.listOwners }
+          - { owner: OwnerService, member: getOwnerById, operation: getOwner,
+              endpoint: OwnerRestControllerV1.getOwner }
+          - { owner: VetService, member: getVets, operation: listVets, endpoint: VetRestControllerV1.listVets }
+  # Events and AsyncAPI: channels taken from the listeners and templates of each example, the contract channel
+  # (contract) from the AsyncAPI document Springwolf checks in for it. No aggregates: the examples are no domain models.
+  springwolf-jms:
+    set: extension
+    url: https://github.com/springwolf/springwolf-core
+    license: Apache-2.0
+    gallery: true
+    # consumers.ExampleConsumer (@JmsListener on example-queue and another-queue); producers.AnotherProducer sends with
+    # JmsTemplate.convertAndSend to another-queue, so sender and receiver meet on one contract channel.
+    system:
+      channels:
+        - { name: example-queue, technology: jms, direction: in, contract: example-queue }
+        - { name: another-queue, technology: jms, direction: in, contract: another-queue }
+        - { name: another-queue, technology: jms, direction: out, contract: another-queue }
+  springwolf-kafka:
+    set: extension
+    url: https://github.com/springwolf/springwolf-core
+    license: Apache-2.0
+    gallery: true
+    # @KafkaListener on methods (topics, a topicPattern naming one topic, #{__listener.topic} of BeanRefConsumer) and
+    # on the class ExampleClassLevelKafkaListener with @KafkaHandler methods. AnotherProducer and NestedProducer send
+    # with KafkaTemplate.send to KafkaConfiguration.PRODUCER_TOPIC (example-producer-topic); their @AsyncPublisher
+    # annotations, from which the contract is made, name another-topic and topic-defined-via-asyncPublisher-annotation
+    # instead. Code and contract differ here, and dddlens reports the channel as ambiguous instead of assigning it.
+    system:
+      channels:
+        - { name: example-topic, technology: kafka, direction: in, contract: example-topic }
+        - { name: another-topic, technology: kafka, direction: in, contract: another-topic }
+        - { name: bean-ref-topic, technology: kafka, direction: in, contract: bean-ref-topic }
+        - { name: multi-payload-topic, technology: kafka, direction: in, contract: multi-payload-topic }
+        - { name: avro-topic, technology: kafka, direction: in, contract: avro-topic }
+        - { name: protobuf-topic, technology: kafka, direction: in, contract: protobuf-topic }
+        - { name: vehicle-topic, technology: kafka, direction: in, contract: vehicle-topic }
+        - { name: example-producer-topic, technology: kafka, direction: out, contract: null }
+  springwolf-amqp:
+    set: extension
+    url: https://github.com/springwolf/springwolf-core
+    license: Apache-2.0
+    gallery: true
+    # @RabbitListener with queues, with queuesToDeclare and with bindings (@QueueBinding): a listener on a binding
+    # receives from the exchange, its queue being the subscription. producers.AnotherProducer sends with
+    # RabbitTemplate.convertAndSend to example-topic-exchange, where ExampleConsumer.bindingsExample receives.
+    system:
+      channels:
+        - { name: example-queue, technology: rabbit, direction: in, contract: example-queue }
+        - { name: another-queue, technology: rabbit, direction: in, contract: another-queue }
+        - { name: queue-create, technology: rabbit, direction: in, contract: queue-create }
+        - { name: CRUD-topic-exchange-1, technology: rabbit, direction: in, contract: CRUD-topic-exchange-1 }
+        - { name: example-topic-exchange, technology: rabbit, direction: in, contract: example-topic-exchange }
+        - { name: example-topic-exchange, technology: rabbit, direction: out, contract: example-topic-exchange }

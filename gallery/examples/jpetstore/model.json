@@ -1,7 +1,191 @@
 {
   "formatVersion": 1,
   "generator": {
-    "dddlens": "0.1.0"
+    "dddlens": "0.2.0",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
   },
   "language": "en",
   "application": {
@@ -10,10 +194,38 @@
     "scope": [
       "domain.."
     ],
-    "ignoredPackages": [],
+    "ignoredPackages": [
+      "mapper.."
+    ],
     "revision": {
       "commit": "c3dbf6f56f6bb0730478b0f38e16ec6dfd204b23",
       "dirty": false
+    },
+    "code": {
+      "files": 25,
+      "lines": 3481,
+      "largest": [
+        {
+          "type": "org.mybatis.jpetstore.domain.Order",
+          "lines": 613
+        },
+        {
+          "type": "org.mybatis.jpetstore.domain.Account",
+          "lines": 366
+        },
+        {
+          "type": "org.mybatis.jpetstore.domain.Item",
+          "lines": 257
+        },
+        {
+          "type": "org.mybatis.jpetstore.web.controllers.AccountController",
+          "lines": 223
+        },
+        {
+          "type": "org.mybatis.jpetstore.web.controllers.OrderController",
+          "lines": 221
+        }
+      ]
     }
   },
   "basis": {
@@ -71,8 +283,8 @@
           "family": "DDD",
           "role": "DOMAIN_SERVICE",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[domain.Cart]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:hexagonal-application",
             "priority": 0
           },
           "details": {},

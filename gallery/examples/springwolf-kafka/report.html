@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">0</td></tr>
+<tr><td>INFO</td><td style="text-align: right">1</td></tr>
+<tr><td>Source files</td><td style="text-align: right">31</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">1040</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>io.github.springwolf.examples.kafka.configuration.ProtobufModelConverter</code> (154), <code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener</code> (77), <code>io.github.springwolf.examples.kafka.producers.NestedProducer</code> (75), <code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher</code> (61), <code>io.github.springwolf.examples.kafka.consumers.StringConsumer</code> (44)</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+</table>
+<h2>Use cases</h2>
+<p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
+<table>
+<tr><th>Use case</th><th>Kind</th><th>Input</th><th>Callers</th><th>Parts</th><th>Aggregates</th><th>Endpoints</th><th>Open ends</th></tr>
+<tr><td>AvroConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>BeanRefConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>DiscriminatorConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>ExampleClassLevelKafkaListener</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>ExampleConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>IntegerConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>NoPayloadUsedConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>ProtobufConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>RequiredAndNullableConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>StringConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>XmlConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>YamlConsumer</td><td>UNKNOWN</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<h2>Channels</h2>
+<p>Message channels the application sends to or receives from, with the key of the configuration that names them and its values per profile.</p>
+<table>
+<tr><th>Channel</th><th>Technology</th><th>Direction</th><th>Class</th><th>Key</th><th>Values per profile</th><th>Target</th><th>Distribution</th><th>Basis</th></tr>
+<tr><td><code>another-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.ExampleConsumer#receiveAnotherPayloadBatched</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>avro-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer#receiveExampleAvroPayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>bean-ref-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.BeanRefConsumer#listen</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>example-producer-topic</code></td><td>kafka</td><td>sends</td><td><code>io.github.springwolf.examples.kafka.producers.AnotherProducer#sendMessage</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>example-producer-topic</code></td><td>kafka</td><td>sends</td><td><code>io.github.springwolf.examples.kafka.producers.NestedProducer#sendMessage</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>example-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.ExampleConsumer#receiveExamplePayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>integer-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.IntegerConsumer#receiveIntegerPayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>multi-payload-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener#receiveAnotherPayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>multi-payload-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener#receiveExamplePayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>multi-payload-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener#receiveMonetaryAmount</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>no-payload-used-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.NoPayloadUsedConsumer#receiveExamplePayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>nullable-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer#receiveNullablePayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>protobuf-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.ProtobufConsumer#receiveExampleProtobufPayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>string-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.StringConsumer#receiveStringPayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>vehicle-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.DiscriminatorConsumer#receiveExamplePayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>xml-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.XmlConsumer#receiveExamplePayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+<tr><td><code>yaml-topic</code></td><td>kafka</td><td>receives</td><td><code>io.github.springwolf.examples.kafka.consumers.YamlConsumer#receiveExamplePayload</code></td><td>–</td><td>–</td><td>–</td><td>–</td><td>code</td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>INFO</td><td>NO_ROLES_AT_ALL</td><td>DDDLENS-110 No type has a role; no diagram is rendered.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/springwolf/springwolf-core @ <code>95a3962e28b48e6b88a7f02f23de2669e3477e83</code></li>
+<li>31 source file(s) compiled, 0 skipped, 18 type(s) not available</li>
+<li>Lombok 1.18.48: generated members through its agent</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>AnotherPayloadAvroDto</code></td><td><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer</code></td></tr>
+<tr><td><code>AsyncApiPayload</code></td><td><code>io.github.springwolf.examples.kafka.consumers.StringConsumer</code></td></tr>
+<tr><td><code>AsyncListener</code></td><td><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener</code>, <code>io.github.springwolf.examples.kafka.consumers.StringConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.XmlConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.YamlConsumer</code></td></tr>
+<tr><td><code>AsyncMessage</code></td><td><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.StringConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.XmlConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.YamlConsumer</code></td></tr>
+<tr><td><code>AsyncOperation</code></td><td><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener</code>, <code>io.github.springwolf.examples.kafka.consumers.StringConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.XmlConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.YamlConsumer</code>, <code>io.github.springwolf.examples.kafka.producers.AnotherProducer</code>, <code>io.github.springwolf.examples.kafka.producers.NestedProducer</code></td></tr>
+<tr><td><code>AsyncPublisher</code></td><td><code>io.github.springwolf.examples.kafka.producers.AnotherProducer</code>, <code>io.github.springwolf.examples.kafka.producers.NestedProducer</code></td></tr>
+<tr><td><code>ExamplePayloadProtobufDto</code></td><td><code>io.github.springwolf.examples.kafka.consumers.ProtobufConsumer</code></td></tr>
+<tr><td><code>KafkaAsyncChannelBinding</code></td><td><code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener</code></td></tr>
+<tr><td><code>KafkaAsyncOperationBinding</code></td><td><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener</code>, <code>io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.StringConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.XmlConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.YamlConsumer</code>, <code>io.github.springwolf.examples.kafka.producers.AnotherProducer</code>, <code>io.github.springwolf.examples.kafka.producers.NestedProducer</code></td></tr>
+<tr><td><code>SpringwolfConfigProperties</code></td><td><code>io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration</code></td></tr>
+<tr><td><code>SpringwolfKafkaTemplateFromProperties</code></td><td><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher</code></td></tr>
+<tr><td><code>SpringwolfKafkaTemplateProvider</code></td><td><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher</code></td></tr>
+<tr><td><code>StandaloneConfiguration</code></td><td><code>io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration</code></td></tr>
+<tr><td><code>io.github.springwolf.asyncapi</code></td><td><code>io.github.springwolf.examples.kafka.producers.AnotherProducer</code>, <code>io.github.springwolf.examples.kafka.producers.NestedProducer</code></td></tr>
+<tr><td><code>io.github.springwolf.bindings</code></td><td><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener</code>, <code>io.github.springwolf.examples.kafka.consumers.RequiredAndNullableConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.StringConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.XmlConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.YamlConsumer</code>, <code>io.github.springwolf.examples.kafka.producers.AnotherProducer</code>, <code>io.github.springwolf.examples.kafka.producers.NestedProducer</code></td></tr>
+<tr><td><code>io.github.springwolf.core</code></td><td><code>io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration</code>, <code>io.github.springwolf.examples.kafka.consumers.AvroConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.ExampleClassLevelKafkaListener</code>, <code>io.github.springwolf.examples.kafka.consumers.StringConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.XmlConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.YamlConsumer</code>, <code>io.github.springwolf.examples.kafka.producers.AnotherProducer</code>, <code>io.github.springwolf.examples.kafka.producers.NestedProducer</code></td></tr>
+<tr><td><code>io.github.springwolf.examples.kafka.dto</code></td><td><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer</code>, <code>io.github.springwolf.examples.kafka.consumers.ProtobufConsumer</code></td></tr>
+<tr><td><code>io.github.springwolf.plugins</code></td><td><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher</code></td></tr>
+</table>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#&lt;init&gt;</code></li>
+<li><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#createAvroKafkaTemplate</code></li>
+<li><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#createProtobufKafkaTemplate</code></li>
+<li><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#customize</code></li>
+<li><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#get</code></li>
+<li><code>io.github.springwolf.examples.kafka.configuration.CustomSpringwolfKafkaPublisher#isPresent</code></li>
+<li><code>io.github.springwolf.examples.kafka.configuration.ProtobufConfiguration#protobufModelConverter</code></li>
+<li><code>io.github.springwolf.examples.kafka.consumers.AvroConsumer#receiveExampleAvroPayload</code></li>
+<li><code>io.github.springwolf.examples.kafka.consumers.ProtobufConsumer#receiveExampleProtobufPayload</code></li>
+</ul>
+<h3>Dependencies that could not be resolved</h3>
+<ul>
+<li><code>io.github.springwolf:springwolf-asyncapi (Gradle project :springwolf-asyncapi outside the analysed folder without a known version)</code></li>
+<li><code>io.github.springwolf:springwolf-bindings (Gradle project :springwolf-bindings outside the analysed folder without a known version)</code></li>
+<li><code>io.github.springwolf:springwolf-core (Gradle project :springwolf-core outside the analysed folder without a known version)</code></li>
+<li><code>io.github.springwolf:springwolf-kafka (Gradle project :springwolf-plugins:springwolf-kafka outside the analysed folder without a known version)</code></li>
+<li><code>org.javamoney:moneta:jar:1.4.5</code></li>
+<li><code>org.jetbrains.kotlin:kotlin-stdlib-common:jar:2.4.21</code></li>
+</ul>
+
+</body>
+</html>

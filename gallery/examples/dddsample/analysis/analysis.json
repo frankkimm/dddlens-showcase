@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generator": {
     "name": "dddlens",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "application": {
     "name": "dddsample",
@@ -753,14 +753,13 @@
   ],
   "open": [
     "se.citerus.dddsample.application.ApplicationEvents",
-    "se.citerus.dddsample.application.util.DateUtils",
     "se.citerus.dddsample.domain.shared.AbstractSpecification",
     "se.citerus.dddsample.domain.shared.AndSpecification",
     "se.citerus.dddsample.domain.shared.NotSpecification",
     "se.citerus.dddsample.domain.shared.OrSpecification",
     "se.citerus.dddsample.domain.shared.Specification"
   ],
-  "typesInScope": 40,
+  "typesInScope": 39,
   "codeRoles": 0,
   "findings": [
     {
@@ -769,14 +768,6 @@
       "type": "se.citerus.dddsample.application.ApplicationEvents",
       "arguments": [
         "se.citerus.dddsample.application.ApplicationEvents"
-      ]
-    },
-    {
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "se.citerus.dddsample.application.util.DateUtils",
-      "arguments": [
-        "se.citerus.dddsample.application.util.DateUtils"
       ]
     },
     {

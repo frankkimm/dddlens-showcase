@@ -26,14 +26,14 @@
 <table>
 <tr><th></th><th></th></tr>
 <tr><td>Application</td><td>dddsample 2.0-SNAPSHOT</td></tr>
-<tr><td>dddlens</td><td>0.1.0</td></tr>
+<tr><td>dddlens</td><td>0.2.0</td></tr>
 <tr><td>Status</td><td>complete</td></tr>
 <tr><td>Profile</td><td>layered (determined)</td></tr>
 <tr><td>Base package</td><td><code>se.citerus.dddsample</code></td></tr>
-<tr><td>Types in scope</td><td>40</td></tr>
+<tr><td>Types in scope</td><td>39</td></tr>
 <tr><td>with a role from the proposal</td><td>33</td></tr>
 <tr><td>with a role from the code</td><td>0</td></tr>
-<tr><td>without a role (open)</td><td>7</td></tr>
+<tr><td>without a role (open)</td><td>6</td></tr>
 <tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
 </table>
 <h2>Profiles</h2>
@@ -97,7 +97,6 @@
 <p>Types without a role:</p>
 <ul>
 <li><code>se.citerus.dddsample.application.ApplicationEvents</code></li>
-<li><code>se.citerus.dddsample.application.util.DateUtils</code></li>
 <li><code>se.citerus.dddsample.domain.shared.AbstractSpecification</code></li>
 <li><code>se.citerus.dddsample.domain.shared.AndSpecification</code></li>
 <li><code>se.citerus.dddsample.domain.shared.NotSpecification</code></li>
@@ -107,7 +106,6 @@
 <p>Findings of the self-check:</p>
 <ul>
 <li>WARNING DDDLENS-103 se.citerus.dddsample.application.ApplicationEvents has no role.</li>
-<li>WARNING DDDLENS-103 se.citerus.dddsample.application.util.DateUtils has no role.</li>
 <li>WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.AbstractSpecification has no role.</li>
 <li>WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.AndSpecification has no role.</li>
 <li>WARNING DDDLENS-103 se.citerus.dddsample.domain.shared.NotSpecification has no role.</li>
@@ -116,6 +114,13 @@
 </ul>
 <h2>Deviations</h2>
 <p>Agreement with the existing configuration: 100.0 % (56 of 56 types).</p>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>19</td><td><code>BookingService</code>, <code>BookingServiceImpl</code>, <code>CargoFactory</code>, <code>CargoInspectionService</code>, <code>CargoInspectionServiceImpl</code></td></tr>
+<tr><td><code>technicalPackages</code></td><td>3</td><td><code>application.util..</code>, <code>com.pathfinder.config..</code>, <code>config..</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>2</td><td><code>HandlingEvent.Type</code>, <code>Voyage.Builder</code></td></tr>
+</table>
 <h2>Next steps</h2>
 <ul>
 <li>Check the rules and single assignments marked uncertain and the open types.</li>

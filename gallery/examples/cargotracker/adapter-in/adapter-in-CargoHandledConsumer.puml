@@ -49,6 +49,7 @@ class "⟦app:car⟧ CargoInspectionService" as C_CargoInspectionService <<Appli
 class "⟦d:car⟧ TrackingId" as C_TrackingId <<ValueObject>> {
   {field} id: String
 }
+C_java_app_jms_CargoHandledQueue --> C_CargoHandledConsumer : receives
 C_CargoHandledConsumer --> C_CargoInspectionService
 C_TrackingId ..> C_CargoInspectionService : «is processed by»
 legend top left
@@ -57,6 +58,7 @@ legend top left
 |<#FFFFCC> ValueObject | d — Domain | car — cargotracker |
 |<#EEE8D5> ApplicationService | app — Application |  |
 |<#D5E8D4> Controller | infrastructure — infrastructure |  |
+|<#FFFFFF> Channel |  |  |
 endlegend
-right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 @enduml

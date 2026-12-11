@@ -1,0 +1,86 @@
+// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.PP:fill=#D5E8D4 bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<AS> ApplicationService]
+[<R> Repository]
+[<PP> PrimaryPort]
+[<CT> Controller]
+[<AD> Adapter]
+[<TB> Table]
+]
+[<LGS> Layers |
+model — model
+repository — repository
+rest — rest
+service — service
+]
+[<LGS> Modules |
+spr — spring-petclinic-rest
+]
+]
+[<AF> Callers <<Layer>>|
+[<CT> ⟦rest:spr⟧ UserRestControllerV1 <<Controller>> ]
+]
+[<AF> Use case <<Layer>>|
+[<PP> ⟦service:spr⟧ UserService <<PrimaryPort>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦service:spr⟧ UserServiceImpl <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<E> ⟦model:spr⟧ Role <<Entity>> ]
+[<AR> ⟦model:spr⟧ User <<AggregateRoot>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<R> ⟦repository:spr⟧ UserRepository <<Repository>> ]
+]
+[<AF> Outbound adapters <<Layer>>|
+[<AD> ⟦repository:spr⟧ JdbcUserRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JpaUserRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ SpringDataUserRepository <<Adapter>> ]
+]
+[<AF> Endpoints <<Layer>>|
+[<TB> users (W) <<Table>> ]
+]
+[<R>⟦repository:spr⟧ UserRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JdbcUserRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ UserRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JpaUserRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ UserRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ SpringDataUserRepository <<Adapter>>]
+[<AD>⟦repository:spr⟧ JdbcUserRepositoryImpl <<Adapter>>]  -> [<TB>users (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JpaUserRepositoryImpl <<Adapter>>]  -> [<TB>users (W) <<Table>>]
+[<AD>⟦repository:spr⟧ SpringDataUserRepository <<Adapter>>]  -> [<TB>users (W) <<Table>>]
+[<CT>⟦rest:spr⟧ UserRestControllerV1 <<Controller>>]  -> [<PP>⟦service:spr⟧ UserService <<PrimaryPort>>]
+[<PP>⟦service:spr⟧ UserService <<PrimaryPort>>]  -> [<AS>⟦service:spr⟧ UserServiceImpl <<ApplicationService>>]
+[<AS>⟦service:spr⟧ UserServiceImpl <<ApplicationService>>]  -> [<E>⟦model:spr⟧ Role <<Entity>>]
+[<AS>⟦service:spr⟧ UserServiceImpl <<ApplicationService>>]  -> [<AR>⟦model:spr⟧ User <<AggregateRoot>>]
+[<AS>⟦service:spr⟧ UserServiceImpl <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ UserRepository <<Repository>>]

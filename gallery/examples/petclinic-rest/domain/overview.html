@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Overview</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.2.0</footer>
+<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+model — model
+repository — repository
+service — service
+]
+[<LGS> Modules |
+spr — spring-petclinic-rest
+]
+]
+// !!! org.springframework.samples.petclinic.service.ClinicServiceImpl !!!
+[<AS> ⟦service:spr⟧ ClinicService <<ApplicationService>> ]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcUserRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaOwnerRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaOwnerRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaUserRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaVetRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaVisitRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaVisitRepositoryImpl <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.OwnerRepository !!!
+[<R> ⟦repository:spr⟧ OwnerRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.PetRepository !!!
+[<R> ⟦repository:spr⟧ PetRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.PetTypeRepository !!!
+[<R> ⟦repository:spr⟧ PetTypeRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.SpecialtyRepository !!!
+[<R> ⟦repository:spr⟧ SpecialtyRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.springdatajpa.SpringDataOwnerRepository !!!
+[<R> ⟦repository:spr⟧ SpringDataOwnerRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository !!!
+[<R> ⟦repository:spr⟧ SpringDataPetRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepository !!!
+[<R> ⟦repository:spr⟧ SpringDataPetTypeRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepository !!!
+[<R> ⟦repository:spr⟧ SpringDataSpecialtyRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.springdatajpa.SpringDataUserRepository !!!
+[<R> ⟦repository:spr⟧ SpringDataUserRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVetRepository !!!
+[<R> ⟦repository:spr⟧ SpringDataVetRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepository !!!
+[<R> ⟦repository:spr⟧ SpringDataVisitRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.UserRepository !!!
+[<R> ⟦repository:spr⟧ UserRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.service.UserServiceImpl !!!
+[<AS> ⟦service:spr⟧ UserService <<ApplicationService>> ]
+// !!! org.springframework.samples.petclinic.repository.VetRepository !!!
+[<R> ⟦repository:spr⟧ VetRepository <<Repository>> ]
+// !!! org.springframework.samples.petclinic.repository.VisitRepository !!!
+[<R> ⟦repository:spr⟧ VisitRepository <<Repository>> ]
+[<AF> Owner <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.Owner !!!
+[<AR> ⟦model:spr⟧ Owner <<AggregateRoot>> ]
+]
+[<AF> Pet <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.Pet !!!
+[<AR> ⟦model:spr⟧ Pet <<AggregateRoot>> ]
+]
+[<AF> PetType <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.PetType !!!
+[<AR> ⟦model:spr⟧ PetType <<AggregateRoot>> ]
+]
+[<AF> Specialty <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.Specialty !!!
+[<AR> ⟦model:spr⟧ Specialty <<AggregateRoot>> ]
+]
+[<AF> User <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.User !!!
+[<AR> ⟦model:spr⟧ User <<AggregateRoot>> ]
+// !!! org.springframework.samples.petclinic.model.Role !!!
+[<E> ⟦model:spr⟧ Role <<Entity>> ]
+[<AR>⟦model:spr⟧ User <<AggregateRoot>>]  +-[<label> roles 0..*] - [<E>⟦model:spr⟧ Role <<Entity>>]
+]
+[<AF> Vet <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.Vet !!!
+[<AR> ⟦model:spr⟧ Vet <<AggregateRoot>> ]
+]
+[<AF> Visit <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.Visit !!!
+[<AR> ⟦model:spr⟧ Visit <<AggregateRoot>> ]
+]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  -> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ VisitRepository <<Repository>>]
+[<AS>⟦service:spr⟧ UserService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ UserRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>>]  --[<label> <<calls>> Owner.addPet, Owner.getId, Owner.getPets, …] --> [<AF> Owner <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId, Pet.getVisits] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>>]  --[<label> <<calls>> Visit.getId] --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Owner.getId, Owner.getPets] --> [<AF> Owner <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getBirthDate, Pet.getId, Pet.getName, …] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --[<label> <<calls>> PetType.getId] --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Visit.getId] --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>>]  --[<label> <<calls>> PetType.getId, PetType.isNew, PetType.setId] --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>>]  --[<label> <<calls>> Visit.getId] --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Repository>>]  --[<label> <<calls>> Specialty.getId, Specialty.isNew, Specialty.setId] --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcUserRepositoryImpl <<Repository>>]  --[<label> <<calls>> Role.getName, User.getRoles, User.getUsername] --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Specialty.getId] --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Vet.addSpecialty, Vet.getId, Vet.getSpecialties, …] --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Repository>>]  --[<label> <<calls>> Visit.getDate, Visit.getDescription, Visit.getId, …] --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaOwnerRepositoryImpl <<Repository>>]  --[<label> <<calls>> Owner.getId] --> [<AF> Owner <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>>]  --[<label> <<calls>> Pet.getId, Pet.getVisits] --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>>]  --[<label> <<calls>> PetType.getId] --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>>]  --[<label> <<calls>> Visit.getId] --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Repository>>]  --[<label> <<calls>> Specialty.getId] --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaUserRepositoryImpl <<Repository>>]  --[<label> <<calls>> User.getUsername] --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaVetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Vet.getId] --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaVisitRepositoryImpl <<Repository>>]  --[<label> <<calls>> Visit.getId] --> [<AF> Visit <<Aggregate>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  --[<label> <<calls>> Pet.getType, Pet.setType] --> [<AF> Pet <<Aggregate>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  --[<label> <<calls>> PetType.getId] --> [<AF> PetType <<Aggregate>>]
+[<AS>⟦service:spr⟧ UserService <<ApplicationService>>]  --[<label> <<calls>> Role.getName, Role.getUser, Role.setName, …] --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]  --> [<AF> Owner <<Aggregate>>]
+[<R>⟦repository:spr⟧ PetRepository <<Repository>>]  --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ PetRepository <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]  --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ UserRepository <<Repository>>]  --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ VetRepository <<Repository>>]  --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ VisitRepository <<Repository>>]  --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>>]  --> [<AF> Owner <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Repository>>]  --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcUserRepositoryImpl <<Repository>>]  --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Repository>>]  --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaOwnerRepositoryImpl <<Repository>>]  --> [<AF> Owner <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>>]  --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Repository>>]  --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaUserRepositoryImpl <<Repository>>]  --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaVetRepositoryImpl <<Repository>>]  --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaVisitRepositoryImpl <<Repository>>]  --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataOwnerRepository <<Repository>>]  --> [<AF> Owner <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataPetRepository <<Repository>>]  --> [<AF> Pet <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataPetRepository <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataPetTypeRepository <<Repository>>]  --> [<AF> PetType <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataSpecialtyRepository <<Repository>>]  --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataUserRepository <<Repository>>]  --> [<AF> User <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataVetRepository <<Repository>>]  --> [<AF> Vet <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpringDataVisitRepository <<Repository>>]  --> [<AF> Visit <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcUserRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ UserRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ VisitRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaOwnerRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaPetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaUserRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ UserRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaVetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaVisitRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ VisitRepository <<Repository>>]
+[<R>⟦repository:spr⟧ SpringDataOwnerRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<R>⟦repository:spr⟧ SpringDataPetRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ SpringDataPetTypeRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
+[<R>⟦repository:spr⟧ SpringDataSpecialtyRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]
+[<R>⟦repository:spr⟧ SpringDataUserRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ UserRepository <<Repository>>]
+[<R>⟦repository:spr⟧ SpringDataVetRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ SpringDataVisitRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ VisitRepository <<Repository>>]
+</script>
+<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>

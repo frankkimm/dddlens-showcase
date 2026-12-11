@@ -32,7 +32,7 @@ figcaption { color: var(--muted); font-size: 13px; }
 <h1>cargotracker – architecture</h1>
 <nav class="toc"><a href="#overview">Overview</a> · <a href="#domain">Domain</a> · <a href="#use-cases">Use cases</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#persistence">Persistence</a> · <a href="#findings">Findings</a></nav>
 <h2 id="overview">Overview</h2>
-<p>cargotracker 3.1-SNAPSHOT · dddlens 0.1.0</p>
+<p>cargotracker 3.1-SNAPSHOT · dddlens 0.2.0</p>
 <table>
 <thead><tr><th>Metric</th><th>Value</th></tr></thead>
 <tbody>
@@ -41,7 +41,10 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td>Inbound / outbound ports</td><td>0 / 4</td></tr>
 <tr><td>Inbound / outbound adapters</td><td>8 / 0</td></tr>
 <tr><td>Types / with role</td><td>106 / 34</td></tr>
-<tr><td>Findings (error / warning / info)</td><td>0 / 15 / 3</td></tr>
+<tr><td>Findings (error / warning / info)</td><td>0 / 14 / 0</td></tr>
+<tr><td>Source files</td><td>103</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td>5977</td></tr>
+<tr><td>Largest classes (lines)</td><td>Delivery (315), SampleDataGenerator (302), SampleVoyages (291), HandlingEvent (254), Cargo (170)</td></tr>
 </tbody>
 </table>
 <h2 id="domain">Domain</h2>
@@ -115,6 +118,7 @@ figcaption { color: var(--muted); font-size: 13px; }
 </tbody>
 </table>
 <h3 id="outbound">Outbound</h3>
+<figure><a href="adapter-out/adapter-out-overview.html"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" loading="lazy"></a><figcaption>Outbound adapter overview</figcaption></figure>
 <table>
 <thead><tr><th>Port</th><th>Role</th><th>Adapter</th><th>Target</th></tr></thead>
 <tbody>
@@ -176,7 +180,6 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.model.location.SampleLocations</code></td><td>org.eclipse.cargotracker.domain.model.location.SampleLocations has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.model.voyage.SampleVoyages</code></td><td>org.eclipse.cargotracker.domain.model.voyage.SampleVoyages has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>infrastructure.events.cdi.CargoUpdated</code></td><td>org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>infrastructure.logging.LoggerProducer</code></td><td>org.eclipse.cargotracker.infrastructure.logging.LoggerProducer has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>interfaces.Coordinates</code></td><td>org.eclipse.cargotracker.interfaces.Coordinates has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>interfaces.CoordinatesFactory</code></td><td>org.eclipse.cargotracker.interfaces.CoordinatesFactory has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>interfaces.FacesConfiguration</code></td><td>org.eclipse.cargotracker.interfaces.FacesConfiguration has no role.</td></tr>
@@ -186,9 +189,6 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>interfaces.handling.HandlingEventRegistrationAttempt</code></td><td>org.eclipse.cargotracker.interfaces.handling.HandlingEventRegistrationAttempt has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>interfaces.handling.mobile.EventLogger</code></td><td>org.eclipse.cargotracker.interfaces.handling.mobile.EventLogger has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>interfaces.handling.rest.HandlingReport</code></td><td>org.eclipse.cargotracker.interfaces.handling.rest.HandlingReport has no role.</td></tr>
-<tr><td>info</td><td><code>DDDLENS-117</code></td><td><code>application.BookingService</code></td><td>Use case BookingService: the chain ends at TransitEdge (unassigned type).</td></tr>
-<tr><td>info</td><td><code>DDDLENS-117</code></td><td><code>application.BookingService</code></td><td>Use case BookingService: the chain ends at TransitPath (unassigned type).</td></tr>
-<tr><td>info</td><td><code>DDDLENS-117</code></td><td><code>infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer</code></td><td>Use case HandlingEventRegistrationAttemptConsumer: the chain ends at HandlingEventRegistrationAttempt (unassigned type).</td></tr>
 </tbody>
 </table>
 </body>

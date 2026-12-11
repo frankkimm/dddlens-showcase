@@ -3,6 +3,7 @@
 # Rules marked "uncertain" rest on weak evidence; check them first.
 version: 1
 basePackage: org.jmolecules.examples.jpa
+profile: hexagonal
 
 scope:
   packages: [customer.., order..]

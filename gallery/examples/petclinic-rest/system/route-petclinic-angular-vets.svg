@@ -1,0 +1,368 @@
+<svg version="1.1" baseProfile="full" width="3749.0" height="568.0" viewBox="0 0 3749 568" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#.AF:visual=frame align=left
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;ND&gt; petclinic-angular &lt;&lt;Frontend&gt;&gt;|
+	[&lt;CT&gt; /vets &lt;&lt;Route&gt;&gt; |
+	VetListComponent
+	]
+	[&lt;AM&gt; VetListComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; AppComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; router-outlet &lt;&lt;Component&gt;&gt; |
+	external
+	]
+	[&lt;AS&gt; VetService &lt;&lt;FrontendService&gt;&gt; ]
+	]
+	[&lt;ND&gt; petclinic-rest &lt;&lt;Application&gt;&gt;|
+	[&lt;JK&gt; GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt; |
+	listVets
+	]
+	[&lt;AD&gt; VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt; ]
+	[&lt;JK&gt; DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt; |
+	deleteVet
+	]
+	[&lt;AD&gt; VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt; ]
+	]
+	[&lt;CT&gt;/vets &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;VetListComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;AppComponent &lt;&lt;Component&gt;&gt;]  +- [&lt;AM&gt;router-outlet &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;VetListComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;JK&gt;GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;]  -&gt; [&lt;AD&gt;VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;]
+	[&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; getVets] -&gt; [&lt;JK&gt;GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;]
+	[&lt;JK&gt;DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;]  -&gt; [&lt;AD&gt;VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;]
+	[&lt;AS&gt;VetService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; deleteVet] -&gt; [&lt;JK&gt;DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="568.0" width="3749.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M3243.0 92.0 L3243 172 L3243 185.33333333333334 L3243.0 185.3 " fill="none"></path>
+					<path d="M3237.7 178.7 L3243.0 185.3 L3248.3 178.7 L3243.0 192.0 Z"></path>
+					<path d="M3556.0 110.7 L3556 172 L3556 192 L3556.0 192.0 " fill="none"></path>
+					<g fill="#33322E">
+						<path d="M3561.3 101.3 L3556.0 110.7 L3550.7 101.3 L3556.0 92.0 Z"></path>
+					</g>
+					<path d="M3243.0 224.0 L3243 244 L3243 257.3333333333333 L3243.0 257.3 " fill="none"></path>
+					<path d="M3237.7 250.7 L3243.0 257.3 L3248.3 250.7 L3243.0 264.0 Z"></path>
+					<path d="M3042.0 440.0 L3042 460 L3042 473.3333333333333 L3042.0 473.3 " fill="none"></path>
+					<path d="M3036.7 466.7 L3042.0 473.3 L3047.3 466.7 L3042.0 480.0 Z"></path>
+					<path d="M3153.7 296.0 L3042 316 L3042 336 L3042.0 336.0 " fill="none"></path>
+					<path d="M3042.0 368.0 L3042 388 L3042 401.3333333333333 L3042.0 401.3 " fill="none"></path>
+					<path d="M3036.7 394.7 L3042.0 401.3 L3047.3 394.7 L3042.0 408.0 Z"></path>
+					<path d="M3444.0 440.0 L3444 460 L3444 473.3333333333333 L3444.0 473.3 " fill="none"></path>
+					<path d="M3438.7 466.7 L3444.0 473.3 L3449.3 466.7 L3444.0 480.0 Z"></path>
+					<path d="M3332.3 296.0 L3444 316 L3444 336 L3444.0 336.0 " fill="none"></path>
+					<path d="M3444.0 368.0 L3444 388 L3444 401.3333333333333 L3444.0 401.3 " fill="none"></path>
+					<path d="M3438.7 394.7 L3444.0 401.3 L3449.3 394.7 L3444.0 408.0 Z"></path>
+					<g data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;">
+							<rect x="0.0" y="0.0" height="152.0" width="1473.0" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;"></rect>
+							<path d="M0.0 32.0 L1473.0 32.0" fill="none" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">
+								<text x="728.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">petclinic-angular &lt;&lt;Frontend&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+									<g data-name="/vets &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/vets &lt;&lt;Route&gt;&gt;">
+											<rect x="0.0" y="0.0" height="64.0" width="161.0" data-name="/vets &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L161.0 32.0" fill="none" data-name="/vets &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="72.5" y="14.1" stroke="none" text-anchor="middle" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">/vets &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="1">VetListComponent</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetListComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="VetListComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="201.0" y="16.0" height="32.0" width="297.0" data-name="VetListComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(201, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="140.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VetListComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="538.0" y="16.0" height="32.0" width="274.0" data-name="AppComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(538, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="129.0" y="14.1" stroke="none" text-anchor="middle" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">AppComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+											<rect x="852.0" y="0.0" height="64.0" width="249.0" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></rect>
+											<path d="M852.0 32.0 L1101.0 32.0" fill="none" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></path>
+										</g>
+										<g transform="translate(852, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="116.5" y="14.1" stroke="none" text-anchor="middle" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">router-outlet &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(852, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">external</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="VetService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="1141.0" y="16.0" height="32.0" width="276.0" data-name="VetService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(1141, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="130.0" y="14.1" stroke="none" text-anchor="middle" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">VetService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="petclinic-rest &lt;&lt;Application&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;">
+							<rect x="1513.0" y="0.0" height="152.0" width="1617.0" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;"></rect>
+							<path d="M1513.0 32.0 L3130.0 32.0" fill="none" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1513, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">
+								<text x="800.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">petclinic-rest &lt;&lt;Application&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1513, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+									<g data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;">
+										<g fill="#FFF2CC" stroke="#33322E" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;">
+											<rect x="0.0" y="0.0" height="64.0" width="315.0" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L315.0 32.0" fill="none" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+												<text x="149.5" y="14.1" stroke="none" text-anchor="middle" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="0">GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="1">listVets</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;">
+										<g fill="#F8CECC" stroke="#33322E" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;">
+											<rect x="355.0" y="16.0" height="32.0" width="353.0" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(355, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+												<text x="168.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;">
+										<g fill="#FFF2CC" stroke="#33322E" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;">
+											<rect x="748.0" y="0.0" height="64.0" width="402.0" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;"></rect>
+											<path d="M748.0 32.0 L1150.0 32.0" fill="none" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;"></path>
+										</g>
+										<g transform="translate(748, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+												<text x="193.0" y="14.1" stroke="none" text-anchor="middle" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(748, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">deleteVet</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;">
+										<g fill="#F8CECC" stroke="#33322E" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;">
+											<rect x="1190.0" y="16.0" height="32.0" width="371.0" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(1190, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+												<text x="177.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="/vets &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/vets &lt;&lt;Route&gt;&gt;">
+							<rect x="3170.0" y="60.0" height="32.0" width="146.0" data-name="/vets &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3170, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="65.0" y="14.1" stroke="none" text-anchor="middle" data-name="/vets &lt;&lt;Route&gt;&gt;" data-compartment="0">/vets &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetListComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="VetListComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="3094.5" y="192.0" height="32.0" width="297.0" data-name="VetListComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3094.5, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="140.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetListComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">VetListComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="3419.0" y="60.0" height="32.0" width="274.0" data-name="AppComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3419, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="129.0" y="14.1" stroke="none" text-anchor="middle" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">AppComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+							<rect x="3431.5" y="192.0" height="32.0" width="249.0" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3431.5, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="116.5" y="14.1" stroke="none" text-anchor="middle" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">router-outlet &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="VetService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="3105.0" y="264.0" height="32.0" width="276.0" data-name="VetService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3105, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="130.0" y="14.1" stroke="none" text-anchor="middle" data-name="VetService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">VetService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;">
+						<g fill="#FFF2CC" stroke="#33322E" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;">
+							<rect x="2884.5" y="408.0" height="32.0" width="315.0" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2884.5, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+								<text x="149.5" y="14.1" stroke="none" text-anchor="middle" data-name="GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;" data-compartment="0">GET /petclinic/api/vets &lt;&lt;Operation&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;">
+							<rect x="2865.5" y="480.0" height="32.0" width="353.0" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2865.5, 480)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+								<text x="168.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">VetRestControllerV1.listVets &lt;&lt;Endpoint&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="getVets">
+						
+						<g transform="translate(3004, 336)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="getVets" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="getVets" data-compartment="0">
+								<text x="30.0" y="14.1" stroke="none" text-anchor="middle" data-name="getVets" data-compartment="0">getVets</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;">
+						<g fill="#FFF2CC" stroke="#33322E" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;">
+							<rect x="3243.0" y="408.0" height="32.0" width="402.0" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3243, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+								<text x="193.0" y="14.1" stroke="none" text-anchor="middle" data-name="DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">DELETE /petclinic/api/vets/{vetId} &lt;&lt;Operation&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;">
+							<rect x="3258.5" y="480.0" height="32.0" width="371.0" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3258.5, 480)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+								<text x="177.5" y="14.1" stroke="none" text-anchor="middle" data-name="VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">VetRestControllerV1.deleteVet &lt;&lt;Endpoint&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="deleteVet">
+						
+						<g transform="translate(3398.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="deleteVet" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="deleteVet" data-compartment="0">
+								<text x="37.5" y="14.1" stroke="none" text-anchor="middle" data-name="deleteVet" data-compartment="0">deleteVet</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

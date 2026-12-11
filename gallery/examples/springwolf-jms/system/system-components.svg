@@ -1,0 +1,119 @@
+<svg version="1.1" baseProfile="full" width="1022.0" height="492.0" viewBox="0 0 1022 492" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.application: fill=#D5E8D4 bold
+	#.notanalysed: fill=#F8CECC bold dashed
+	#.frontend: fill=#DAE8FC bold
+	#.partner: fill=#EAEAEA bold
+	#.client: fill=#FFFFFF
+	#.LG:fill=#FFFFFF italic
+	[&lt;LG&gt; Legend |
+	[&lt;application&gt; analysed application]
+	|
+	message channel: sender -&gt; channel -&gt; receiver
+	]
+	[&lt;application&gt; springwolf-jms]
+	[&lt;pipe&gt; another-queue]
+	[springwolf-jms] -&gt; [&lt;pipe&gt; another-queue]
+	[&lt;pipe&gt; another-queue] -&gt; [springwolf-jms]
+	[&lt;pipe&gt; example-queue]
+	[&lt;pipe&gt; example-queue] -&gt; [springwolf-jms]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="492.0" width="1022.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 16)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M661.5 336.0 L741 300 L803.4349863478762 327.8520385194987 L803.4 327.9 " fill="none"></path>
+					<path d="M778.7 334.3 L803.4 327.9 L791.7 305.1 L821.7 336.0 Z"></path>
+					<path d="M821.7 384.0 L741 420 L679.7190836044387 392.25015106616087 L679.7 392.3 " fill="none"></path>
+					<path d="M704.5 385.9 L679.7 392.3 L691.3 415.1 L661.5 384.0 Z"></path>
+					<path d="M285.5 360.0 L476 360 L516 360 L516.0 360.0 " fill="none"></path>
+					<path d="M496.0 376.0 L516.0 360.0 L496.0 344.0 L536.0 360.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="216.0" width="416.0" data-name="Legend"></rect>
+							<path d="M0.0 48.0 L416.0 48.0" fill="none" data-name="Legend"></path>
+							<path d="M0.0 168.0 L416.0 168.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="192.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="analysed application">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="analysed application">
+											<rect x="0.0" y="0.0" height="48.0" width="195.0" data-name="analysed application"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="analysed application" data-compartment="0">
+											<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="analysed application" data-compartment="0">
+												<text x="81.5" y="14.1" stroke="none" text-anchor="middle" data-name="analysed application" data-compartment="0">analysed application</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+						<g transform="translate(0, 168)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="2">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="Legend" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="Legend" data-compartment="2">message channel: sender -&gt; channel -&gt; receiver</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="springwolf-jms">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="springwolf-jms">
+							<rect x="536.0" y="336.0" height="48.0" width="145.0" data-name="springwolf-jms"></rect>
+						</g>
+						<g transform="translate(536, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="springwolf-jms" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="springwolf-jms" data-compartment="0">
+								<text x="56.5" y="14.1" stroke="none" text-anchor="middle" data-name="springwolf-jms" data-compartment="0">springwolf-jms</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="another-queue">
+						<g fill="#eee8d5" stroke="#33322E" data-name="another-queue">
+							<rect x="801.0" y="336.0" height="48.0" width="149.0" stroke="none" data-name="another-queue"></rect>
+							<path d="M801.0 336.0 L950.0 336.0" fill="none" data-name="another-queue"></path>
+							<path d="M801.0 384.0 L950.0 384.0" fill="none" data-name="another-queue"></path>
+							<ellipse cx="950.0" cy="360.0" rx="12.0" ry="24.0" data-name="another-queue"></ellipse>
+							<path d="M801.0 384.0 L800.4 384.0 L799.8 383.9 L799.2 383.7 L798.6 383.5 L798.0 383.3 L797.5 382.9 L796.9 382.6 L796.3 382.1 L795.8 381.6 L795.3 381.1 L794.7 380.5 L794.2 379.8 L793.8 379.1 L793.3 378.4 L792.8 377.6 L792.4 376.8 L792.0 375.9 L791.6 375.0 L791.3 374.0 L790.9 373.0 L790.6 372.0 L790.3 370.9 L790.1 369.9 L789.8 368.8 L789.6 367.6 L789.4 366.5 L789.3 365.3 L789.2 364.2 L789.1 363.0 L789.0 361.8 L789.0 360.6 L789.0 359.4 L789.0 358.2 L789.1 357.0 L789.2 355.8 L789.3 354.7 L789.4 353.5 L789.6 352.4 L789.8 351.2 L790.1 350.1 L790.3 349.1 L790.6 348.0 L790.9 347.0 L791.3 346.0 L791.6 345.0 L792.0 344.1 L792.4 343.2 L792.8 342.4 L793.3 341.6 L793.8 340.9 L794.2 340.2 L794.7 339.5 L795.3 338.9 L795.8 338.4 L796.3 337.9 L796.9 337.4 L797.5 337.1 L798.0 336.7 L798.6 336.5 L799.2 336.3 L799.8 336.1 L800.4 336.0 L801.0 336.0" data-name="another-queue"></path>
+						</g>
+						<g transform="translate(793, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="another-queue" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="another-queue" data-compartment="0">
+								<text x="58.5" y="14.1" stroke="none" text-anchor="middle" data-name="another-queue" data-compartment="0">another-queue</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="example-queue">
+						<g fill="#eee8d5" stroke="#33322E" data-name="example-queue">
+							<rect x="130.5" y="336.0" height="48.0" width="155.0" stroke="none" data-name="example-queue"></rect>
+							<path d="M130.5 336.0 L285.5 336.0" fill="none" data-name="example-queue"></path>
+							<path d="M130.5 384.0 L285.5 384.0" fill="none" data-name="example-queue"></path>
+							<ellipse cx="285.5" cy="360.0" rx="12.0" ry="24.0" data-name="example-queue"></ellipse>
+							<path d="M130.5 384.0 L129.9 384.0 L129.3 383.9 L128.7 383.7 L128.1 383.5 L127.5 383.3 L127.0 382.9 L126.4 382.6 L125.8 382.1 L125.3 381.6 L124.8 381.1 L124.2 380.5 L123.7 379.8 L123.3 379.1 L122.8 378.4 L122.3 377.6 L121.9 376.8 L121.5 375.9 L121.1 375.0 L120.8 374.0 L120.4 373.0 L120.1 372.0 L119.8 370.9 L119.6 369.9 L119.3 368.8 L119.1 367.6 L118.9 366.5 L118.8 365.3 L118.7 364.2 L118.6 363.0 L118.5 361.8 L118.5 360.6 L118.5 359.4 L118.5 358.2 L118.6 357.0 L118.7 355.8 L118.8 354.7 L118.9 353.5 L119.1 352.4 L119.3 351.2 L119.6 350.1 L119.8 349.1 L120.1 348.0 L120.4 347.0 L120.8 346.0 L121.1 345.0 L121.5 344.1 L121.9 343.2 L122.3 342.4 L122.8 341.6 L123.3 340.9 L123.7 340.2 L124.2 339.5 L124.8 338.9 L125.3 338.4 L125.8 337.9 L126.4 337.4 L127.0 337.1 L127.5 336.7 L128.1 336.5 L128.7 336.3 L129.3 336.1 L129.9 336.0 L130.5 336.0" data-name="example-queue"></path>
+						</g>
+						<g transform="translate(122.5, 336)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="example-queue" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="example-queue" data-compartment="0">
+								<text x="61.5" y="14.1" stroke="none" text-anchor="middle" data-name="example-queue" data-compartment="0">example-queue</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

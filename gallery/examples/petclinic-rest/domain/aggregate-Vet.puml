@@ -1,0 +1,118 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Vet
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Vet" as F_Vet <<Aggregate>> {
+  class "⟦model:spr⟧ Vet" as C_Vet__Vet <<AggregateRoot>> {
+    {field} specialties: Set<Specialty>
+    --
+    {method} +void addSpecialty(Specialty)
+    {method} +void clearSpecialties()
+    {method} +int getNrOfSpecialties()
+    {method} +void setSpecialties(List)
+  }
+}
+class "⟦service:spr⟧ ClinicService" as C_ClinicService <<ApplicationService>> {
+  {field} + void deleteOwner(Owner)
+  {field} + void deletePet(Pet)
+  {field} + void deletePetType(PetType)
+  {field} + void deleteSpecialty(Specialty)
+  {field} + void deleteVet(Vet)
+  {field} + void deleteVisit(Visit)
+  {field} + Collection<Owner> findAllOwners()
+  {field} + Collection<PetType> findAllPetTypes()
+  {field} + Collection<Pet> findAllPets()
+  {field} + Collection<Specialty> findAllSpecialties()
+  {field} + Collection<Vet> findAllVets()
+  {field} + Collection<Visit> findAllVisits()
+  {field} + Owner findOwnerById(int)
+  {field} + Collection<Owner> findOwnerByLastName(String)
+  {field} + Page<Owner> findOwners(String, Pageable)
+  {field} + Pet findPetById(int)
+  {field} + PetType findPetTypeById(int)
+  {field} + Collection<PetType> findPetTypes()
+  {field} + Page<Pet> findPets(Pageable)
+  {field} + List<Specialty> findSpecialtiesByNameIn(Set)
+  {field} + Specialty findSpecialtyById(int)
+  {field} + Vet findVetById(int)
+  {field} + Collection<Vet> findVets()
+  {field} + Visit findVisitById(int)
+  {field} + Collection<Visit> findVisitsByPetId(int)
+  {field} + void saveOwner(Owner)
+  {field} + void savePet(Pet)
+  {field} + void savePetType(PetType)
+  {field} + void saveSpecialty(Specialty)
+  {field} + void saveVet(Vet)
+  {field} + void saveVisit(Visit)
+}
+class "⟦repository:spr⟧ JdbcVetRepositoryImpl" as C_JdbcVetRepositoryImpl <<Repository>> {
+  {field} + void delete(Vet)
+  {field} + Collection<Vet> findAll()
+  {field} + Vet findById(int)
+  {field} + void save(Vet)
+}
+class "⟦repository:spr⟧ JpaVetRepositoryImpl" as C_JpaVetRepositoryImpl <<Repository>> {
+  {field} + void delete(Vet)
+  {field} + Collection<Vet> findAll()
+  {field} + Vet findById(int)
+  {field} + void save(Vet)
+}
+class "⟦repository:spr⟧ VetRepository" as C_VetRepository <<Repository>> {
+  {field} + void delete(Vet)
+  {field} + Collection<Vet> findAll()
+  {field} + Vet findById(int)
+  {field} + void save(Vet)
+}
+C_ClinicService --> C_VetRepository
+C_JdbcVetRepositoryImpl ..> C_Vet__Vet : «calls» Vet.addSpecialty, Vet.getId, Vet.getSpecialties, …
+C_JpaVetRepositoryImpl ..> C_Vet__Vet : «calls» Vet.getId
+C_VetRepository ..> C_Vet__Vet
+C_JdbcVetRepositoryImpl ..> C_Vet__Vet
+C_JpaVetRepositoryImpl ..> C_Vet__Vet
+C_JdbcVetRepositoryImpl ..|> C_VetRepository
+C_JpaVetRepositoryImpl ..|> C_VetRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | spr — spring-petclinic-rest |
+|<#EEE8D5> ApplicationService | repository — repository |  |
+|<#C0C0C0> Repository | service — service |  |
+endlegend
+right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+@enduml

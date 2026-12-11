@@ -5,6 +5,7 @@
 #.notanalysed: fill=#F8CECC bold dashed
 #.frontend: fill=#DAE8FC bold
 #.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
 #.LG:fill=#FFFFFF italic
 [<LG> Legend |
 [<application> analysed application]
@@ -13,4 +14,4 @@
 [<application> library]
 [library] - [<lollipop> PatronProfileController]
 [<database> library database]
-[library] Spring Data -> [library database]
+[library] -> Spring Data, JDBC [library database]

@@ -56,6 +56,7 @@ class "⟦d:car⟧ UnLocode" as C_UnLocode <<ValueObject>> {
   {field} unlocode: String
 }
 class "⟦d:car⟧ Type" as C_Type <<Enum>>
+C_java_app_jms_HandlingEventRegistrationAttemptQueue --> C_HandlingEventRegistrationAttemptConsumer : receives
 C_HandlingEventRegistrationAttemptConsumer --> C_HandlingEventService
 C_TrackingId ..> C_HandlingEventService : «is processed by»
 C_VoyageNumber ..> C_HandlingEventService : «is processed by»
@@ -68,6 +69,7 @@ legend top left
 |<#FFFFCC> Enum | app — Application |  |
 |<#EEE8D5> ApplicationService | infrastructure — infrastructure |  |
 |<#D5E8D4> Controller |  |  |
+|<#FFFFFF> Channel |  |  |
 endlegend
-right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 @enduml

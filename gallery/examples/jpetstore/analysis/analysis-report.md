@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | jpetstore 6.4.1-SNAPSHOT |
-| dddlens | 0.1.0 |
+| dddlens | 0.2.0 |
 | Status | partial |
 | Profile | hexagonal-application (determined) |
 | Base package | `org.mybatis.jpetstore` |
@@ -71,6 +71,13 @@ Findings of the self-check:
 ## Deviations
 
 Agreement with the existing configuration: 100.0 % (9 of 9 types).
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 1 | `Cart` |
+| `technicalPackages` | 1 | `mapper..` |
 
 ## Next steps
 

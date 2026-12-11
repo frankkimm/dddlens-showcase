@@ -5,6 +5,7 @@
 #.notanalysed: fill=#F8CECC bold dashed
 #.frontend: fill=#DAE8FC bold
 #.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
 #.LG:fill=#FFFFFF italic
 [<LG> Legend |
 [<application> analysed application]
@@ -19,4 +20,4 @@
 [jpetstore] - [<lollipop> OrderController (web)]
 [jpetstore] - [<lollipop> RootController (web)]
 [<database> jpetstore database]
-[jpetstore] MyBatis -> [jpetstore database]
+[jpetstore] -> MyBatis [jpetstore database]

@@ -1,0 +1,9 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> example-topic-exchange]
+[<note> Address: example-topic-exchange;Messages: io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto] -- [<pipe> example-topic-exchange]
+[<participant> springwolf-amqp|AnotherProducer;ExampleConsumer]  -> [<pipe> example-topic-exchange]
+[<pipe> example-topic-exchange] -> example-bindings-queue [<participant> springwolf-amqp|AnotherProducer;ExampleConsumer]

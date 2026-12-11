@@ -1,0 +1,74 @@
+<svg version="1.1" baseProfile="full" width="1240.0" height="168.0" viewBox="0 0 1240 168" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.participant: fill=#D5E8D4 bold
+	#.usecase: fill=#FFF2CC
+	[&lt;pipe&gt; example-queue]
+	[&lt;note&gt; Address: example-queue;Messages: io.github.springwolf.examples.jms.dtos.ExamplePayloadDto] -- [&lt;pipe&gt; example-queue]
+	[&lt;pipe&gt; example-queue] -&gt;  [&lt;participant&gt; springwolf-jms|ExampleConsumer]
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="168.0" width="1240.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 16)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M592.0 48.0 L652 48 L712 48 L712.0 48.0 " fill="none"></path>
+					</g>
+					<path d="M867.0 48.0 L927 48 L967 48 L967.0 48.0 " fill="none"></path>
+					<path d="M947.0 64.0 L967.0 48.0 L947.0 32.0 L987.0 48.0 Z"></path>
+					<g data-name="example-queue">
+						<g fill="#eee8d5" stroke="#33322E" data-name="example-queue">
+							<rect x="712.0" y="24.0" height="48.0" width="155.0" stroke="none" data-name="example-queue"></rect>
+							<path d="M712.0 24.0 L867.0 24.0" fill="none" data-name="example-queue"></path>
+							<path d="M712.0 72.0 L867.0 72.0" fill="none" data-name="example-queue"></path>
+							<ellipse cx="867.0" cy="48.0" rx="12.0" ry="24.0" data-name="example-queue"></ellipse>
+							<path d="M712.0 72.0 L711.4 72.0 L710.8 71.9 L710.2 71.7 L709.6 71.5 L709.0 71.3 L708.5 70.9 L707.9 70.6 L707.3 70.1 L706.8 69.6 L706.3 69.1 L705.7 68.5 L705.2 67.8 L704.8 67.1 L704.3 66.4 L703.8 65.6 L703.4 64.8 L703.0 63.9 L702.6 63.0 L702.3 62.0 L701.9 61.0 L701.6 60.0 L701.3 58.9 L701.1 57.9 L700.8 56.8 L700.6 55.6 L700.4 54.5 L700.3 53.3 L700.2 52.2 L700.1 51.0 L700.0 49.8 L700.0 48.6 L700.0 47.4 L700.0 46.2 L700.1 45.0 L700.2 43.8 L700.3 42.7 L700.4 41.5 L700.6 40.4 L700.8 39.2 L701.1 38.1 L701.3 37.1 L701.6 36.0 L701.9 35.0 L702.3 34.0 L702.6 33.0 L703.0 32.1 L703.4 31.2 L703.8 30.4 L704.3 29.6 L704.8 28.9 L705.2 28.2 L705.7 27.5 L706.3 26.9 L706.8 26.4 L707.3 25.9 L707.9 25.4 L708.5 25.1 L709.0 24.7 L709.6 24.5 L710.2 24.3 L710.8 24.1 L711.4 24.0 L712.0 24.0" data-name="example-queue"></path>
+						</g>
+						<g transform="translate(704, 24)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="example-queue" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="example-queue" data-compartment="0">
+								<text x="61.5" y="14.1" stroke="none" text-anchor="middle" data-name="example-queue" data-compartment="0">example-queue</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Address: example-queue">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Address: example-queue">
+							<path d="M0.0 16.0 L576.0 16.0 L592.0 32.0 L592.0 80.0 L0.0 80.0 L0.0 16.0 Z" data-name="Address: example-queue"></path>
+							<path d="M576.0 16.0 L576.0 32.0 L592.0 32.0" fill="none" data-name="Address: example-queue"></path>
+						</g>
+						<g transform="translate(0, 16)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Address: example-queue" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="Address: example-queue" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Address: example-queue" data-compartment="0">Address: example-queue</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Address: example-queue" data-compartment="0">Messages: io.github.springwolf.examples.jms.dtos.ExamplePayloadDto</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="springwolf-jms">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="springwolf-jms">
+							<rect x="987.0" y="0.0" height="96.0" width="181.0" data-name="springwolf-jms"></rect>
+							<path d="M987.0 48.0 L1168.0 48.0" fill="none" data-name="springwolf-jms"></path>
+						</g>
+						<g transform="translate(987, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="springwolf-jms" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="springwolf-jms" data-compartment="0">
+								<text x="74.5" y="14.1" stroke="none" text-anchor="middle" data-name="springwolf-jms" data-compartment="0">springwolf-jms</text>
+								
+							</g>
+						</g>
+						<g transform="translate(987, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="springwolf-jms" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="left" data-name="springwolf-jms" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="springwolf-jms" data-compartment="1">ExampleConsumer</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

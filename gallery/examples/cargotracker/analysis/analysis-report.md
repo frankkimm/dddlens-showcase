@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Application | cargotracker 3.1-SNAPSHOT |
-| dddlens | 0.1.0 |
+| dddlens | 0.2.0 |
 | Status | partial |
 | Profile | layered (determined) |
 | Base package | `org.eclipse.cargotracker` |
-| Types in scope | 49 |
+| Types in scope | 48 |
 | with a role from the proposal | 34 |
 | with a role from the code | 0 |
-| without a role (open) | 15 |
+| without a role (open) | 14 |
 | Files written | `dddlens.proposed.yaml`, `analysis-report.md`, `analysis.json` |
 
 ## Profiles
@@ -89,7 +89,6 @@ Types without a role:
 - `org.eclipse.cargotracker.domain.model.location.SampleLocations`
 - `org.eclipse.cargotracker.domain.model.voyage.SampleVoyages`
 - `org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated`
-- `org.eclipse.cargotracker.infrastructure.logging.LoggerProducer`
 - `org.eclipse.cargotracker.interfaces.Coordinates`
 - `org.eclipse.cargotracker.interfaces.CoordinatesFactory`
 - `org.eclipse.cargotracker.interfaces.FacesConfiguration`
@@ -106,7 +105,6 @@ Findings of the self-check:
 - WARNING DDDLENS-103 org.eclipse.cargotracker.domain.model.location.SampleLocations has no role.
 - WARNING DDDLENS-103 org.eclipse.cargotracker.domain.model.voyage.SampleVoyages has no role.
 - WARNING DDDLENS-103 org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated has no role.
-- WARNING DDDLENS-103 org.eclipse.cargotracker.infrastructure.logging.LoggerProducer has no role.
 - WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.Coordinates has no role.
 - WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.CoordinatesFactory has no role.
 - WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.FacesConfiguration has no role.
@@ -120,6 +118,14 @@ Findings of the self-check:
 ## Deviations
 
 Agreement with the existing configuration: 100.0 % (99 of 99 types).
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 20 | `BookingService`, `CargoInspectionService`, `DefaultBookingService`, `DefaultBookingServiceFacade`, `DefaultCargoInspectionService` |
+| `technicalPackages` | 2 | `application.util..`, `infrastructure.logging..` |
+| `nestedTypes` | 2 | `HandlingEvent.Type`, `Voyage.Builder` |
 
 ## Next steps
 

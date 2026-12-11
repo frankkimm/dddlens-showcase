@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> multi-payload-queue]
+[<note> Address: multi-payload-queue;Messages: io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto, io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto] -- [<pipe> multi-payload-queue]
+[<pipe> multi-payload-queue] ->  [<participant> springwolf-amqp|ExampleConsumer]

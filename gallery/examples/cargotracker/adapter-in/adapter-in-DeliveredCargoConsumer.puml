@@ -42,10 +42,12 @@ class "⟦infrastructure:car⟧ DeliveredCargoConsumer" as C_DeliveredCargoConsu
   --
   {method} +void onMessage(Message)
 }
+C_java_app_jms_DeliveredCargoQueue --> C_DeliveredCargoConsumer : receives
 legend top left
 <b>Legend</b>
 |= Roles |= Layers |= Modules |
 |<#D5E8D4> Controller | infrastructure — infrastructure | car — cargotracker |
+|<#FFFFFF> Channel |  |  |
 endlegend
-right footer cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+right footer cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 @enduml

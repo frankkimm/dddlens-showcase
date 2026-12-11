@@ -16,8 +16,8 @@
 <body>
 <header><h1>Inbound adapter CargoHandledConsumer</h1><a href="../index.html">Overview of all diagrams</a></header>
 <div id="diagram">Loading diagram ...</div>
-<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">cargotracker 3.1-SNAPSHOT · dddlens 0.1.0</footer>
-<script type="text/plain" id="source">// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">cargotracker 3.1-SNAPSHOT · dddlens 0.2.0</footer>
+<script type="text/plain" id="source">// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 #.CT:fill=#D5E8D4 bold
 #.API:fill=#EEE8D5 bold
 #.AM:fill=#DAE8FC bold
@@ -40,6 +40,7 @@
 #.QH:fill=#C0C0C0 bold
 #.RM:fill=#FFCCE5 bold
 #.ND:fill=#EAEAEA
+#.MC:fill=#E6F2FF bold
 #.LG:fill=#FFFFFF italic
 #.LGS:fill=#FFFFFF
 #font: Helvetica
@@ -50,6 +51,7 @@
 [<VO> ValueObject]
 [<AS> ApplicationService]
 [<CT> Controller]
+[<MC> Channel]
 ]
 [<LGS> Layers |
 d — Domain
@@ -65,6 +67,7 @@ car — cargotracker
 |
 + void onMessage(Message)
 ]
+[<MC> java:app/jms/CargoHandledQueue <<Channel>> ]
 [<AS> ⟦app:car⟧ CargoInspectionService <<ApplicationService>> |
 |
 + void inspectCargo(TrackingId)
@@ -73,6 +76,7 @@ car — cargotracker
 id: String
 ]
 
+[<MC>java:app/jms/CargoHandledQueue <<Channel>>]  -[<label> receives] -> [<CT>⟦infrastructure:car⟧ CargoHandledConsumer <<Controller>>]
 [<CT>⟦infrastructure:car⟧ CargoHandledConsumer <<Controller>>]  -> [<AS>⟦app:car⟧ CargoInspectionService <<ApplicationService>>]
 [<VO>⟦d:car⟧ TrackingId <<ValueObject>>]  --[<label> <<is processed by>>] --> [<AS>⟦app:car⟧ CargoInspectionService <<ApplicationService>>]
 </script>

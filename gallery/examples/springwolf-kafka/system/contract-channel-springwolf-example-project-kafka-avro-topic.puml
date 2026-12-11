@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "avro-topic" as channel
+note bottom of channel
+  Address: avro-topic
+  Messages: io.github.springwolf.examples.kafka.dto.avro.AnotherPayloadAvroDto
+end note
+component "springwolf-kafka\nAvroConsumer" as p1
+channel --> p1
+@enduml

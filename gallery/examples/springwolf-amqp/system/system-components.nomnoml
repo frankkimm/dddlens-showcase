@@ -1,0 +1,32 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.application: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<application> analysed application]
+|
+message channel: sender -> channel -> receiver
+]
+[<application> springwolf-amqp]
+[<pipe> CRUD-topic-exchange-1]
+[<pipe> CRUD-topic-exchange-1] -> queue-update [springwolf-amqp]
+[<pipe> CRUD-topic-exchange-2]
+[<pipe> CRUD-topic-exchange-2] -> queue-read [springwolf-amqp]
+[<pipe> another-queue]
+[<pipe> another-queue] -> [springwolf-amqp]
+[<pipe> example-queue]
+[<pipe> example-queue] -> [springwolf-amqp]
+[<pipe> example-topic-exchange]
+[springwolf-amqp] -> [<pipe> example-topic-exchange]
+[<pipe> example-topic-exchange] -> example-bindings-queue [springwolf-amqp]
+[<pipe> multi-payload-queue]
+[<pipe> multi-payload-queue] -> [springwolf-amqp]
+[<pipe> queue-create]
+[<pipe> queue-create] -> [springwolf-amqp]
+[<pipe> queue-delete]
+[<pipe> queue-delete] -> [springwolf-amqp]

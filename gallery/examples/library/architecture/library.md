@@ -7,7 +7,7 @@
 
 ## Overview
 
-library · dddlens 0.1.0
+library · dddlens 0.2.0
 
 | Metric | Value |
 |---|---|
@@ -16,7 +16,10 @@ library · dddlens 0.1.0
 | Inbound / outbound ports | 0 / 2 |
 | Inbound / outbound adapters | 1 / 1 |
 | Types / with role | 111 / 42 |
-| Findings (error / warning / info) | 0 / 30 / 1 |
+| Findings (error / warning / info) | 0 / 29 / 1 |
+| Source files | 85 |
+| Lines of code (without blank lines) | 2731 |
+| Largest classes (lines) | PatronEvent (209), SheetsReadModel (162), PatronProfileController (158), BookDatabaseRepository (126), PatronEventsHandler (96) |
 
 <a id="domain"></a>
 
@@ -141,6 +144,8 @@ library · dddlens 0.1.0
 
 ### Inbound
 
+![Inbound adapter overview](../adapter-in/adapter-in-overview.plantuml.svg)
+
 | Port | Adapter | Interface |
 |---|---|---|
 | `lending.patron.application.hold.CancelingHold` | `lending.patronprofile.web.PatronProfileController` |  |
@@ -187,13 +192,13 @@ library · dddlens 0.1.0
 
 ## Persistence
 
-> Database access (spring-data); the tables are unknown.
+> Database access (spring-data, jdbc); the tables are unknown.
 
 <a id="findings"></a>
 
 ## Findings
 
-<details><summary>31 rows</summary>
+<details><summary>30 rows</summary>
 
 | Severity | Code | Type | Message |
 |---|---|---|---|
@@ -223,7 +228,6 @@ library · dddlens 0.1.0
 | warning | `DDDLENS-103` | `lending.patron.model.OverdueCheckouts` | io.pillopl.library.lending.patron.model.OverdueCheckouts has no role. |
 | warning | `DDDLENS-103` | `lending.patron.model.Patrons` | io.pillopl.library.lending.patron.model.Patrons has no role. |
 | warning | `DDDLENS-103` | `lending.patron.model.PlacingOnHoldPolicy` | io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy has no role. |
-| warning | `DDDLENS-103` | `lending.patron.model.Rejection$Reason` | io.pillopl.library.lending.patron.model.Rejection$Reason has no role. |
 | warning | `DDDLENS-103` | `lending.patronprofile.model.Checkout` | io.pillopl.library.lending.patronprofile.model.Checkout has no role. |
 | warning | `DDDLENS-103` | `lending.patronprofile.model.Hold` | io.pillopl.library.lending.patronprofile.model.Hold has no role. |
 | warning | `DDDLENS-103` | `lending.patronprofile.model.PatronProfiles` | io.pillopl.library.lending.patronprofile.model.PatronProfiles has no role. |

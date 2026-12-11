@@ -32,7 +32,7 @@ figcaption { color: var(--muted); font-size: 13px; }
 <h1>library – architecture</h1>
 <nav class="toc"><a href="#overview">Overview</a> · <a href="#domain">Domain</a> · <a href="#use-cases">Use cases</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#persistence">Persistence</a> · <a href="#findings">Findings</a></nav>
 <h2 id="overview">Overview</h2>
-<p>library 0.0.1-SNAPSHOT · dddlens 0.1.0</p>
+<p>library 0.0.1-SNAPSHOT · dddlens 0.2.0</p>
 <table>
 <thead><tr><th>Metric</th><th>Value</th></tr></thead>
 <tbody>
@@ -41,7 +41,10 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td>Inbound / outbound ports</td><td>0 / 2</td></tr>
 <tr><td>Inbound / outbound adapters</td><td>1 / 1</td></tr>
 <tr><td>Types / with role</td><td>111 / 42</td></tr>
-<tr><td>Findings (error / warning / info)</td><td>0 / 30 / 1</td></tr>
+<tr><td>Findings (error / warning / info)</td><td>0 / 29 / 1</td></tr>
+<tr><td>Source files</td><td>85</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td>2731</td></tr>
+<tr><td>Largest classes (lines)</td><td>PatronEvent (209), SheetsReadModel (162), PatronProfileController (158), BookDatabaseRepository (126), PatronEventsHandler (96)</td></tr>
 </tbody>
 </table>
 <h2 id="domain">Domain</h2>
@@ -123,6 +126,7 @@ figcaption { color: var(--muted); font-size: 13px; }
 <figure><a href="use-cases/use-case-PlacingOnHold.html"><img src="use-cases/use-case-PlacingOnHold.plantuml.svg" alt="Use case PlacingOnHold" loading="lazy"></a><figcaption>Use case PlacingOnHold</figcaption></figure>
 <h2 id="ports-and-adapters">Ports and adapters</h2>
 <h3 id="inbound">Inbound</h3>
+<figure><a href="adapter-in/adapter-in-overview.html"><img src="adapter-in/adapter-in-overview.plantuml.svg" alt="Inbound adapter overview" loading="lazy"></a><figcaption>Inbound adapter overview</figcaption></figure>
 <table>
 <thead><tr><th>Port</th><th>Adapter</th><th>Interface</th></tr></thead>
 <tbody>
@@ -154,9 +158,9 @@ figcaption { color: var(--muted); font-size: 13px; }
 </tbody>
 </table>
 <h2 id="persistence">Persistence</h2>
-<blockquote>Database access (spring-data); the tables are unknown.</blockquote>
+<blockquote>Database access (spring-data, jdbc); the tables are unknown.</blockquote>
 <h2 id="findings">Findings</h2>
-<details><summary>31 rows</summary>
+<details><summary>30 rows</summary>
 <table>
 <thead><tr><th>Severity</th><th>Code</th><th>Type</th><th>Message</th></tr></thead>
 <tbody>
@@ -186,7 +190,6 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>lending.patron.model.OverdueCheckouts</code></td><td>io.pillopl.library.lending.patron.model.OverdueCheckouts has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>lending.patron.model.Patrons</code></td><td>io.pillopl.library.lending.patron.model.Patrons has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>lending.patron.model.PlacingOnHoldPolicy</code></td><td>io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>lending.patron.model.Rejection$Reason</code></td><td>io.pillopl.library.lending.patron.model.Rejection$Reason has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>lending.patronprofile.model.Checkout</code></td><td>io.pillopl.library.lending.patronprofile.model.Checkout has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>lending.patronprofile.model.Hold</code></td><td>io.pillopl.library.lending.patronprofile.model.Hold has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>lending.patronprofile.model.PatronProfiles</code></td><td>io.pillopl.library.lending.patronprofile.model.PatronProfiles has no role.</td></tr>

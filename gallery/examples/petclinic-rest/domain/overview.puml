@@ -1,0 +1,193 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Overview
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "PetType" as F_PetType <<Aggregate>> {
+  class "⟦model:spr⟧ PetType" as C_PetType__PetType <<AggregateRoot>>
+}
+package "Pet" as F_Pet <<Aggregate>> {
+  class "⟦model:spr⟧ Pet" as C_Pet__Pet <<AggregateRoot>>
+}
+package "Visit" as F_Visit <<Aggregate>> {
+  class "⟦model:spr⟧ Visit" as C_Visit__Visit <<AggregateRoot>>
+}
+package "Owner" as F_Owner <<Aggregate>> {
+  class "⟦model:spr⟧ Owner" as C_Owner__Owner <<AggregateRoot>>
+}
+package "Specialty" as F_Specialty <<Aggregate>> {
+  class "⟦model:spr⟧ Specialty" as C_Specialty__Specialty <<AggregateRoot>>
+}
+package "User" as F_User <<Aggregate>> {
+  class "⟦model:spr⟧ User" as C_User__User <<AggregateRoot>>
+  class "⟦model:spr⟧ Role" as C_User__Role <<Entity>>
+  C_User__User *-- C_User__Role : roles 0..*
+}
+package "Vet" as F_Vet <<Aggregate>> {
+  class "⟦model:spr⟧ Vet" as C_Vet__Vet <<AggregateRoot>>
+}
+class "⟦service:spr⟧ ClinicService" as C_ClinicService <<ApplicationService>>
+class "⟦repository:spr⟧ JdbcOwnerRepositoryImpl" as C_JdbcOwnerRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JdbcPetRepositoryImpl" as C_JdbcPetRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JdbcPetTypeRepositoryImpl" as C_JdbcPetTypeRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl" as C_JdbcSpecialtyRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JdbcUserRepositoryImpl" as C_JdbcUserRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JdbcVetRepositoryImpl" as C_JdbcVetRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JdbcVisitRepositoryImpl" as C_JdbcVisitRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JpaOwnerRepositoryImpl" as C_JpaOwnerRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JpaPetRepositoryImpl" as C_JpaPetRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JpaPetTypeRepositoryImpl" as C_JpaPetTypeRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JpaSpecialtyRepositoryImpl" as C_JpaSpecialtyRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JpaUserRepositoryImpl" as C_JpaUserRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JpaVetRepositoryImpl" as C_JpaVetRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ JpaVisitRepositoryImpl" as C_JpaVisitRepositoryImpl <<Repository>>
+class "⟦repository:spr⟧ OwnerRepository" as C_OwnerRepository <<Repository>>
+class "⟦repository:spr⟧ PetRepository" as C_PetRepository <<Repository>>
+class "⟦repository:spr⟧ PetTypeRepository" as C_PetTypeRepository <<Repository>>
+class "⟦repository:spr⟧ SpecialtyRepository" as C_SpecialtyRepository <<Repository>>
+class "⟦repository:spr⟧ SpringDataOwnerRepository" as C_SpringDataOwnerRepository <<Repository>>
+class "⟦repository:spr⟧ SpringDataPetRepository" as C_SpringDataPetRepository <<Repository>>
+class "⟦repository:spr⟧ SpringDataPetTypeRepository" as C_SpringDataPetTypeRepository <<Repository>>
+class "⟦repository:spr⟧ SpringDataSpecialtyRepository" as C_SpringDataSpecialtyRepository <<Repository>>
+class "⟦repository:spr⟧ SpringDataUserRepository" as C_SpringDataUserRepository <<Repository>>
+class "⟦repository:spr⟧ SpringDataVetRepository" as C_SpringDataVetRepository <<Repository>>
+class "⟦repository:spr⟧ SpringDataVisitRepository" as C_SpringDataVisitRepository <<Repository>>
+class "⟦repository:spr⟧ UserRepository" as C_UserRepository <<Repository>>
+class "⟦service:spr⟧ UserService" as C_UserService <<ApplicationService>>
+class "⟦repository:spr⟧ VetRepository" as C_VetRepository <<Repository>>
+class "⟦repository:spr⟧ VisitRepository" as C_VisitRepository <<Repository>>
+C_JdbcPetRepositoryImpl --> C_OwnerRepository
+C_ClinicService --> C_OwnerRepository
+C_ClinicService --> C_PetRepository
+C_ClinicService --> C_PetTypeRepository
+C_ClinicService --> C_SpecialtyRepository
+C_ClinicService --> C_VetRepository
+C_ClinicService --> C_VisitRepository
+C_UserService --> C_UserRepository
+C_JdbcOwnerRepositoryImpl ..> C_Owner__Owner : «calls» Owner.addPet, Owner.getId, Owner.getPets, …
+C_JdbcOwnerRepositoryImpl ..> C_Pet__Pet : «calls» Pet.getId, Pet.getVisits
+C_JdbcOwnerRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_JdbcPetRepositoryImpl ..> C_Owner__Owner : «calls» Owner.getId, Owner.getPets
+C_JdbcPetRepositoryImpl ..> C_Pet__Pet : «calls» Pet.getBirthDate, Pet.getId, Pet.getName, …
+C_JdbcPetRepositoryImpl ..> C_PetType__PetType : «calls» PetType.getId
+C_JdbcPetRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_JdbcPetTypeRepositoryImpl ..> C_Pet__Pet : «calls» Pet.getId
+C_JdbcPetTypeRepositoryImpl ..> C_PetType__PetType : «calls» PetType.getId, PetType.isNew, PetType.setId
+C_JdbcPetTypeRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_JdbcSpecialtyRepositoryImpl ..> C_Specialty__Specialty : «calls» Specialty.getId, Specialty.isNew, Specialty.setId
+C_JdbcUserRepositoryImpl ..> C_User__User : «calls» Role.getName, User.getRoles, User.getUsername
+C_JdbcVetRepositoryImpl ..> C_Specialty__Specialty : «calls» Specialty.getId
+C_JdbcVetRepositoryImpl ..> C_Vet__Vet : «calls» Vet.addSpecialty, Vet.getId, Vet.getSpecialties, …
+C_JdbcVisitRepositoryImpl ..> C_Pet__Pet : «calls» Pet.getId
+C_JdbcVisitRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getDate, Visit.getDescription, Visit.getId, …
+C_JpaOwnerRepositoryImpl ..> C_Owner__Owner : «calls» Owner.getId
+C_JpaPetRepositoryImpl ..> C_Pet__Pet : «calls» Pet.getId
+C_JpaPetTypeRepositoryImpl ..> C_Pet__Pet : «calls» Pet.getId, Pet.getVisits
+C_JpaPetTypeRepositoryImpl ..> C_PetType__PetType : «calls» PetType.getId
+C_JpaPetTypeRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_JpaSpecialtyRepositoryImpl ..> C_Specialty__Specialty : «calls» Specialty.getId
+C_JpaUserRepositoryImpl ..> C_User__User : «calls» User.getUsername
+C_JpaVetRepositoryImpl ..> C_Vet__Vet : «calls» Vet.getId
+C_JpaVisitRepositoryImpl ..> C_Visit__Visit : «calls» Visit.getId
+C_ClinicService ..> C_Pet__Pet : «calls» Pet.getType, Pet.setType
+C_ClinicService ..> C_PetType__PetType : «calls» PetType.getId
+C_UserService ..> C_User__User : «calls» Role.getName, Role.getUser, Role.setName, …
+C_OwnerRepository ..> C_Owner__Owner
+C_PetRepository ..> C_Pet__Pet
+C_PetRepository ..> C_PetType__PetType
+C_PetTypeRepository ..> C_PetType__PetType
+C_SpecialtyRepository ..> C_Specialty__Specialty
+C_UserRepository ..> C_User__User
+C_VetRepository ..> C_Vet__Vet
+C_VisitRepository ..> C_Visit__Visit
+C_JdbcOwnerRepositoryImpl ..> C_Owner__Owner
+C_JdbcOwnerRepositoryImpl ..> C_PetType__PetType
+C_JdbcPetRepositoryImpl ..> C_Pet__Pet
+C_JdbcPetRepositoryImpl ..> C_PetType__PetType
+C_JdbcPetTypeRepositoryImpl ..> C_PetType__PetType
+C_JdbcSpecialtyRepositoryImpl ..> C_Specialty__Specialty
+C_JdbcUserRepositoryImpl ..> C_User__User
+C_JdbcVetRepositoryImpl ..> C_Vet__Vet
+C_JdbcVisitRepositoryImpl ..> C_Visit__Visit
+C_JpaOwnerRepositoryImpl ..> C_Owner__Owner
+C_JpaPetRepositoryImpl ..> C_Pet__Pet
+C_JpaPetRepositoryImpl ..> C_PetType__PetType
+C_JpaPetTypeRepositoryImpl ..> C_PetType__PetType
+C_JpaSpecialtyRepositoryImpl ..> C_Specialty__Specialty
+C_JpaUserRepositoryImpl ..> C_User__User
+C_JpaVetRepositoryImpl ..> C_Vet__Vet
+C_JpaVisitRepositoryImpl ..> C_Visit__Visit
+C_SpringDataOwnerRepository ..> C_Owner__Owner
+C_SpringDataPetRepository ..> C_Pet__Pet
+C_SpringDataPetRepository ..> C_PetType__PetType
+C_SpringDataPetTypeRepository ..> C_PetType__PetType
+C_SpringDataSpecialtyRepository ..> C_Specialty__Specialty
+C_SpringDataUserRepository ..> C_User__User
+C_SpringDataVetRepository ..> C_Vet__Vet
+C_SpringDataVisitRepository ..> C_Visit__Visit
+C_JdbcOwnerRepositoryImpl ..|> C_OwnerRepository
+C_JdbcPetRepositoryImpl ..|> C_PetRepository
+C_JdbcPetTypeRepositoryImpl ..|> C_PetTypeRepository
+C_JdbcSpecialtyRepositoryImpl ..|> C_SpecialtyRepository
+C_JdbcUserRepositoryImpl ..|> C_UserRepository
+C_JdbcVetRepositoryImpl ..|> C_VetRepository
+C_JdbcVisitRepositoryImpl ..|> C_VisitRepository
+C_JpaOwnerRepositoryImpl ..|> C_OwnerRepository
+C_JpaPetRepositoryImpl ..|> C_PetRepository
+C_JpaPetTypeRepositoryImpl ..|> C_PetTypeRepository
+C_JpaSpecialtyRepositoryImpl ..|> C_SpecialtyRepository
+C_JpaUserRepositoryImpl ..|> C_UserRepository
+C_JpaVetRepositoryImpl ..|> C_VetRepository
+C_JpaVisitRepositoryImpl ..|> C_VisitRepository
+C_SpringDataOwnerRepository ..|> C_OwnerRepository
+C_SpringDataPetRepository ..|> C_PetRepository
+C_SpringDataPetTypeRepository ..|> C_PetTypeRepository
+C_SpringDataSpecialtyRepository ..|> C_SpecialtyRepository
+C_SpringDataUserRepository ..|> C_UserRepository
+C_SpringDataVetRepository ..|> C_VetRepository
+C_SpringDataVisitRepository ..|> C_VisitRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | spr — spring-petclinic-rest |
+|<#88AAFF> Entity | repository — repository |  |
+|<#EEE8D5> ApplicationService | service — service |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+@enduml

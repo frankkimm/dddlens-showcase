@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">7</td></tr>
+<tr><td>ENTITY</td><td style="text-align: right">1</td></tr>
+<tr><td>REPOSITORY</td><td style="text-align: right">28</td></tr>
+<tr><td>APPLICATION_SERVICE</td><td style="text-align: right">4</td></tr>
+<tr><td>PRIMARY_ADAPTER</td><td style="text-align: right">10</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">15</td></tr>
+<tr><td>INFO</td><td style="text-align: right">0</td></tr>
+<tr><td>Source files</td><td style="text-align: right">87</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">4964</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>org.springframework.samples.petclinic.service.ClinicServiceImpl</code> (226), <code>org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl</code> (215), <code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code> (182), <code>org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl</code> (177), <code>org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl</code> (159)</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>org.springframework.samples.petclinic.model.Owner</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Owner]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.model.Pet</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Pet]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.model.PetType</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.PetType]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.model.Role</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[model.Role]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.model.Specialty</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Specialty]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.model.User</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.User]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.model.Vet</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Vet]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.model.Visit</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Visit]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.OwnerRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.OwnerRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.PetRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.PetRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.PetTypeRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.PetTypeRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.SpecialtyRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.SpecialtyRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.UserRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.UserRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.VetRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.VetRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.VisitRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.VisitRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jdbc.JdbcOwnerRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jdbc.JdbcPetRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jdbc.JdbcPetTypeRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jdbc.JdbcSpecialtyRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jdbc.JdbcUserRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jdbc.JdbcVetRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jdbc.JdbcVisitRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jpa.JpaOwnerRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jpa.JpaOwnerRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jpa.JpaPetRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jpa.JpaPetTypeRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jpa.JpaSpecialtyRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jpa.JpaUserRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jpa.JpaVetRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.jpa.JpaVisitRepositoryImpl</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.jpa.JpaVisitRepositoryImpl]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.springdatajpa.SpringDataOwnerRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.springdatajpa.SpringDataOwnerRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.springdatajpa.SpringDataPetRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.springdatajpa.SpringDataPetTypeRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.springdatajpa.SpringDataSpecialtyRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.springdatajpa.SpringDataUserRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.springdatajpa.SpringDataUserRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVetRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.springdatajpa.SpringDataVetRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repository.springdatajpa.SpringDataVisitRepository]</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v1.RootRestControllerV1</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters-2 (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</code></td><td></td><td>PRIMARY_ADAPTER</td><td>YAML_RULE primary-adapters-2 (priority 0)</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.service.ClinicService</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:layered</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.service.ClinicServiceImpl</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:layered</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.service.UserService</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:layered</td><td></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.service.UserServiceImpl</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:layered</td><td></td></tr>
+</table>
+<h2>Use cases</h2>
+<p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
+<table>
+<tr><th>Use case</th><th>Kind</th><th>Input</th><th>Callers</th><th>Parts</th><th>Aggregates</th><th>Endpoints</th><th>Open ends</th></tr>
+<tr><td>ClinicService</td><td>WRITE</td><td></td><td>OwnerRestControllerV1, OwnerRestControllerV2, PetRestControllerV1, PetRestControllerV2, PetTypeRestControllerV1, SpecialtyRestControllerV1, VetRestControllerV1, VisitRestControllerV1</td><td></td><td>Owner (W), Pet (W), PetType (W), Specialty (W), Vet (W), Visit (W)</td><td>table <code>owners</code> (W), table <code>pets</code> (W), table <code>specialties</code> (W), table <code>types</code> (W), table <code>vets</code> (W), table <code>visits</code> (W)</td><td></td></tr>
+<tr><td>UserService</td><td>WRITE</td><td></td><td>UserRestControllerV1</td><td></td><td>User (W)</td><td>table <code>users</code> (W)</td><td></td></tr>
+</table>
+<h3>Use cases per table</h3>
+<table>
+<tr><th>Endpoint</th><th>Use cases</th></tr>
+<tr><td><code>owners</code></td><td>ClinicService</td></tr>
+<tr><td><code>pets</code></td><td>ClinicService</td></tr>
+<tr><td><code>specialties</code></td><td>ClinicService</td></tr>
+<tr><td><code>types</code></td><td>ClinicService</td></tr>
+<tr><td><code>users</code></td><td>UserService</td></tr>
+<tr><td><code>vets</code></td><td>ClinicService</td></tr>
+<tr><td><code>visits</code></td><td>ClinicService</td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.model.BaseEntity has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.model.NamedEntity has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.model.Person has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.jdbc.JdbcPet has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.jdbc.JdbcPetRowMapper has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.jdbc.JdbcPetVisitExtractor has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRowMapper has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.springdatajpa.PetRepositoryOverride has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.springdatajpa.PetTypeRepositoryOverride has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.springdatajpa.SpecialtyRepositoryOverride has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepositoryImpl has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepositoryImpl has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepositoryImpl has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepositoryImpl has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.springframework.samples.petclinic.repository.springdatajpa.VisitRepositoryOverride has no role.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/spring-petclinic/spring-petclinic-rest @ <code>3c1dadd3bcc6a1f2280382244d3681e6a23802a1</code></li>
+<li>87 source file(s) compiled, 0 skipped, 27 type(s) not available</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>OwnerDto</code></td><td><code>org.springframework.samples.petclinic.mapper.OwnerMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code></td></tr>
+<tr><td><code>OwnerFieldsDto</code></td><td><code>org.springframework.samples.petclinic.mapper.OwnerMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code></td></tr>
+<tr><td><code>OwnerPageDto</code></td><td><code>org.springframework.samples.petclinic.mapper.OwnerMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</code></td></tr>
+<tr><td><code>OwnerV2Api</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</code></td></tr>
+<tr><td><code>OwnersApi</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code></td></tr>
+<tr><td><code>PetDto</code></td><td><code>org.springframework.samples.petclinic.mapper.PetMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</code></td></tr>
+<tr><td><code>PetFieldsDto</code></td><td><code>org.springframework.samples.petclinic.mapper.PetMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code></td></tr>
+<tr><td><code>PetPageDto</code></td><td><code>org.springframework.samples.petclinic.mapper.PetMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</code></td></tr>
+<tr><td><code>PetTypeDto</code></td><td><code>org.springframework.samples.petclinic.mapper.PetMapper</code>, <code>org.springframework.samples.petclinic.mapper.PetTypeMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</code></td></tr>
+<tr><td><code>PetTypeFieldsDto</code></td><td><code>org.springframework.samples.petclinic.mapper.PetTypeMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</code></td></tr>
+<tr><td><code>PetV2Api</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</code></td></tr>
+<tr><td><code>PetsApi</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</code></td></tr>
+<tr><td><code>PettypesApi</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</code></td></tr>
+<tr><td><code>RoleDto</code></td><td><code>org.springframework.samples.petclinic.mapper.UserMapper</code></td></tr>
+<tr><td><code>SpecialtiesApi</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</code></td></tr>
+<tr><td><code>SpecialtyDto</code></td><td><code>org.springframework.samples.petclinic.mapper.SpecialtyMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</code></td></tr>
+<tr><td><code>UserDto</code></td><td><code>org.springframework.samples.petclinic.mapper.UserMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</code></td></tr>
+<tr><td><code>UsersApi</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</code></td></tr>
+<tr><td><code>ValidationMessageDto</code></td><td><code>org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice</code></td></tr>
+<tr><td><code>VetDto</code></td><td><code>org.springframework.samples.petclinic.mapper.VetMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</code></td></tr>
+<tr><td><code>VetFieldsDto</code></td><td><code>org.springframework.samples.petclinic.mapper.VetMapper</code></td></tr>
+<tr><td><code>VetsApi</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</code></td></tr>
+<tr><td><code>VisitDto</code></td><td><code>org.springframework.samples.petclinic.mapper.VisitMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</code></td></tr>
+<tr><td><code>VisitFieldsDto</code></td><td><code>org.springframework.samples.petclinic.mapper.VisitMapper</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</code></td></tr>
+<tr><td><code>VisitsApi</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</code></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.api</code></td><td><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</code>, <code>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</code></td></tr>
+<tr><td><code>org.springframework.samples.petclinic.rest.dto</code></td><td><code>org.springframework.samples.petclinic.mapper.OwnerMapper</code>, <code>org.springframework.samples.petclinic.mapper.PetMapper</code>, <code>org.springframework.samples.petclinic.mapper.PetTypeMapper</code>, <code>org.springframework.samples.petclinic.mapper.SpecialtyMapper</code>, <code>org.springframework.samples.petclinic.mapper.UserMapper</code>, <code>org.springframework.samples.petclinic.mapper.VetMapper</code>, <code>org.springframework.samples.petclinic.mapper.VisitMapper</code>, <code>org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</code>, <code>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</code>, <code>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</code></td></tr>
+</table>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>org.springframework.samples.petclinic.mapper.OwnerMapper#&lt;clinit&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.mapper.OwnerMapper#toOwnerPageDto</code></li>
+<li><code>org.springframework.samples.petclinic.mapper.PetMapper#&lt;clinit&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.mapper.PetMapper#toPetPageDto</code></li>
+<li><code>org.springframework.samples.petclinic.mapper.PetTypeMapper#&lt;clinit&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.mapper.SpecialtyMapper#&lt;clinit&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.mapper.UserMapper#&lt;clinit&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.mapper.VetMapper#&lt;clinit&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.mapper.VisitMapper#&lt;clinit&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice#detailBuild</code></li>
+<li><code>org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice#handleMethodArgumentNotValidException</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addOwner</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addVisitToOwner</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#deleteOwner</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#getOwner</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#getOwnersPet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#listOwners</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#updateOwner</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#updateOwnersPet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#deletePet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#getPet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#listPets</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#updatePet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#addPetType</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#deletePetType</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#getPetType</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#listPetTypes</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#updatePetType</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#addSpecialty</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#deleteSpecialty</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#getSpecialty</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#listSpecialties</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#updateSpecialty</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1#addUser</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#addVet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#deleteVet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#getVet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#listVets</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#updateVet</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#addVisit</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#deleteVisit</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#getVisit</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#listVisits</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#updateVisit</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2#listOwnersPage</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2#&lt;init&gt;</code></li>
+<li><code>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2#listPetsPage</code></li>
+</ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>4</td><td><code>ClinicService</code>, <code>ClinicServiceImpl</code>, <code>UserService</code>, <code>UserServiceImpl</code></td></tr>
+<tr><td><code>technicalPackages</code></td><td>4</td><td><code>config..</code>, <code>mapper..</code>, <code>security..</code>, <code>util..</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>1</td><td><code>JdbcVisitRepositoryImpl.JdbcVisitRowMapperExt</code></td></tr>
+</table>
+
+</body>
+</html>

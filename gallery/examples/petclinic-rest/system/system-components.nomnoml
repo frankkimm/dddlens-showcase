@@ -1,0 +1,41 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.application: fill=#D5E8D4 bold
+#.notanalysed: fill=#F8CECC bold dashed
+#.frontend: fill=#DAE8FC bold
+#.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
+#.LG:fill=#FFFFFF italic
+[<LG> Legend |
+[<application> analysed application]
+[<database> database (found in the code: kind of access on the connection)]
+|
+-> derived from the code
+]
+[<application> petclinic-angular]
+[<application> petclinic-rest]
+[petclinic-rest] - [<lollipop> OwnerRestControllerV1]
+[petclinic-rest] - [<lollipop> PetRestControllerV1]
+[petclinic-rest] - [<lollipop> PetTypeRestControllerV1]
+[petclinic-rest] - [<lollipop> RootRestControllerV1]
+[petclinic-rest] - [<lollipop> SpecialtyRestControllerV1]
+[petclinic-rest] - [<lollipop> UserRestControllerV1]
+[petclinic-rest] - [<lollipop> VetRestControllerV1]
+[petclinic-rest] - [<lollipop> VisitRestControllerV1]
+[petclinic-rest] - [<lollipop> OwnerRestControllerV2]
+[petclinic-rest] - [<lollipop> PetRestControllerV2]
+[<database> petclinic-rest database]
+[petclinic-angular] - [<client> OwnerService]
+[<client> OwnerService] -> [<lollipop> OwnerRestControllerV1]
+[petclinic-angular] - [<client> PetService]
+[<client> PetService] -> [<lollipop> PetRestControllerV1]
+[petclinic-angular] - [<client> PetTypeService]
+[<client> PetTypeService] -> [<lollipop> PetTypeRestControllerV1]
+[petclinic-angular] - [<client> SpecialtyService]
+[<client> SpecialtyService] -> [<lollipop> SpecialtyRestControllerV1]
+[petclinic-angular] - [<client> VetService]
+[<client> VetService] -> [<lollipop> VetRestControllerV1]
+[petclinic-angular] - [<client> VisitService]
+[<client> VisitService] -> [<lollipop> VisitRestControllerV1]
+[petclinic-rest] -> JPA, Spring Data, JDBC [petclinic-rest database]

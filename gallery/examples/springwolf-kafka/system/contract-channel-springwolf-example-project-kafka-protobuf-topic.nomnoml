@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> protobuf-topic]
+[<note> Address: protobuf-topic;Messages: io.github.springwolf.examples.kafka.dto.proto.ExamplePayloadProtobufDto.Message] -- [<pipe> protobuf-topic]
+[<pipe> protobuf-topic] ->  [<participant> springwolf-kafka|ProtobufConsumer]

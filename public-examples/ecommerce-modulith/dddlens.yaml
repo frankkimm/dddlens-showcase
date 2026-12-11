@@ -3,6 +3,7 @@
 # Rules marked "uncertain" rest on weak evidence; check them first.
 version: 1
 basePackage: com.ttulka.ecommerce
+profile: hexagonal
 
 scope:
   packages: [billing.., sales.., shipping.., warehouse..]
@@ -20,14 +21,10 @@ rules:
   - { id: domain-services, package: billing.payment.., kind: class, nameSuffix: Exception, role: DOMAIN_SERVICE }
   - { id: domain-services-2, package: sales.order.., kind: class, nameSuffix: Exception, role: DOMAIN_SERVICE }
   - { id: domain-services-3, package: shipping.delivery.., kind: class, nameSuffix: Exception, role: DOMAIN_SERVICE }
-  - { id: events, package: shipping.., kind: class, supertype: common.events.DomainEvent, role: DOMAIN_EVENT }
-  - { id: events-2, package: warehouse.., kind: class, supertype: common.events.DomainEvent, role: DOMAIN_EVENT }
 
 classes:
-  - { class: billing.payment.PaymentCollected, role: DOMAIN_EVENT }
   - { class: sales.cart.item.CartItem, role: AGGREGATE_ROOT, identity: productId }
   - { class: sales.cart.item.ProductId, role: IDENTITY }
-  - { class: sales.order.OrderPlaced, role: DOMAIN_EVENT }
   - { class: sales.order.item.OrderItem, role: AGGREGATE_ROOT, identity: productId }
   - { class: sales.order.item.ProductId, role: IDENTITY }
   - { class: shipping.delivery.Address, role: DOMAIN_SERVICE }
@@ -72,10 +69,6 @@ partitions:
   # proposed by the analysis: aggregating module warehouse-modules with 6 modules whose names tell domain, adapters, name without layer
   - name: warehouse
     modules: [warehouse-domain, warehouse-events, warehouse-jdbc, warehouse-listeners, warehouse-rest, warehouse-spring-boot-starter]
-
-diagrams:
-  adapters: true
-  sequences: true
 
 output:
   formats: [nomnoml, plantuml, html, svg]

@@ -1,0 +1,83 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title petclinic-angular /specialties
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Component>> #DAE8FC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Endpoint>> #F8CECC
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<FrontendService>> #EEE8D5
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<Operation>> #FFF2CC
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Route>> #D5E8D4
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "petclinic-angular" as F_petclinic_angular <<Frontend>> {
+  class "/specialties" as C_petclinic_angular___specialties <<Route>> {
+    {field} SpecialtyListComponent
+  }
+  class "SpecialtyListComponent" as C_petclinic_angular__SpecialtyListComponent <<Component>>
+  class "AppComponent" as C_petclinic_angular__AppComponent <<Component>>
+  class "SpecialtyAddComponent" as C_petclinic_angular__SpecialtyAddComponent <<Component>>
+  class "router-outlet" as C_petclinic_angular__router_outlet <<Component>> {
+    {field} external
+  }
+  class "SpecialtyService" as C_petclinic_angular__SpecialtyService <<FrontendService>>
+}
+package "petclinic-rest" as F_petclinic_rest <<Application>> {
+  class "GET /petclinic/api/specialties" as C_petclinic_rest__GET__petclinic_api_specialties <<Operation>> {
+    {field} listSpecialties
+  }
+  class "SpecialtyRestControllerV1.listSpecialties" as C_petclinic_rest__SpecialtyRestControllerV1_listSpecialties <<Endpoint>>
+  class "POST /petclinic/api/specialties" as C_petclinic_rest__POST__petclinic_api_specialties <<Operation>> {
+    {field} addSpecialty
+  }
+  class "SpecialtyRestControllerV1.addSpecialty" as C_petclinic_rest__SpecialtyRestControllerV1_addSpecialty <<Endpoint>>
+  class "DELETE /petclinic/api/specialties/{specialtyId}" as C_petclinic_rest__DELETE__petclinic_api_specialties__specialtyId_ <<Operation>> {
+    {field} deleteSpecialty
+  }
+  class "SpecialtyRestControllerV1.deleteSpecialty" as C_petclinic_rest__SpecialtyRestControllerV1_deleteSpecialty <<Endpoint>>
+}
+C_petclinic_angular___specialties --> C_petclinic_angular__SpecialtyListComponent
+C_petclinic_angular__SpecialtyListComponent *-- C_petclinic_angular__SpecialtyAddComponent
+C_petclinic_angular__AppComponent *-- C_petclinic_angular__router_outlet
+C_petclinic_angular__SpecialtyListComponent --> C_petclinic_angular__SpecialtyService
+C_petclinic_angular__SpecialtyAddComponent --> C_petclinic_angular__SpecialtyService
+C_petclinic_rest__GET__petclinic_api_specialties --> C_petclinic_rest__SpecialtyRestControllerV1_listSpecialties
+C_petclinic_angular__SpecialtyService --> C_petclinic_rest__GET__petclinic_api_specialties : getSpecialties
+C_petclinic_rest__POST__petclinic_api_specialties --> C_petclinic_rest__SpecialtyRestControllerV1_addSpecialty
+C_petclinic_angular__SpecialtyService --> C_petclinic_rest__POST__petclinic_api_specialties : addSpecialty
+C_petclinic_rest__DELETE__petclinic_api_specialties__specialtyId_ --> C_petclinic_rest__SpecialtyRestControllerV1_deleteSpecialty
+C_petclinic_angular__SpecialtyService --> C_petclinic_rest__DELETE__petclinic_api_specialties__specialtyId_ : deleteSpecialty
+@enduml

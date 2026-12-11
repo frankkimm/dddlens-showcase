@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> multi-payload-topic]
+[<note> Address: multi-payload-topic;Messages: io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto, io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto, javax.money.MonetaryAmount] -- [<pipe> multi-payload-topic]
+[<pipe> multi-payload-topic] ->  [<participant> springwolf-kafka|ExampleClassLevelKafkaListener]

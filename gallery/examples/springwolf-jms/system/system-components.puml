@@ -1,0 +1,16 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "springwolf-jms" as p1 #D5E8D4
+queue "another-queue" as q1
+p1 --> q1
+q1 --> p1
+queue "example-queue" as q2
+q2 --> p1
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+| message channel: sender -> channel -> receiver |
+endlegend
+@enduml

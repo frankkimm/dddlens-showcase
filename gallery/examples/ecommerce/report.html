@@ -27,18 +27,21 @@
 <tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
 <tr><td>DOMAIN_EVENT</td><td style="text-align: right">6</td></tr>
 <tr><td>ERROR</td><td style="text-align: right">0</td></tr>
-<tr><td>WARNING</td><td style="text-align: right">52</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">45</td></tr>
 <tr><td>INFO</td><td style="text-align: right">0</td></tr>
+<tr><td>Source files</td><td style="text-align: right">120</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">3328</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>com.ttulka.ecommerce.billing.payment.jdbc.PaymentJdbc</code> (89), <code>com.ttulka.ecommerce.sales.cart.jdbc.CartJdbc</code> (85), <code>com.ttulka.ecommerce.sales.order.jdbc.OrderJdbc</code> (78), <code>com.ttulka.ecommerce.shipping.delivery.jdbc.DeliveryJdbc</code> (77), <code>com.ttulka.ecommerce.portal.web.OrderController</code> (73)</td></tr>
 </table>
 <h2>Types and roles</h2>
 <table>
 <tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th><th>Bounded context</th></tr>
-<tr><td><code>com.ttulka.ecommerce.billing.payment.PaymentCollected</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_CLASS classes[billing.payment.PaymentCollected]</td><td></td><td>billing (package com.ttulka.ecommerce.billing..)</td></tr>
-<tr><td><code>com.ttulka.ecommerce.sales.order.OrderPlaced</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_CLASS classes[sales.order.OrderPlaced]</td><td></td><td>–</td></tr>
-<tr><td><code>com.ttulka.ecommerce.shipping.delivery.DeliveryPrepared</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td><td>shipping (package com.ttulka.ecommerce.shipping..)</td></tr>
-<tr><td><code>com.ttulka.ecommerce.shipping.dispatching.DeliveryDispatched</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events (priority 0)</td><td></td><td>shipping (package com.ttulka.ecommerce.shipping..)</td></tr>
-<tr><td><code>com.ttulka.ecommerce.warehouse.GoodsFetched</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events-2 (priority 0)</td><td></td><td>warehouse (package com.ttulka.ecommerce.warehouse..)</td></tr>
-<tr><td><code>com.ttulka.ecommerce.warehouse.GoodsMissed</code></td><td>DOMAIN_EVENT</td><td></td><td>YAML_RULE events-2 (priority 0)</td><td></td><td>warehouse (package com.ttulka.ecommerce.warehouse..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.billing.payment.PaymentCollected</code></td><td>DOMAIN_EVENT</td><td></td><td>CONVENTION profileRules:hexagonal-application</td><td></td><td>billing (package com.ttulka.ecommerce.billing..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.sales.order.OrderPlaced</code></td><td>DOMAIN_EVENT</td><td></td><td>CONVENTION profileRules:hexagonal-application</td><td></td><td>–</td></tr>
+<tr><td><code>com.ttulka.ecommerce.shipping.delivery.DeliveryPrepared</code></td><td>DOMAIN_EVENT</td><td></td><td>CONVENTION profileRules:hexagonal-application</td><td></td><td>shipping (package com.ttulka.ecommerce.shipping..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.shipping.dispatching.DeliveryDispatched</code></td><td>DOMAIN_EVENT</td><td></td><td>CONVENTION profileRules:hexagonal-application</td><td></td><td>shipping (package com.ttulka.ecommerce.shipping..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.warehouse.GoodsFetched</code></td><td>DOMAIN_EVENT</td><td></td><td>CONVENTION profileRules:hexagonal-application</td><td></td><td>warehouse (package com.ttulka.ecommerce.warehouse..)</td></tr>
+<tr><td><code>com.ttulka.ecommerce.warehouse.GoodsMissed</code></td><td>DOMAIN_EVENT</td><td></td><td>CONVENTION profileRules:hexagonal-application</td><td></td><td>warehouse (package com.ttulka.ecommerce.warehouse..)</td></tr>
 </table>
 <h2>Bounded contexts</h2>
 <h3>billing</h3>
@@ -71,9 +74,6 @@
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.CollectPayment has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.FindPayments has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment has no role.</td></tr>
-<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException has no role.</td></tr>
-<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException has no role.</td></tr>
-<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.PaymentId has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payments has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.ReferenceId has no role.</td></tr>
@@ -81,17 +81,13 @@
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.FindOrders has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.Order has no role.</td></tr>
-<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.OrderId has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceOrder has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder has no role.</td></tr>
-<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.item.OrderItem has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.sales.order.item.ProductId has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Address has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery has no role.</td></tr>
-<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException has no role.</td></tr>
-<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryId has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfo has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfos has no role.</td></tr>
@@ -132,6 +128,12 @@
 <ul>
 <li><code>com.ttulka.ecommerce.shipping.delivery.jdbc.FindDeliveriesJdbc#toDelivery</code></li>
 </ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>6</td><td><code>DeliveryDispatched</code>, <code>DeliveryPrepared</code>, <code>GoodsFetched</code>, <code>GoodsMissed</code>, <code>OrderPlaced</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>7</td><td><code>Delivery.DeliveryAlreadyDispatchedException</code>, <code>Delivery.DeliveryAlreadyPreparedException</code>, <code>Order.OrderHasNoItemsException</code>, <code>Payment.PaymentAlreadyCollectedException</code>, <code>Payment.PaymentAlreadyRequestedException</code></td></tr>
+</table>
 
 </body>
 </html>

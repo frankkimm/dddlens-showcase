@@ -32,7 +32,7 @@ figcaption { color: var(--muted); font-size: 13px; }
 <h1>dddsample – architecture</h1>
 <nav class="toc"><a href="#overview">Overview</a> · <a href="#domain">Domain</a> · <a href="#use-cases">Use cases</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#persistence">Persistence</a> · <a href="#findings">Findings</a></nav>
 <h2 id="overview">Overview</h2>
-<p>dddsample 2.0-SNAPSHOT · dddlens 0.1.0</p>
+<p>dddsample 2.0-SNAPSHOT · dddlens 0.2.0</p>
 <table>
 <thead><tr><th>Metric</th><th>Value</th></tr></thead>
 <tbody>
@@ -41,7 +41,10 @@ figcaption { color: var(--muted); font-size: 13px; }
 <tr><td>Inbound / outbound ports</td><td>0 / 8</td></tr>
 <tr><td>Inbound / outbound adapters</td><td>5 / 0</td></tr>
 <tr><td>Types / with role</td><td>97 / 37</td></tr>
-<tr><td>Findings (error / warning / info)</td><td>0 / 7 / 4</td></tr>
+<tr><td>Findings (error / warning / info)</td><td>0 / 6 / 2</td></tr>
+<tr><td>Source files</td><td>94</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td>5021</td></tr>
+<tr><td>Largest classes (lines)</td><td>Delivery (300), HandlingEvent (207), CargoTrackingViewAdapter (204), Cargo (200), SampleDataGenerator (146)</td></tr>
 </tbody>
 </table>
 <h2 id="domain">Domain</h2>
@@ -98,6 +101,7 @@ figcaption { color: var(--muted); font-size: 13px; }
 </tbody>
 </table>
 <h3 id="outbound">Outbound</h3>
+<figure><a href="adapter-out/adapter-out-overview.html"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" loading="lazy"></a><figcaption>Outbound adapter overview</figcaption></figure>
 <table>
 <thead><tr><th>Port</th><th>Role</th><th>Adapter</th><th>Target</th></tr></thead>
 <tbody>
@@ -174,14 +178,11 @@ figcaption { color: var(--muted); font-size: 13px; }
 <thead><tr><th>Severity</th><th>Code</th><th>Type</th><th>Message</th></tr></thead>
 <tbody>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>application.ApplicationEvents</code></td><td>se.citerus.dddsample.application.ApplicationEvents has no role.</td></tr>
-<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>application.util.DateUtils</code></td><td>se.citerus.dddsample.application.util.DateUtils has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.shared.AbstractSpecification</code></td><td>se.citerus.dddsample.domain.shared.AbstractSpecification has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.shared.AndSpecification</code></td><td>se.citerus.dddsample.domain.shared.AndSpecification has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.shared.NotSpecification</code></td><td>se.citerus.dddsample.domain.shared.NotSpecification has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.shared.OrSpecification</code></td><td>se.citerus.dddsample.domain.shared.OrSpecification has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.shared.Specification</code></td><td>se.citerus.dddsample.domain.shared.Specification has no role.</td></tr>
-<tr><td>info</td><td><code>DDDLENS-117</code></td><td><code>application.BookingService</code></td><td>Use case BookingService: the chain ends at TransitEdge (unassigned type).</td></tr>
-<tr><td>info</td><td><code>DDDLENS-117</code></td><td><code>application.BookingService</code></td><td>Use case BookingService: the chain ends at TransitPath (unassigned type).</td></tr>
 <tr><td>info</td><td><code>DDDLENS-117</code></td><td><code>application.CargoInspectionService</code></td><td>Use case CargoInspectionService: the chain ends at CargoInspectionService (no inbound adapter).</td></tr>
 <tr><td>info</td><td><code>DDDLENS-117</code></td><td><code>application.HandlingEventService</code></td><td>Use case HandlingEventService: the chain ends at HandlingEventService (no inbound adapter).</td></tr>
 </tbody>

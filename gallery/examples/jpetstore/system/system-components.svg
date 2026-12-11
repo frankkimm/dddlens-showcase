@@ -6,6 +6,7 @@
 	#.notanalysed: fill=#F8CECC bold dashed
 	#.frontend: fill=#DAE8FC bold
 	#.partner: fill=#EAEAEA bold
+	#.client: fill=#FFFFFF
 	#.LG:fill=#FFFFFF italic
 	[&lt;LG&gt; Legend |
 	[&lt;application&gt; analysed application]
@@ -20,7 +21,7 @@
 	[jpetstore] - [&lt;lollipop&gt; OrderController (web)]
 	[jpetstore] - [&lt;lollipop&gt; RootController (web)]
 	[&lt;database&gt; jpetstore database]
-	[jpetstore] MyBatis -&gt; [jpetstore database]
+	[jpetstore] -&gt; MyBatis [jpetstore database]
 	
 	#background: #ffffff
 	</desc>
@@ -36,7 +37,7 @@
 					<path d="M510.0 385.3 L979 323 L1120 323 L1120.0 323.0 " fill="none"></path>
 					<path d="M510.0 398.7 L979 461 L1120 461 L1120.0 461.0 " fill="none"></path>
 					<path d="M510.0 412.1 L979 599 L1120 599 L1120.0 599.0 " fill="none"></path>
-					<text x="414.7" y="444.0" stroke="none">MyBatis</text>
+					<text x="961.0" y="796.0" stroke="none">MyBatis</text>
 					<path d="M492.7 416.0 L979 768 L1019 768 L1019.0 768.0 " fill="none"></path>
 					<path d="M999.0 784.0 L1019.0 768.0 L999.0 752.0 L1039.0 768.0 Z"></path>
 					<g data-name="Legend">

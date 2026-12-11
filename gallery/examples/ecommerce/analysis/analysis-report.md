@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Application | ecommerce 1.0-SNAPSHOT |
-| dddlens | 0.1.0 |
+| dddlens | 0.2.0 |
 | Status | partial |
 | Profile | hexagonal-application (determined) |
 | Base package | `com.ttulka.ecommerce` |
 | Types in scope | 56 |
-| with a role from the proposal | 6 |
+| with a role from the proposal | 13 |
 | with a role from the code | 0 |
-| without a role (open) | 50 |
+| without a role (open) | 43 |
 | Files written | `dddlens.proposed.yaml`, `analysis-report.md`, `analysis.json` |
 
 ## Profiles
@@ -73,9 +73,6 @@ Types without a role:
 - `com.ttulka.ecommerce.billing.payment.CollectPayment`
 - `com.ttulka.ecommerce.billing.payment.FindPayments`
 - `com.ttulka.ecommerce.billing.payment.Payment`
-- `com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException`
-- `com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException`
-- `com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException`
 - `com.ttulka.ecommerce.billing.payment.PaymentId`
 - `com.ttulka.ecommerce.billing.payment.Payments`
 - `com.ttulka.ecommerce.billing.payment.ReferenceId`
@@ -83,17 +80,13 @@ Types without a role:
 - `com.ttulka.ecommerce.billing.payment.rest.PaymentController`
 - `com.ttulka.ecommerce.sales.order.FindOrders`
 - `com.ttulka.ecommerce.sales.order.Order`
-- `com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException`
 - `com.ttulka.ecommerce.sales.order.OrderId`
 - `com.ttulka.ecommerce.sales.order.PlaceOrder`
 - `com.ttulka.ecommerce.sales.order.PlaceableOrder`
-- `com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException`
 - `com.ttulka.ecommerce.sales.order.item.OrderItem`
 - `com.ttulka.ecommerce.sales.order.item.ProductId`
 - `com.ttulka.ecommerce.shipping.delivery.Address`
 - `com.ttulka.ecommerce.shipping.delivery.Delivery`
-- `com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException`
-- `com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException`
 - `com.ttulka.ecommerce.shipping.delivery.DeliveryId`
 - `com.ttulka.ecommerce.shipping.delivery.DeliveryInfo`
 - `com.ttulka.ecommerce.shipping.delivery.DeliveryInfos`
@@ -125,9 +118,6 @@ Findings of the self-check:
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.CollectPayment has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.FindPayments has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.PaymentId has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payments has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.ReferenceId has no role.
@@ -135,17 +125,13 @@ Findings of the self-check:
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.FindOrders has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.Order has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.OrderId has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceOrder has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.item.OrderItem has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.item.ProductId has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Address has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryId has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfo has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfos has no role.
@@ -176,6 +162,13 @@ Findings of the self-check:
 ## Deviations
 
 Agreement with the existing configuration: 100.0 % (113 of 113 types).
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 6 | `DeliveryDispatched`, `DeliveryPrepared`, `GoodsFetched`, `GoodsMissed`, `OrderPlaced` |
+| `nestedTypes` | 7 | `Delivery.DeliveryAlreadyDispatchedException`, `Delivery.DeliveryAlreadyPreparedException`, `Order.OrderHasNoItemsException`, `Payment.PaymentAlreadyCollectedException`, `Payment.PaymentAlreadyRequestedException` |
 
 ## Next steps
 

@@ -1,0 +1,9 @@
+# springwolf-jms
+
+- Repository: https://github.com/springwolf/springwolf-core
+- Commit: `95a3962e28b48e6b88a7f02f23de2669e3477e83`
+- Licence: Apache-2.0
+- dddlens: 0.2.0
+- Profile: hexagonal
+
+Diagram page: [index.html](index.html), architecture page: [architecture/springwolf-jms.md](architecture/springwolf-jms.md), assignment report: [report.md](report.md), analysis: [analysis/analysis-report.md](analysis/analysis-report.md).

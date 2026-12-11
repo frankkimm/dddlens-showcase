@@ -130,12 +130,23 @@ final class SystemExpectations {
             final String found = channel.has("name") ? channel.path("name").asText() : null;
             if (technology.equals(channel.path("technology").asText())
                 && direction.equals(channel.path("direction").asText())
-                && (name == null ? found == null : name.equals(found))) {
+                && (name == null ? found == null : name.equals(found)) && contractFits(expected, channel)) {
                 return;
             }
         }
         deviations.add("channel " + (name == null ? "without name" : name) + " (" + technology + ", " + direction
+            + (expected.has("contract") ? ", contract " + expected.path("contract").asText(null) : "")
             + ") not found");
+    }
+
+    /** Whether the channel is assigned to the expected contract channel; null expects none. Without key: any. */
+    private static boolean contractFits(final JsonNode expected, final JsonNode channel) {
+        if (!expected.has("contract")) {
+            return true;
+        }
+        final String wanted = expected.path("contract").isNull() ? null : expected.path("contract").asText();
+        final String found = channel.has("contractChannel") ? channel.path("contractChannel").asText() : null;
+        return wanted == null ? found == null : wanted.equals(found);
     }
 
     private static boolean named(final String qualified, final String simple) {

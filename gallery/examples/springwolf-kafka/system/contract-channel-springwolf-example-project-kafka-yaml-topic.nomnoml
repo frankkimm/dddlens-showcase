@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> yaml-topic]
+[<note> Address: yaml-topic;Messages: io.github.springwolf.examples.kafka.dtos.YamlPayloadDto] -- [<pipe> yaml-topic]
+[<pipe> yaml-topic] ->  [<participant> springwolf-kafka|YamlConsumer]

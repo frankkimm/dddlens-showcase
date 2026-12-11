@@ -1,0 +1,368 @@
+<svg version="1.1" baseProfile="full" width="4431.8" height="568.0" viewBox="0 0 4431.75 568" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#.AF:visual=frame align=left
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;ND&gt; petclinic-angular &lt;&lt;Frontend&gt;&gt;|
+	[&lt;CT&gt; /specialties/:id/edit &lt;&lt;Route&gt;&gt; |
+	SpecialtyEditComponent
+	]
+	[&lt;AM&gt; SpecialtyEditComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; AppComponent &lt;&lt;Component&gt;&gt; ]
+	[&lt;AM&gt; router-outlet &lt;&lt;Component&gt;&gt; |
+	external
+	]
+	[&lt;AS&gt; SpecialtyService &lt;&lt;FrontendService&gt;&gt; ]
+	]
+	[&lt;ND&gt; petclinic-rest &lt;&lt;Application&gt;&gt;|
+	[&lt;JK&gt; GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt; |
+	getSpecialty
+	]
+	[&lt;AD&gt; SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt; ]
+	[&lt;JK&gt; PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt; |
+	updateSpecialty
+	]
+	[&lt;AD&gt; SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt; ]
+	]
+	[&lt;CT&gt;/specialties/:id/edit &lt;&lt;Route&gt;&gt;]  -&gt; [&lt;AM&gt;SpecialtyEditComponent &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;AppComponent &lt;&lt;Component&gt;&gt;]  +- [&lt;AM&gt;router-outlet &lt;&lt;Component&gt;&gt;]
+	[&lt;AM&gt;SpecialtyEditComponent &lt;&lt;Component&gt;&gt;]  -&gt; [&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]
+	[&lt;JK&gt;GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;]  -&gt; [&lt;AD&gt;SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;]
+	[&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; getSpecialtyById] -&gt; [&lt;JK&gt;GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;]
+	[&lt;JK&gt;PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;]  -&gt; [&lt;AD&gt;SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;]
+	[&lt;AS&gt;SpecialtyService &lt;&lt;FrontendService&gt;&gt;]  -[&lt;label&gt; updateSpecialty] -&gt; [&lt;JK&gt;PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="568.0" width="4431.8" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M3887.5 92.0 L3887.5 172 L3887.5 185.33333333333334 L3887.5 185.3 " fill="none"></path>
+					<path d="M3882.2 178.7 L3887.5 185.3 L3892.8 178.7 L3887.5 192.0 Z"></path>
+					<path d="M4224.5 110.7 L4224.5 172 L4224.5 192 L4224.5 192.0 " fill="none"></path>
+					<g fill="#33322E">
+						<path d="M4229.8 101.3 L4224.5 110.7 L4219.2 101.3 L4224.5 92.0 Z"></path>
+					</g>
+					<path d="M3887.5 224.0 L3887.5 244 L3887.5 257.3333333333333 L3887.5 257.3 " fill="none"></path>
+					<path d="M3882.2 250.7 L3887.5 257.3 L3892.8 250.7 L3887.5 264.0 Z"></path>
+					<path d="M3633.8 440.0 L3633.75 460 L3633.75 473.3333333333333 L3633.8 473.3 " fill="none"></path>
+					<path d="M3628.4 466.7 L3633.8 473.3 L3639.1 466.7 L3633.8 480.0 Z"></path>
+					<path d="M3774.7 296.0 L3633.75 316 L3633.75 336 L3633.8 336.0 " fill="none"></path>
+					<path d="M3633.8 368.0 L3633.75 388 L3633.75 401.3333333333333 L3633.8 401.3 " fill="none"></path>
+					<path d="M3628.4 394.7 L3633.8 401.3 L3639.1 394.7 L3633.8 408.0 Z"></path>
+					<path d="M4141.3 440.0 L4141.25 460 L4141.25 473.3333333333333 L4141.3 473.3 " fill="none"></path>
+					<path d="M4135.9 466.7 L4141.3 473.3 L4146.6 466.7 L4141.3 480.0 Z"></path>
+					<path d="M4000.3 296.0 L4141.25 316 L4141.25 336 L4141.3 336.0 " fill="none"></path>
+					<path d="M4141.3 368.0 L4141.25 388 L4141.25 401.3333333333333 L4141.3 401.3 " fill="none"></path>
+					<path d="M4135.9 394.7 L4141.3 401.3 L4146.6 394.7 L4141.3 408.0 Z"></path>
+					<g data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;">
+							<rect x="0.0" y="0.0" height="152.0" width="1661.0" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;"></rect>
+							<path d="M0.0 32.0 L1661.0 32.0" fill="none" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">
+								<text x="822.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="0">petclinic-angular &lt;&lt;Frontend&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="petclinic-angular &lt;&lt;Frontend&gt;&gt;" data-compartment="1">
+									<g data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;">
+											<rect x="0.0" y="0.0" height="64.0" width="255.0" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L255.0 32.0" fill="none" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+												<text x="119.5" y="14.1" stroke="none" text-anchor="middle" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/specialties/:id/edit &lt;&lt;Route&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="1">SpecialtyEditComponent</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="295.0" y="16.0" height="32.0" width="345.0" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(295, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="164.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">SpecialtyEditComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+											<rect x="680.0" y="16.0" height="32.0" width="274.0" data-name="AppComponent &lt;&lt;Component&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(680, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="129.0" y="14.1" stroke="none" text-anchor="middle" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">AppComponent &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+										<g fill="#DAE8FC" stroke="#33322E" data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+											<rect x="994.0" y="0.0" height="64.0" width="249.0" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></rect>
+											<path d="M994.0 32.0 L1243.0 32.0" fill="none" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></path>
+										</g>
+										<g transform="translate(994, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+												<text x="116.5" y="14.1" stroke="none" text-anchor="middle" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">router-outlet &lt;&lt;Component&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(994, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="1">external</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;">
+											<rect x="1283.0" y="16.0" height="32.0" width="322.0" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(1283, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+												<text x="153.0" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">SpecialtyService &lt;&lt;FrontendService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="petclinic-rest &lt;&lt;Application&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;">
+							<rect x="1701.0" y="0.0" height="152.0" width="2019.0" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;"></rect>
+							<path d="M1701.0 32.0 L3720.0 32.0" fill="none" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1701, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">
+								<text x="1001.5" y="14.1" stroke="none" text-anchor="middle" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="0">petclinic-rest &lt;&lt;Application&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1701, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="petclinic-rest &lt;&lt;Application&gt;&gt;" data-compartment="1">
+									<g data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;">
+										<g fill="#FFF2CC" stroke="#33322E" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;">
+											<rect x="0.0" y="0.0" height="64.0" width="468.0" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L468.0 32.0" fill="none" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+												<text x="226.0" y="14.1" stroke="none" text-anchor="middle" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">getSpecialty</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;">
+										<g fill="#F8CECC" stroke="#33322E" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;">
+											<rect x="508.0" y="16.0" height="32.0" width="439.0" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(508, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+												<text x="211.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;">
+										<g fill="#FFF2CC" stroke="#33322E" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;">
+											<rect x="987.0" y="0.0" height="64.0" width="467.0" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;"></rect>
+											<path d="M987.0 32.0 L1454.0 32.0" fill="none" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;"></path>
+										</g>
+										<g transform="translate(987, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+												<text x="225.5" y="14.1" stroke="none" text-anchor="middle" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(987, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="1">updateSpecialty</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;">
+										<g fill="#F8CECC" stroke="#33322E" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;">
+											<rect x="1494.0" y="16.0" height="32.0" width="469.0" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(1494, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+												<text x="226.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;">
+							<rect x="3760.0" y="60.0" height="32.0" width="255.0" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3760, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">
+								<text x="119.5" y="14.1" stroke="none" text-anchor="middle" data-name="/specialties/:id/edit &lt;&lt;Route&gt;&gt;" data-compartment="0">/specialties/:id/edit &lt;&lt;Route&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="3715.0" y="192.0" height="32.0" width="345.0" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3715, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="164.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyEditComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">SpecialtyEditComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="AppComponent &lt;&lt;Component&gt;&gt;">
+							<rect x="4087.5" y="60.0" height="32.0" width="274.0" data-name="AppComponent &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(4087.5, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="129.0" y="14.1" stroke="none" text-anchor="middle" data-name="AppComponent &lt;&lt;Component&gt;&gt;" data-compartment="0">AppComponent &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="router-outlet &lt;&lt;Component&gt;&gt;">
+							<rect x="4100.0" y="192.0" height="32.0" width="249.0" data-name="router-outlet &lt;&lt;Component&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(4100, 192)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">
+								<text x="116.5" y="14.1" stroke="none" text-anchor="middle" data-name="router-outlet &lt;&lt;Component&gt;&gt;" data-compartment="0">router-outlet &lt;&lt;Component&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;">
+							<rect x="3726.5" y="264.0" height="32.0" width="322.0" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3726.5, 264)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">
+								<text x="153.0" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyService &lt;&lt;FrontendService&gt;&gt;" data-compartment="0">SpecialtyService &lt;&lt;FrontendService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;">
+						<g fill="#FFF2CC" stroke="#33322E" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;">
+							<rect x="3399.8" y="408.0" height="32.0" width="468.0" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3399.75, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+								<text x="226.0" y="14.1" stroke="none" text-anchor="middle" data-name="GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">GET /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;">
+							<rect x="3414.3" y="480.0" height="32.0" width="439.0" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3414.25, 480)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+								<text x="211.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">SpecialtyRestControllerV1.getSpecialty &lt;&lt;Endpoint&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="getSpecialtyById">
+						
+						<g transform="translate(3559.75, 336)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="getSpecialtyById" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="getSpecialtyById" data-compartment="0">
+								<text x="66.0" y="14.1" stroke="none" text-anchor="middle" data-name="getSpecialtyById" data-compartment="0">getSpecialtyById</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;">
+						<g fill="#FFF2CC" stroke="#33322E" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;">
+							<rect x="3907.8" y="408.0" height="32.0" width="467.0" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3907.75, 408)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">
+								<text x="225.5" y="14.1" stroke="none" text-anchor="middle" data-name="PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;" data-compartment="0">PUT /petclinic/api/specialties/{specialtyId} &lt;&lt;Operation&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;">
+							<rect x="3906.8" y="480.0" height="32.0" width="469.0" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3906.75, 480)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">
+								<text x="226.5" y="14.1" stroke="none" text-anchor="middle" data-name="SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;" data-compartment="0">SpecialtyRestControllerV1.updateSpecialty &lt;&lt;Endpoint&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="updateSpecialty">
+						
+						<g transform="translate(4069.75, 336)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="updateSpecialty" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="updateSpecialty" data-compartment="0">
+								<text x="63.5" y="14.1" stroke="none" text-anchor="middle" data-name="updateSpecialty" data-compartment="0">updateSpecialty</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "nullable-topic" as channel
+note bottom of channel
+  Address: nullable-topic
+  Messages: io.github.springwolf.examples.kafka.dtos.RequiredAndNullablePayloadDto
+end note
+component "springwolf-kafka\nRequiredAndNullableConsumer" as p1
+channel --> p1
+@enduml

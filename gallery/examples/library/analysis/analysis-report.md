@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Application | library 0.0.1-SNAPSHOT |
-| dddlens | 0.1.0 |
+| dddlens | 0.2.0 |
 | Status | partial |
 | Profile | hexagonal (determined) |
 | Base package | `io.pillopl.library` |
 | Types in scope | 72 |
-| with a role from the proposal | 42 |
+| with a role from the proposal | 43 |
 | with a role from the code | 0 |
-| without a role (open) | 30 |
+| without a role (open) | 29 |
 | Files written | `dddlens.proposed.yaml`, `analysis-report.md`, `analysis.json` |
 
 ## Profiles
@@ -98,7 +98,6 @@ Types without a role:
 - `io.pillopl.library.lending.patron.model.OverdueCheckouts`
 - `io.pillopl.library.lending.patron.model.Patrons`
 - `io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy`
-- `io.pillopl.library.lending.patron.model.Rejection$Reason`
 - `io.pillopl.library.lending.patronprofile.model.Checkout`
 - `io.pillopl.library.lending.patronprofile.model.Hold`
 - `io.pillopl.library.lending.patronprofile.model.PatronProfiles`
@@ -130,7 +129,6 @@ Findings of the self-check:
 - WARNING DDDLENS-103 io.pillopl.library.lending.patron.model.OverdueCheckouts has no role.
 - WARNING DDDLENS-103 io.pillopl.library.lending.patron.model.Patrons has no role.
 - WARNING DDDLENS-103 io.pillopl.library.lending.patron.model.PlacingOnHoldPolicy has no role.
-- WARNING DDDLENS-103 io.pillopl.library.lending.patron.model.Rejection$Reason has no role.
 - WARNING DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Checkout has no role.
 - WARNING DDDLENS-103 io.pillopl.library.lending.patronprofile.model.Hold has no role.
 - WARNING DDDLENS-103 io.pillopl.library.lending.patronprofile.model.PatronProfiles has no role.
@@ -138,6 +136,13 @@ Findings of the self-check:
 ## Deviations
 
 Agreement with the existing configuration: 100.0 % (72 of 72 types).
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 21 | `Allowance`, `BookInstanceAddedToCatalogue`, `CancelHoldCommand`, `CancelingHold`, `CheckOutBookCommand` |
+| `nestedTypes` | 1 | `Rejection.Reason` |
 
 ## Next steps
 

@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "integer-topic" as channel
+note bottom of channel
+  Address: integer-topic
+  Messages: java.lang.Integer
+end note
+component "springwolf-kafka\nIntegerConsumer" as p1
+channel --> p1
+@enduml

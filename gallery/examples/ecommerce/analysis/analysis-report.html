@@ -26,14 +26,14 @@
 <table>
 <tr><th></th><th></th></tr>
 <tr><td>Application</td><td>ecommerce 1.0-SNAPSHOT</td></tr>
-<tr><td>dddlens</td><td>0.1.0</td></tr>
+<tr><td>dddlens</td><td>0.2.0</td></tr>
 <tr><td>Status</td><td>partial</td></tr>
 <tr><td>Profile</td><td>hexagonal-application (determined)</td></tr>
 <tr><td>Base package</td><td><code>com.ttulka.ecommerce</code></td></tr>
 <tr><td>Types in scope</td><td>56</td></tr>
-<tr><td>with a role from the proposal</td><td>6</td></tr>
+<tr><td>with a role from the proposal</td><td>13</td></tr>
 <tr><td>with a role from the code</td><td>0</td></tr>
-<tr><td>without a role (open)</td><td>50</td></tr>
+<tr><td>without a role (open)</td><td>43</td></tr>
 <tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
 </table>
 <h2>Profiles</h2>
@@ -88,9 +88,6 @@
 <li><code>com.ttulka.ecommerce.billing.payment.CollectPayment</code></li>
 <li><code>com.ttulka.ecommerce.billing.payment.FindPayments</code></li>
 <li><code>com.ttulka.ecommerce.billing.payment.Payment</code></li>
-<li><code>com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException</code></li>
-<li><code>com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException</code></li>
-<li><code>com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException</code></li>
 <li><code>com.ttulka.ecommerce.billing.payment.PaymentId</code></li>
 <li><code>com.ttulka.ecommerce.billing.payment.Payments</code></li>
 <li><code>com.ttulka.ecommerce.billing.payment.ReferenceId</code></li>
@@ -98,17 +95,13 @@
 <li><code>com.ttulka.ecommerce.billing.payment.rest.PaymentController</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.FindOrders</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.Order</code></li>
-<li><code>com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.OrderId</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.PlaceOrder</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.PlaceableOrder</code></li>
-<li><code>com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.item.OrderItem</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.item.ProductId</code></li>
 <li><code>com.ttulka.ecommerce.shipping.delivery.Address</code></li>
 <li><code>com.ttulka.ecommerce.shipping.delivery.Delivery</code></li>
-<li><code>com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException</code></li>
-<li><code>com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException</code></li>
 <li><code>com.ttulka.ecommerce.shipping.delivery.DeliveryId</code></li>
 <li><code>com.ttulka.ecommerce.shipping.delivery.DeliveryInfo</code></li>
 <li><code>com.ttulka.ecommerce.shipping.delivery.DeliveryInfos</code></li>
@@ -141,9 +134,6 @@
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.CollectPayment has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.FindPayments has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.PaymentId has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payments has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.ReferenceId has no role.</li>
@@ -151,17 +141,13 @@
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.FindOrders has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.Order has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.OrderId has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceOrder has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.item.OrderItem has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.item.ProductId has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Address has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryId has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfo has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.DeliveryInfos has no role.</li>
@@ -191,6 +177,12 @@
 </ul>
 <h2>Deviations</h2>
 <p>Agreement with the existing configuration: 100.0 % (113 of 113 types).</p>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>6</td><td><code>DeliveryDispatched</code>, <code>DeliveryPrepared</code>, <code>GoodsFetched</code>, <code>GoodsMissed</code>, <code>OrderPlaced</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>7</td><td><code>Delivery.DeliveryAlreadyDispatchedException</code>, <code>Delivery.DeliveryAlreadyPreparedException</code>, <code>Order.OrderHasNoItemsException</code>, <code>Payment.PaymentAlreadyCollectedException</code>, <code>Payment.PaymentAlreadyRequestedException</code></td></tr>
+</table>
 <h2>Next steps</h2>
 <ul>
 <li>Check the rules and single assignments marked uncertain and the open types.</li>

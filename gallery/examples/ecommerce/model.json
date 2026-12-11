@@ -1,7 +1,191 @@
 {
   "formatVersion": 1,
   "generator": {
-    "dddlens": "0.1.0"
+    "dddlens": "0.2.0",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
   },
   "language": "en",
   "application": {
@@ -25,6 +209,32 @@
     "revision": {
       "commit": "b48268eacfb2940d4d1237cfae09acea3bcc779e",
       "dirty": false
+    },
+    "code": {
+      "files": 120,
+      "lines": 3328,
+      "largest": [
+        {
+          "type": "com.ttulka.ecommerce.billing.payment.jdbc.PaymentJdbc",
+          "lines": 89
+        },
+        {
+          "type": "com.ttulka.ecommerce.sales.cart.jdbc.CartJdbc",
+          "lines": 85
+        },
+        {
+          "type": "com.ttulka.ecommerce.sales.order.jdbc.OrderJdbc",
+          "lines": 78
+        },
+        {
+          "type": "com.ttulka.ecommerce.shipping.delivery.jdbc.DeliveryJdbc",
+          "lines": 77
+        },
+        {
+          "type": "com.ttulka.ecommerce.portal.web.OrderController",
+          "lines": 73
+        }
+      ]
     }
   },
   "basis": {
@@ -128,8 +338,8 @@
           "family": "DDD",
           "role": "DOMAIN_EVENT",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[billing.payment.PaymentCollected]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:hexagonal-application",
             "priority": 0
           },
           "details": {},
@@ -283,8 +493,8 @@
           "family": "DDD",
           "role": "DOMAIN_EVENT",
           "source": {
-            "kind": "YAML_CLASS",
-            "ref": "classes[sales.order.OrderPlaced]",
+            "kind": "CONVENTION",
+            "ref": "profileRules:hexagonal-application",
             "priority": 0
           },
           "details": {},
@@ -475,8 +685,8 @@
           "family": "DDD",
           "role": "DOMAIN_EVENT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "events",
+            "kind": "CONVENTION",
+            "ref": "profileRules:hexagonal-application",
             "priority": 0
           },
           "details": {},
@@ -618,8 +828,8 @@
           "family": "DDD",
           "role": "DOMAIN_EVENT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "events",
+            "kind": "CONVENTION",
+            "ref": "profileRules:hexagonal-application",
             "priority": 0
           },
           "details": {},
@@ -731,8 +941,8 @@
           "family": "DDD",
           "role": "DOMAIN_EVENT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "events-2",
+            "kind": "CONVENTION",
+            "ref": "profileRules:hexagonal-application",
             "priority": 0
           },
           "details": {},
@@ -763,8 +973,8 @@
           "family": "DDD",
           "role": "DOMAIN_EVENT",
           "source": {
-            "kind": "YAML_RULE",
-            "ref": "events-2",
+            "kind": "CONVENTION",
+            "ref": "profileRules:hexagonal-application",
             "priority": 0
           },
           "details": {},
@@ -946,27 +1156,6 @@
       "category": "UNASSIGNED_IN_SCOPE",
       "code": "DDDLENS-103",
       "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException",
-      "message": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyCollectedException has no role."
-    },
-    {
-      "category": "UNASSIGNED_IN_SCOPE",
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException",
-      "message": "com.ttulka.ecommerce.billing.payment.Payment$PaymentAlreadyRequestedException has no role."
-    },
-    {
-      "category": "UNASSIGNED_IN_SCOPE",
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException",
-      "message": "com.ttulka.ecommerce.billing.payment.Payment$PaymentNotRequestedYetException has no role."
-    },
-    {
-      "category": "UNASSIGNED_IN_SCOPE",
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
       "type": "com.ttulka.ecommerce.billing.payment.PaymentId",
       "message": "com.ttulka.ecommerce.billing.payment.PaymentId has no role."
     },
@@ -1016,13 +1205,6 @@
       "category": "UNASSIGNED_IN_SCOPE",
       "code": "DDDLENS-103",
       "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException",
-      "message": "com.ttulka.ecommerce.sales.order.Order$OrderHasNoItemsException has no role."
-    },
-    {
-      "category": "UNASSIGNED_IN_SCOPE",
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
       "type": "com.ttulka.ecommerce.sales.order.OrderId",
       "message": "com.ttulka.ecommerce.sales.order.OrderId has no role."
     },
@@ -1039,13 +1221,6 @@
       "severity": "WARNING",
       "type": "com.ttulka.ecommerce.sales.order.PlaceableOrder",
       "message": "com.ttulka.ecommerce.sales.order.PlaceableOrder has no role."
-    },
-    {
-      "category": "UNASSIGNED_IN_SCOPE",
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException",
-      "message": "com.ttulka.ecommerce.sales.order.PlaceableOrder$OrderAlreadyPlacedException has no role."
     },
     {
       "category": "UNASSIGNED_IN_SCOPE",
@@ -1074,20 +1249,6 @@
       "severity": "WARNING",
       "type": "com.ttulka.ecommerce.shipping.delivery.Delivery",
       "message": "com.ttulka.ecommerce.shipping.delivery.Delivery has no role."
-    },
-    {
-      "category": "UNASSIGNED_IN_SCOPE",
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException",
-      "message": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyDispatchedException has no role."
-    },
-    {
-      "category": "UNASSIGNED_IN_SCOPE",
-      "code": "DDDLENS-103",
-      "severity": "WARNING",
-      "type": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException",
-      "message": "com.ttulka.ecommerce.shipping.delivery.Delivery$DeliveryAlreadyPreparedException has no role."
     },
     {
       "category": "UNASSIGNED_IN_SCOPE",

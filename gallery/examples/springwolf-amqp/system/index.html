@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System – report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>System – report</h1>
+<h2>Summary</h2>
+<p>1 application(s), 0 external system(s), 0 connection(s), 0 relationship(s), 0 error(s), 0 warning(s), 12 note(s)</p>
+<h2>Diagrams</h2>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<h3>System – components</h3>
+<div class="figure">
+<a href="system-components.plantuml.svg" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"><img src="system-components.plantuml.svg" alt="System – components" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"></a>
+<p><a href="system-components.puml">PlantUML</a> · <a href="system-components.html">interactive (nomnoml)</a></p>
+</div>
+<h3>System – context map</h3>
+<div class="figure">
+<a href="system-context-map.plantuml.svg" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"><img src="system-context-map.plantuml.svg" alt="System – context map" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"></a>
+<p><a href="system-context-map.puml">PlantUML</a> · <a href="system-context-map.html">interactive (nomnoml)</a></p>
+</div>
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+<h2>Participants</h2>
+<table>
+<tr><th>Name</th><th>Kind</th><th>Status</th><th>Bounded contexts</th><th>offers</th><th>uses</th></tr>
+<tr><td>springwolf-amqp</td><td>application</td><td>analysed</td><td>springwolf-amqp</td><td></td><td></td></tr>
+</table>
+<h2>Message channels</h2>
+<table>
+<tr><th>application</th><th>Name</th><th>Technology</th><th>Direction</th><th>Contract channel</th><th>Location</th></tr>
+<tr><td>springwolf-amqp</td><td>CRUD-topic-exchange-1</td><td>rabbit</td><td>receives</td><td>CRUD-topic-exchange-1 (address)</td><td>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#bindingsUpdate</td></tr>
+<tr><td>springwolf-amqp</td><td>CRUD-topic-exchange-2</td><td>rabbit</td><td>receives</td><td>CRUD-topic-exchange-2 (address)</td><td>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#bindingsRead</td></tr>
+<tr><td>springwolf-amqp</td><td>another-queue</td><td>rabbit</td><td>receives</td><td>another-queue (address)</td><td>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#receiveAnotherPayload</td></tr>
+<tr><td>springwolf-amqp</td><td>example-queue</td><td>rabbit</td><td>receives</td><td>example-queue (address)</td><td>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#receiveExamplePayload</td></tr>
+<tr><td>springwolf-amqp</td><td>example-topic-exchange</td><td>rabbit</td><td>receives</td><td>example-topic-exchange (address)</td><td>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#bindingsExample</td></tr>
+<tr><td>springwolf-amqp</td><td>example-topic-exchange</td><td>rabbit</td><td>sends</td><td>example-topic-exchange (address)</td><td>io.github.springwolf.examples.amqp.producers.AnotherProducer#sendMessage</td></tr>
+<tr><td>springwolf-amqp</td><td>multi-payload-queue</td><td>rabbit</td><td>receives</td><td>multi-payload-queue (address)</td><td>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#bindingsBeanExample</td></tr>
+<tr><td>springwolf-amqp</td><td>queue-create</td><td>rabbit</td><td>receives</td><td>queue-create (address)</td><td>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#queuesToDeclareCreate</td></tr>
+<tr><td>springwolf-amqp</td><td>queue-delete</td><td>rabbit</td><td>receives</td><td>queue-delete (address)</td><td>io.github.springwolf.examples.amqp.consumers.ExampleConsumer#queuesToDeclareDelete</td></tr>
+</table>
+<h2>Contracts</h2>
+<table>
+<tr><th>Description</th><th>Contract channel</th><th>Address</th><th>Messages</th><th>Operations</th><th>Channels in the code</th></tr>
+<tr><td>Springwolf example project - AMQP</td><td>CRUD-topic-exchange-1</td><td>CRUD-topic-exchange-1</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoIo.github.springwolf.examples.amqp.dtos.ExamplePayloadDto</li></ul></td><td><ul><li>CRUD-topic-exchange-1_receive_bindingsUpdate: receives</li></ul></td><td><ul><li>springwolf-amqp: CRUD-topic-exchange-1 (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>CRUD-topic-exchange-2</td><td>CRUD-topic-exchange-2</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto</li></ul></td><td><ul><li>CRUD-topic-exchange-2_receive_bindingsRead: receives</li></ul></td><td><ul><li>springwolf-amqp: CRUD-topic-exchange-2 (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>another-queue</td><td>another-queue</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto</li></ul></td><td><ul><li>another-queue_receive_receiveAnotherPayload: receives</li></ul></td><td><ul><li>springwolf-amqp: another-queue (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>example-bindings-queue</td><td>example-bindings-queue</td><td></td><td></td><td></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>example-queue</td><td>example-queue</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto</li></ul></td><td><ul><li>example-queue_receive_receiveExamplePayload: receives</li></ul></td><td><ul><li>springwolf-amqp: example-queue (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>example-topic-exchange</td><td>example-topic-exchange</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto</li></ul></td><td><ul><li>example-topic-exchange_send_sendMessage: sends</li></ul></td><td><ul><li>springwolf-amqp: example-topic-exchange (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>example-topic-exchange_example-topic-routing-key</td><td>example-topic-exchange_example-topic-routing-key</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto</li></ul></td><td><ul><li>example-topic-exchange_example-topic-routing-key_receive_bindingsExample: receives</li></ul></td><td></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>multi-payload-queue</td><td>multi-payload-queue</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto</li><li>io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto</li></ul></td><td><ul><li>multi-payload-queue_receive_bindingsBeanExample: receives</li></ul></td><td><ul><li>springwolf-amqp: multi-payload-queue (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>queue-create</td><td>queue-create</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.String</li></ul></td><td><ul><li>queue-create_receive_queuesToDeclareCreate: receives</li></ul></td><td><ul><li>springwolf-amqp: queue-create (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>queue-delete</td><td>queue-delete</td><td><ul><li>io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.Long</li></ul></td><td><ul><li>queue-delete_receive_queuesToDeclareDelete: receives</li></ul></td><td><ul><li>springwolf-amqp: queue-delete (address)</li></ul></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>queue-read</td><td>queue-read</td><td></td><td></td><td></td></tr>
+<tr><td>Springwolf example project - AMQP</td><td>queue-update</td><td>queue-update</td><td></td><td></td><td></td></tr>
+</table>
+<h2>Connections</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Source</th></tr>
+</table>
+<h2>Relationships of the context map</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Kind</th><th>Origin</th><th>Evidence</th><th>overridden</th></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>application</th><th>Subject</th><th>Message</th></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-amqp</td><td>CRUD-topic-exchange-1</td><td>springwolf-amqp offers CRUD-topic-exchange-1, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-amqp</td><td>CRUD-topic-exchange-2</td><td>springwolf-amqp offers CRUD-topic-exchange-2, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-amqp</td><td>another-queue</td><td>springwolf-amqp offers another-queue, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-amqp</td><td>example-queue</td><td>springwolf-amqp offers example-queue, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-amqp</td><td>example-topic-exchange</td><td>springwolf-amqp offers example-topic-exchange, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-amqp</td><td>multi-payload-queue</td><td>springwolf-amqp offers multi-payload-queue, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-amqp</td><td>queue-create</td><td>springwolf-amqp offers queue-create, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>springwolf-amqp</td><td>queue-delete</td><td>springwolf-amqp offers queue-delete, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>contract-channel-unused</td><td>springwolf-amqp</td><td>Springwolf example project - AMQP#example-bindings-queue</td><td>the contract channel example-bindings-queue of Springwolf example project - AMQP is used by no application and no external system</td></tr>
+<tr><td>info</td><td>contract-channel-unused</td><td>springwolf-amqp</td><td>Springwolf example project - AMQP#example-topic-exchange_example-topic-routing-key</td><td>the contract channel example-topic-exchange_example-topic-routing-key of Springwolf example project - AMQP is used by no application and no external system</td></tr>
+<tr><td>info</td><td>contract-channel-unused</td><td>springwolf-amqp</td><td>Springwolf example project - AMQP#queue-read</td><td>the contract channel queue-read of Springwolf example project - AMQP is used by no application and no external system</td></tr>
+<tr><td>info</td><td>contract-channel-unused</td><td>springwolf-amqp</td><td>Springwolf example project - AMQP#queue-update</td><td>the contract channel queue-update of Springwolf example project - AMQP is used by no application and no external system</td></tr>
+</table>
+
+</body>
+</html>

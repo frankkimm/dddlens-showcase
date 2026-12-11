@@ -2,12 +2,13 @@ package de.kimmlingen.dddlens.showcase;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import de.kimmlingen.dddlens.application.model.RunOptions;
-import de.kimmlingen.dddlens.application.port.in.AnalyzeWorkspaceCommand;
-import de.kimmlingen.dddlens.application.port.in.RunWorkspaceCommand;
-import de.kimmlingen.dddlens.application.port.in.WorkspaceAnalysisResult;
+import de.kimmlingen.dddlens.application.analysis.port.in.AnalyzeWorkspaceCommand;
+import de.kimmlingen.dddlens.application.analysis.port.in.WorkspaceAnalysisResult;
+import de.kimmlingen.dddlens.application.workspace.model.RunOptions;
+import de.kimmlingen.dddlens.application.workspace.port.in.RunWorkspaceCommand;
 import de.kimmlingen.dddlens.bootstrap.DddlensRunner;
 import de.kimmlingen.dddlens.domain.workspace.ApplicationOutcome;
 import de.kimmlingen.dddlens.domain.workspace.ApplicationResult;
@@ -110,7 +111,8 @@ class ShowcaseIT {
 
         final List<Outcome> outcomes = new ArrayList<>();
         for (final String name : applications.keySet()) {
-            outcomes.add(measure(runner, workspace, systemOf(name, applications.get(name)), name,
+            outcomes.add(measure(runner, workspace, systemOf(name, applications.get(name),
+                    frontendsOf(name, workspaceFile.path("frontends"))), name,
                 expectations.get(name), applications.get(name).get("repository").get("commit").asText()));
         }
         final List<String> dirty = dirtyCopies();
@@ -203,9 +205,11 @@ class ShowcaseIT {
     /**
      * Writes a workspace with this one application in a folder of its own, so that its run is a run of all
      * applications and writes a system report into the folder of the application; configuration and output stay
-     * where the shared workspace has them, its entry page is not touched.
+     * where the shared workspace has them, its entry page is not touched. The frontends that call the application
+     * belong to its system.
      */
-    private Path systemOf(final String name, final JsonNode application) throws IOException {
+    private Path systemOf(final String name, final JsonNode application, final ArrayNode frontends)
+            throws IOException {
         final String folder = "../../" + name;
         final ObjectNode single = application.deepCopy();
         single.put("config", folder + "/dddlens.yaml");
@@ -219,10 +223,28 @@ class ShowcaseIT {
         // The architecture page of the application, next to its other outputs and so in the gallery.
         root.putObject("documentation").put("enabled", true).put("directory", folder + "/architecture");
         root.putArray("applications").add(single);
+        if (!frontends.isEmpty()) {
+            root.set("frontends", frontends);
+        }
         final Path file = Files.createDirectories(OUTPUT.resolve("systems").resolve(name))
             .resolve("dddlens-workspace.yaml");
         Files.writeString(file, yaml.writeValueAsString(root), StandardCharsets.UTF_8);
         return file;
+    }
+
+    /** The frontends of the shared workspace that call the application: a prefix of theirs names it. */
+    private ArrayNode frontendsOf(final String name, final JsonNode frontends) {
+        final ArrayNode result = yaml.createArrayNode();
+        for (final JsonNode frontend : frontends) {
+            boolean calls = false;
+            for (final JsonNode prefix : frontend.path("prefixes")) {
+                calls |= name.equals(prefix.path("application").asText());
+            }
+            if (calls) {
+                result.add(frontend.deepCopy());
+            }
+        }
+        return result;
     }
 
     private Outcome measure(final DddlensRunner runner, final Path workspace, final Path system, final String name,
@@ -249,6 +271,11 @@ class ShowcaseIT {
             wrong.addAll(ModuleExpectations.check(expected, exported));
         }
         final JsonNode application = participant(run.outputDirectory().resolve("system/system.json"), name);
+        final Path systemExport = run.outputDirectory().resolve("system/system.json");
+        // the drill-down from a frontend down to the tables: calls to endpoints here, use cases to tables below
+        final List<String> chains = new ArrayList<>(UseCaseExpectations.check(expected, exported));
+        chains.addAll(FrontendExpectations.check(expected, Files.isRegularFile(systemExport)
+            ? json.readTree(systemExport.toFile()) : json.missingNode()));
         final Path analysisExport = run.outputDirectory().resolve("analysis/analysis.json");
         final JsonNode analysisJson = Files.isRegularFile(analysisExport) ? json.readTree(analysisExport.toFile())
             : json.missingNode();
@@ -257,7 +284,7 @@ class ShowcaseIT {
             expected.path("profile").asText(""), analysed.result() == null ? "" : analysed.result().selectedProfile(),
             share, analysed.result() == null ? 0 : analysed.result().typesInScope(), wrong, duration, failure,
             run.outputDirectory(), SystemExpectations.check(expected, application, analysisJson),
-            SystemExpectations.found(application, analysisJson), UseCaseExpectations.check(expected, exported),
+            SystemExpectations.found(application, analysisJson), chains,
             UseCaseExpectations.count(exported));
     }
 

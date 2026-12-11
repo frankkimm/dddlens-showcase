@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "multi-payload-queue" as channel
+note bottom of channel
+  Address: multi-payload-queue
+  Messages: io.github.springwolf.examples.amqp.dtos.AnotherPayloadDto, io.github.springwolf.examples.amqp.dtos.ExamplePayloadDto
+end note
+component "springwolf-amqp\nExampleConsumer" as p1
+channel --> p1
+@enduml

@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "springwolf-jms",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "springwolf-jms",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [],
+      "clients": [],
+      "channels": [
+        {
+          "name": "another-queue",
+          "technology": "jms",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.jms.consumers.ExampleConsumer",
+          "method": "receiveAnotherPayload",
+          "specification": "Springwolf example project - JMS",
+          "contractChannel": "another-queue",
+          "basis": "message-type"
+        },
+        {
+          "name": "another-queue",
+          "technology": "jms",
+          "direction": "out",
+          "adapter": "io.github.springwolf.examples.jms.producers.AnotherProducer",
+          "method": "sendMessage",
+          "messageTypes": [
+            "io.github.springwolf.examples.jms.dtos.AnotherPayloadDto"
+          ],
+          "specification": "Springwolf example project - JMS",
+          "contractChannel": "another-queue",
+          "basis": "message-type"
+        },
+        {
+          "name": "example-queue",
+          "technology": "jms",
+          "direction": "in",
+          "adapter": "io.github.springwolf.examples.jms.consumers.ExampleConsumer",
+          "method": "receiveExamplePayload",
+          "specification": "Springwolf example project - JMS",
+          "contractChannel": "example-queue",
+          "basis": "address"
+        }
+      ]
+    }
+  ],
+  "contractChannels": [
+    {
+      "specification": "Springwolf example project - JMS",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-jms-example/src/test/resources/asyncapi.json",
+      "name": "another-queue",
+      "address": "another-queue",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.jms.dtos.AnotherPayloadDto",
+          "title": "AnotherPayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.jms.dtos.AnotherPayloadDto",
+          "headerSchema": "HeadersNotDocumented"
+        }
+      ],
+      "operations": [
+        {
+          "name": "another-queue_receive_receiveAnotherPayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.jms.dtos.AnotherPayloadDto"
+          ]
+        },
+        {
+          "name": "another-queue_send_sendMessage",
+          "direction": "send",
+          "messages": [
+            "io.github.springwolf.examples.jms.dtos.AnotherPayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-jms",
+          "channel": "another-queue",
+          "basis": "message-type"
+        }
+      ],
+      "drawing": {
+        "senders": [
+          {
+            "participant": "springwolf-jms",
+            "adapter": "io.github.springwolf.examples.jms.producers.AnotherProducer"
+          }
+        ],
+        "receivers": [
+          {
+            "participant": "springwolf-jms",
+            "adapter": "io.github.springwolf.examples.jms.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    },
+    {
+      "specification": "Springwolf example project - JMS",
+      "source": "https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-jms-example/src/test/resources/asyncapi.json",
+      "name": "example-queue",
+      "address": "example-queue",
+      "messages": [
+        {
+          "name": "io.github.springwolf.examples.jms.dtos.ExamplePayloadDto",
+          "title": "ExamplePayloadDto",
+          "payloadSchema": "io.github.springwolf.examples.jms.dtos.ExamplePayloadDto",
+          "headerSchema": "HeadersNotDocumented"
+        }
+      ],
+      "operations": [
+        {
+          "name": "example-queue_receive_receiveExamplePayload",
+          "direction": "receive",
+          "messages": [
+            "io.github.springwolf.examples.jms.dtos.ExamplePayloadDto"
+          ]
+        }
+      ],
+      "assigned": [
+        {
+          "application": "springwolf-jms",
+          "channel": "example-queue",
+          "basis": "address"
+        }
+      ],
+      "drawing": {
+        "senders": [],
+        "receivers": [
+          {
+            "participant": "springwolf-jms",
+            "adapter": "io.github.springwolf.examples.jms.consumers.ExampleConsumer"
+          }
+        ],
+        "steps": []
+      }
+    }
+  ],
+  "interfaceRelations": [],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-jms",
+      "subject": "another-queue",
+      "message": "springwolf-jms offers another-queue, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "springwolf-jms",
+      "subject": "example-queue",
+      "message": "springwolf-jms offers example-queue, but no relation of the system reaches it"
+    }
+  ]
+}

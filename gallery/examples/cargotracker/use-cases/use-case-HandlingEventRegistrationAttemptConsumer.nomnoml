@@ -1,4 +1,4 @@
-// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 #.AF:visual=frame align=left
 #.CT:fill=#D5E8D4 bold
 #.API:fill=#EEE8D5 bold
@@ -36,7 +36,6 @@
 [<CT> Controller]
 [<AD> Adapter]
 [<TB> Table]
-[<ND> open]
 ]
 [<LGS> Layers |
 d — Domain
@@ -79,7 +78,6 @@ car — cargotracker
 [<TB> location (R) <<Table>> ]
 [<TB> voyage (R) <<Table>> ]
 ]
-[<ND> open: HandlingEventRegistrationAttempt – unassigned type <<open>> ]
 [<AS>⟦app:car⟧ ApplicationEvents <<ApplicationService>>]  -> [<AS>⟦infrastructure:car⟧ JmsApplicationEvents <<ApplicationService>>]
 [<AS>⟦app:car⟧ HandlingEventService <<ApplicationService>>]  -> [<AS>⟦app:car⟧ DefaultHandlingEventService <<ApplicationService>>]
 [<AS>⟦app:car⟧ DefaultHandlingEventService <<ApplicationService>>]  -> [<AS>⟦app:car⟧ ApplicationEvents <<ApplicationService>>]

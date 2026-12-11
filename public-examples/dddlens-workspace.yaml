@@ -45,3 +45,37 @@ applications:
     # warehouse …) with one module per layer below them.
     repository: { url: "https://github.com/ttulka/ddd-example-ecommerce", commit: c540601bb5cd70b66556e9d1970e8c423d201a1f }
     source: sources
+  # Backend and frontend as a pair (dddlens 049): the REST backend of spring-petclinic-angular. Its controllers
+  # implement interfaces the build generates from openapi.yml; read from the sources, the description completes them.
+  - name: petclinic-rest
+    repository: { url: "https://github.com/spring-petclinic/spring-petclinic-rest", commit: 3c1dadd3bcc6a1f2280382244d3681e6a23802a1 }
+    source: sources
+  # Events and AsyncAPI (dddlens 054): the examples of Springwolf for JMS, Kafka and AMQP, Gradle projects read from
+  # the sources. Each names the AsyncAPI document Springwolf checks in for it; dddlens assigns the channels of the code
+  # to the channels of that contract.
+  - name: springwolf-jms
+    repository: { url: "https://github.com/springwolf/springwolf-core", commit: 95a3962e28b48e6b88a7f02f23de2669e3477e83 }
+    directory: springwolf-examples/springwolf-jms-example
+    source: sources
+    apis:
+      - url: https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-jms-example/src/test/resources/asyncapi.json
+  - name: springwolf-kafka
+    repository: { url: "https://github.com/springwolf/springwolf-core", commit: 95a3962e28b48e6b88a7f02f23de2669e3477e83 }
+    directory: springwolf-examples/springwolf-kafka-example
+    source: sources
+    apis:
+      - url: https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-kafka-example/src/test/resources/asyncapi.json
+  - name: springwolf-amqp
+    repository: { url: "https://github.com/springwolf/springwolf-core", commit: 95a3962e28b48e6b88a7f02f23de2669e3477e83 }
+    directory: springwolf-examples/springwolf-amqp-example
+    source: sources
+    apis:
+      - url: https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json
+# The Angular frontend of the pair, fetched like the applications; it calls the backend by absolute addresses.
+frontends:
+  - name: petclinic-angular
+    repository: { url: "https://github.com/spring-petclinic/spring-petclinic-angular", commit: 9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe }
+    apis:
+      - url: https://raw.githubusercontent.com/spring-petclinic/spring-petclinic-rest/3c1dadd3bcc6a1f2280382244d3681e6a23802a1/src/main/resources/openapi.yml
+    prefixes:
+      - { prefix: "http://localhost:9966", application: petclinic-rest }

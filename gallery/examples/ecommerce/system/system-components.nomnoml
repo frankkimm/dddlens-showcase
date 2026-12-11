@@ -5,9 +5,11 @@
 #.notanalysed: fill=#F8CECC bold dashed
 #.frontend: fill=#DAE8FC bold
 #.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
 #.LG:fill=#FFFFFF italic
 [<LG> Legend |
 [<application> analysed application]
+[<database> database (found in the code: kind of access on the connection)]
 |
 (web) — web user interface, delivers HTML pages
 ]
@@ -18,3 +20,5 @@
 [ecommerce] - [<lollipop> OrderController (web)]
 [ecommerce] - [<lollipop> DeliveryController]
 [ecommerce] - [<lollipop> WarehouseController]
+[<database> ecommerce database]
+[ecommerce] -> JDBC [ecommerce database]

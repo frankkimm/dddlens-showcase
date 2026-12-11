@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+queue "multi-payload-topic" as channel
+note bottom of channel
+  Address: multi-payload-topic
+  Messages: io.github.springwolf.examples.kafka.dtos.AnotherPayloadDto, io.github.springwolf.examples.kafka.dtos.ExamplePayloadDto, javax.money.MonetaryAmount
+end note
+component "springwolf-kafka\nExampleClassLevelKafkaListener" as p1
+channel --> p1
+@enduml

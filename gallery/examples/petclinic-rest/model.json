@@ -1,0 +1,4531 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.2.0",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.2.0",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "org.springframework.samples.petclinic",
+    "version": "4.0.2",
+    "scope": [
+      "model..",
+      "repository..",
+      "service.."
+    ],
+    "ignoredPackages": [
+      "mapper..",
+      "security..",
+      "util..",
+      "config.."
+    ],
+    "revision": {
+      "commit": "3c1dadd3bcc6a1f2280382244d3681e6a23802a1",
+      "dirty": false
+    },
+    "code": {
+      "files": 87,
+      "lines": 4964,
+      "largest": [
+        {
+          "type": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "lines": 226
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl",
+          "lines": 215
+        },
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+          "lines": 182
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl",
+          "lines": 177
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl",
+          "lines": 159
+        }
+      ]
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 87,
+    "skippedFiles": [],
+    "missingTypes": {
+      "OwnerDto": [
+        "org.springframework.samples.petclinic.mapper.OwnerMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1"
+      ],
+      "OwnerFieldsDto": [
+        "org.springframework.samples.petclinic.mapper.OwnerMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1"
+      ],
+      "OwnerPageDto": [
+        "org.springframework.samples.petclinic.mapper.OwnerMapper",
+        "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2"
+      ],
+      "OwnerV2Api": [
+        "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2"
+      ],
+      "OwnersApi": [
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1"
+      ],
+      "PetDto": [
+        "org.springframework.samples.petclinic.mapper.PetMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1"
+      ],
+      "PetFieldsDto": [
+        "org.springframework.samples.petclinic.mapper.PetMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1"
+      ],
+      "PetPageDto": [
+        "org.springframework.samples.petclinic.mapper.PetMapper",
+        "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2"
+      ],
+      "PetTypeDto": [
+        "org.springframework.samples.petclinic.mapper.PetMapper",
+        "org.springframework.samples.petclinic.mapper.PetTypeMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1"
+      ],
+      "PetTypeFieldsDto": [
+        "org.springframework.samples.petclinic.mapper.PetTypeMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1"
+      ],
+      "PetV2Api": [
+        "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2"
+      ],
+      "PetsApi": [
+        "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1"
+      ],
+      "PettypesApi": [
+        "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1"
+      ],
+      "RoleDto": [
+        "org.springframework.samples.petclinic.mapper.UserMapper"
+      ],
+      "SpecialtiesApi": [
+        "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1"
+      ],
+      "SpecialtyDto": [
+        "org.springframework.samples.petclinic.mapper.SpecialtyMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1"
+      ],
+      "UserDto": [
+        "org.springframework.samples.petclinic.mapper.UserMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1"
+      ],
+      "UsersApi": [
+        "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1"
+      ],
+      "ValidationMessageDto": [
+        "org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice"
+      ],
+      "VetDto": [
+        "org.springframework.samples.petclinic.mapper.VetMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1"
+      ],
+      "VetFieldsDto": [
+        "org.springframework.samples.petclinic.mapper.VetMapper"
+      ],
+      "VetsApi": [
+        "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1"
+      ],
+      "VisitDto": [
+        "org.springframework.samples.petclinic.mapper.VisitMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1"
+      ],
+      "VisitFieldsDto": [
+        "org.springframework.samples.petclinic.mapper.VisitMapper",
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1"
+      ],
+      "VisitsApi": [
+        "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1"
+      ],
+      "org.springframework.samples.petclinic.rest.api": [
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2",
+        "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2"
+      ],
+      "org.springframework.samples.petclinic.rest.dto": [
+        "org.springframework.samples.petclinic.mapper.OwnerMapper",
+        "org.springframework.samples.petclinic.mapper.PetMapper",
+        "org.springframework.samples.petclinic.mapper.PetTypeMapper",
+        "org.springframework.samples.petclinic.mapper.SpecialtyMapper",
+        "org.springframework.samples.petclinic.mapper.UserMapper",
+        "org.springframework.samples.petclinic.mapper.VetMapper",
+        "org.springframework.samples.petclinic.mapper.VisitMapper",
+        "org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice",
+        "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1",
+        "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2",
+        "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2"
+      ]
+    },
+    "uncompilableMethods": [
+      "org.springframework.samples.petclinic.mapper.OwnerMapper#<clinit>",
+      "org.springframework.samples.petclinic.mapper.OwnerMapper#toOwnerPageDto",
+      "org.springframework.samples.petclinic.mapper.PetMapper#<clinit>",
+      "org.springframework.samples.petclinic.mapper.PetMapper#toPetPageDto",
+      "org.springframework.samples.petclinic.mapper.PetTypeMapper#<clinit>",
+      "org.springframework.samples.petclinic.mapper.SpecialtyMapper#<clinit>",
+      "org.springframework.samples.petclinic.mapper.UserMapper#<clinit>",
+      "org.springframework.samples.petclinic.mapper.VetMapper#<clinit>",
+      "org.springframework.samples.petclinic.mapper.VisitMapper#<clinit>",
+      "org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice#detailBuild",
+      "org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice#handleMethodArgumentNotValidException",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addOwner",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addVisitToOwner",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#deleteOwner",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#getOwner",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#getOwnersPet",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#listOwners",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#updateOwner",
+      "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#updateOwnersPet",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#deletePet",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#getPet",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#listPets",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#updatePet",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#addPetType",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#deletePetType",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#getPetType",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#listPetTypes",
+      "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#updatePetType",
+      "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#addSpecialty",
+      "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#deleteSpecialty",
+      "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#getSpecialty",
+      "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#listSpecialties",
+      "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#updateSpecialty",
+      "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1#addUser",
+      "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#addVet",
+      "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#deleteVet",
+      "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#getVet",
+      "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#listVets",
+      "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#updateVet",
+      "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#addVisit",
+      "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#deleteVisit",
+      "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#getVisit",
+      "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#listVisits",
+      "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#updateVisit",
+      "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2#listOwnersPage",
+      "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2#<init>",
+      "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2#listPetsPage"
+    ],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest",
+      "requested": "3c1dadd3bcc6a1f2280382244d3681e6a23802a1",
+      "commit": "3c1dadd3bcc6a1f2280382244d3681e6a23802a1"
+    }
+  },
+  "types": [
+    {
+      "name": "org.springframework.samples.petclinic.model.BaseEntity",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "id": "java.lang.Integer"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.NamedEntity",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "name": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Owner]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "address": "java.lang.String",
+        "city": "java.lang.String",
+        "telephone": "java.lang.String",
+        "pets": "org.springframework.samples.petclinic.model.Pet"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.Person",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "firstName": "java.lang.String",
+        "lastName": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Pet]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "birthDate": "java.time.LocalDate",
+        "type": "org.springframework.samples.petclinic.model.PetType",
+        "owner": "org.springframework.samples.petclinic.model.Owner",
+        "visits": "org.springframework.samples.petclinic.model.Visit"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.PetType]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.Role",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "ENTITY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Role]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "user": "org.springframework.samples.petclinic.model.User",
+        "name": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Specialty]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.User",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.User]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "username"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "username": "java.lang.String",
+        "password": "java.lang.String",
+        "enabled": "java.lang.Boolean",
+        "roles": "org.springframework.samples.petclinic.model.Role"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Vet]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "specialties": "org.springframework.samples.petclinic.model.Specialty"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Visit]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "date": "java.time.LocalDate",
+        "description": "java.lang.String",
+        "pet": "org.springframework.samples.petclinic.model.Pet"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.OwnerRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.OwnerRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Owner"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.PetRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.PetRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Pet"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.PetTypeRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.PetType"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.SpecialtyRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Specialty"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.UserRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.UserRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.User"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.VetRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.VetRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Vet"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.VisitRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.VisitRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Visit"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jdbc.JdbcOwnerRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Owner"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "namedParameterJdbcTemplate": "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate",
+        "insertOwner": "org.springframework.jdbc.core.simple.SimpleJdbcInsert"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcPet",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "typeId": "int",
+        "ownerId": "int"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jdbc.JdbcPetRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Pet"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "namedParameterJdbcTemplate": "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate",
+        "insertPet": "org.springframework.jdbc.core.simple.SimpleJdbcInsert",
+        "ownerRepository": "org.springframework.samples.petclinic.repository.OwnerRepository"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRowMapper",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jdbc.JdbcPetTypeRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.PetType"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "namedParameterJdbcTemplate": "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate",
+        "insertPetType": "org.springframework.jdbc.core.simple.SimpleJdbcInsert"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetVisitExtractor",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jdbc.JdbcSpecialtyRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Specialty"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "namedParameterJdbcTemplate": "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate",
+        "insertSpecialty": "org.springframework.jdbc.core.simple.SimpleJdbcInsert"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jdbc.JdbcUserRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.User"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "namedParameterJdbcTemplate": "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate",
+        "insertUser": "org.springframework.jdbc.core.simple.SimpleJdbcInsert"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jdbc.JdbcVetRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Vet"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "jdbcTemplate": "org.springframework.jdbc.core.JdbcTemplate",
+        "namedParameterJdbcTemplate": "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate",
+        "insertVet": "org.springframework.jdbc.core.simple.SimpleJdbcInsert"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jdbc.JdbcVisitRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Visit"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "insertVisit": "org.springframework.jdbc.core.simple.SimpleJdbcInsert",
+        "namedParameterJdbcTemplate": "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl$JdbcVisitRowMapperExt",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRowMapper",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jpa.JpaOwnerRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jpa.JpaOwnerRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Owner"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jpa.JpaPetRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Pet"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jpa.JpaPetTypeRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.PetType"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jpa.JpaSpecialtyRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Specialty"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jpa.JpaUserRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.User"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jpa.JpaVetRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Vet"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.jpa.JpaVisitRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.jpa.JpaVisitRepositoryImpl]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Visit"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.PetRepositoryOverride",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.PetTypeRepositoryOverride",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpecialtyRepositoryOverride",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataOwnerRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.springdatajpa.SpringDataOwnerRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Owner"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.springdatajpa.SpringDataPetRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Pet"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.springdatajpa.SpringDataPetTypeRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.PetType"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.springdatajpa.SpringDataSpecialtyRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Specialty"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataUserRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.springdatajpa.SpringDataUserRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.User"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVetRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.springdatajpa.SpringDataVetRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Vet"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repository.springdatajpa.SpringDataVisitRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "org.springframework.samples.petclinic.model.Visit"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepositoryImpl",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "em": "jakarta.persistence.EntityManager"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.repository.springdatajpa.VisitRepositoryOverride",
+      "kind": "INTERFACE",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "repository",
+          "abbreviation": "repository"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "clinicService": "org.springframework.samples.petclinic.service.ClinicService",
+        "ownerMapper": "org.springframework.samples.petclinic.mapper.OwnerMapper",
+        "petMapper": "org.springframework.samples.petclinic.mapper.PetMapper",
+        "visitMapper": "org.springframework.samples.petclinic.mapper.VisitMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "clinicService": "org.springframework.samples.petclinic.service.ClinicService",
+        "petMapper": "org.springframework.samples.petclinic.mapper.PetMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "clinicService": "org.springframework.samples.petclinic.service.ClinicService",
+        "petTypeMapper": "org.springframework.samples.petclinic.mapper.PetTypeMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v1.RootRestControllerV1",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "servletContextPath": "java.lang.String"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "clinicService": "org.springframework.samples.petclinic.service.ClinicService",
+        "specialtyMapper": "org.springframework.samples.petclinic.mapper.SpecialtyMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "userService": "org.springframework.samples.petclinic.service.UserService",
+        "userMapper": "org.springframework.samples.petclinic.mapper.UserMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "clinicService": "org.springframework.samples.petclinic.service.ClinicService",
+        "vetMapper": "org.springframework.samples.petclinic.mapper.VetMapper",
+        "specialtyMapper": "org.springframework.samples.petclinic.mapper.SpecialtyMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "clinicService": "org.springframework.samples.petclinic.service.ClinicService",
+        "visitMapper": "org.springframework.samples.petclinic.mapper.VisitMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters-2",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "clinicService": "org.springframework.samples.petclinic.service.ClinicService",
+        "ownerMapper": "org.springframework.samples.petclinic.mapper.OwnerMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "primary-adapters-2",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "rest",
+          "abbreviation": "rest"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "clinicService": "org.springframework.samples.petclinic.service.ClinicService",
+        "petMapper": "org.springframework.samples.petclinic.mapper.PetMapper"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.service.ClinicService",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "service",
+          "abbreviation": "service"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "service",
+          "abbreviation": "service"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "petRepository": "org.springframework.samples.petclinic.repository.PetRepository",
+        "vetRepository": "org.springframework.samples.petclinic.repository.VetRepository",
+        "ownerRepository": "org.springframework.samples.petclinic.repository.OwnerRepository",
+        "visitRepository": "org.springframework.samples.petclinic.repository.VisitRepository",
+        "specialtyRepository": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+        "petTypeRepository": "org.springframework.samples.petclinic.repository.PetTypeRepository"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.service.UserService",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "service",
+          "abbreviation": "service"
+        },
+        "module": "spring-petclinic-rest"
+      }
+    },
+    {
+      "name": "org.springframework.samples.petclinic.service.UserServiceImpl",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "service",
+          "abbreviation": "service"
+        },
+        "module": "spring-petclinic-rest"
+      },
+      "fields": {
+        "userRepository": "org.springframework.samples.petclinic.repository.UserRepository"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "org.springframework.samples.petclinic.model.User",
+      "to": "org.springframework.samples.petclinic.model.Role",
+      "kind": "CONTAINS",
+      "label": "roles",
+      "cardinality": "MANY"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.OwnerRepository",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.PetRepository",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.PetRepository",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.UserRepository",
+      "to": "org.springframework.samples.petclinic.model.User",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.VetRepository",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.VisitRepository",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+      "kind": "USES",
+      "label": "ownerRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.PetRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.User",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.UserRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.VetRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaOwnerRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaOwnerRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.PetRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.User",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.UserRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.VetRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaVisitRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.jpa.JpaVisitRepositoryImpl",
+      "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataOwnerRepository",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataOwnerRepository",
+      "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository",
+      "to": "org.springframework.samples.petclinic.repository.PetRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepository",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepository",
+      "to": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepository",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepository",
+      "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataUserRepository",
+      "to": "org.springframework.samples.petclinic.model.User",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataUserRepository",
+      "to": "org.springframework.samples.petclinic.repository.UserRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVetRepository",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVetRepository",
+      "to": "org.springframework.samples.petclinic.repository.VetRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepository",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepository",
+      "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "USES",
+      "label": "deleteOwner",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "USES",
+      "label": "saveOwner",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "PROVIDES",
+      "label": "findAllOwners",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "PROVIDES",
+      "label": "findOwnerById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "PROVIDES",
+      "label": "findOwnerByLastName",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "PROVIDES",
+      "label": "findOwners",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "USES",
+      "label": "deletePet",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "USES",
+      "label": "savePet",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "PROVIDES",
+      "label": "findAllPets",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "PROVIDES",
+      "label": "findPetById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "PROVIDES",
+      "label": "findPets",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "USES",
+      "label": "deletePetType",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "USES",
+      "label": "savePetType",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "PROVIDES",
+      "label": "findAllPetTypes",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "PROVIDES",
+      "label": "findPetTypeById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "PROVIDES",
+      "label": "findPetTypes",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "USES",
+      "label": "deleteSpecialty",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "USES",
+      "label": "saveSpecialty",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "PROVIDES",
+      "label": "findAllSpecialties",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "PROVIDES",
+      "label": "findSpecialtiesByNameIn",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "PROVIDES",
+      "label": "findSpecialtyById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "USES",
+      "label": "deleteVet",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "USES",
+      "label": "saveVet",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "PROVIDES",
+      "label": "findAllVets",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "PROVIDES",
+      "label": "findVetById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "PROVIDES",
+      "label": "findVets",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "USES",
+      "label": "deleteVisit",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "USES",
+      "label": "saveVisit",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "PROVIDES",
+      "label": "findAllVisits",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "PROVIDES",
+      "label": "findVisitById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicService",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "PROVIDES",
+      "label": "findVisitsByPetId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "USES",
+      "label": "deleteOwner",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "USES",
+      "label": "saveOwner",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "PROVIDES",
+      "label": "findAllOwners",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "PROVIDES",
+      "label": "findOwnerById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "PROVIDES",
+      "label": "findOwnerByLastName",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Owner",
+      "kind": "PROVIDES",
+      "label": "findOwners",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "USES",
+      "label": "deletePet",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "USES",
+      "label": "savePet",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "PROVIDES",
+      "label": "findAllPets",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "PROVIDES",
+      "label": "findPetById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Pet",
+      "kind": "PROVIDES",
+      "label": "findPets",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "USES",
+      "label": "deletePetType",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "USES",
+      "label": "savePetType",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "PROVIDES",
+      "label": "findAllPetTypes",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "PROVIDES",
+      "label": "findPetTypeById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.PetType",
+      "kind": "PROVIDES",
+      "label": "findPetTypes",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "USES",
+      "label": "deleteSpecialty",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "USES",
+      "label": "saveSpecialty",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "PROVIDES",
+      "label": "findAllSpecialties",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "PROVIDES",
+      "label": "findSpecialtiesByNameIn",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Specialty",
+      "kind": "PROVIDES",
+      "label": "findSpecialtyById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "USES",
+      "label": "deleteVet",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "USES",
+      "label": "saveVet",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "PROVIDES",
+      "label": "findAllVets",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "PROVIDES",
+      "label": "findVetById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Vet",
+      "kind": "PROVIDES",
+      "label": "findVets",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "USES",
+      "label": "deleteVisit",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "USES",
+      "label": "saveVisit",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "PROVIDES",
+      "label": "findAllVisits",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "PROVIDES",
+      "label": "findVisitById",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.Visit",
+      "kind": "PROVIDES",
+      "label": "findVisitsByPetId",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+      "kind": "USES",
+      "label": "ownerRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.repository.PetRepository",
+      "kind": "USES",
+      "label": "petRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+      "kind": "USES",
+      "label": "petTypeRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+      "kind": "USES",
+      "label": "specialtyRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.repository.VetRepository",
+      "kind": "USES",
+      "label": "vetRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+      "kind": "USES",
+      "label": "visitRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+      "to": "org.springframework.samples.petclinic.service.ClinicService",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.UserService",
+      "to": "org.springframework.samples.petclinic.model.User",
+      "kind": "USES",
+      "label": "saveUser",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+      "to": "org.springframework.samples.petclinic.model.User",
+      "kind": "USES",
+      "label": "saveUser",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+      "to": "org.springframework.samples.petclinic.repository.UserRepository",
+      "kind": "USES",
+      "label": "userRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+      "to": "org.springframework.samples.petclinic.service.UserService",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    }
+  ],
+  "findings": [
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.model.BaseEntity",
+      "message": "org.springframework.samples.petclinic.model.BaseEntity has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.model.NamedEntity",
+      "message": "org.springframework.samples.petclinic.model.NamedEntity has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.model.Person",
+      "message": "org.springframework.samples.petclinic.model.Person has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcPet",
+      "message": "org.springframework.samples.petclinic.repository.jdbc.JdbcPet has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRowMapper",
+      "message": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRowMapper has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetVisitExtractor",
+      "message": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetVisitExtractor has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRowMapper",
+      "message": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRowMapper has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.springdatajpa.PetRepositoryOverride",
+      "message": "org.springframework.samples.petclinic.repository.springdatajpa.PetRepositoryOverride has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.springdatajpa.PetTypeRepositoryOverride",
+      "message": "org.springframework.samples.petclinic.repository.springdatajpa.PetTypeRepositoryOverride has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpecialtyRepositoryOverride",
+      "message": "org.springframework.samples.petclinic.repository.springdatajpa.SpecialtyRepositoryOverride has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepositoryImpl",
+      "message": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepositoryImpl has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepositoryImpl",
+      "message": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepositoryImpl has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepositoryImpl",
+      "message": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepositoryImpl has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepositoryImpl",
+      "message": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepositoryImpl has no role."
+    },
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.springframework.samples.petclinic.repository.springdatajpa.VisitRepositoryOverride",
+      "message": "org.springframework.samples.petclinic.repository.springdatajpa.VisitRepositoryOverride has no role."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.ClinicService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.OwnerMapper",
+          "org.springframework.samples.petclinic.mapper.PetMapper",
+          "org.springframework.samples.petclinic.mapper.VisitMapper"
+        ]
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.ClinicService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.PetMapper"
+        ]
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.ClinicService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.PetTypeMapper"
+        ]
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v1.RootRestControllerV1",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.ClinicService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.SpecialtyMapper"
+        ]
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.UserService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.UserMapper"
+        ]
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.ClinicService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.VetMapper",
+          "org.springframework.samples.petclinic.mapper.SpecialtyMapper"
+        ]
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.ClinicService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.VisitMapper"
+        ]
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.ClinicService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.OwnerMapper"
+        ]
+      },
+      {
+        "type": "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2",
+        "apis": [],
+        "services": [
+          "org.springframework.samples.petclinic.service.ClinicService"
+        ],
+        "requestModels": [],
+        "mappers": [
+          "org.springframework.samples.petclinic.mapper.PetMapper"
+        ]
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [
+        {
+          "type": "org.springframework.samples.petclinic.model.Owner",
+          "table": "owners",
+          "members": [
+            {
+              "name": "address",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "address"
+            },
+            {
+              "name": "city",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "city"
+            },
+            {
+              "name": "telephone",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "telephone"
+            },
+            {
+              "name": "pets",
+              "type": "Set<Pet>",
+              "kind": "COLUMN",
+              "column": "pets"
+            },
+            {
+              "name": "firstName",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "first_name"
+            },
+            {
+              "name": "lastName",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "last_name"
+            },
+            {
+              "name": "id",
+              "type": "Integer",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.Pet",
+          "table": "pets",
+          "members": [
+            {
+              "name": "birthDate",
+              "type": "LocalDate",
+              "kind": "COLUMN",
+              "column": "birth_date"
+            },
+            {
+              "name": "type",
+              "type": "PetType",
+              "kind": "COLUMN",
+              "column": "type_id"
+            },
+            {
+              "name": "owner",
+              "type": "Owner",
+              "kind": "COLUMN",
+              "column": "owner_id"
+            },
+            {
+              "name": "visits",
+              "type": "Set<Visit>",
+              "kind": "COLUMN",
+              "column": "visits"
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "name"
+            },
+            {
+              "name": "id",
+              "type": "Integer",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.PetType",
+          "table": "types",
+          "members": [
+            {
+              "name": "name",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "name"
+            },
+            {
+              "name": "id",
+              "type": "Integer",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.Role",
+          "table": "roles",
+          "members": [
+            {
+              "name": "user",
+              "type": "User",
+              "kind": "COLUMN",
+              "column": "username"
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "role"
+            },
+            {
+              "name": "id",
+              "type": "Integer",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.Specialty",
+          "table": "specialties",
+          "members": [
+            {
+              "name": "name",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "name"
+            },
+            {
+              "name": "id",
+              "type": "Integer",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.User",
+          "table": "users",
+          "members": [
+            {
+              "name": "username",
+              "type": "String",
+              "kind": "PRIMARY_KEY",
+              "column": "username"
+            },
+            {
+              "name": "password",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "password"
+            },
+            {
+              "name": "enabled",
+              "type": "Boolean",
+              "kind": "COLUMN",
+              "column": "enabled"
+            },
+            {
+              "name": "roles",
+              "type": "Set<Role>",
+              "kind": "COLUMN",
+              "column": "roles"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.Vet",
+          "table": "vets",
+          "members": [
+            {
+              "name": "specialties",
+              "type": "Set<Specialty>",
+              "kind": "COLUMN",
+              "column": "specialties"
+            },
+            {
+              "name": "firstName",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "first_name"
+            },
+            {
+              "name": "lastName",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "last_name"
+            },
+            {
+              "name": "id",
+              "type": "Integer",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.Visit",
+          "table": "visits",
+          "members": [
+            {
+              "name": "date",
+              "type": "LocalDate",
+              "kind": "COLUMN",
+              "column": "visit_date"
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "description"
+            },
+            {
+              "name": "pet",
+              "type": "Pet",
+              "kind": "COLUMN",
+              "column": "pet_id"
+            },
+            {
+              "name": "id",
+              "type": "Integer",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        }
+      ],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "useCases": [
+    {
+      "entry": "org.springframework.samples.petclinic.service.ClinicService",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.service.ClinicService",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.Pet",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.PetType",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.PetRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.VetRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jpa.JpaOwnerRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jpa.JpaVisitRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataOwnerRepository",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepository",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepository",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVetRepository",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepository",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "org.springframework.samples.petclinic.model.Owner",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "org.springframework.samples.petclinic.model.Pet",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "org.springframework.samples.petclinic.model.PetType",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "org.springframework.samples.petclinic.model.Specialty",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "org.springframework.samples.petclinic.model.Vet",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "org.springframework.samples.petclinic.model.Visit",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "owners",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES",
+            "CONSUMES"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "name": "pets",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES",
+            "CONSUMES"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "name": "specialties",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES",
+            "CONSUMES"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "name": "types",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES",
+            "CONSUMES"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "name": "vets",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES",
+            "CONSUMES"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "name": "visits",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES",
+            "CONSUMES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "to": "org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "to": "org.springframework.samples.petclinic.repository.jpa.JpaOwnerRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "to": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataOwnerRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.PetRepository",
+          "to": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.PetRepository",
+          "to": "org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.PetRepository",
+          "to": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+          "to": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+          "to": "org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+          "to": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "to": "org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "to": "org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "to": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.VetRepository",
+          "to": "org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.VetRepository",
+          "to": "org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.VetRepository",
+          "to": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVetRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "to": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "to": "org.springframework.samples.petclinic.repository.jpa.JpaVisitRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "to": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcOwnerRepositoryImpl",
+          "to": "TABLE:owners"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetRepositoryImpl",
+          "to": "TABLE:pets"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcPetTypeRepositoryImpl",
+          "to": "TABLE:types"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl",
+          "to": "TABLE:specialties"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl",
+          "to": "TABLE:vets"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcVisitRepositoryImpl",
+          "to": "TABLE:visits"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jpa.JpaOwnerRepositoryImpl",
+          "to": "TABLE:owners"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jpa.JpaPetRepositoryImpl",
+          "to": "TABLE:pets"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jpa.JpaPetTypeRepositoryImpl",
+          "to": "TABLE:types"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl",
+          "to": "TABLE:specialties"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jpa.JpaVetRepositoryImpl",
+          "to": "TABLE:vets"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jpa.JpaVisitRepositoryImpl",
+          "to": "TABLE:visits"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataOwnerRepository",
+          "to": "TABLE:owners"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetRepository",
+          "to": "TABLE:pets"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataPetTypeRepository",
+          "to": "TABLE:types"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataSpecialtyRepository",
+          "to": "TABLE:specialties"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVetRepository",
+          "to": "TABLE:vets"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataVisitRepository",
+          "to": "TABLE:visits"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+          "to": "org.springframework.samples.petclinic.service.ClinicService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1",
+          "to": "org.springframework.samples.petclinic.service.ClinicService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1",
+          "to": "org.springframework.samples.petclinic.service.ClinicService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1",
+          "to": "org.springframework.samples.petclinic.service.ClinicService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1",
+          "to": "org.springframework.samples.petclinic.service.ClinicService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1",
+          "to": "org.springframework.samples.petclinic.service.ClinicService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2",
+          "to": "org.springframework.samples.petclinic.service.ClinicService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2",
+          "to": "org.springframework.samples.petclinic.service.ClinicService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicService",
+          "to": "org.springframework.samples.petclinic.service.ClinicServiceImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "to": "org.springframework.samples.petclinic.model.Pet"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "to": "org.springframework.samples.petclinic.model.PetType"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "to": "org.springframework.samples.petclinic.repository.OwnerRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "to": "org.springframework.samples.petclinic.repository.PetRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "to": "org.springframework.samples.petclinic.repository.PetTypeRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "to": "org.springframework.samples.petclinic.repository.VetRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "to": "org.springframework.samples.petclinic.repository.VisitRepository"
+        }
+      ],
+      "steps": [
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "savePet",
+          "to": "org.springframework.samples.petclinic.model.Pet",
+          "called": "getType",
+          "line": 215
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "savePet",
+          "to": "org.springframework.samples.petclinic.model.Pet",
+          "called": "setType",
+          "line": 215
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "savePet",
+          "to": "org.springframework.samples.petclinic.model.PetType",
+          "called": "getId",
+          "line": 215
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "deleteOwner",
+          "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "called": "delete",
+          "line": 143
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findAllOwners",
+          "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "called": "findAll",
+          "line": 128
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findOwnerById",
+          "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "called": "findById",
+          "line": 203
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findOwnerByLastName",
+          "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "called": "findByLastName",
+          "line": 242
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findOwners",
+          "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "called": "findAll",
+          "line": 137
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findOwners",
+          "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "called": "findByLastName",
+          "line": 135
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "saveOwner",
+          "to": "org.springframework.samples.petclinic.repository.OwnerRepository",
+          "called": "save",
+          "line": 235
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "deletePet",
+          "to": "org.springframework.samples.petclinic.repository.PetRepository",
+          "called": "delete",
+          "line": 80
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findAllPets",
+          "to": "org.springframework.samples.petclinic.repository.PetRepository",
+          "called": "findAll",
+          "line": 68
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findPetById",
+          "to": "org.springframework.samples.petclinic.repository.PetRepository",
+          "called": "findById",
+          "line": 209
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findPetTypes",
+          "to": "org.springframework.samples.petclinic.repository.PetRepository",
+          "called": "findPetTypes",
+          "line": 197
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findPets",
+          "to": "org.springframework.samples.petclinic.repository.PetRepository",
+          "called": "findAll",
+          "line": 74
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "savePet",
+          "to": "org.springframework.samples.petclinic.repository.PetRepository",
+          "called": "save",
+          "line": 216
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "deletePetType",
+          "to": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+          "called": "delete",
+          "line": 167
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findAllPetTypes",
+          "to": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+          "called": "findAll",
+          "line": 155
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findPetTypeById",
+          "to": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+          "called": "findById",
+          "line": 149
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "savePetType",
+          "to": "org.springframework.samples.petclinic.repository.PetTypeRepository",
+          "called": "save",
+          "line": 161
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "deleteSpecialty",
+          "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "called": "delete",
+          "line": 191
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findAllSpecialties",
+          "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "called": "findAll",
+          "line": 179
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findSpecialtiesByNameIn",
+          "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "called": "findSpecialtiesByNameIn",
+          "line": 254
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findSpecialtyById",
+          "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "called": "findById",
+          "line": 173
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "saveSpecialty",
+          "to": "org.springframework.samples.petclinic.repository.SpecialtyRepository",
+          "called": "save",
+          "line": 185
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "deleteVet",
+          "to": "org.springframework.samples.petclinic.repository.VetRepository",
+          "called": "delete",
+          "line": 122
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findAllVets",
+          "to": "org.springframework.samples.petclinic.repository.VetRepository",
+          "called": "findAll",
+          "line": 110
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findVetById",
+          "to": "org.springframework.samples.petclinic.repository.VetRepository",
+          "called": "findById",
+          "line": 104
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findVets",
+          "to": "org.springframework.samples.petclinic.repository.VetRepository",
+          "called": "findAll",
+          "line": 229
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "saveVet",
+          "to": "org.springframework.samples.petclinic.repository.VetRepository",
+          "called": "save",
+          "line": 116
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "deleteVisit",
+          "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "called": "delete",
+          "line": 98
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findAllVisits",
+          "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "called": "findAll",
+          "line": 92
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findVisitById",
+          "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "called": "findById",
+          "line": 86
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "findVisitsByPetId",
+          "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "called": "findByPetId",
+          "line": 248
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.ClinicServiceImpl",
+          "method": "saveVisit",
+          "to": "org.springframework.samples.petclinic.repository.VisitRepository",
+          "called": "save",
+          "line": 222
+        }
+      ]
+    },
+    {
+      "entry": "org.springframework.samples.petclinic.service.UserService",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.service.UserService",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.Role",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.model.User",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.UserRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataUserRepository",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "org.springframework.samples.petclinic.model.User",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "users",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "org.springframework.samples.petclinic.repository.UserRepository",
+          "to": "org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.UserRepository",
+          "to": "org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.UserRepository",
+          "to": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataUserRepository"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jdbc.JdbcUserRepositoryImpl",
+          "to": "TABLE:users"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.jpa.JpaUserRepositoryImpl",
+          "to": "TABLE:users"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.repository.springdatajpa.SpringDataUserRepository",
+          "to": "TABLE:users"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1",
+          "to": "org.springframework.samples.petclinic.service.UserService"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserService",
+          "to": "org.springframework.samples.petclinic.service.UserServiceImpl"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "to": "org.springframework.samples.petclinic.model.Role"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "to": "org.springframework.samples.petclinic.model.User"
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "to": "org.springframework.samples.petclinic.repository.UserRepository"
+        }
+      ],
+      "steps": [
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "method": "saveUser",
+          "to": "org.springframework.samples.petclinic.model.Role",
+          "called": "getName",
+          "line": 25
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "method": "saveUser",
+          "to": "org.springframework.samples.petclinic.model.Role",
+          "called": "getUser",
+          "line": 29
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "method": "saveUser",
+          "to": "org.springframework.samples.petclinic.model.Role",
+          "called": "setName",
+          "line": 26
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "method": "saveUser",
+          "to": "org.springframework.samples.petclinic.model.Role",
+          "called": "setUser",
+          "line": 30
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "method": "saveUser",
+          "to": "org.springframework.samples.petclinic.model.User",
+          "called": "getRoles",
+          "line": 20
+        },
+        {
+          "from": "org.springframework.samples.petclinic.service.UserServiceImpl",
+          "method": "saveUser",
+          "to": "org.springframework.samples.petclinic.repository.UserRepository",
+          "called": "save",
+          "line": 34
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-ClinicServiceImpl",
+      "title": "Sequence ClinicServiceImpl",
+      "subject": "org.springframework.samples.petclinic.service.ClinicService",
+      "plantUml": "sequences/sequence-ClinicServiceImpl.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-UserServiceImpl",
+      "title": "Sequence UserServiceImpl",
+      "subject": "org.springframework.samples.petclinic.service.UserService",
+      "plantUml": "sequences/sequence-UserServiceImpl.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_OVERVIEW",
+      "id": "overview",
+      "title": "Overview",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Owner",
+      "title": "Aggregate Owner",
+      "subject": "org.springframework.samples.petclinic.model.Owner",
+      "nomnoml": "domain/aggregate-Owner.svg",
+      "plantUml": "domain/aggregate-Owner.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Pet",
+      "title": "Aggregate Pet",
+      "subject": "org.springframework.samples.petclinic.model.Pet",
+      "nomnoml": "domain/aggregate-Pet.svg",
+      "plantUml": "domain/aggregate-Pet.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-PetType",
+      "title": "Aggregate PetType",
+      "subject": "org.springframework.samples.petclinic.model.PetType",
+      "nomnoml": "domain/aggregate-PetType.svg",
+      "plantUml": "domain/aggregate-PetType.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Specialty",
+      "title": "Aggregate Specialty",
+      "subject": "org.springframework.samples.petclinic.model.Specialty",
+      "nomnoml": "domain/aggregate-Specialty.svg",
+      "plantUml": "domain/aggregate-Specialty.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-User",
+      "title": "Aggregate User",
+      "subject": "org.springframework.samples.petclinic.model.User",
+      "nomnoml": "domain/aggregate-User.svg",
+      "plantUml": "domain/aggregate-User.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Vet",
+      "title": "Aggregate Vet",
+      "subject": "org.springframework.samples.petclinic.model.Vet",
+      "nomnoml": "domain/aggregate-Vet.svg",
+      "plantUml": "domain/aggregate-Vet.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Visit",
+      "title": "Aggregate Visit",
+      "subject": "org.springframework.samples.petclinic.model.Visit",
+      "nomnoml": "domain/aggregate-Visit.svg",
+      "plantUml": "domain/aggregate-Visit.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_OVERVIEW",
+      "id": "adapter-in-overview",
+      "title": "Inbound adapter overview",
+      "nomnoml": "adapter-in/adapter-in-overview.svg",
+      "plantUml": "adapter-in/adapter-in-overview.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-OwnerRestControllerV1",
+      "title": "Inbound adapter OwnerRestControllerV1",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+      "nomnoml": "adapter-in/adapter-in-OwnerRestControllerV1.svg",
+      "plantUml": "adapter-in/adapter-in-OwnerRestControllerV1.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-PetRestControllerV1",
+      "title": "Inbound adapter PetRestControllerV1",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1",
+      "nomnoml": "adapter-in/adapter-in-PetRestControllerV1.svg",
+      "plantUml": "adapter-in/adapter-in-PetRestControllerV1.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-PetTypeRestControllerV1",
+      "title": "Inbound adapter PetTypeRestControllerV1",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1",
+      "nomnoml": "adapter-in/adapter-in-PetTypeRestControllerV1.svg",
+      "plantUml": "adapter-in/adapter-in-PetTypeRestControllerV1.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-RootRestControllerV1",
+      "title": "Inbound adapter RootRestControllerV1",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.RootRestControllerV1",
+      "nomnoml": "adapter-in/adapter-in-RootRestControllerV1.svg",
+      "plantUml": "adapter-in/adapter-in-RootRestControllerV1.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SpecialtyRestControllerV1",
+      "title": "Inbound adapter SpecialtyRestControllerV1",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1",
+      "nomnoml": "adapter-in/adapter-in-SpecialtyRestControllerV1.svg",
+      "plantUml": "adapter-in/adapter-in-SpecialtyRestControllerV1.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-UserRestControllerV1",
+      "title": "Inbound adapter UserRestControllerV1",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1",
+      "nomnoml": "adapter-in/adapter-in-UserRestControllerV1.svg",
+      "plantUml": "adapter-in/adapter-in-UserRestControllerV1.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-VetRestControllerV1",
+      "title": "Inbound adapter VetRestControllerV1",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1",
+      "nomnoml": "adapter-in/adapter-in-VetRestControllerV1.svg",
+      "plantUml": "adapter-in/adapter-in-VetRestControllerV1.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-VisitRestControllerV1",
+      "title": "Inbound adapter VisitRestControllerV1",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1",
+      "nomnoml": "adapter-in/adapter-in-VisitRestControllerV1.svg",
+      "plantUml": "adapter-in/adapter-in-VisitRestControllerV1.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-OwnerRestControllerV2",
+      "title": "Inbound adapter OwnerRestControllerV2",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2",
+      "nomnoml": "adapter-in/adapter-in-OwnerRestControllerV2.svg",
+      "plantUml": "adapter-in/adapter-in-OwnerRestControllerV2.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-PetRestControllerV2",
+      "title": "Inbound adapter PetRestControllerV2",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2",
+      "nomnoml": "adapter-in/adapter-in-PetRestControllerV2.svg",
+      "plantUml": "adapter-in/adapter-in-PetRestControllerV2.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_OVERVIEW",
+      "id": "adapter-out-overview",
+      "title": "Outbound adapter overview",
+      "nomnoml": "adapter-out/adapter-out-overview.svg",
+      "plantUml": "adapter-out/adapter-out-overview.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-ClinicService",
+      "title": "Use case ClinicService",
+      "subject": "org.springframework.samples.petclinic.service.ClinicService",
+      "nomnoml": "use-cases/use-case-ClinicService.svg",
+      "plantUml": "use-cases/use-case-ClinicService.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-UserService",
+      "title": "Use case UserService",
+      "subject": "org.springframework.samples.petclinic.service.UserService",
+      "nomnoml": "use-cases/use-case-UserService.svg",
+      "plantUml": "use-cases/use-case-UserService.plantuml.svg"
+    }
+  ]
+}

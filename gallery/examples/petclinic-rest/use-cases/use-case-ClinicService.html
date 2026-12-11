@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use case ClinicService</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Use case ClinicService</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.2.0</footer>
+<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.PP:fill=#D5E8D4 bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<R> Repository]
+[<PP> PrimaryPort]
+[<CT> Controller]
+[<AD> Adapter]
+[<TB> Table]
+[<ND> More]
+]
+[<LGS> Layers |
+model — model
+repository — repository
+rest — rest
+service — service
+]
+[<LGS> Modules |
+spr — spring-petclinic-rest
+]
+]
+[<AF> Callers <<Layer>>|
+[<CT> ⟦rest:spr⟧ OwnerRestControllerV1 <<Controller>> ]
+[<CT> ⟦rest:spr⟧ OwnerRestControllerV2 <<Controller>> ]
+[<CT> ⟦rest:spr⟧ PetRestControllerV1 <<Controller>> ]
+[<CT> ⟦rest:spr⟧ PetRestControllerV2 <<Controller>> ]
+[<CT> ⟦rest:spr⟧ PetTypeRestControllerV1 <<Controller>> ]
+[<CT> ⟦rest:spr⟧ SpecialtyRestControllerV1 <<Controller>> ]
+[<CT> ⟦rest:spr⟧ VetRestControllerV1 <<Controller>> ]
+[<CT> ⟦rest:spr⟧ VisitRestControllerV1 <<Controller>> ]
+]
+[<AF> Use case <<Layer>>|
+[<PP> ⟦service:spr⟧ ClinicService <<PrimaryPort>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<AR> ⟦model:spr⟧ Pet <<AggregateRoot>> ]
+[<AR> ⟦model:spr⟧ PetType <<AggregateRoot>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<R> ⟦repository:spr⟧ OwnerRepository <<Repository>> ]
+[<R> ⟦repository:spr⟧ PetRepository <<Repository>> ]
+[<R> ⟦repository:spr⟧ PetTypeRepository <<Repository>> ]
+[<R> ⟦repository:spr⟧ SpecialtyRepository <<Repository>> ]
+[<R> ⟦repository:spr⟧ VetRepository <<Repository>> ]
+[<R> ⟦repository:spr⟧ VisitRepository <<Repository>> ]
+]
+[<AF> Outbound adapters <<Layer>>|
+[<AD> ⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JdbcPetRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JdbcVetRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JpaOwnerRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JpaPetRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JpaVetRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ JpaVisitRepositoryImpl <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ SpringDataOwnerRepository <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ SpringDataPetRepository <<Adapter>> ]
+[<AD> ⟦repository:spr⟧ SpringDataPetTypeRepository <<Adapter>> ]
+[<ND> + 3 more <<More>> ]
+]
+[<AF> Endpoints <<Layer>>|
+[<TB> owners (W) <<Table>> ]
+[<TB> pets (W) <<Table>> ]
+[<TB> specialties (W) <<Table>> ]
+[<TB> types (W) <<Table>> ]
+[<TB> vets (W) <<Table>> ]
+[<TB> visits (W) <<Table>> ]
+]
+[<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JpaOwnerRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ SpringDataOwnerRepository <<Adapter>>]
+[<R>⟦repository:spr⟧ PetRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ PetRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JpaPetRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ PetRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ SpringDataPetRepository <<Adapter>>]
+[<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ SpringDataPetTypeRepository <<Adapter>>]
+[<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ VetRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ VetRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JpaVetRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ VisitRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Adapter>>]
+[<R>⟦repository:spr⟧ VisitRepository <<Repository>>]  -> [<AD>⟦repository:spr⟧ JpaVisitRepositoryImpl <<Adapter>>]
+[<AD>⟦repository:spr⟧ JdbcOwnerRepositoryImpl <<Adapter>>]  -> [<TB>owners (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JdbcPetRepositoryImpl <<Adapter>>]  -> [<TB>pets (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JdbcPetTypeRepositoryImpl <<Adapter>>]  -> [<TB>types (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Adapter>>]  -> [<TB>specialties (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Adapter>>]  -> [<TB>vets (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JdbcVisitRepositoryImpl <<Adapter>>]  -> [<TB>visits (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JpaOwnerRepositoryImpl <<Adapter>>]  -> [<TB>owners (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JpaPetRepositoryImpl <<Adapter>>]  -> [<TB>pets (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Adapter>>]  -> [<TB>types (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Adapter>>]  -> [<TB>specialties (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JpaVetRepositoryImpl <<Adapter>>]  -> [<TB>vets (W) <<Table>>]
+[<AD>⟦repository:spr⟧ JpaVisitRepositoryImpl <<Adapter>>]  -> [<TB>visits (W) <<Table>>]
+[<AD>⟦repository:spr⟧ SpringDataOwnerRepository <<Adapter>>]  -> [<TB>owners (W) <<Table>>]
+[<AD>⟦repository:spr⟧ SpringDataPetRepository <<Adapter>>]  -> [<TB>pets (W) <<Table>>]
+[<AD>⟦repository:spr⟧ SpringDataPetTypeRepository <<Adapter>>]  -> [<TB>types (W) <<Table>>]
+[<CT>⟦rest:spr⟧ OwnerRestControllerV1 <<Controller>>]  -> [<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]
+[<CT>⟦rest:spr⟧ PetRestControllerV1 <<Controller>>]  -> [<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]
+[<CT>⟦rest:spr⟧ PetTypeRestControllerV1 <<Controller>>]  -> [<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]
+[<CT>⟦rest:spr⟧ SpecialtyRestControllerV1 <<Controller>>]  -> [<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]
+[<CT>⟦rest:spr⟧ VetRestControllerV1 <<Controller>>]  -> [<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]
+[<CT>⟦rest:spr⟧ VisitRestControllerV1 <<Controller>>]  -> [<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]
+[<CT>⟦rest:spr⟧ OwnerRestControllerV2 <<Controller>>]  -> [<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]
+[<CT>⟦rest:spr⟧ PetRestControllerV2 <<Controller>>]  -> [<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]
+[<PP>⟦service:spr⟧ ClinicService <<PrimaryPort>>]  -> [<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]
+[<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]  -> [<AR>⟦model:spr⟧ Pet <<AggregateRoot>>]
+[<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]  -> [<AR>⟦model:spr⟧ PetType <<AggregateRoot>>]
+[<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ OwnerRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicServiceImpl <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ VisitRepository <<Repository>>]
+</script>
+<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>

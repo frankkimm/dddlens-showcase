@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggregate Specialty</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Aggregate Specialty</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.2.0</footer>
+<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+model — model
+repository — repository
+service — service
+]
+[<LGS> Modules |
+spr — spring-petclinic-rest
+]
+]
+// !!! org.springframework.samples.petclinic.service.ClinicServiceImpl !!!
+[<AS> ⟦service:spr⟧ ClinicService <<ApplicationService>> |
++ void deleteOwner(Owner)
++ void deletePet(Pet)
++ void deletePetType(PetType)
++ void deleteSpecialty(Specialty)
++ void deleteVet(Vet)
++ void deleteVisit(Visit)
++ Collection<Owner> findAllOwners()
++ Collection<PetType> findAllPetTypes()
++ Collection<Pet> findAllPets()
++ Collection<Specialty> findAllSpecialties()
++ Collection<Vet> findAllVets()
++ Collection<Visit> findAllVisits()
++ Owner findOwnerById(int)
++ Collection<Owner> findOwnerByLastName(String)
++ Page<Owner> findOwners(String, Pageable)
++ Pet findPetById(int)
++ PetType findPetTypeById(int)
++ Collection<PetType> findPetTypes()
++ Page<Pet> findPets(Pageable)
++ List<Specialty> findSpecialtiesByNameIn(Set)
++ Specialty findSpecialtyById(int)
++ Vet findVetById(int)
++ Collection<Vet> findVets()
++ Visit findVisitById(int)
++ Collection<Visit> findVisitsByPetId(int)
++ void saveOwner(Owner)
++ void savePet(Pet)
++ void savePetType(PetType)
++ void saveSpecialty(Specialty)
++ void saveVet(Vet)
++ void saveVisit(Visit)
+]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcSpecialtyRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Repository>> |
++ void delete(Specialty)
++ Collection<Specialty> findAll()
++ Specialty findById(int)
++ List<Specialty> findSpecialtiesByNameIn(Set)
++ void save(Specialty)
+]
+// !!! org.springframework.samples.petclinic.repository.jdbc.JdbcVetRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>> |
++ void delete(Vet)
++ Collection<Vet> findAll()
++ Vet findById(int)
++ void save(Vet)
+]
+// !!! org.springframework.samples.petclinic.repository.jpa.JpaSpecialtyRepositoryImpl !!!
+[<R> ⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Repository>> |
++ void delete(Specialty)
++ Collection<Specialty> findAll()
++ Specialty findById(int)
++ List<Specialty> findSpecialtiesByNameIn(Set)
++ void save(Specialty)
+]
+// !!! org.springframework.samples.petclinic.repository.SpecialtyRepository !!!
+[<R> ⟦repository:spr⟧ SpecialtyRepository <<Repository>> |
++ void delete(Specialty)
++ Collection<Specialty> findAll()
++ Specialty findById(int)
++ List<Specialty> findSpecialtiesByNameIn(Set)
++ void save(Specialty)
+]
+// !!! org.springframework.samples.petclinic.repository.VetRepository !!!
+[<R> ⟦repository:spr⟧ VetRepository <<Repository>> |
++ void delete(Vet)
++ Collection<Vet> findAll()
++ Vet findById(int)
++ void save(Vet)
+]
+[<AF> Specialty <<Aggregate>>|
+// !!! org.springframework.samples.petclinic.model.Specialty !!!
+[<AR> ⟦model:spr⟧ Specialty <<AggregateRoot>> ]
+]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]
+[<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  -> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Repository>>]  --[<label> <<calls>> Specialty.getId, Specialty.isNew, Specialty.setId] --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --[<label> <<calls>> Specialty.getId] --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Repository>>]  --[<label> <<calls>> Specialty.getId] --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]  --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Repository>>]  --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Repository>>]  --> [<AF> Specialty <<Aggregate>>]
+[<R>⟦repository:spr⟧ JdbcSpecialtyRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JdbcVetRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ VetRepository <<Repository>>]
+[<R>⟦repository:spr⟧ JpaSpecialtyRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ SpecialtyRepository <<Repository>>]
+</script>
+<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>

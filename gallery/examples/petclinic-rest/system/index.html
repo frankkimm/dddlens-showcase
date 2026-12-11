@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System – report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>System – report</h1>
+<h2>Summary</h2>
+<p>2 application(s), 1 external system(s), 6 connection(s), 1 relationship(s), 0 error(s), 0 warning(s), 5 note(s)</p>
+<h2>Diagrams</h2>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<h3>System – components</h3>
+<div class="figure">
+<a href="system-components.plantuml.svg" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"><img src="system-components.plantuml.svg" alt="System – components" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"></a>
+<p><a href="system-components.puml">PlantUML</a> · <a href="system-components.html">interactive (nomnoml)</a></p>
+</div>
+<h3>System – context map</h3>
+<div class="figure">
+<a href="system-context-map.plantuml.svg" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"><img src="system-context-map.plantuml.svg" alt="System – context map" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"></a>
+<p><a href="system-context-map.puml">PlantUML</a> · <a href="system-context-map.html">interactive (nomnoml)</a></p>
+</div>
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+<h2>Participants</h2>
+<table>
+<tr><th>Name</th><th>Kind</th><th>Status</th><th>Bounded contexts</th><th>offers</th><th>uses</th></tr>
+<tr><td>petclinic-angular</td><td>application</td><td>analysed</td><td>petclinic-angular</td><td></td><td><ul><li>OwnerService</li><li>PetService</li><li>PetTypeService</li><li>SpecialtyService</li><li>VetService</li><li>VisitService</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>application</td><td>analysed</td><td>petclinic-rest</td><td><ul><li>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</li><li>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</li><li>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</li><li>org.springframework.samples.petclinic.rest.controller.v1.RootRestControllerV1</li><li>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</li><li>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</li><li>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</li><li>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</li><li>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</li><li>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</li></ul></td><td></td></tr>
+<tr><td>petclinic-rest database</td><td>database</td><td>found in the code: JPA, Spring Data, JDBC</td><td></td><td></td><td></td></tr>
+</table>
+<h2>Offered HTTP interfaces</h2>
+<table>
+<tr><th>application</th><th>Adapter</th><th>Kind</th><th>Endpoints</th></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</td><td>rest</td><td><ul><li>GET /api/owners</li><li>GET /api/owners/{ownerId}</li><li>POST /api/owners</li><li>PUT /api/owners/{ownerId}</li><li>DELETE /api/owners/{ownerId}</li><li>POST /api/owners/{ownerId}/pets</li><li>PUT /api/owners/{ownerId}/pets/{petId}</li><li>POST /api/owners/{ownerId}/pets/{petId}/visits</li><li>GET /api/owners/{ownerId}/pets/{petId}</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</td><td>rest</td><td><ul><li>GET /api/pets/{petId}</li><li>GET /api/pets</li><li>PUT /api/pets/{petId}</li><li>DELETE /api/pets/{petId}</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</td><td>rest</td><td><ul><li>GET /api/pettypes</li><li>GET /api/pettypes/{petTypeId}</li><li>POST /api/pettypes</li><li>PUT /api/pettypes/{petTypeId}</li><li>DELETE /api/pettypes/{petTypeId}</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.RootRestControllerV1</td><td>rest</td><td><ul><li>ANY /</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</td><td>rest</td><td><ul><li>GET /api/specialties</li><li>GET /api/specialties/{specialtyId}</li><li>POST /api/specialties</li><li>PUT /api/specialties/{specialtyId}</li><li>DELETE /api/specialties/{specialtyId}</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</td><td>rest</td><td><ul><li>POST /api/users</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</td><td>rest</td><td><ul><li>GET /api/vets</li><li>GET /api/vets/{vetId}</li><li>POST /api/vets</li><li>PUT /api/vets/{vetId}</li><li>DELETE /api/vets/{vetId}</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</td><td>rest</td><td><ul><li>GET /api/visits</li><li>GET /api/visits/{visitId}</li><li>POST /api/visits</li><li>PUT /api/visits/{visitId}</li><li>DELETE /api/visits/{visitId}</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</td><td>rest</td><td><ul><li>GET /api/v2/owners</li></ul></td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</td><td>rest</td><td><ul><li>GET /api/v2/pets</li></ul></td></tr>
+</table>
+<h2>Databases</h2>
+<table>
+<tr><th>application</th><th>Name</th><th>Access</th><th>Evidence</th></tr>
+<tr><td>petclinic-rest</td><td>petclinic-rest database</td><td>JPA, Spring Data, JDBC</td><td>Owner, Pet, PetType, JdbcOwnerRepositoryImpl, JdbcPetRepositoryImpl, JdbcPetRowMapper, SpringDataOwnerRepository, SpringDataPetRepository, SpringDataPetTypeRepository</td></tr>
+</table>
+<h2>Connections</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Source</th></tr>
+<tr><td>petclinic-angular · OwnerService</td><td>petclinic-rest · OwnerRestControllerV1</td><td>derived: <ul><li>GET /petclinic/api/owners (getOwners → listOwners)</li><li>POST /petclinic/api/owners (addOwner → addOwner)</li><li>DELETE /petclinic/api/owners/{ownerId} (deleteOwner → deleteOwner)</li><li>GET /petclinic/api/owners/{ownerId} (getOwnerById → getOwner)</li><li>PUT /petclinic/api/owners/{ownerId} (updateOwner → updateOwner)</li></ul></td></tr>
+<tr><td>petclinic-angular · PetService</td><td>petclinic-rest · PetRestControllerV1</td><td>derived: <ul><li>GET /petclinic/api/pets (getPets → listPets)</li><li>DELETE /petclinic/api/pets/{petId} (deletePet → deletePet)</li><li>GET /petclinic/api/pets/{petId} (getPetById → getPet)</li><li>PUT /petclinic/api/pets/{petId} (updatePet → updatePet)</li></ul></td></tr>
+<tr><td>petclinic-angular · PetTypeService</td><td>petclinic-rest · PetTypeRestControllerV1</td><td>derived: <ul><li>GET /petclinic/api/pettypes (getPetTypes → listPetTypes)</li><li>POST /petclinic/api/pettypes (addPetType → addPetType)</li><li>DELETE /petclinic/api/pettypes/{petTypeId} (deletePetType → deletePetType)</li><li>GET /petclinic/api/pettypes/{petTypeId} (getPetTypeById → getPetType)</li><li>PUT /petclinic/api/pettypes/{petTypeId} (updatePetType → updatePetType)</li></ul></td></tr>
+<tr><td>petclinic-angular · SpecialtyService</td><td>petclinic-rest · SpecialtyRestControllerV1</td><td>derived: <ul><li>GET /petclinic/api/specialties (getSpecialties → listSpecialties)</li><li>POST /petclinic/api/specialties (addSpecialty → addSpecialty)</li><li>DELETE /petclinic/api/specialties/{specialtyId} (deleteSpecialty → deleteSpecialty)</li><li>GET /petclinic/api/specialties/{specialtyId} (getSpecialtyById → getSpecialty)</li><li>PUT /petclinic/api/specialties/{specialtyId} (updateSpecialty → updateSpecialty)</li></ul></td></tr>
+<tr><td>petclinic-angular · VetService</td><td>petclinic-rest · VetRestControllerV1</td><td>derived: <ul><li>GET /petclinic/api/vets (getVets → listVets)</li><li>POST /petclinic/api/vets (addVet → addVet)</li><li>DELETE /petclinic/api/vets/{vetId} (deleteVet → deleteVet)</li><li>GET /petclinic/api/vets/{vetId} (getVetById → getVet)</li><li>PUT /petclinic/api/vets/{vetId} (updateVet → updateVet)</li></ul></td></tr>
+<tr><td>petclinic-angular · VisitService</td><td>petclinic-rest · VisitRestControllerV1</td><td>derived: <ul><li>GET /petclinic/api/visits (getVisits → listVisits)</li><li>DELETE /petclinic/api/visits/{visitId} (deleteVisit → deleteVisit)</li><li>GET /petclinic/api/visits/{visitId} (getVisitById → getVisit)</li><li>PUT /petclinic/api/visits/{visitId} (updateVisit → updateVisit)</li></ul></td></tr>
+</table>
+<h2>Relationships of the context map</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Kind</th><th>Origin</th><th>Evidence</th><th>overridden</th></tr>
+<tr><td>petclinic-angular (D)</td><td>petclinic-rest (U)</td><td></td><td>none</td><td></td><td></td></tr>
+</table>
+<h2>Frontends</h2>
+<h3>petclinic-angular</h3>
+<p>Overview of the frontend: <a href="frontend-petclinic-angular.html">nomnoml</a> · <a href="frontend-petclinic-angular.plantuml.svg">PlantUML</a></p>
+<p>24 routes, 31 calls of interfaces, 28 of them matched with an operation</p>
+<p>Packages used whose code is missing</p>
+<ul><li>moment</li><li>app</li></ul><p>Descriptions of interfaces</p>
+<ul><li>Spring PetClinic → petclinic-rest</li></ul><table>
+<tr><th>Route</th><th>Component</th><th>Calls</th><th>Findings</th><th>Diagram</th></tr>
+<tr><td>/owners</td><td>OwnerListComponent</td><td>2</td><td>unresolved-call src/app/owners/owner.service.ts:82</td><td><a href="route-petclinic-angular-owners.html">nomnoml</a> · <a href="route-petclinic-angular-owners.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/owners/add</td><td>OwnerAddComponent</td><td>1</td><td></td><td><a href="route-petclinic-angular-owners-add.html">nomnoml</a> · <a href="route-petclinic-angular-owners-add.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/owners/:id</td><td>OwnerDetailComponent</td><td>3</td><td></td><td><a href="route-petclinic-angular-owners-id.html">nomnoml</a> · <a href="route-petclinic-angular-owners-id.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/owners/:id/edit</td><td>OwnerEditComponent</td><td>2</td><td></td><td><a href="route-petclinic-angular-owners-id-edit.html">nomnoml</a> · <a href="route-petclinic-angular-owners-id-edit.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/owners/:id/pets/add</td><td>PetAddComponent</td><td>3</td><td>unresolved-call src/app/pets/pet.service.ts:64</td><td><a href="route-petclinic-angular-owners-id-pets-add.html">nomnoml</a> · <a href="route-petclinic-angular-owners-id-pets-add.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/pets</td><td>PetListComponent</td><td>2</td><td></td><td><a href="route-petclinic-angular-pets.html">nomnoml</a> · <a href="route-petclinic-angular-pets.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/pets/add</td><td>PetAddComponent</td><td>3</td><td>unresolved-call src/app/pets/pet.service.ts:64</td><td><a href="route-petclinic-angular-pets-add.html">nomnoml</a> · <a href="route-petclinic-angular-pets-add.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/pets/:id</td><td></td><td>0</td><td></td><td></td></tr>
+<tr><td>/pets/:id/edit</td><td>PetEditComponent</td><td>4</td><td></td><td><a href="route-petclinic-angular-pets-id-edit.html">nomnoml</a> · <a href="route-petclinic-angular-pets-id-edit.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/pets/:id/visits/add</td><td>VisitAddComponent</td><td>4</td><td>unresolved-call src/app/visits/visit.service.ts:65</td><td><a href="route-petclinic-angular-pets-id-visits-add.html">nomnoml</a> · <a href="route-petclinic-angular-pets-id-visits-add.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/visits</td><td>VisitListComponent</td><td>1</td><td></td><td><a href="route-petclinic-angular-visits.html">nomnoml</a> · <a href="route-petclinic-angular-visits.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/visits/add</td><td>VisitAddComponent</td><td>4</td><td>unresolved-call src/app/visits/visit.service.ts:65</td><td><a href="route-petclinic-angular-visits-add.html">nomnoml</a> · <a href="route-petclinic-angular-visits-add.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/visits/:id/edit</td><td>VisitEditComponent</td><td>4</td><td></td><td><a href="route-petclinic-angular-visits-id-edit.html">nomnoml</a> · <a href="route-petclinic-angular-visits-id-edit.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/pettypes</td><td>PettypeListComponent</td><td>3</td><td></td><td><a href="route-petclinic-angular-pettypes.html">nomnoml</a> · <a href="route-petclinic-angular-pettypes.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/pettypes/add</td><td>PettypeAddComponent</td><td>1</td><td></td><td><a href="route-petclinic-angular-pettypes-add.html">nomnoml</a> · <a href="route-petclinic-angular-pettypes-add.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/pettypes/:id/edit</td><td>PettypeEditComponent</td><td>2</td><td></td><td><a href="route-petclinic-angular-pettypes-id-edit.html">nomnoml</a> · <a href="route-petclinic-angular-pettypes-id-edit.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/vets</td><td>VetListComponent</td><td>2</td><td></td><td><a href="route-petclinic-angular-vets.html">nomnoml</a> · <a href="route-petclinic-angular-vets.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/vets/add</td><td>VetAddComponent</td><td>2</td><td></td><td><a href="route-petclinic-angular-vets-add.html">nomnoml</a> · <a href="route-petclinic-angular-vets-add.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/vets/:id/edit</td><td>VetEditComponent</td><td>1</td><td></td><td><a href="route-petclinic-angular-vets-id-edit.html">nomnoml</a> · <a href="route-petclinic-angular-vets-id-edit.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/specialties</td><td>SpecialtyListComponent</td><td>3</td><td></td><td><a href="route-petclinic-angular-specialties.html">nomnoml</a> · <a href="route-petclinic-angular-specialties.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/specialties/:id/edit</td><td>SpecialtyEditComponent</td><td>2</td><td></td><td><a href="route-petclinic-angular-specialties-id-edit.html">nomnoml</a> · <a href="route-petclinic-angular-specialties-id-edit.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/welcome</td><td>WelcomeComponent</td><td>0</td><td></td><td><a href="route-petclinic-angular-welcome.html">nomnoml</a> · <a href="route-petclinic-angular-welcome.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/</td><td>WelcomeComponent</td><td>0</td><td></td><td><a href="route-petclinic-angular-root.html">nomnoml</a> · <a href="route-petclinic-angular-root.plantuml.svg">PlantUML</a></td></tr>
+<tr><td>/**</td><td>PageNotFoundComponent</td><td>0</td><td></td><td><a href="route-petclinic-angular-root.html">nomnoml</a> · <a href="route-petclinic-angular-root.plantuml.svg">PlantUML</a></td></tr>
+</table>
+<table>
+<tr><th>Category</th><th>Location</th><th>Reason</th></tr>
+<tr><td>unresolved-call</td><td>src/app/owners/owner.service.ts:82</td><td>the address is not known from the code: url</td></tr>
+<tr><td>unresolved-call</td><td>src/app/pets/pet.service.ts:64</td><td>the address is not known from the code: ownersUrl</td></tr>
+<tr><td>unresolved-call</td><td>src/app/visits/visit.service.ts:65</td><td>the address is not known from the code: visitsUrl</td></tr>
+<tr><td>unused-operation</td><td>failingRequest</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>no-endpoint</td><td>failingRequest</td><td>petclinic-rest has no endpoint for GET /petclinic/api/oops</td></tr>
+<tr><td>unused-operation</td><td>listOwnersPage</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>unused-operation</td><td>addPetToOwner</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>unused-operation</td><td>getOwnersPet</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>unused-operation</td><td>updateOwnersPet</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>unused-operation</td><td>addVisitToOwner</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>unused-operation</td><td>listPetsPage</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>unused-operation</td><td>addVisit</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>unused-operation</td><td>addUser</td><td>in the specification of petclinic-rest, no call of the frontend uses it</td></tr>
+<tr><td>unreachable-call</td><td>src/app/owners/owner.service.ts:72</td><td>no route reaches OwnerService.deleteOwner</td></tr>
+<tr><td>unreachable-call</td><td>src/app/pets/pet.service.ts:48</td><td>no route reaches PetService.getPets</td></tr>
+<tr><td>unreachable-call</td><td>src/app/vets/vet.service.ts:56</td><td>no route reaches VetService.getVetById</td></tr>
+<tr><td>unreachable-call</td><td>src/app/visits/visit.service.ts:48</td><td>no route reaches VisitService.getVisits</td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>application</th><th>Subject</th><th>Message</th></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.RootRestControllerV1</td><td>petclinic-rest offers org.springframework.samples.petclinic.rest.controller.v1.RootRestControllerV1, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</td><td>petclinic-rest offers org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</td><td>petclinic-rest offers org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>interface-without-consumer</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</td><td>petclinic-rest offers org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2, but no relation of the system reaches it</td></tr>
+<tr><td>info</td><td>relation-without-kind</td><td>petclinic-angular</td><td>petclinic-angular -&gt; petclinic-rest</td><td>neither declared nor suggested</td></tr>
+</table>
+
+</body>
+</html>

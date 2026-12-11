@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>petclinic-rest – diagrams</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  h3 { font-size: 14px; margin-top: 24px; }
+  a { color: #0b5cad; }
+  .switch label { margin-right: 12px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+</style>
+</head>
+<body>
+<h1>petclinic-rest – diagrams</h1>
+<p>petclinic-rest 4.0.2 · dddlens 0.2.0</p>
+<p><a href="report.html">Assignment report</a></p>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<ul>
+<li><a href="#sequence-diagrams">Sequence diagrams</a>
+<ul>
+<li><a href="#sequence-clinicserviceimpl">Sequence ClinicServiceImpl</a></li>
+<li><a href="#sequence-userserviceimpl">Sequence UserServiceImpl</a></li>
+</ul></li>
+<li><a href="#domain-model">Domain model</a>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#aggregate-owner">Aggregate Owner</a></li>
+<li><a href="#aggregate-pet">Aggregate Pet</a></li>
+<li><a href="#aggregate-pettype">Aggregate PetType</a></li>
+<li><a href="#aggregate-specialty">Aggregate Specialty</a></li>
+<li><a href="#aggregate-user">Aggregate User</a></li>
+<li><a href="#aggregate-vet">Aggregate Vet</a></li>
+<li><a href="#aggregate-visit">Aggregate Visit</a></li>
+</ul></li>
+<li><a href="#inbound-adapters">Inbound adapters</a>
+<ul>
+<li><a href="#inbound-adapter-overview">Inbound adapter overview</a></li>
+<li><a href="#inbound-adapter-ownerrestcontrollerv1">Inbound adapter OwnerRestControllerV1</a></li>
+<li><a href="#inbound-adapter-petrestcontrollerv1">Inbound adapter PetRestControllerV1</a></li>
+<li><a href="#inbound-adapter-pettyperestcontrollerv1">Inbound adapter PetTypeRestControllerV1</a></li>
+<li><a href="#inbound-adapter-rootrestcontrollerv1">Inbound adapter RootRestControllerV1</a></li>
+<li><a href="#inbound-adapter-specialtyrestcontrollerv1">Inbound adapter SpecialtyRestControllerV1</a></li>
+<li><a href="#inbound-adapter-userrestcontrollerv1">Inbound adapter UserRestControllerV1</a></li>
+<li><a href="#inbound-adapter-vetrestcontrollerv1">Inbound adapter VetRestControllerV1</a></li>
+<li><a href="#inbound-adapter-visitrestcontrollerv1">Inbound adapter VisitRestControllerV1</a></li>
+<li><a href="#inbound-adapter-ownerrestcontrollerv2">Inbound adapter OwnerRestControllerV2</a></li>
+<li><a href="#inbound-adapter-petrestcontrollerv2">Inbound adapter PetRestControllerV2</a></li>
+</ul></li>
+<li><a href="#outbound-adapters">Outbound adapters</a>
+<ul>
+<li><a href="#outbound-adapter-overview">Outbound adapter overview</a></li>
+</ul></li>
+<li><a href="#use-cases">Use cases</a>
+<ul>
+<li><a href="#use-case-clinicservice">Use case ClinicService</a></li>
+<li><a href="#use-case-userservice">Use case UserService</a></li>
+</ul></li>
+</ul>
+<h2 id="sequence-diagrams">Sequence diagrams</h2>
+<h3 id="sequence-clinicserviceimpl">Sequence ClinicServiceImpl</h3>
+<div class="figure">
+<a href="sequences/sequence-ClinicServiceImpl.plantuml.svg"><img src="sequences/sequence-ClinicServiceImpl.plantuml.svg" alt="Sequence ClinicServiceImpl"></a>
+<p><a href="sequences/sequence-ClinicServiceImpl.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-userserviceimpl">Sequence UserServiceImpl</h3>
+<div class="figure">
+<a href="sequences/sequence-UserServiceImpl.plantuml.svg"><img src="sequences/sequence-UserServiceImpl.plantuml.svg" alt="Sequence UserServiceImpl"></a>
+<p><a href="sequences/sequence-UserServiceImpl.puml">PlantUML</a></p>
+</div>
+<h2 id="domain-model">Domain model</h2>
+<h3 id="overview">Overview</h3>
+<div class="figure">
+<a href="domain/overview.plantuml.svg" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"><img src="domain/overview.plantuml.svg" alt="Overview" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"></a>
+<p><a href="domain/overview.puml">PlantUML</a> · <a href="domain/overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-owner">Aggregate Owner</h3>
+<div class="figure">
+<a href="domain/aggregate-Owner.plantuml.svg" data-default="domain/aggregate-Owner.plantuml.svg" data-alternative="domain/aggregate-Owner.svg"><img src="domain/aggregate-Owner.plantuml.svg" alt="Aggregate Owner" data-default="domain/aggregate-Owner.plantuml.svg" data-alternative="domain/aggregate-Owner.svg"></a>
+<p><a href="domain/aggregate-Owner.puml">PlantUML</a> · <a href="domain/aggregate-Owner.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-pet">Aggregate Pet</h3>
+<div class="figure">
+<a href="domain/aggregate-Pet.plantuml.svg" data-default="domain/aggregate-Pet.plantuml.svg" data-alternative="domain/aggregate-Pet.svg"><img src="domain/aggregate-Pet.plantuml.svg" alt="Aggregate Pet" data-default="domain/aggregate-Pet.plantuml.svg" data-alternative="domain/aggregate-Pet.svg"></a>
+<p><a href="domain/aggregate-Pet.puml">PlantUML</a> · <a href="domain/aggregate-Pet.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-pettype">Aggregate PetType</h3>
+<div class="figure">
+<a href="domain/aggregate-PetType.plantuml.svg" data-default="domain/aggregate-PetType.plantuml.svg" data-alternative="domain/aggregate-PetType.svg"><img src="domain/aggregate-PetType.plantuml.svg" alt="Aggregate PetType" data-default="domain/aggregate-PetType.plantuml.svg" data-alternative="domain/aggregate-PetType.svg"></a>
+<p><a href="domain/aggregate-PetType.puml">PlantUML</a> · <a href="domain/aggregate-PetType.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-specialty">Aggregate Specialty</h3>
+<div class="figure">
+<a href="domain/aggregate-Specialty.plantuml.svg" data-default="domain/aggregate-Specialty.plantuml.svg" data-alternative="domain/aggregate-Specialty.svg"><img src="domain/aggregate-Specialty.plantuml.svg" alt="Aggregate Specialty" data-default="domain/aggregate-Specialty.plantuml.svg" data-alternative="domain/aggregate-Specialty.svg"></a>
+<p><a href="domain/aggregate-Specialty.puml">PlantUML</a> · <a href="domain/aggregate-Specialty.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-user">Aggregate User</h3>
+<div class="figure">
+<a href="domain/aggregate-User.plantuml.svg" data-default="domain/aggregate-User.plantuml.svg" data-alternative="domain/aggregate-User.svg"><img src="domain/aggregate-User.plantuml.svg" alt="Aggregate User" data-default="domain/aggregate-User.plantuml.svg" data-alternative="domain/aggregate-User.svg"></a>
+<p><a href="domain/aggregate-User.puml">PlantUML</a> · <a href="domain/aggregate-User.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-vet">Aggregate Vet</h3>
+<div class="figure">
+<a href="domain/aggregate-Vet.plantuml.svg" data-default="domain/aggregate-Vet.plantuml.svg" data-alternative="domain/aggregate-Vet.svg"><img src="domain/aggregate-Vet.plantuml.svg" alt="Aggregate Vet" data-default="domain/aggregate-Vet.plantuml.svg" data-alternative="domain/aggregate-Vet.svg"></a>
+<p><a href="domain/aggregate-Vet.puml">PlantUML</a> · <a href="domain/aggregate-Vet.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-visit">Aggregate Visit</h3>
+<div class="figure">
+<a href="domain/aggregate-Visit.plantuml.svg" data-default="domain/aggregate-Visit.plantuml.svg" data-alternative="domain/aggregate-Visit.svg"><img src="domain/aggregate-Visit.plantuml.svg" alt="Aggregate Visit" data-default="domain/aggregate-Visit.plantuml.svg" data-alternative="domain/aggregate-Visit.svg"></a>
+<p><a href="domain/aggregate-Visit.puml">PlantUML</a> · <a href="domain/aggregate-Visit.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="inbound-adapters">Inbound adapters</h2>
+<h3 id="inbound-adapter-overview">Inbound adapter overview</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-overview.plantuml.svg" data-default="adapter-in/adapter-in-overview.plantuml.svg" data-alternative="adapter-in/adapter-in-overview.svg"><img src="adapter-in/adapter-in-overview.plantuml.svg" alt="Inbound adapter overview" data-default="adapter-in/adapter-in-overview.plantuml.svg" data-alternative="adapter-in/adapter-in-overview.svg"></a>
+<p><a href="adapter-in/adapter-in-overview.puml">PlantUML</a> · <a href="adapter-in/adapter-in-overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-ownerrestcontrollerv1">Inbound adapter OwnerRestControllerV1</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-OwnerRestControllerV1.plantuml.svg" data-default="adapter-in/adapter-in-OwnerRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-OwnerRestControllerV1.svg"><img src="adapter-in/adapter-in-OwnerRestControllerV1.plantuml.svg" alt="Inbound adapter OwnerRestControllerV1" data-default="adapter-in/adapter-in-OwnerRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-OwnerRestControllerV1.svg"></a>
+<p><a href="adapter-in/adapter-in-OwnerRestControllerV1.puml">PlantUML</a> · <a href="adapter-in/adapter-in-OwnerRestControllerV1.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-petrestcontrollerv1">Inbound adapter PetRestControllerV1</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-PetRestControllerV1.plantuml.svg" data-default="adapter-in/adapter-in-PetRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-PetRestControllerV1.svg"><img src="adapter-in/adapter-in-PetRestControllerV1.plantuml.svg" alt="Inbound adapter PetRestControllerV1" data-default="adapter-in/adapter-in-PetRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-PetRestControllerV1.svg"></a>
+<p><a href="adapter-in/adapter-in-PetRestControllerV1.puml">PlantUML</a> · <a href="adapter-in/adapter-in-PetRestControllerV1.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-pettyperestcontrollerv1">Inbound adapter PetTypeRestControllerV1</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-PetTypeRestControllerV1.plantuml.svg" data-default="adapter-in/adapter-in-PetTypeRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-PetTypeRestControllerV1.svg"><img src="adapter-in/adapter-in-PetTypeRestControllerV1.plantuml.svg" alt="Inbound adapter PetTypeRestControllerV1" data-default="adapter-in/adapter-in-PetTypeRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-PetTypeRestControllerV1.svg"></a>
+<p><a href="adapter-in/adapter-in-PetTypeRestControllerV1.puml">PlantUML</a> · <a href="adapter-in/adapter-in-PetTypeRestControllerV1.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-rootrestcontrollerv1">Inbound adapter RootRestControllerV1</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-RootRestControllerV1.plantuml.svg" data-default="adapter-in/adapter-in-RootRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-RootRestControllerV1.svg"><img src="adapter-in/adapter-in-RootRestControllerV1.plantuml.svg" alt="Inbound adapter RootRestControllerV1" data-default="adapter-in/adapter-in-RootRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-RootRestControllerV1.svg"></a>
+<p><a href="adapter-in/adapter-in-RootRestControllerV1.puml">PlantUML</a> · <a href="adapter-in/adapter-in-RootRestControllerV1.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-specialtyrestcontrollerv1">Inbound adapter SpecialtyRestControllerV1</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SpecialtyRestControllerV1.plantuml.svg" data-default="adapter-in/adapter-in-SpecialtyRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-SpecialtyRestControllerV1.svg"><img src="adapter-in/adapter-in-SpecialtyRestControllerV1.plantuml.svg" alt="Inbound adapter SpecialtyRestControllerV1" data-default="adapter-in/adapter-in-SpecialtyRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-SpecialtyRestControllerV1.svg"></a>
+<p><a href="adapter-in/adapter-in-SpecialtyRestControllerV1.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SpecialtyRestControllerV1.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-userrestcontrollerv1">Inbound adapter UserRestControllerV1</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-UserRestControllerV1.plantuml.svg" data-default="adapter-in/adapter-in-UserRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-UserRestControllerV1.svg"><img src="adapter-in/adapter-in-UserRestControllerV1.plantuml.svg" alt="Inbound adapter UserRestControllerV1" data-default="adapter-in/adapter-in-UserRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-UserRestControllerV1.svg"></a>
+<p><a href="adapter-in/adapter-in-UserRestControllerV1.puml">PlantUML</a> · <a href="adapter-in/adapter-in-UserRestControllerV1.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-vetrestcontrollerv1">Inbound adapter VetRestControllerV1</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-VetRestControllerV1.plantuml.svg" data-default="adapter-in/adapter-in-VetRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-VetRestControllerV1.svg"><img src="adapter-in/adapter-in-VetRestControllerV1.plantuml.svg" alt="Inbound adapter VetRestControllerV1" data-default="adapter-in/adapter-in-VetRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-VetRestControllerV1.svg"></a>
+<p><a href="adapter-in/adapter-in-VetRestControllerV1.puml">PlantUML</a> · <a href="adapter-in/adapter-in-VetRestControllerV1.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-visitrestcontrollerv1">Inbound adapter VisitRestControllerV1</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-VisitRestControllerV1.plantuml.svg" data-default="adapter-in/adapter-in-VisitRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-VisitRestControllerV1.svg"><img src="adapter-in/adapter-in-VisitRestControllerV1.plantuml.svg" alt="Inbound adapter VisitRestControllerV1" data-default="adapter-in/adapter-in-VisitRestControllerV1.plantuml.svg" data-alternative="adapter-in/adapter-in-VisitRestControllerV1.svg"></a>
+<p><a href="adapter-in/adapter-in-VisitRestControllerV1.puml">PlantUML</a> · <a href="adapter-in/adapter-in-VisitRestControllerV1.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-ownerrestcontrollerv2">Inbound adapter OwnerRestControllerV2</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-OwnerRestControllerV2.plantuml.svg" data-default="adapter-in/adapter-in-OwnerRestControllerV2.plantuml.svg" data-alternative="adapter-in/adapter-in-OwnerRestControllerV2.svg"><img src="adapter-in/adapter-in-OwnerRestControllerV2.plantuml.svg" alt="Inbound adapter OwnerRestControllerV2" data-default="adapter-in/adapter-in-OwnerRestControllerV2.plantuml.svg" data-alternative="adapter-in/adapter-in-OwnerRestControllerV2.svg"></a>
+<p><a href="adapter-in/adapter-in-OwnerRestControllerV2.puml">PlantUML</a> · <a href="adapter-in/adapter-in-OwnerRestControllerV2.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-petrestcontrollerv2">Inbound adapter PetRestControllerV2</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-PetRestControllerV2.plantuml.svg" data-default="adapter-in/adapter-in-PetRestControllerV2.plantuml.svg" data-alternative="adapter-in/adapter-in-PetRestControllerV2.svg"><img src="adapter-in/adapter-in-PetRestControllerV2.plantuml.svg" alt="Inbound adapter PetRestControllerV2" data-default="adapter-in/adapter-in-PetRestControllerV2.plantuml.svg" data-alternative="adapter-in/adapter-in-PetRestControllerV2.svg"></a>
+<p><a href="adapter-in/adapter-in-PetRestControllerV2.puml">PlantUML</a> · <a href="adapter-in/adapter-in-PetRestControllerV2.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="outbound-adapters">Outbound adapters</h2>
+<h3 id="outbound-adapter-overview">Outbound adapter overview</h3>
+<div class="figure">
+<a href="adapter-out/adapter-out-overview.plantuml.svg" data-default="adapter-out/adapter-out-overview.plantuml.svg" data-alternative="adapter-out/adapter-out-overview.svg"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" data-default="adapter-out/adapter-out-overview.plantuml.svg" data-alternative="adapter-out/adapter-out-overview.svg"></a>
+<p><a href="adapter-out/adapter-out-overview.puml">PlantUML</a> · <a href="adapter-out/adapter-out-overview.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="use-cases">Use cases</h2>
+<h3 id="use-case-clinicservice">Use case ClinicService</h3>
+<div class="figure">
+<a href="use-cases/use-case-ClinicService.plantuml.svg" data-default="use-cases/use-case-ClinicService.plantuml.svg" data-alternative="use-cases/use-case-ClinicService.svg"><img src="use-cases/use-case-ClinicService.plantuml.svg" alt="Use case ClinicService" data-default="use-cases/use-case-ClinicService.plantuml.svg" data-alternative="use-cases/use-case-ClinicService.svg"></a>
+<p><a href="use-cases/use-case-ClinicService.puml">PlantUML</a> · <a href="use-cases/use-case-ClinicService.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-userservice">Use case UserService</h3>
+<div class="figure">
+<a href="use-cases/use-case-UserService.plantuml.svg" data-default="use-cases/use-case-UserService.plantuml.svg" data-alternative="use-cases/use-case-UserService.svg"><img src="use-cases/use-case-UserService.plantuml.svg" alt="Use case UserService" data-default="use-cases/use-case-UserService.plantuml.svg" data-alternative="use-cases/use-case-UserService.svg"></a>
+<p><a href="use-cases/use-case-UserService.puml">PlantUML</a> · <a href="use-cases/use-case-UserService.html">interactive (nomnoml)</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+</body>
+</html>

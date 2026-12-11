@@ -1,0 +1,434 @@
+<svg version="1.1" baseProfile="full" width="5931.0" height="862.0" viewBox="0 0 5931 862" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.PA:fill=#DAE8FC bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AS&gt; ApplicationService]
+	[&lt;PA&gt; PrimaryAdapter]
+	]
+	[&lt;LGS&gt; Layers |
+	rest — rest
+	service — service
+	]
+	[&lt;LGS&gt; Modules |
+	spr — spring-petclinic-rest
+	]
+	]
+	
+	[&lt;PA&gt; ⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;AS&gt; ⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ Pet findPetById(id: int)
+	+ Collection&lt;Pet&gt; findAllPets()
+	+ Page&lt;Pet&gt; findPets(Pageable)
+	+ void savePet(Pet)
+	+ void deletePet(Pet)
+	+ Collection&lt;Visit&gt; findVisitsByPetId(petId: int)
+	+ Visit findVisitById(visitId: int)
+	+ Collection&lt;Visit&gt; findAllVisits()
+	+ void saveVisit(Visit)
+	+ void deleteVisit(Visit)
+	+ Vet findVetById(id: int)
+	+ Collection&lt;Vet&gt; findVets()
+	+ Collection&lt;Vet&gt; findAllVets()
+	+ void saveVet(Vet)
+	+ void deleteVet(Vet)
+	+ Owner findOwnerById(id: int)
+	+ Collection&lt;Owner&gt; findAllOwners()
+	+ Page&lt;Owner&gt; findOwners(lastName: String, Pageable)
+	+ void saveOwner(Owner)
+	+ void deleteOwner(Owner)
+	+ Collection&lt;Owner&gt; findOwnerByLastName(lastName: String)
+	+ PetType findPetTypeById(petTypeId: int)
+	+ Collection&lt;PetType&gt; findAllPetTypes()
+	+ Collection&lt;PetType&gt; findPetTypes()
+	+ void savePetType(PetType)
+	+ void deletePetType(PetType)
+	+ Specialty findSpecialtyById(specialtyId: int)
+	+ Collection&lt;Specialty&gt; findAllSpecialties()
+	+ void saveSpecialty(Specialty)
+	+ void deleteSpecialty(Specialty)
+	+ List&lt;Specialty&gt; findSpecialtiesByNameIn(Set&lt;String&gt;)
+	]
+	[&lt;PA&gt; ⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;PA&gt; ⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;PA&gt; ⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ void redirectToSwagger(HttpServletResponse)
+	]
+	[&lt;PA&gt; ⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;PA&gt; ⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;AS&gt; ⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void saveUser(User)
+	]
+	[&lt;PA&gt; ⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;PA&gt; ⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;PA&gt; ⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;PA&gt; ⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	
+	[&lt;PA&gt;⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;PA&gt;⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;PA&gt;⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;PA&gt;⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;PA&gt;⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;PA&gt;⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;PA&gt;⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;PA&gt;⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;PA&gt;⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;]  -&gt; [&lt;AS&gt;⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="862.0" width="5931.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1183.5 120.0 L1183.5 228 L3180.391074698714 492.5416177824172 L3180.4 492.5 " fill="none"></path>
+					<path d="M3173.1 497.0 L3180.4 492.5 L3174.5 486.4 L3187.0 493.4 Z"></path>
+					<path d="M1676.0 120.0 L1676 228 L3180.4270346772482 482.9298290555383 L3180.4 482.9 " fill="none"></path>
+					<path d="M3173.0 487.1 L3180.4 482.9 L3174.7 476.6 L3187.0 484.0 Z"></path>
+					<path d="M2175.5 120.0 L2175.5 228 L3180.5121025814906 465.548315155625 L3180.5 465.5 " fill="none"></path>
+					<path d="M3172.8 469.2 L3180.5 465.5 L3175.3 458.8 L3187.0 467.1 Z"></path>
+					<path d="M3189.0 120.0 L3189 228 L3201.53139478607 242.89815920888606 L3201.5 242.9 " fill="none"></path>
+					<path d="M3193.2 241.2 L3201.5 242.9 L3201.3 234.4 L3205.8 248.0 Z"></path>
+					<path d="M5649.5 120.0 L5649.5 228 L5649.5 484.3333333333333 L5649.5 484.3 " fill="none"></path>
+					<path d="M5644.2 477.7 L5649.5 484.3 L5654.8 477.7 L5649.5 491.0 Z"></path>
+					<path d="M3692.0 120.0 L3692 228 L3679.46860521393 242.89815920888606 L3679.5 242.9 " fill="none"></path>
+					<path d="M3679.7 234.4 L3679.5 242.9 L3687.8 241.2 L3675.2 248.0 Z"></path>
+					<path d="M4175.5 120.0 L4175.5 228 L3700.175252969848 421.3634004925382 L3700.2 421.4 " fill="none"></path>
+					<path d="M3704.3 413.9 L3700.2 421.4 L3708.4 423.8 L3694.0 423.9 Z"></path>
+					<path d="M4671.5 120.0 L4671.5 228 L3700.4783062990527 463.8533602084348 L3700.5 463.9 " fill="none"></path>
+					<path d="M3705.7 457.1 L3700.5 463.9 L3708.2 467.5 L3694.0 465.4 Z"></path>
+					<path d="M5164.0 120.0 L5164 228 L3700.568553318598 481.88221790411325 L3700.6 481.9 " fill="none"></path>
+					<path d="M3706.2 475.5 L3700.6 481.9 L3708.0 486.0 L3694.0 483.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="911.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L911.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="447.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="396.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L396.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="190.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="0.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="PrimaryAdapter">
+														<g fill="#DAE8FC" stroke="#33322E" data-name="PrimaryAdapter">
+															<rect x="202.0" y="0.0" height="32.0" width="138.0" data-name="PrimaryAdapter"></rect>
+														</g>
+														<g transform="translate(202, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PrimaryAdapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PrimaryAdapter" data-compartment="0">
+																<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="PrimaryAdapter" data-compartment="0">PrimaryAdapter</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="436.0" y="20.0" height="80.0" width="156.0" data-name="Layers"></rect>
+											<path d="M436.0 52.0 L592.0 52.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(436, 20)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="70.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(436, 52)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">rest — rest</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">service — service</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="632.0" y="28.0" height="64.0" width="223.0" data-name="Modules"></rect>
+											<path d="M632.0 60.0 L855.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(632, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="103.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(632, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">spr — spring-petclinic-rest</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="951.0" y="88.0" height="32.0" width="465.0" data-name="⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(951, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="224.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ OwnerRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="3187.0" y="248.0" height="558.0" width="507.0" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M3187.0 280.0 L3694.0 280.0" fill="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M3187.0 288.0 L3694.0 288.0" fill="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(3187, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="245.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3187, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(3187, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Pet findPetById(id: int)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Pet&gt; findAllPets()</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Page&lt;Pet&gt; findPets(Pageable)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void savePet(Pet)</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deletePet(Pet)</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Visit&gt; findVisitsByPetId(petId: int)</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Visit findVisitById(visitId: int)</text>
+								<text x="0.0" y="127.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Visit&gt; findAllVisits()</text>
+								<text x="0.0" y="143.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveVisit(Visit)</text>
+								<text x="0.0" y="159.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deleteVisit(Visit)</text>
+								<text x="0.0" y="176.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Vet findVetById(id: int)</text>
+								<text x="0.0" y="192.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Vet&gt; findVets()</text>
+								<text x="0.0" y="208.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Vet&gt; findAllVets()</text>
+								<text x="0.0" y="224.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveVet(Vet)</text>
+								<text x="0.0" y="240.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deleteVet(Vet)</text>
+								<text x="0.0" y="257.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Owner findOwnerById(id: int)</text>
+								<text x="0.0" y="273.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Owner&gt; findAllOwners()</text>
+								<text x="0.0" y="289.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Page&lt;Owner&gt; findOwners(lastName: String, Pageable)</text>
+								<text x="0.0" y="305.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveOwner(Owner)</text>
+								<text x="0.0" y="321.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deleteOwner(Owner)</text>
+								<text x="0.0" y="338.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Owner&gt; findOwnerByLastName(lastName: String)</text>
+								<text x="0.0" y="354.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ PetType findPetTypeById(petTypeId: int)</text>
+								<text x="0.0" y="370.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;PetType&gt; findAllPetTypes()</text>
+								<text x="0.0" y="386.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;PetType&gt; findPetTypes()</text>
+								<text x="0.0" y="402.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void savePetType(PetType)</text>
+								<text x="0.0" y="419.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deletePetType(PetType)</text>
+								<text x="0.0" y="435.3" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Specialty findSpecialtyById(specialtyId: int)</text>
+								<text x="0.0" y="451.5" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ Collection&lt;Specialty&gt; findAllSpecialties()</text>
+								<text x="0.0" y="467.7" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveSpecialty(Specialty)</text>
+								<text x="0.0" y="483.9" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void deleteSpecialty(Specialty)</text>
+								<text x="0.0" y="500.1" stroke="none" data-name="⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ List&lt;Specialty&gt; findSpecialtiesByNameIn(Set&lt;String&gt;)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="1456.0" y="88.0" height="32.0" width="440.0" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(1456, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="212.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="1936.0" y="88.0" height="32.0" width="479.0" data-name="⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(1936, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="231.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ PetTypeRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="2455.0" y="68.0" height="72.0" width="451.0" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M2455.0 100.0 L2906.0 100.0" fill="none" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M2455.0 108.0 L2906.0 108.0" fill="none" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2455, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="217.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2455, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(2455, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦rest:spr⟧ RootRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ void redirectToSwagger(HttpServletResponse)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="2946.0" y="88.0" height="32.0" width="486.0" data-name="⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2946, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="235.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ SpecialtyRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="5424.0" y="88.0" height="32.0" width="451.0" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(5424, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="217.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="5436.0" y="491.0" height="72.0" width="427.0" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M5436.0 523.0 L5863.0 523.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M5436.0 531.0 L5863.0 531.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(5436, 491)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="205.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(5436, 523)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(5436, 531)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveUser(User)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="3472.0" y="88.0" height="32.0" width="440.0" data-name="⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3472, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="212.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ VetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="3952.0" y="88.0" height="32.0" width="447.0" data-name="⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(3952, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="215.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ VisitRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="4439.0" y="88.0" height="32.0" width="465.0" data-name="⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(4439, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="224.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ OwnerRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="4944.0" y="88.0" height="32.0" width="440.0" data-name="⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(4944, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="212.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ PetRestControllerV2 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

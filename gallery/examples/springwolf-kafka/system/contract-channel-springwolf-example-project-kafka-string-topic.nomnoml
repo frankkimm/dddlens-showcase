@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> string-topic]
+[<note> Address: string-topic;Messages: StringPayload, java.lang.String] -- [<pipe> string-topic]
+[<pipe> string-topic] ->  [<participant> springwolf-kafka|StringConsumer]

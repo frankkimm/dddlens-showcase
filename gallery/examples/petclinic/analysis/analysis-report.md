@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | petclinic 4.0.0-SNAPSHOT |
-| dddlens | 0.1.0 |
+| dddlens | 0.2.0 |
 | Status | complete |
 | Profile | layered (determined) |
 | Base package | `org.springframework.samples.petclinic` |
@@ -73,6 +73,12 @@ Findings of the self-check:
 ## Deviations
 
 Agreement with the existing configuration: 100.0 % (16 of 16 types).
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 4 | `OwnerController`, `PetController`, `VetController`, `VisitController` |
 
 ## Next steps
 

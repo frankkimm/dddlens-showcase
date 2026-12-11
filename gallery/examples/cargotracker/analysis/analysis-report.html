@@ -26,14 +26,14 @@
 <table>
 <tr><th></th><th></th></tr>
 <tr><td>Application</td><td>cargotracker 3.1-SNAPSHOT</td></tr>
-<tr><td>dddlens</td><td>0.1.0</td></tr>
+<tr><td>dddlens</td><td>0.2.0</td></tr>
 <tr><td>Status</td><td>partial</td></tr>
 <tr><td>Profile</td><td>layered (determined)</td></tr>
 <tr><td>Base package</td><td><code>org.eclipse.cargotracker</code></td></tr>
-<tr><td>Types in scope</td><td>49</td></tr>
+<tr><td>Types in scope</td><td>48</td></tr>
 <tr><td>with a role from the proposal</td><td>34</td></tr>
 <tr><td>with a role from the code</td><td>0</td></tr>
-<tr><td>without a role (open)</td><td>15</td></tr>
+<tr><td>without a role (open)</td><td>14</td></tr>
 <tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
 </table>
 <h2>Profiles</h2>
@@ -104,7 +104,6 @@
 <li><code>org.eclipse.cargotracker.domain.model.location.SampleLocations</code></li>
 <li><code>org.eclipse.cargotracker.domain.model.voyage.SampleVoyages</code></li>
 <li><code>org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated</code></li>
-<li><code>org.eclipse.cargotracker.infrastructure.logging.LoggerProducer</code></li>
 <li><code>org.eclipse.cargotracker.interfaces.Coordinates</code></li>
 <li><code>org.eclipse.cargotracker.interfaces.CoordinatesFactory</code></li>
 <li><code>org.eclipse.cargotracker.interfaces.FacesConfiguration</code></li>
@@ -122,7 +121,6 @@
 <li>WARNING DDDLENS-103 org.eclipse.cargotracker.domain.model.location.SampleLocations has no role.</li>
 <li>WARNING DDDLENS-103 org.eclipse.cargotracker.domain.model.voyage.SampleVoyages has no role.</li>
 <li>WARNING DDDLENS-103 org.eclipse.cargotracker.infrastructure.events.cdi.CargoUpdated has no role.</li>
-<li>WARNING DDDLENS-103 org.eclipse.cargotracker.infrastructure.logging.LoggerProducer has no role.</li>
 <li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.Coordinates has no role.</li>
 <li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.CoordinatesFactory has no role.</li>
 <li>WARNING DDDLENS-103 org.eclipse.cargotracker.interfaces.FacesConfiguration has no role.</li>
@@ -135,6 +133,13 @@
 </ul>
 <h2>Deviations</h2>
 <p>Agreement with the existing configuration: 100.0 % (99 of 99 types).</p>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>20</td><td><code>BookingService</code>, <code>CargoInspectionService</code>, <code>DefaultBookingService</code>, <code>DefaultBookingServiceFacade</code>, <code>DefaultCargoInspectionService</code></td></tr>
+<tr><td><code>technicalPackages</code></td><td>2</td><td><code>application.util..</code>, <code>infrastructure.logging..</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>2</td><td><code>HandlingEvent.Type</code>, <code>Voyage.Builder</code></td></tr>
+</table>
 <h2>Next steps</h2>
 <ul>
 <li>Check the rules and single assignments marked uncertain and the open types.</li>

@@ -7,7 +7,7 @@
 
 ## Overview
 
-jpetstore · dddlens 0.1.0
+jpetstore · dddlens 0.2.0
 
 | Metric | Value |
 |---|---|
@@ -17,6 +17,9 @@ jpetstore · dddlens 0.1.0
 | Inbound / outbound adapters | 5 / 0 |
 | Types / with role | 26 / 1 |
 | Findings (error / warning / info) | 0 / 8 / 0 |
+| Source files | 25 |
+| Lines of code (without blank lines) | 3481 |
+| Largest classes (lines) | Order (613), Account (366), Item (257), AccountController (223), OrderController (221) |
 
 <a id="domain"></a>
 

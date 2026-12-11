@@ -1,0 +1,8 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> queue-delete]
+[<note> Address: queue-delete;Messages: io.github.springwolf.examples.amqp.dtos.GenericPayloadDtoJava.lang.Long] -- [<pipe> queue-delete]
+[<pipe> queue-delete] ->  [<participant> springwolf-amqp|ExampleConsumer]

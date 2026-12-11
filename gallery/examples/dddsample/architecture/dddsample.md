@@ -7,7 +7,7 @@
 
 ## Overview
 
-dddsample · dddlens 0.1.0
+dddsample · dddlens 0.2.0
 
 | Metric | Value |
 |---|---|
@@ -16,7 +16,10 @@ dddsample · dddlens 0.1.0
 | Inbound / outbound ports | 0 / 8 |
 | Inbound / outbound adapters | 5 / 0 |
 | Types / with role | 97 / 37 |
-| Findings (error / warning / info) | 0 / 7 / 4 |
+| Findings (error / warning / info) | 0 / 6 / 2 |
+| Source files | 94 |
+| Lines of code (without blank lines) | 5021 |
+| Largest classes (lines) | Delivery (300), HandlingEvent (207), CargoTrackingViewAdapter (204), Cargo (200), SampleDataGenerator (146) |
 
 <a id="domain"></a>
 
@@ -107,6 +110,8 @@ dddsample · dddlens 0.1.0
 <a id="outbound"></a>
 
 ### Outbound
+
+![Outbound adapter overview](../adapter-out/adapter-out-overview.plantuml.svg)
 
 | Port | Role | Adapter | Target |
 |---|---|---|---|
@@ -206,13 +211,10 @@ dddsample · dddlens 0.1.0
 | Severity | Code | Type | Message |
 |---|---|---|---|
 | warning | `DDDLENS-103` | `application.ApplicationEvents` | se.citerus.dddsample.application.ApplicationEvents has no role. |
-| warning | `DDDLENS-103` | `application.util.DateUtils` | se.citerus.dddsample.application.util.DateUtils has no role. |
 | warning | `DDDLENS-103` | `domain.shared.AbstractSpecification` | se.citerus.dddsample.domain.shared.AbstractSpecification has no role. |
 | warning | `DDDLENS-103` | `domain.shared.AndSpecification` | se.citerus.dddsample.domain.shared.AndSpecification has no role. |
 | warning | `DDDLENS-103` | `domain.shared.NotSpecification` | se.citerus.dddsample.domain.shared.NotSpecification has no role. |
 | warning | `DDDLENS-103` | `domain.shared.OrSpecification` | se.citerus.dddsample.domain.shared.OrSpecification has no role. |
 | warning | `DDDLENS-103` | `domain.shared.Specification` | se.citerus.dddsample.domain.shared.Specification has no role. |
-| info | `DDDLENS-117` | `application.BookingService` | Use case BookingService: the chain ends at TransitEdge (unassigned type). |
-| info | `DDDLENS-117` | `application.BookingService` | Use case BookingService: the chain ends at TransitPath (unassigned type). |
 | info | `DDDLENS-117` | `application.CargoInspectionService` | Use case CargoInspectionService: the chain ends at CargoInspectionService (no inbound adapter). |
 | info | `DDDLENS-117` | `application.HandlingEventService` | Use case HandlingEventService: the chain ends at HandlingEventService (no inbound adapter). |

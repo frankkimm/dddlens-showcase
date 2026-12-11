@@ -5,6 +5,7 @@
 #.notanalysed: fill=#F8CECC bold dashed
 #.frontend: fill=#DAE8FC bold
 #.partner: fill=#EAEAEA bold
+#.client: fill=#FFFFFF
 #.LG:fill=#FFFFFF italic
 [<LG> Legend |
 [<application> analysed application]
@@ -20,8 +21,9 @@ message channel: sender -> channel -> receiver
 [cargotracker] - [<lollipop> RealtimeCargoTrackingService]
 [cargotracker] - [<lollipop> HandlingReportService]
 [<database> cargotracker database]
-[cargotracker] ExternalRoutingService -> [ExternalRoutingService]
-[cargotracker] JPA -> [cargotracker database]
+[cargotracker] - [<client> ExternalRoutingService]
+[<client> ExternalRoutingService] -> [ExternalRoutingService]
+[cargotracker] -> JPA [cargotracker database]
 [<pipe> java:app/jms/CargoHandledQueue]
 [cargotracker] -> [<pipe> java:app/jms/CargoHandledQueue]
 [<pipe> java:app/jms/CargoHandledQueue] -> [cargotracker]

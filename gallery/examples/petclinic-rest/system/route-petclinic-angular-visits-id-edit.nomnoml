@@ -1,0 +1,78 @@
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#font: Helvetica
+#direction: down
+#background: transparent
+[<ND> petclinic-angular <<Frontend>>|
+[<CT> /visits/:id/edit <<Route>> |
+VisitEditComponent
+]
+[<AM> VisitEditComponent <<Component>> ]
+[<AM> AppComponent <<Component>> ]
+[<AM> mat-datepicker-toggle <<Component>> |
+external
+]
+[<AM> mat-datepicker <<Component>> |
+external
+]
+[<AM> router-outlet <<Component>> |
+external
+]
+[<AS> OwnerService <<FrontendService>> ]
+[<AS> PetService <<FrontendService>> ]
+[<AS> VisitService <<FrontendService>> ]
+]
+[<ND> petclinic-rest <<Application>>|
+[<JK> GET /petclinic/api/owners/{ownerId} <<Operation>> |
+getOwner
+]
+[<AD> OwnerRestControllerV1.getOwner <<Endpoint>> ]
+[<JK> GET /petclinic/api/pets/{petId} <<Operation>> |
+getPet
+]
+[<AD> PetRestControllerV1.getPet <<Endpoint>> ]
+[<JK> GET /petclinic/api/visits/{visitId} <<Operation>> |
+getVisit
+]
+[<AD> VisitRestControllerV1.getVisit <<Endpoint>> ]
+[<JK> PUT /petclinic/api/visits/{visitId} <<Operation>> |
+updateVisit
+]
+[<AD> VisitRestControllerV1.updateVisit <<Endpoint>> ]
+]
+[<CT>/visits/:id/edit <<Route>>]  -> [<AM>VisitEditComponent <<Component>>]
+[<AM>VisitEditComponent <<Component>>]  +- [<AM>mat-datepicker-toggle <<Component>>]
+[<AM>VisitEditComponent <<Component>>]  +- [<AM>mat-datepicker <<Component>>]
+[<AM>AppComponent <<Component>>]  +- [<AM>router-outlet <<Component>>]
+[<AM>VisitEditComponent <<Component>>]  -> [<AS>VisitService <<FrontendService>>]
+[<AM>VisitEditComponent <<Component>>]  -> [<AS>PetService <<FrontendService>>]
+[<AM>VisitEditComponent <<Component>>]  -> [<AS>OwnerService <<FrontendService>>]
+[<JK>GET /petclinic/api/owners/{ownerId} <<Operation>>]  -> [<AD>OwnerRestControllerV1.getOwner <<Endpoint>>]
+[<AS>OwnerService <<FrontendService>>]  -[<label> getOwnerById] -> [<JK>GET /petclinic/api/owners/{ownerId} <<Operation>>]
+[<JK>GET /petclinic/api/pets/{petId} <<Operation>>]  -> [<AD>PetRestControllerV1.getPet <<Endpoint>>]
+[<AS>PetService <<FrontendService>>]  -[<label> getPetById] -> [<JK>GET /petclinic/api/pets/{petId} <<Operation>>]
+[<JK>GET /petclinic/api/visits/{visitId} <<Operation>>]  -> [<AD>VisitRestControllerV1.getVisit <<Endpoint>>]
+[<AS>VisitService <<FrontendService>>]  -[<label> getVisitById] -> [<JK>GET /petclinic/api/visits/{visitId} <<Operation>>]
+[<JK>PUT /petclinic/api/visits/{visitId} <<Operation>>]  -> [<AD>VisitRestControllerV1.updateVisit <<Endpoint>>]
+[<AS>VisitService <<FrontendService>>]  -[<label> updateVisit] -> [<JK>PUT /petclinic/api/visits/{visitId} <<Operation>>]

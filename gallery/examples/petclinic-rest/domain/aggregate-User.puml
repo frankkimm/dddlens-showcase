@@ -1,0 +1,93 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate User
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "User" as F_User <<Aggregate>> {
+  class "⟦model:spr⟧ User" as C_User__User <<AggregateRoot>> {
+    {field} username: String
+    {field} password: String
+    {field} enabled: Boolean
+    {field} roles: Set<Role>
+    --
+    {method} +void addRole(String)
+    {method} +void setEnabled(Boolean)
+    {method} +void setPassword(String)
+    {method} +void setRoles(Set)
+    {method} +void setUsername(String)
+  }
+  class "⟦model:spr⟧ Role" as C_User__Role <<Entity>> {
+    {field} user: User
+    {field} name: String
+    --
+    {method} +void setName(String)
+    {method} +void setUser(User)
+  }
+  C_User__User *-- C_User__Role : roles 0..*
+}
+class "⟦repository:spr⟧ JdbcUserRepositoryImpl" as C_JdbcUserRepositoryImpl <<Repository>> {
+  {field} + void save(User)
+}
+class "⟦repository:spr⟧ JpaUserRepositoryImpl" as C_JpaUserRepositoryImpl <<Repository>> {
+  {field} + void save(User)
+}
+class "⟦repository:spr⟧ UserRepository" as C_UserRepository <<Repository>> {
+  {field} + void save(User)
+}
+class "⟦service:spr⟧ UserService" as C_UserService <<ApplicationService>> {
+  {field} + void saveUser(User)
+}
+C_UserService --> C_UserRepository
+C_JdbcUserRepositoryImpl ..> C_User__User : «calls» Role.getName, User.getRoles, User.getUsername
+C_JpaUserRepositoryImpl ..> C_User__User : «calls» User.getUsername
+C_UserService ..> C_User__User : «calls» Role.getName, Role.getUser, Role.setName, …
+C_UserRepository ..> C_User__User
+C_JdbcUserRepositoryImpl ..> C_User__User
+C_JpaUserRepositoryImpl ..> C_User__User
+C_JdbcUserRepositoryImpl ..|> C_UserRepository
+C_JpaUserRepositoryImpl ..|> C_UserRepository
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | spr — spring-petclinic-rest |
+|<#88AAFF> Entity | repository — repository |  |
+|<#EEE8D5> ApplicationService | service — service |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+@enduml

@@ -1,0 +1,54 @@
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#font: Helvetica
+#direction: down
+#background: transparent
+[<ND> petclinic-angular <<Frontend>>|
+[<CT> /vets <<Route>> |
+VetListComponent
+]
+[<AM> VetListComponent <<Component>> ]
+[<AM> AppComponent <<Component>> ]
+[<AM> router-outlet <<Component>> |
+external
+]
+[<AS> VetService <<FrontendService>> ]
+]
+[<ND> petclinic-rest <<Application>>|
+[<JK> GET /petclinic/api/vets <<Operation>> |
+listVets
+]
+[<AD> VetRestControllerV1.listVets <<Endpoint>> ]
+[<JK> DELETE /petclinic/api/vets/{vetId} <<Operation>> |
+deleteVet
+]
+[<AD> VetRestControllerV1.deleteVet <<Endpoint>> ]
+]
+[<CT>/vets <<Route>>]  -> [<AM>VetListComponent <<Component>>]
+[<AM>AppComponent <<Component>>]  +- [<AM>router-outlet <<Component>>]
+[<AM>VetListComponent <<Component>>]  -> [<AS>VetService <<FrontendService>>]
+[<JK>GET /petclinic/api/vets <<Operation>>]  -> [<AD>VetRestControllerV1.listVets <<Endpoint>>]
+[<AS>VetService <<FrontendService>>]  -[<label> getVets] -> [<JK>GET /petclinic/api/vets <<Operation>>]
+[<JK>DELETE /petclinic/api/vets/{vetId} <<Operation>>]  -> [<AD>VetRestControllerV1.deleteVet <<Endpoint>>]
+[<AS>VetService <<FrontendService>>]  -[<label> deleteVet] -> [<JK>DELETE /petclinic/api/vets/{vetId} <<Operation>>]

@@ -1,0 +1,9 @@
+#direction: right
+#spacing: 120
+#padding: 16
+#.participant: fill=#D5E8D4 bold
+#.usecase: fill=#FFF2CC
+[<pipe> another-queue]
+[<note> Address: another-queue;Messages: io.github.springwolf.examples.jms.dtos.AnotherPayloadDto] -- [<pipe> another-queue]
+[<participant> springwolf-jms|AnotherProducer;ExampleConsumer]  -> [<pipe> another-queue]
+[<pipe> another-queue] ->  [<participant> springwolf-jms|AnotherProducer;ExampleConsumer]

@@ -1,0 +1,9 @@
+# petclinic-rest
+
+- Repository: https://github.com/spring-petclinic/spring-petclinic-rest
+- Commit: `3c1dadd3bcc6a1f2280382244d3681e6a23802a1`
+- Licence: Apache-2.0
+- dddlens: 0.2.0
+- Profile: layered
+
+Diagram page: [index.html](index.html), architecture page: [architecture/petclinic-rest.md](architecture/petclinic-rest.md), assignment report: [report.md](report.md), analysis: [analysis/analysis-report.md](analysis/analysis-report.md).

@@ -16,8 +16,8 @@
 <body>
 <header><h1>Inbound adapter MisdirectedCargoConsumer</h1><a href="../index.html">Overview of all diagrams</a></header>
 <div id="diagram">Loading diagram ...</div>
-<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">cargotracker 3.1-SNAPSHOT · dddlens 0.1.0</footer>
-<script type="text/plain" id="source">// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.1.0
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">cargotracker 3.1-SNAPSHOT · dddlens 0.2.0</footer>
+<script type="text/plain" id="source">// versions: cargotracker 3.1-SNAPSHOT · dddlens 0.2.0
 #.CT:fill=#D5E8D4 bold
 #.API:fill=#EEE8D5 bold
 #.AM:fill=#DAE8FC bold
@@ -40,6 +40,7 @@
 #.QH:fill=#C0C0C0 bold
 #.RM:fill=#FFCCE5 bold
 #.ND:fill=#EAEAEA
+#.MC:fill=#E6F2FF bold
 #.LG:fill=#FFFFFF italic
 #.LGS:fill=#FFFFFF
 #font: Helvetica
@@ -48,6 +49,7 @@
 [<LG> Legend |
 [<LGS> Roles |
 [<CT> Controller]
+[<MC> Channel]
 ]
 [<LGS> Layers |
 infrastructure — infrastructure
@@ -61,7 +63,9 @@ car — cargotracker
 |
 + void onMessage(Message)
 ]
+[<MC> java:app/jms/MisdirectedCargoQueue <<Channel>> ]
 
+[<MC>java:app/jms/MisdirectedCargoQueue <<Channel>>]  -[<label> receives] -> [<CT>⟦infrastructure:car⟧ MisdirectedCargoConsumer <<Controller>>]
 </script>
 <script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>

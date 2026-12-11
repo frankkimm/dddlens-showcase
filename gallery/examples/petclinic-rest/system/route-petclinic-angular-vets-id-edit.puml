@@ -1,0 +1,80 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title petclinic-angular /vets/:id/edit
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Component>> #DAE8FC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Endpoint>> #F8CECC
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<FrontendService>> #EEE8D5
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<Operation>> #FFF2CC
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Route>> #D5E8D4
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "petclinic-angular" as F_petclinic_angular <<Frontend>> {
+  class "/vets/:id/edit" as C_petclinic_angular___vets__id_edit <<Route>> {
+    {field} VetEditComponent
+  }
+  class "VetEditComponent" as C_petclinic_angular__VetEditComponent <<Component>>
+  class "AppComponent" as C_petclinic_angular__AppComponent <<Component>>
+  class "mat-form-field" as C_petclinic_angular__mat_form_field <<Component>> {
+    {field} external
+  }
+  class "mat-select" as C_petclinic_angular__mat_select <<Component>> {
+    {field} external
+  }
+  class "mat-option" as C_petclinic_angular__mat_option <<Component>> {
+    {field} external
+  }
+  class "router-outlet" as C_petclinic_angular__router_outlet <<Component>> {
+    {field} external
+  }
+  class "VetService" as C_petclinic_angular__VetService <<FrontendService>>
+}
+package "petclinic-rest" as F_petclinic_rest <<Application>> {
+  class "PUT /petclinic/api/vets/{vetId}" as C_petclinic_rest__PUT__petclinic_api_vets__vetId_ <<Operation>> {
+    {field} updateVet
+  }
+  class "VetRestControllerV1.updateVet" as C_petclinic_rest__VetRestControllerV1_updateVet <<Endpoint>>
+}
+C_petclinic_angular___vets__id_edit --> C_petclinic_angular__VetEditComponent
+C_petclinic_angular__VetEditComponent *-- C_petclinic_angular__mat_form_field
+C_petclinic_angular__VetEditComponent *-- C_petclinic_angular__mat_select
+C_petclinic_angular__VetEditComponent *-- C_petclinic_angular__mat_option
+C_petclinic_angular__AppComponent *-- C_petclinic_angular__router_outlet
+C_petclinic_angular__VetEditComponent --> C_petclinic_angular__VetService
+C_petclinic_rest__PUT__petclinic_api_vets__vetId_ --> C_petclinic_rest__VetRestControllerV1_updateVet
+C_petclinic_angular__VetService --> C_petclinic_rest__PUT__petclinic_api_vets__vetId_ : updateVet
+@enduml

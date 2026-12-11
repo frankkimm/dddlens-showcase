@@ -1,6 +1,6 @@
 # dddsample – diagrams
 
-dddsample 2.0-SNAPSHOT · dddlens 0.1.0
+dddsample 2.0-SNAPSHOT · dddlens 0.2.0
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence BookingServiceImpl](#sequence-bookingserviceimpl)
@@ -19,6 +19,8 @@ dddsample 2.0-SNAPSHOT · dddlens 0.1.0
   - [Inbound adapter HandlingReportServiceImpl](#inbound-adapter-handlingreportserviceimpl)
   - [Inbound adapter CargoTrackingController](#inbound-adapter-cargotrackingcontroller)
   - [Inbound adapter CargoTrackingRestService](#inbound-adapter-cargotrackingrestservice)
+- [Outbound adapters](#outbound-adapters)
+  - [Outbound adapter overview](#outbound-adapter-overview)
 - [Use cases](#use-cases)
   - [Use case BookingService](#use-case-bookingservice)
   - [Use case CargoInspectionService](#use-case-cargoinspectionservice)
@@ -113,6 +115,14 @@ dddsample 2.0-SNAPSHOT · dddlens 0.1.0
 [![Inbound adapter CargoTrackingRestService](adapter-in/adapter-in-CargoTrackingRestService.plantuml.svg)](adapter-in/adapter-in-CargoTrackingRestService.plantuml.svg)
 
 [PlantUML](adapter-in/adapter-in-CargoTrackingRestService.puml)
+
+## Outbound adapters
+
+### Outbound adapter overview
+
+[![Outbound adapter overview](adapter-out/adapter-out-overview.plantuml.svg)](adapter-out/adapter-out-overview.plantuml.svg)
+
+[PlantUML](adapter-out/adapter-out-overview.puml)
 
 ## Use cases
 
