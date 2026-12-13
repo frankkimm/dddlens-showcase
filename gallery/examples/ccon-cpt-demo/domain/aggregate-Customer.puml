@@ -1,0 +1,85 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Customer
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Customer" as F_Customer <<Aggregate>> {
+  class "⟦model:c2cd⟧ Customer" as C_Customer__Customer <<AggregateRoot>> {
+    {field} id: Long
+    {field} name: String
+    {field} email: String
+    {field} addressStreet: String
+    {field} addressCity: String
+    {field} addressCountry: String
+    {field} paymentMethod: String
+    {field} paymentReference: String
+    {field} canBuyRobots: boolean
+    {field} canBuySecurityRobots: boolean
+    {field} orders: List<Order>
+    --
+    {method} +void setAddressCity(String)
+    {method} +void setAddressCountry(String)
+    {method} +void setAddressStreet(String)
+    {method} +void setCanBuyRobots(boolean)
+    {method} +void setCanBuySecurityRobots(boolean)
+    {method} +void setEmail(String)
+    {method} +void setName(String)
+    {method} +void setOrders(List)
+    {method} +void setPaymentMethod(String)
+    {method} +void setPaymentReference(String)
+  }
+}
+class "⟦services:c2cd⟧ CustomerDatabaseService" as C_CustomerDatabaseService <<ApplicationService>> {
+  {field} + List<CustomerDto> findAllCustomers()
+  {field} + Optional<CustomerDto> findCustomerById(Long)
+  {field} + Optional<CustomerDto> findCustomerByName(String)
+}
+class "⟦repositories:c2cd⟧ CustomerRepository" as C_CustomerRepository <<Repository>> {
+  {field} + Optional<Customer> findByName(String)
+}
+C_CustomerDatabaseService --> C_CustomerRepository
+C_CustomerRepository ..> C_Customer__Customer
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | c2cd — ccon-2026-cpt-demo |
+|<#EEE8D5> ApplicationService | repositories — repositories |  |
+|<#C0C0C0> Repository | services — services |  |
+endlegend
+right footer ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

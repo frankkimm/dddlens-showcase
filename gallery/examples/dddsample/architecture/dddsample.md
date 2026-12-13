@@ -7,10 +7,11 @@
 
 ## Overview
 
-dddsample · dddlens 0.2.0
+dddsample · dddlens 0.3.0-SNAPSHOT
 
 | Metric | Value |
 |---|---|
+| System | [system overview](index.md) |
 | Aggregates | 4 |
 | Use cases | 3 |
 | Inbound / outbound ports | 0 / 8 |

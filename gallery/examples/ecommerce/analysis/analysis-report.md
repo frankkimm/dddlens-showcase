@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | ecommerce 1.0-SNAPSHOT |
-| dddlens | 0.2.0 |
+| dddlens | 0.3.0-SNAPSHOT |
 | Status | partial |
 | Profile | hexagonal-application (determined) |
 | Base package | `com.ttulka.ecommerce` |

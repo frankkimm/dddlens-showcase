@@ -71,6 +71,33 @@ applications:
     source: sources
     apis:
       - url: https://raw.githubusercontent.com/springwolf/springwolf-core/95a3962e28b48e6b88a7f02f23de2669e3477e83/springwolf-examples/springwolf-amqp-example/src/test/resources/asyncapi.json
+  # BPMN processes (dddlens 055): Camunda 8 applications with their models; job workers by annotation, named by a
+  # constant (miragon-training) or literally (ccon-cpt-demo), deployed by @Deployment.
+  - name: miragon-training
+    repository: { url: "https://github.com/miragon-trainings/c8-developer-training-exercises", commit: ea8fc7c042d51490091cc29178224143845bf498 }
+    directory: solutions/exercise-1-testing-java
+    source: sources
+  - name: ccon-cpt-demo
+    repository: { url: "https://github.com/saig0/ccon-2026-cpt-demo", commit: 8ad8f15798ecc64bd695a17d9519ba548b9a18a0 }
+    source: sources
+  # Operations view (dddlens 057): three Java services of habitcentric (Gradle, read from the sources), each delivered
+  # by a Helm chart of its own, with the rules of Istio of the repository. The image tells dddlens which resources belong
+  # to which service.
+  - name: habitcentric-habit
+    repository: { url: "https://github.com/codecentric/habitcentric", commit: 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 }
+    directory: services/habit
+    source: sources
+    deployment: { images: [codecentric/habitcentric/habit] }
+  - name: habitcentric-track
+    repository: { url: "https://github.com/codecentric/habitcentric", commit: 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 }
+    directory: services/track
+    source: sources
+    deployment: { images: [codecentric/habitcentric/track] }
+  - name: habitcentric-gateway
+    repository: { url: "https://github.com/codecentric/habitcentric", commit: 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 }
+    directory: services/gateway
+    source: sources
+    deployment: { images: [codecentric/habitcentric/gateway] }
 # The Angular frontend of the pair, fetched like the applications; it calls the backend by absolute addresses.
 frontends:
   - name: petclinic-angular
@@ -79,3 +106,31 @@ frontends:
       - url: https://raw.githubusercontent.com/spring-petclinic/spring-petclinic-rest/3c1dadd3bcc6a1f2280382244d3681e6a23802a1/src/main/resources/openapi.yml
     prefixes:
       - { prefix: "http://localhost:9966", application: petclinic-rest }
+# How habitcentric is delivered (dddlens 057): the repository has no Argo CD definitions, so the workspace names its
+# charts with a namespace per environment: "default" without and "istio" with a service mesh. The charts of habit and
+# track bring PostgreSQL as a dependency they do not include. In the environment istio the rules of Istio come from
+# single files of plain manifests: the gateway, the mTLS permissions, the canary subsets and the routes with retries
+# and timeouts.
+deployments:
+  sources:
+    - repository: https://github.com/codecentric/habitcentric
+      ref: 1695e6c1ec521019bf1d6e764cfc469a5260fdb0
+      charts:
+        - path: services/habit/helm/habit
+          environments: [{ name: default, namespace: hc-habit }, { name: istio, namespace: hc-habit }]
+        - path: services/track/helm/track
+          environments: [{ name: default, namespace: hc-track }, { name: istio, namespace: hc-track }]
+        - path: services/report/helm/report
+          environments: [{ name: default, namespace: hc-report }, { name: istio, namespace: hc-report }]
+        - path: services/ui/helm/ui
+          environments: [{ name: default, namespace: hc-ui }, { name: istio, namespace: hc-ui }]
+        - path: services/gateway/helm/gateway
+          environments: [{ name: default, namespace: hc-gateway }]
+        - path: infrastructure/istio/config/10-gateway.yaml
+          environments: [{ name: istio, namespace: istio-system }]
+        - path: infrastructure/istio/config/23-mtls-authz-policies.yaml
+          environments: [{ name: istio, namespace: istio-system }]
+        - path: infrastructure/istio/config/30-canary-workload-subsets.yaml
+          environments: [{ name: istio, namespace: istio-system }]
+        - path: infrastructure/istio/config/40-routing-rules-resilience.yaml
+          environments: [{ name: istio, namespace: istio-system }]

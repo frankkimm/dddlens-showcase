@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System – report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>System – report</h1>
+<h2>Summary</h2>
+<p>1 application(s), 0 external system(s), 0 connection(s), 0 relationship(s), 4 error(s), 21 warning(s), 5 note(s)</p>
+<h2>Diagrams</h2>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<h3>System – components</h3>
+<div class="figure">
+<a href="system-components.plantuml.svg" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"><img src="system-components.plantuml.svg" alt="System – components" data-default="system-components.plantuml.svg" data-alternative="system-components.svg"></a>
+<p><a href="system-components.puml">PlantUML</a> · <a href="system-components.html">interactive (nomnoml)</a></p>
+</div>
+<h3>System – context map</h3>
+<div class="figure">
+<a href="system-context-map.plantuml.svg" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"><img src="system-context-map.plantuml.svg" alt="System – context map" data-default="system-context-map.plantuml.svg" data-alternative="system-context-map.svg"></a>
+<p><a href="system-context-map.puml">PlantUML</a> · <a href="system-context-map.html">interactive (nomnoml)</a></p>
+</div>
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+<h2>Participants</h2>
+<table>
+<tr><th>Name</th><th>Kind</th><th>Status</th><th>Bounded contexts</th><th>offers</th><th>uses</th></tr>
+<tr><td>habitcentric-gateway</td><td>application</td><td>analysed</td><td>habitcentric-gateway</td><td></td><td></td></tr>
+</table>
+<h2>Connections</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Source</th></tr>
+</table>
+<h2>Relationships of the context map</h2>
+<table>
+<tr><th>from</th><th>to</th><th>Kind</th><th>Origin</th><th>Evidence</th><th>overridden</th></tr>
+</table>
+<h2 id="deployment">Operations</h2>
+<table>
+<tr><th>application</th><th>default</th><th>istio</th></tr>
+<tr><td>habitcentric-gateway</td><td><a href="deployment-default-habitcentric-gateway.html">gateway 1.0.0</a></td><td></td></tr>
+</table>
+<ul>
+<li>habitcentric-gateway – default: <a href="deployment-default-habitcentric-gateway.html">nomnoml</a> · <a href="deployment-default-habitcentric-gateway.plantuml.svg">PlantUML</a></li>
+</ul>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>application</th><th>Subject</th><th>Message</th></tr>
+<tr><td class="error">error</td><td>DDDLENS-160 deployment-not-rendered</td><td></td><td>default habit-default services/habit/helm/habit</td><td>The chart services/habit/helm/habit of habit-default could not be rendered (failed): template: habit/templates/_helpers.tpl:80:12: executing &quot;habit.postgresql.fullname&quot; at &lt;{{template &quot;postgresql.v1.primary.fullname&quot; $postgresContext}}&gt;: template &quot;postgresql.v1.primary.fullname&quot; not defined
+
+Use --debug flag to render out invalid YAML</td></tr>
+<tr><td class="error">error</td><td>DDDLENS-160 deployment-not-rendered</td><td></td><td>default track-default services/track/helm/track</td><td>The chart services/track/helm/track of track-default could not be rendered (failed): template: track/templates/_helpers.tpl:80:12: executing &quot;track.postgresql.fullname&quot; at &lt;{{template &quot;postgresql.v1.primary.fullname&quot; $postgresContext}}&gt;: template &quot;postgresql.v1.primary.fullname&quot; not defined
+
+Use --debug flag to render out invalid YAML</td></tr>
+<tr><td class="error">error</td><td>DDDLENS-160 deployment-not-rendered</td><td></td><td>istio habit-istio services/habit/helm/habit</td><td>The chart services/habit/helm/habit of habit-istio could not be rendered (failed): template: habit/templates/_helpers.tpl:80:12: executing &quot;habit.postgresql.fullname&quot; at &lt;{{template &quot;postgresql.v1.primary.fullname&quot; $postgresContext}}&gt;: template &quot;postgresql.v1.primary.fullname&quot; not defined
+
+Use --debug flag to render out invalid YAML</td></tr>
+<tr><td class="error">error</td><td>DDDLENS-160 deployment-not-rendered</td><td></td><td>istio track-istio services/track/helm/track</td><td>The chart services/track/helm/track of track-istio could not be rendered (failed): template: track/templates/_helpers.tpl:80:12: executing &quot;track.postgresql.fullname&quot; at &lt;{{template &quot;postgresql.v1.primary.fullname&quot; $postgresContext}}&gt;: template &quot;postgresql.v1.primary.fullname&quot; not defined
+
+Use --debug flag to render out invalid YAML</td></tr>
+<tr><td>warning</td><td>DDDLENS-164 deployment-unassigned</td><td></td><td>default report-default Deployment/report-default-report</td><td>The workload Deployment/report-default-report belongs to no application of the workspace; name its image under applications[].deployment.images</td></tr>
+<tr><td>warning</td><td>DDDLENS-164 deployment-unassigned</td><td></td><td>default ui-default Deployment/ui-default-ui</td><td>The workload Deployment/ui-default-ui belongs to no application of the workspace; name its image under applications[].deployment.images</td></tr>
+<tr><td>warning</td><td>DDDLENS-164 deployment-unassigned</td><td></td><td>istio report-istio Deployment/report-istio-report</td><td>The workload Deployment/report-istio-report belongs to no application of the workspace; name its image under applications[].deployment.images</td></tr>
+<tr><td>warning</td><td>DDDLENS-164 deployment-unassigned</td><td></td><td>istio ui-istio Deployment/ui-istio-ui</td><td>The workload Deployment/ui-istio-ui belongs to no application of the workspace; name its image under applications[].deployment.images</td></tr>
+<tr><td>warning</td><td>DDDLENS-169 image-without-fixed-state</td><td></td><td>default report-default Deployment/report-default-report</td><td>The image codecentric/habitcentric/report:latest of Deployment/report-default-report names no fixed state</td></tr>
+<tr><td>warning</td><td>DDDLENS-169 image-without-fixed-state</td><td></td><td>default ui-default Deployment/ui-default-ui</td><td>The image codecentric/habitcentric/ui:latest of Deployment/ui-default-ui names no fixed state</td></tr>
+<tr><td>warning</td><td>DDDLENS-169 image-without-fixed-state</td><td></td><td>istio report-istio Deployment/report-istio-report</td><td>The image codecentric/habitcentric/report:latest of Deployment/report-istio-report names no fixed state</td></tr>
+<tr><td>warning</td><td>DDDLENS-169 image-without-fixed-state</td><td></td><td>istio ui-istio Deployment/ui-istio-ui</td><td>The image codecentric/habitcentric/ui:latest of Deployment/ui-istio-ui names no fixed state</td></tr>
+<tr><td>warning</td><td>DDDLENS-169 image-without-fixed-state</td><td>habitcentric-gateway</td><td>default gateway-default Deployment/gateway-default-gateway</td><td>The image codecentric/habitcentric/gateway:latest of Deployment/gateway-default-gateway names no fixed state</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/habit-ingress-routes /habits</td><td>The access VirtualService/habit-ingress-routes in istio leads with /habits to the service habit, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/habit-ingress-routes /habits/actuator</td><td>The access VirtualService/habit-ingress-routes in istio leads with /habits/actuator to the service habit, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/keycloak-ingress-routes /auth</td><td>The access VirtualService/keycloak-ingress-routes in istio leads with /auth to the service keycloak-keycloakx-http, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/report-ingress-routes /report</td><td>The access VirtualService/report-ingress-routes in istio leads with /report to the service report, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/report-ingress-routes /report</td><td>The access VirtualService/report-ingress-routes in istio leads with /report to the service report, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/report-ingress-routes /report/actuator</td><td>The access VirtualService/report-ingress-routes in istio leads with /report/actuator to the service report, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/track-ingress-routes /track</td><td>The access VirtualService/track-ingress-routes in istio leads with /track to the service track, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/track-ingress-routes /track/actuator</td><td>The access VirtualService/track-ingress-routes in istio leads with /track/actuator to the service track, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/ui-ingress-routes /</td><td>The access VirtualService/ui-ingress-routes in istio leads with / to no service, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-171 access-without-endpoint</td><td></td><td>istio VirtualService/ui-ingress-routes /ui</td><td>The access VirtualService/ui-ingress-routes in istio leads with /ui to the service ui, which selects no workload</td></tr>
+<tr><td>warning</td><td>DDDLENS-181 chart-dependency-missing</td><td></td><td>services/habit/helm/habit (postgresql 12.12.10)</td><td>The chart services/habit/helm/habit at 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 of https://github.com/codecentric/habitcentric depends on the chart postgresql 12.12.10 from https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami, which is not in its folder charts/; it is rendered without it; fetching them failed (failed: no repository definition for https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami). Run helm dependency build in the folder of the chart beforehand, then dddlens renders the dependencies along</td></tr>
+<tr><td>warning</td><td>DDDLENS-181 chart-dependency-missing</td><td></td><td>services/track/helm/track (postgresql 12.12.10)</td><td>The chart services/track/helm/track at 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 of https://github.com/codecentric/habitcentric depends on the chart postgresql 12.12.10 from https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami, which is not in its folder charts/; it is rendered without it; fetching them failed (failed: no repository definition for https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami). Run helm dependency build in the folder of the chart beforehand, then dddlens renders the dependencies along</td></tr>
+<tr><td>info</td><td>DDDLENS-167 workload-without-limits</td><td></td><td>default report-default Deployment/report-default-report</td><td>The workload Deployment/report-default-report sets no resource limits</td></tr>
+<tr><td>info</td><td>DDDLENS-167 workload-without-limits</td><td></td><td>default ui-default Deployment/ui-default-ui</td><td>The workload Deployment/ui-default-ui sets no resource limits</td></tr>
+<tr><td>info</td><td>DDDLENS-167 workload-without-limits</td><td></td><td>istio report-istio Deployment/report-istio-report</td><td>The workload Deployment/report-istio-report sets no resource limits</td></tr>
+<tr><td>info</td><td>DDDLENS-167 workload-without-limits</td><td></td><td>istio ui-istio Deployment/ui-istio-ui</td><td>The workload Deployment/ui-istio-ui sets no resource limits</td></tr>
+<tr><td>info</td><td>DDDLENS-167 workload-without-limits</td><td>habitcentric-gateway</td><td>default gateway-default Deployment/gateway-default-gateway</td><td>The workload Deployment/gateway-default-gateway sets no resource limits</td></tr>
+</table>
+
+</body>
+</html>

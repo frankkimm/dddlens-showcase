@@ -71,8 +71,5 @@ partitions:
     modules: [warehouse-domain, warehouse-events, warehouse-jdbc, warehouse-listeners, warehouse-rest, warehouse-spring-boot-starter]
 
 output:
-  formats: [nomnoml, plantuml, html, svg]
-  svg:
-    sources: [plantuml, nomnoml]
   documentation:
     enabled: true

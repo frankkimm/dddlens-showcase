@@ -1,0 +1,319 @@
+<svg version="1.1" baseProfile="full" width="1691.0" height="664.0" viewBox="0 0 1691 664" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;I&gt; Identity]
+	[&lt;DC&gt; DomainCommand]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;CT&gt; Controller]
+	]
+	[&lt;LGS&gt; Layers |
+	d — Domain
+	app — Application
+	adapter — adapter
+	]
+	[&lt;LGS&gt; Modules |
+	e1tj — exercise-1-testing-java
+	]
+	]
+	
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt; |
+	|
+	+ ResponseEntity&lt;Response&gt; subscribeToNewsletter(SubscriptionForm)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ SubscriptionId subscribe(Command)
+	]
+	[&lt;DC&gt; ⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt; |
+	email: Email
+	name: Name
+	newsletterId: NewsletterId
+	]
+	[&lt;I&gt; ⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt; |
+	value: UUID
+	]
+	
+	[&lt;CT&gt;⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;DC&gt;⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; provides] --&gt; [&lt;I&gt;⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="664.0" width="1691.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1018.5 320.0 L1018.5 340 L1088.0350774192086 358.30300510211833 L1088.0 358.3 " fill="none"></path>
+					<path d="M1080.2 361.8 L1088.0 358.3 L1082.9 351.4 L1094.5 360.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1444.0 152.5 L1444 228 L1444 268 L1444.0 268.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1444.0 300.0 L1444 340 L1374.4649225807914 358.30300510211833 L1374.5 358.3 " fill="none"></path>
+					</g>
+					<path d="M1379.6 351.4 L1374.5 358.3 L1382.3 361.8 L1368.0 360.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1231.3 432.0 L1231.25 452 L1231.25 472 L1231.3 472.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1231.3 504.0 L1231.25 524 L1231.25 537.3333333333334 L1231.3 537.3 " fill="none"></path>
+					</g>
+					<path d="M1225.9 530.7 L1231.3 537.3 L1236.6 530.7 L1231.3 544.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1213.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1213.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="598.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="661.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L661.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="322.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="Identity">
+														<g fill="#FFFFCC" stroke="#33322E" data-name="Identity">
+															<rect x="0.0" y="0.0" height="32.0" width="74.0" data-name="Identity"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Identity" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Identity" data-compartment="0">
+																<text x="29.0" y="14.1" stroke="none" text-anchor="middle" data-name="Identity" data-compartment="0">Identity</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="DomainCommand">
+														<g fill="#FFB266" stroke="#33322E" data-name="DomainCommand">
+															<rect x="114.0" y="0.0" height="32.0" width="156.0" data-name="DomainCommand"></rect>
+														</g>
+														<g transform="translate(114, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainCommand" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainCommand" data-compartment="0">
+																<text x="70.0" y="14.1" stroke="none" text-anchor="middle" data-name="DomainCommand" data-compartment="0">DomainCommand</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="310.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(310, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="512.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(512, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="701.0" y="11.5" height="97.0" width="164.0" data-name="Layers"></rect>
+											<path d="M701.0 43.5 L865.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(701, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="74.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(701, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">d — Domain</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">adapter — adapter</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="905.0" y="28.0" height="64.0" width="252.0" data-name="Modules"></rect>
+											<path d="M905.0 60.0 L1157.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(905, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(905, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">e1tj — exercise-1-testing-java</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;">
+							<rect x="723.5" y="248.0" height="72.0" width="590.0" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M723.5 280.0 L1313.5 280.0" fill="none" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M723.5 288.0 L1313.5 288.0" fill="none" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(723.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="287.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(723.5, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(723.5, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;Response&gt; subscribeToNewsletter(SubscriptionForm)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="950.3" y="360.0" height="72.0" width="562.0" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M950.3 392.0 L1512.3 392.0" fill="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M950.3 400.0 L1512.3 400.0" fill="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(950.25, 360)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="273.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(950.25, 392)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(950.25, 400)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ SubscriptionId subscribe(Command)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;">
+						<g fill="#FFB266" stroke="#33322E" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;">
+							<rect x="1253.0" y="55.5" height="97.0" width="382.0" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;"></rect>
+							<path d="M1253.0 87.5 L1635.0 87.5" fill="none" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1253, 55.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">
+								<text x="183.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1253, 87.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">email: Email</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">name: Name</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦app:e1tj⟧ Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">newsletterId: NewsletterId</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;">
+						<g fill="#FFFFCC" stroke="#33322E" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;">
+							<rect x="1074.8" y="544.0" height="64.0" width="313.0" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;"></rect>
+							<path d="M1074.8 576.0 L1387.8 576.0" fill="none" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1074.75, 544)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="0">
+								<text x="148.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="0">⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1074.75, 576)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦d:e1tj⟧ SubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="1">value: UUID</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;is processed by&gt;&gt;">
+						
+						<g transform="translate(1353.5, 268)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">&lt;&lt;is processed by&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="provides">
+						
+						<g transform="translate(1189.25, 472)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="provides" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="provides" data-compartment="0">
+								<text x="34.0" y="14.1" stroke="none" text-anchor="middle" data-name="provides" data-compartment="0">provides</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

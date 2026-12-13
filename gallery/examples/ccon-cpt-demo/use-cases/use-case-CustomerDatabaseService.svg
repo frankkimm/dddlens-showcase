@@ -1,0 +1,331 @@
+<svg version="1.1" baseProfile="full" width="2912.0" height="816.0" viewBox="0 0 2912 816" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.AF:visual=frame align=left
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: right
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AS&gt; ApplicationService]
+	[&lt;R&gt; Repository]
+	[&lt;CT&gt; Controller]
+	[&lt;ND&gt; open]
+	]
+	[&lt;LGS&gt; Layers |
+	repositories — repositories
+	services — services
+	workers — workers
+	]
+	[&lt;LGS&gt; Modules |
+	c2cd — ccon-2026-cpt-demo
+	]
+	]
+	[&lt;AF&gt; Callers &lt;&lt;Layer&gt;&gt;|
+	[&lt;CT&gt; ⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt; ]
+	]
+	[&lt;AF&gt; Application &lt;&lt;Layer&gt;&gt;|
+	[&lt;AS&gt; ⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt; ]
+	]
+	[&lt;AF&gt; Outbound ports &lt;&lt;Layer&gt;&gt;|
+	[&lt;R&gt; ⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt; ]
+	]
+	[&lt;ND&gt; open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt; ]
+	[&lt;R&gt;⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;ND&gt;open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt;]
+	[&lt;AS&gt;⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;CT&gt;⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="816.0" width="2912.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M2320.0 744.0 L2340 744 L2353.3333333333335 744 L2353.3 744.0 " fill="none"></path>
+					</g>
+					<path d="M2346.7 749.3 L2353.3 744.0 L2346.7 738.7 L2360.0 744.0 Z"></path>
+					<path d="M1800.0 744.0 L1820 744 L1833.3333333333333 744 L1833.3 744.0 " fill="none"></path>
+					<path d="M1826.7 749.3 L1833.3 744.0 L1826.7 738.7 L1840.0 744.0 Z"></path>
+					<path d="M843.0 744.0 L1216 744 L1229.3333333333333 744 L1229.3 744.0 " fill="none"></path>
+					<path d="M1222.7 749.3 L1229.3 744.0 L1222.7 738.7 L1236.0 744.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1196.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1196.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="590.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="588.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L588.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="286.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="0.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="202.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(202, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="343.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(343, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="open">
+														<g fill="#EAEAEA" stroke="#33322E" data-name="open">
+															<rect x="476.0" y="0.0" height="32.0" width="56.0" data-name="open"></rect>
+														</g>
+														<g transform="translate(476, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="open" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="open" data-compartment="0">
+																<text x="20.0" y="14.1" stroke="none" text-anchor="middle" data-name="open" data-compartment="0">open</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="628.0" y="11.5" height="97.0" width="228.0" data-name="Layers"></rect>
+											<path d="M628.0 43.5 L856.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(628, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="106.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(628, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">repositories — repositories</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">services — services</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">workers — workers</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="896.0" y="28.0" height="64.0" width="244.0" data-name="Modules"></rect>
+											<path d="M896.0 60.0 L1140.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(896, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="114.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(896, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">c2cd — ccon-2026-cpt-demo</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Callers &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Callers &lt;&lt;Layer&gt;&gt;">
+							<rect x="325.0" y="248.0" height="120.0" width="546.0" data-name="Callers &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M325.0 280.0 L478.0 280.0 L494.0 264.0 L494.0 248.0" fill="none" data-name="Callers &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(325, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="0">Callers &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(325, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Callers &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="490.0" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+												<text x="237.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Application &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Application &lt;&lt;Layer&gt;&gt;">
+							<rect x="288.0" y="408.0" height="120.0" width="620.0" data-name="Application &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M288.0 440.0 L473.0 440.0 L489.0 424.0 L489.0 408.0" fill="none" data-name="Application &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(288, 408)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="0">Application &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(288, 440)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Application &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="564.0" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+												<text x="274.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Outbound ports &lt;&lt;Layer&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;">
+							<rect x="330.0" y="568.0" height="120.0" width="536.0" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;"></rect>
+							<path d="M330.0 600.0 L551.0 600.0 L567.0 584.0 L567.0 568.0" fill="none" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;"></path>
+						</g>
+						<g transform="translate(330, 568)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="0">Outbound ports &lt;&lt;Layer&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(330, 600)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Outbound ports &lt;&lt;Layer&gt;&gt;" data-compartment="1">
+									<g data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;">
+										<g fill="#C0C0C0" stroke="#33322E" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;">
+											<rect x="0.0" y="0.0" height="32.0" width="480.0" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;"></rect>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+												<text x="232.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt;">
+						<g fill="#EAEAEA" stroke="#33322E" data-name="open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt;">
+							<rect x="2360.0" y="728.0" height="32.0" width="496.0" data-name="open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(2360, 728)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt;" data-compartment="0">
+								<text x="240.0" y="14.1" stroke="none" text-anchor="middle" data-name="open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt;" data-compartment="0">open: CustomerRepository – port without adapter &lt;&lt;open&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="1840.0" y="728.0" height="32.0" width="480.0" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(1840, 728)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="232.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦repositories:c2cd⟧ CustomerRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1236.0" y="728.0" height="32.0" width="564.0" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(1236, 728)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="274.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦services:c2cd⟧ CustomerDatabaseService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="353.0" y="728.0" height="32.0" width="490.0" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(353, 728)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="237.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦workers:c2cd⟧ LoadCustomerDataWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

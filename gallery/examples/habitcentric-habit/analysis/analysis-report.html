@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of habitcentric-habit</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Analysis of habitcentric-habit</h1>
+<p><a href="../index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th></th><th></th></tr>
+<tr><td>Application</td><td>habitcentric-habit unspecified</td></tr>
+<tr><td>dddlens</td><td>0.3.0-SNAPSHOT</td></tr>
+<tr><td>Status</td><td>partial</td></tr>
+<tr><td>Profile</td><td>layered (determined)</td></tr>
+<tr><td>Base package</td><td><code>de.codecentric.hc.habit</code></td></tr>
+<tr><td>Types in scope</td><td>7</td></tr>
+<tr><td>with a role from the proposal</td><td>7</td></tr>
+<tr><td>with a role from the code</td><td>0</td></tr>
+<tr><td>without a role (open)</td><td>0</td></tr>
+<tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
+</table>
+<h2>Profiles</h2>
+<table>
+<tr><th>Profile</th><th>Score</th><th>Coverage</th><th>Characteristics</th></tr>
+<tr><td>layered</td><td>0.57</td><td>0.57</td><td>persistence entities (mandatory, fulfilled): 1 types with a persistence annotation&lt;br&gt;no own domain layer (mandatory, fulfilled): the entities serve as domain model&lt;br&gt;repositories (mandatory, fulfilled): 1 repositories</td></tr>
+<tr><td>hexagonal</td><td>0.00</td><td>0.00</td><td>framework-free domain (mandatory, not fulfilled): no domain package&lt;br&gt;aggregate (mandatory, not fulfilled): 0 domain types with an identity held by no other&lt;br&gt;ports (mandatory, not fulfilled): 0 port interfaces outside the adapters</td></tr>
+<tr><td>hexagonal-application</td><td>0.00</td><td>0.00</td><td>ports in both directions (mandatory, not fulfilled): 0 inbound and 0 outbound ports&lt;br&gt;adapters (mandatory, not fulfilled): 0 types in the adapter packages&lt;br&gt;no aggregate (mandatory, fulfilled): 0 domain types with an identity held by no other</td></tr>
+</table>
+<p>Reason: No profile reaches 0.60 with a lead of 0.05; the best one applies, but only candidates with high confidence were taken over.</p>
+<h2>Rules</h2>
+<p>none</p>
+<h2>Single assignments</h2>
+<table>
+<tr><th>Class</th><th>Role</th><th>Details</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td><code>de.codecentric.hc.habit.habits.Habit</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SIGNATURE stored by (HabitRepository)</td></tr>
+<tr><td><code>de.codecentric.hc.habit.habits.HabitController</code></td><td>PRIMARY_ADAPTER</td><td></td><td>high</td><td>ANNOTATION inbound interface; TYPE_KIND class</td></tr>
+<tr><td><code>de.codecentric.hc.habit.habits.HabitRepository</code></td><td>REPOSITORY</td><td><code>aggregate: Habit</code></td><td>high</td><td>SIGNATURE stores (Habit); NAME_SUFFIX Repository</td></tr>
+</table>
+<h2>Scope and adapters</h2>
+<ul>
+<li>Scope: <code>habits..</code></li>
+<li>Roles inherited by implementations: no</li>
+<li>Adapter section: <code>in.package: habits..</code></li>
+<li>Ignored packages: none</li>
+</ul>
+<h2>Partitioning</h2>
+<p>No bounded contexts proposed: cut by layers first</p>
+<h2>Open</h2>
+<p>Types without a role: none</p>
+<p>Findings of the self-check: none</p>
+<h2>Deviations</h2>
+<p>Agreement with the existing configuration: 100.0 % (7 of 7 types).</p>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>1</td><td><code>HabitController</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>5</td><td><code>Habit.HabitCreated</code>, <code>Habit.HabitDeleted</code>, <code>Habit.ModificationRequest</code>, <code>Habit.Schedule</code>, <code>Habit.Schedule.Frequency</code></td></tr>
+</table>
+<h2>Next steps</h2>
+<ul>
+<li>Check the rules and single assignments marked uncertain and the open types.</li>
+<li>No writing use case was found; set diagrams.allUseCases: true to draw sequences of reading use cases too.</li>
+<li>Topic diagrams and flows (diagrams.topics, diagrams.aggregateFlows) are not proposed.</li>
+<li>Groups of outbound adapters (adapters.out.groups) are not proposed.</li>
+<li>Title and language of the output (output.title, output.language) are not proposed.</li>
+<li>Read and write relations (readsFrom, writesTo, projectionOf) are proposed only where the code shows them.</li>
+</ul>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/codecentric/habitcentric @ <code>1695e6c1ec521019bf1d6e764cfc469a5260fdb0</code></li>
+<li>11 source file(s) compiled, 0 skipped, 16 type(s) not available</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>AllArgsConstructor</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>Builder</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>EqualsAndHashCode</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>Getter</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>Info</code></td><td><code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code></td></tr>
+<tr><td><code>NoArgsConstructor</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>OpenAPI</code></td><td><code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code></td></tr>
+<tr><td><code>Operation</code></td><td><code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>Parameter</code></td><td><code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>SecurityRequirement</code></td><td><code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>SecurityScheme</code></td><td><code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code></td></tr>
+<tr><td><code>Setter</code></td><td><code>de.codecentric.hc.habit.auth.UserIdArgumentResolver</code>, <code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>Slf4j</code></td><td><code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>ToString</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>io.swagger</code></td><td><code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code>, <code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>lombok</code></td><td><code>de.codecentric.hc.habit.auth.UserIdArgumentResolver</code>, <code>de.codecentric.hc.habit.habits.Habit</code>, <code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+</table>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>de.codecentric.hc.habit.api.doc.SwaggerConfig#apiInfo</code></li>
+<li><code>de.codecentric.hc.habit.habits.Habit#from</code></li>
+<li><code>de.codecentric.hc.habit.habits.HabitController#createHabit</code></li>
+<li><code>de.codecentric.hc.habit.habits.HabitController#handleDatabaseException</code></li>
+</ul>
+<h3>Dependencies that could not be resolved</h3>
+<ul>
+<li><code>&quot;net.lbruun.springboot:preliquibase-spring-boot-starter:$versions.preliquibase&quot; (dependency not readable from the Gradle build)</code></li>
+<li><code>&quot;org.springdoc:springdoc-openapi-starter-webmvc-ui:$versions.springdoc&quot; (dependency not readable from the Gradle build)</code></li>
+</ul>
+
+</body>
+</html>

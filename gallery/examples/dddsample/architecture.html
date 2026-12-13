@@ -26,16 +26,19 @@ blockquote { margin: 8px 0; padding: 6px 12px; background: var(--note); border-l
 figure { margin: 12px 0; overflow-x: auto; }
 figure img { max-width: 100%; height: auto; background: #ffffff; }
 figcaption { color: var(--muted); font-size: 13px; }
+details.group { margin: 8px 0; }
+details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 </style>
 </head>
 <body>
 <h1>dddsample – architecture</h1>
 <nav class="toc"><a href="#overview">Overview</a> · <a href="#domain">Domain</a> · <a href="#use-cases">Use cases</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#persistence">Persistence</a> · <a href="#findings">Findings</a></nav>
 <h2 id="overview">Overview</h2>
-<p>dddsample 2.0-SNAPSHOT · dddlens 0.2.0</p>
+<p>dddsample 2.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT</p>
 <table>
 <thead><tr><th>Metric</th><th>Value</th></tr></thead>
 <tbody>
+<tr><td>System</td><td><a href="system/index.html">system overview</a></td></tr>
 <tr><td>Aggregates</td><td>4</td></tr>
 <tr><td>Use cases</td><td>3</td></tr>
 <tr><td>Inbound / outbound ports</td><td>0 / 8</td></tr>

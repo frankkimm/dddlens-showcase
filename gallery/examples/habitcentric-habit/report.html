@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">1</td></tr>
+<tr><td>REPOSITORY</td><td style="text-align: right">1</td></tr>
+<tr><td>PRIMARY_ADAPTER</td><td style="text-align: right">1</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">0</td></tr>
+<tr><td>INFO</td><td style="text-align: right">0</td></tr>
+<tr><td>Source files</td><td style="text-align: right">11</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">424</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>de.codecentric.hc.habit.habits.Habit</code> (111), <code>de.codecentric.hc.habit.habits.HabitController</code> (102), <code>de.codecentric.hc.habit.auth.UserIdArgumentResolver</code> (54), <code>de.codecentric.hc.habit.auth.InsecureJwtDecoder</code> (51), <code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code> (26)</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>de.codecentric.hc.habit.habits.Habit</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[habits.Habit]</td><td></td></tr>
+<tr><td><code>de.codecentric.hc.habit.habits.HabitController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:layered</td><td></td></tr>
+<tr><td><code>de.codecentric.hc.habit.habits.HabitRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[habits.HabitRepository]</td><td></td></tr>
+</table>
+<h2>Findings</h2>
+<p>none</p>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/codecentric/habitcentric @ <code>1695e6c1ec521019bf1d6e764cfc469a5260fdb0</code></li>
+<li>11 source file(s) compiled, 0 skipped, 16 type(s) not available</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>AllArgsConstructor</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>Builder</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>EqualsAndHashCode</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>Getter</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>Info</code></td><td><code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code></td></tr>
+<tr><td><code>NoArgsConstructor</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>OpenAPI</code></td><td><code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code></td></tr>
+<tr><td><code>Operation</code></td><td><code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>Parameter</code></td><td><code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>SecurityRequirement</code></td><td><code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>SecurityScheme</code></td><td><code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code></td></tr>
+<tr><td><code>Setter</code></td><td><code>de.codecentric.hc.habit.auth.UserIdArgumentResolver</code>, <code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>Slf4j</code></td><td><code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>ToString</code></td><td><code>de.codecentric.hc.habit.habits.Habit</code></td></tr>
+<tr><td><code>io.swagger</code></td><td><code>de.codecentric.hc.habit.api.doc.SwaggerConfig</code>, <code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+<tr><td><code>lombok</code></td><td><code>de.codecentric.hc.habit.auth.UserIdArgumentResolver</code>, <code>de.codecentric.hc.habit.habits.Habit</code>, <code>de.codecentric.hc.habit.habits.HabitController</code></td></tr>
+</table>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>de.codecentric.hc.habit.api.doc.SwaggerConfig#apiInfo</code></li>
+<li><code>de.codecentric.hc.habit.habits.Habit#from</code></li>
+<li><code>de.codecentric.hc.habit.habits.HabitController#createHabit</code></li>
+<li><code>de.codecentric.hc.habit.habits.HabitController#handleDatabaseException</code></li>
+</ul>
+<h3>Dependencies that could not be resolved</h3>
+<ul>
+<li><code>&quot;net.lbruun.springboot:preliquibase-spring-boot-starter:$versions.preliquibase&quot; (dependency not readable from the Gradle build)</code></li>
+<li><code>&quot;org.springdoc:springdoc-openapi-starter-webmvc-ui:$versions.springdoc&quot; (dependency not readable from the Gradle build)</code></li>
+</ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>1</td><td><code>HabitController</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>5</td><td><code>Habit.HabitCreated</code>, <code>Habit.HabitDeleted</code>, <code>Habit.ModificationRequest</code>, <code>Habit.Schedule</code>, <code>Habit.Schedule.Frequency</code></td></tr>
+</table>
+
+</body>
+</html>

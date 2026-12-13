@@ -112,7 +112,8 @@ class ShowcaseIT {
         final List<Outcome> outcomes = new ArrayList<>();
         for (final String name : applications.keySet()) {
             outcomes.add(measure(runner, workspace, systemOf(name, applications.get(name),
-                    frontendsOf(name, workspaceFile.path("frontends"))), name,
+                    frontendsOf(name, workspaceFile.path("frontends")), expectations.get(name).has("deployment")
+                        ? workspaceFile.path("deployments") : null), name,
                 expectations.get(name), applications.get(name).get("repository").get("commit").asText()));
         }
         final List<String> dirty = dirtyCopies();
@@ -159,7 +160,9 @@ class ShowcaseIT {
         // the recognition of the system is documented instead of being checked.
         for (final Outcome outcome : outcomes) {
             if (expectations.get(outcome.name()).path("systemKnownLimit").isMissingNode()) {
-                assertThat(outcome.systemDeviations()).as(outcome.name() + ": expected system").isEmpty();
+                // Deviations of the deliveries under a known limit (deploymentKnownLimit) are reported only.
+                assertThat(outcome.systemDeviations()).as(outcome.name() + ": expected system")
+                    .allMatch(deviation -> deviation.startsWith(DeploymentExpectations.KNOWN_LIMIT));
             }
             // The expected use cases, taken from the code of each project; a known limit is documented instead.
             if (expectations.get(outcome.name()).path("useCasesKnownLimit").isMissingNode()) {
@@ -169,6 +172,36 @@ class ShowcaseIT {
         assertThat(dirty).as("copies with changes").isEmpty();
         assertThat(changedProposals).as("proposed configurations that differ from public-examples/<name>/dddlens.yaml"
             + " (update with -Dshowcase.updateGallery=true)").isEmpty();
+        // Outputs and gallery are published: they name no folder of the machine that wrote them
+        assertThat(localFolders(List.of(OUTPUT, GALLERY))).as("outputs naming a folder of this machine").isEmpty();
+    }
+
+    /**
+     * The text outputs below the folders that name a folder of this machine: a file: address, the temporary folder
+     * of the system (e.g. of sources compiled there) or the home folder of the user.
+     *
+     * @param folders the folders
+     * @return per file the first such name found
+     * @throws IOException if a file cannot be read
+     */
+    static List<String> localFolders(final List<Path> folders) throws IOException {
+        final List<String> local = new ArrayList<>();
+        final List<String> named = List.of("file:/", "dddlens-sources-",
+            slash(Path.of(System.getProperty("java.io.tmpdir")).toAbsolutePath().normalize()),
+            slash(Path.of(System.getProperty("user.home")).toAbsolutePath().normalize()));
+        for (final Path folder : folders) {
+            for (final Path file : files(folder, Set.of(".html", ".md", ".adoc", ".json", ".puml", ".nomnoml",
+                ".svg"))) {
+                final String text = Files.readString(file, StandardCharsets.UTF_8).replace('\\', '/');
+                named.stream().filter(text::contains).findFirst().ifPresent(name -> local.add(slash(file) + ": "
+                    + name));
+            }
+        }
+        return local;
+    }
+
+    private static String slash(final Path path) {
+        return path.toString().replace('\\', '/');
     }
 
     /**
@@ -206,9 +239,10 @@ class ShowcaseIT {
      * Writes a workspace with this one application in a folder of its own, so that its run is a run of all
      * applications and writes a system report into the folder of the application; configuration and output stay
      * where the shared workspace has them, its entry page is not touched. The frontends that call the application
-     * belong to its system.
+     * belong to its system, and the deliveries of the shared workspace when its expectations name deliveries.
      */
-    private Path systemOf(final String name, final JsonNode application, final ArrayNode frontends)
+    private Path systemOf(final String name, final JsonNode application, final ArrayNode frontends,
+            final JsonNode deployments)
             throws IOException {
         final String folder = "../../" + name;
         final ObjectNode single = application.deepCopy();
@@ -223,6 +257,10 @@ class ShowcaseIT {
         // The architecture page of the application, next to its other outputs and so in the gallery.
         root.putObject("documentation").put("enabled", true).put("directory", folder + "/architecture");
         root.putArray("applications").add(single);
+        // the deliveries only for an application whose expectations name them, so that the others fetch nothing more
+        if (deployments != null && !deployments.isMissingNode()) {
+            root.set("deployments", deployments.deepCopy());
+        }
         if (!frontends.isEmpty()) {
             root.set("frontends", frontends);
         }
@@ -252,9 +290,10 @@ class ShowcaseIT {
         final long start = System.nanoTime();
         final WorkspaceAnalysisResult analysis = runner.analyzeWorkspace().execute(new AnalyzeWorkspaceCommand(
             workspace, Set.of(name), options(false), null, null));
-        // The run of the workspace with this application alone also writes its system report.
+        // The run of the workspace with this application alone also writes its system report; the sources of the
+        // deliveries, named only in this run, are fetched here the first time and reused afterwards.
         final ApplicationResult run = runner.runWorkspace().execute(new RunWorkspaceCommand(system, null,
-            options(false), null)).applications().getFirst();
+            options(expected.has("deployment")), null)).applications().getFirst();
         final Duration duration = Duration.ofNanos(System.nanoTime() - start);
         final WorkspaceAnalysisResult.ApplicationAnalysis analysed = analysis.applications().getFirst();
         final String failure = analysed.failure() != null ? analysed.failure().toString()
@@ -269,6 +308,7 @@ class ShowcaseIT {
             expected.path("aggregates").forEach(type -> check(types, type.asText(), "AGGREGATE_ROOT", wrong));
             expected.path("entities").forEach(type -> check(types, type.asText(), "ENTITY", wrong));
             wrong.addAll(ModuleExpectations.check(expected, exported));
+            wrong.addAll(ProcessExpectations.check(expected, exported));
         }
         final JsonNode application = participant(run.outputDirectory().resolve("system/system.json"), name);
         final Path systemExport = run.outputDirectory().resolve("system/system.json");
@@ -279,11 +319,16 @@ class ShowcaseIT {
         final Path analysisExport = run.outputDirectory().resolve("analysis/analysis.json");
         final JsonNode analysisJson = Files.isRegularFile(analysisExport) ? json.readTree(analysisExport.toFile())
             : json.missingNode();
+        // the expected interfaces and the expected deliveries of the system
+        final List<String> systemDeviations = new ArrayList<>(SystemExpectations.check(expected, application,
+            analysisJson));
+        systemDeviations.addAll(DeploymentExpectations.check(name, expected, Files.isRegularFile(systemExport)
+            ? json.readTree(systemExport.toFile()) : json.missingNode()));
         return new Outcome(name, expected.path("set").asText("extension"), expected.path("url").asText(),
             expected.path("license").asText(), expected.path("gallery").asBoolean(false), commit,
             expected.path("profile").asText(""), analysed.result() == null ? "" : analysed.result().selectedProfile(),
             share, analysed.result() == null ? 0 : analysed.result().typesInScope(), wrong, duration, failure,
-            run.outputDirectory(), SystemExpectations.check(expected, application, analysisJson),
+            run.outputDirectory(), systemDeviations,
             SystemExpectations.found(application, analysisJson), chains,
             UseCaseExpectations.count(exported));
     }
@@ -383,14 +428,30 @@ class ShowcaseIT {
                 + " | " + (outcome.wrongRoles().isEmpty() ? "ok" : String.join("; ", outcome.wrongRoles())) + " | "
                 + outcome.found().interfaces() + " (+" + outcome.found().clients() + " used) | "
                 + outcome.found().channels() + " | " + outcome.found().database() + " | " + outcome.found().contexts()
-                + " | " + (outcome.systemDeviations().isEmpty() ? "ok"
-                    : String.join("; ", outcome.systemDeviations()).replace("|", "\\|")) + " | "
+                + " | " + systemCell(outcome, gallery) + " | "
                 + outcome.useCases() + " | " + (outcome.useCaseDeviations().isEmpty() ? "ok"
                     : String.join("; ", outcome.useCaseDeviations())) + " | "
                 + outcome.duration().toSeconds() + " s | " + (outcome.documented() ? "documented"
                     : "failed: " + outcome.failure()) + " |\n");
         }
         return out.toString();
+    }
+
+    /**
+     * The cell of the expected system: {@code ok} or the deviations; in the overview of the gallery linked to the
+     * system overview of the application, when it was written.
+     */
+    private static String systemCell(final Outcome outcome, final boolean gallery) {
+        final String text = outcome.systemDeviations().isEmpty() ? "ok"
+            : String.join("; ", outcome.systemDeviations()).replace("|", "\\|");
+        return gallery && outcome.gallery() && outcome.documented() && hasSystem(outcome)
+            ? "[" + text.replace("[", "\\[").replace("]", "\\]") + "](" + outcome.name() + "/system/index.html)"
+            : text;
+    }
+
+    /** Whether the run of the application wrote its system overview. */
+    private static boolean hasSystem(final Outcome outcome) {
+        return Files.isRegularFile(outcome.output().resolve("system/index.html"));
     }
 
     /**
@@ -450,7 +511,8 @@ class ShowcaseIT {
                 + outcome.url() + "\n- Commit: `" + outcome.commit() + "`\n- Licence: " + outcome.license()
                 + "\n- dddlens: " + version + "\n- Profile: " + outcome.profile() + "\n\nDiagram page:"
                 + " [index.html](index.html), architecture page: [architecture/" + outcome.name() + ".md](architecture/"
-                + outcome.name() + ".md), assignment report: [report.md](report.md), analysis:"
+                + outcome.name() + ".md), assignment report: [report.md](report.md)"
+                + (hasSystem(outcome) ? ", system: [system/index.html](system/index.html)" : "") + ", analysis:"
                 + " [analysis/analysis-report.md](analysis/analysis-report.md).\n", StandardCharsets.UTF_8);
         }
     }

@@ -1,0 +1,83 @@
+// versions: ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<AS> ApplicationService]
+[<R> Repository]
+[<CT> Controller]
+[<ND> open]
+]
+[<LGS> Layers |
+model — model
+repositories — repositories
+services — services
+workers — workers
+]
+[<LGS> Modules |
+c2cd — ccon-2026-cpt-demo
+]
+]
+[<AF> Callers <<Layer>>|
+[<CT> ⟦workers:c2cd⟧ ChargePaymentMethodWorker <<Controller>> ]
+[<CT> ⟦workers:c2cd⟧ CreateOrderWorker <<Controller>> ]
+[<CT> ⟦workers:c2cd⟧ PrepareShippingWorker <<Controller>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<AR> ⟦model:c2cd⟧ Order <<AggregateRoot>> ]
+[<E> ⟦model:c2cd⟧ OrderItem <<Entity>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<R> ⟦repositories:c2cd⟧ CustomerRepository <<Repository>> ]
+[<R> ⟦repositories:c2cd⟧ OrderRepository <<Repository>> ]
+[<R> ⟦repositories:c2cd⟧ RobotRepository <<Repository>> ]
+[<R> ⟦repositories:c2cd⟧ UpgradeRepository <<Repository>> ]
+]
+[<ND> open: CustomerRepository – port without adapter <<open>> ]
+[<R>⟦repositories:c2cd⟧ CustomerRepository <<Repository>>]  --> [<ND>open: CustomerRepository – port without adapter <<open>>]
+[<ND> open: OrderRepository – port without adapter <<open>> ]
+[<R>⟦repositories:c2cd⟧ OrderRepository <<Repository>>]  --> [<ND>open: OrderRepository – port without adapter <<open>>]
+[<ND> open: RobotRepository – port without adapter <<open>> ]
+[<R>⟦repositories:c2cd⟧ RobotRepository <<Repository>>]  --> [<ND>open: RobotRepository – port without adapter <<open>>]
+[<ND> open: UpgradeRepository – port without adapter <<open>> ]
+[<R>⟦repositories:c2cd⟧ UpgradeRepository <<Repository>>]  --> [<ND>open: UpgradeRepository – port without adapter <<open>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<AR>⟦model:c2cd⟧ Order <<AggregateRoot>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<E>⟦model:c2cd⟧ OrderItem <<Entity>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ CustomerRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ OrderRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ RobotRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ UpgradeRepository <<Repository>>]
+[<CT>⟦workers:c2cd⟧ ChargePaymentMethodWorker <<Controller>>]  -> [<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]
+[<CT>⟦workers:c2cd⟧ CreateOrderWorker <<Controller>>]  -> [<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]
+[<CT>⟦workers:c2cd⟧ PrepareShippingWorker <<Controller>>]  -> [<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]

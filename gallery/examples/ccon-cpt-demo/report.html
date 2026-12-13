@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">5</td></tr>
+<tr><td>ENTITY</td><td style="text-align: right">1</td></tr>
+<tr><td>REPOSITORY</td><td style="text-align: right">5</td></tr>
+<tr><td>APPLICATION_SERVICE</td><td style="text-align: right">4</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">6</td></tr>
+<tr><td>INFO</td><td style="text-align: right">27</td></tr>
+<tr><td>Source files</td><td style="text-align: right">34</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">1346</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>io.camunda.demo.model.Order</code> (142), <code>io.camunda.demo.model.Customer</code> (133), <code>io.camunda.demo.services.OrderDatabaseService</code> (126), <code>io.camunda.demo.model.Robot</code> (116), <code>io.camunda.demo.model.OrderItem</code> (79)</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>io.camunda.demo.model.Customer</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Customer]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.model.KnowledgeBaseEntry</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.KnowledgeBaseEntry]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.model.Order</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Order]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.model.OrderItem</code></td><td>ENTITY</td><td></td><td>YAML_CLASS classes[model.OrderItem]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.model.Robot</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Robot]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.model.Upgrade</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[model.Upgrade]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.repositories.CustomerRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repositories.CustomerRepository]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.repositories.KnowledgeBaseRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repositories.KnowledgeBaseRepository]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.repositories.OrderRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repositories.OrderRepository]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.repositories.RobotRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repositories.RobotRepository]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.repositories.UpgradeRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[repositories.UpgradeRepository]</td><td></td></tr>
+<tr><td><code>io.camunda.demo.services.CustomerDatabaseService</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:layered</td><td></td></tr>
+<tr><td><code>io.camunda.demo.services.KnowledgeBaseService</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:layered</td><td></td></tr>
+<tr><td><code>io.camunda.demo.services.OrderDatabaseService</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:layered</td><td></td></tr>
+<tr><td><code>io.camunda.demo.services.ProductCatalogService</code></td><td>APPLICATION_SERVICE</td><td></td><td>CONVENTION profileRules:layered</td><td></td></tr>
+</table>
+<h2>Use cases</h2>
+<p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
+<table>
+<tr><th>Use case</th><th>Kind</th><th>Input</th><th>Callers</th><th>Parts</th><th>Aggregates</th><th>Endpoints</th><th>Open ends</th></tr>
+<tr><td>CustomerDatabaseService</td><td>READ</td><td></td><td>LoadCustomerDataWorker</td><td></td><td>Customer (R)</td><td></td><td>CustomerRepository (port without adapter)</td></tr>
+<tr><td>KnowledgeBaseService</td><td>READ</td><td></td><td>KnowledgeBaseWorker</td><td></td><td>KnowledgeBaseEntry (R)</td><td></td><td>KnowledgeBaseRepository (port without adapter)</td></tr>
+<tr><td>OrderDatabaseService</td><td>WRITE</td><td></td><td>ChargePaymentMethodWorker, CreateOrderWorker, PrepareShippingWorker</td><td></td><td>Customer (R), Order (W), Robot (R), Upgrade (R)</td><td></td><td>CustomerRepository (port without adapter), OrderRepository (port without adapter), RobotRepository (port without adapter), UpgradeRepository (port without adapter)</td></tr>
+<tr><td>ProductCatalogService</td><td>READ</td><td></td><td>LoadProductCatalogWorker</td><td></td><td>Robot (R), Upgrade (R)</td><td></td><td>RobotRepository (port without adapter), UpgradeRepository (port without adapter)</td></tr>
+</table>
+<h2>Processes</h2>
+<p>BPMN processes of the application: their versions, where they are deployed, and for each element the work type it hands to code and the code that performs it.</p>
+<h3>Customer support agent (<code>customer-support-agent-process</code>)</h3>
+<ul>
+<li>Leading version: <code>bpmn/customer-support-agent.bpmn</code>, deployed</li>
+<li>Deployed by: <code>ccon-cpt-demo</code></li>
+</ul>
+<table>
+<tr><th>Element</th><th>Kind</th><th>Work type</th><th>Performer</th><th>Details</th></tr>
+<tr><td>Customer support agent (<code>customer-support-agent</code>)</td><td>sub-process</td><td><code>io.camunda.agenticai:aiagent-job-worker:1</code></td><td>–</td><td>–</td></tr>
+<tr><td>Load customer data (<code>load-customer-data</code>)</td><td>service-task</td><td><code>load-customer-data</code></td><td><code>io.camunda.demo.workers.LoadCustomerDataWorker#loadCustomerData</code> – text</td><td>–</td></tr>
+<tr><td>Load product catalog (<code>load-product-catalog</code>)</td><td>service-task</td><td><code>load-product-catalog</code></td><td><code>io.camunda.demo.workers.LoadProductCatalogWorker#loadProductCatalog</code> – text</td><td>–</td></tr>
+<tr><td>Search knowledge base (<code>search-knowledge-base</code>)</td><td>service-task</td><td><code>search-knowledge-base</code></td><td><code>io.camunda.demo.workers.KnowledgeBaseWorker#searchKnowledgeBase</code> – text</td><td>–</td></tr>
+<tr><td>Human escalation (<code>Event_08njjqe</code>)</td><td>intermediate-throw-event (escalation)</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Send agent reply (<code>send-agent-reply</code>)</td><td>service-task</td><td><code>send-chat-message</code></td><td>–</td><td>–</td></tr>
+<tr><td>User message received (<code>user-message-received</code>)</td><td>intermediate-catch-event (message)</td><td>–</td><td>–</td><td>✉ <code>user-message</code></td></tr>
+<tr><td>Inform user about escalation (<code>inform-user-about-escalation</code>)</td><td>service-task</td><td><code>send-chat-message</code></td><td>–</td><td>–</td></tr>
+<tr><td>Calculate discount (<code>calculate-discount</code>)</td><td>business-rule-task</td><td>–</td><td>–</td><td>DMN <code>discount</code></td></tr>
+<tr><td>Order items (<code>order-items</code>)</td><td>call-activity</td><td>–</td><td>–</td><td>→ <code>order-process</code></td></tr>
+<tr><td>New conversation (<code>StartEvent_1</code>)</td><td>start-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Human escalation (<code>Event_0awr7ai</code>)</td><td>boundary-event (escalation)</td><td>–</td><td>–</td><td>@ <code>customer-support-agent</code></td></tr>
+<tr><td>Agent error (<code>Event_0wq1cjd</code>)</td><td>boundary-event (error)</td><td>–</td><td>–</td><td>⚡ <code>AGENT_ERROR</code>&lt;br&gt;@ <code>customer-support-agent</code></td></tr>
+<tr><td>After 15 minutes (<code>Event_0nnnt3i</code>)</td><td>boundary-event (timer)</td><td>–</td><td>–</td><td>⏱ <code>PT15M</code>&lt;br&gt;@ <code>customer-support-agent</code></td></tr>
+<tr><td>Analyse conversation (<code>analyze-conversation</code>)</td><td>service-task</td><td><code>io.camunda.agenticai:aiagent:1</code></td><td>–</td><td>–</td></tr>
+<tr><td>Gateway_0beapgz (<code>Gateway_0beapgz</code>)</td><td>gateway-exclusive</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Conversation ended (<code>Event_0flsbgi</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Report error to user (<code>report-error-to-user</code>)</td><td>service-task</td><td><code>send-chat-message</code></td><td>–</td><td>–</td></tr>
+<tr><td>Human intervention (<code>human-intervention</code>)</td><td>user-task</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Review conversation (<code>review-conversation</code>)</td><td>user-task</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Gateway_0v9d8eg (<code>Gateway_0v9d8eg</code>)</td><td>gateway-exclusive</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Human escalation (<code>human-escalation</code>)</td><td>user-task</td><td>–</td><td>–</td><td>–</td></tr>
+</table>
+<table>
+<tr><th>Message</th><th>Element</th><th>Sent by</th><th>Channel</th></tr>
+<tr><td><code>user-message</code></td><td><code>user-message-received</code></td><td>–</td><td>–</td></tr>
+</table>
+<table>
+<tr><th>Error</th><th>Element</th><th>Thrown by</th></tr>
+<tr><td><code>AGENT_ERROR</code></td><td><code>Event_0wq1cjd</code></td><td>–</td></tr>
+</table>
+<table>
+<tr><th>Variable</th><th>Read by</th><th>Written by</th></tr>
+<tr><td><code>agent_context</code></td><td>–</td><td><code>StartEvent_1</code></td></tr>
+<tr><td><code>city</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>conversation</code></td><td><code>analyze-conversation</code></td><td><code>send-agent-reply</code>&lt;br&gt;<code>user-message-received</code>&lt;br&gt;<code>StartEvent_1</code></td></tr>
+<tr><td><code>conversationId</code></td><td><code>human-intervention</code>&lt;br&gt;<code>review-conversation</code>&lt;br&gt;<code>human-escalation</code></td><td><code>StartEvent_1</code></td></tr>
+<tr><td><code>conversation_summary</code></td><td><code>human-intervention</code>&lt;br&gt;<code>review-conversation</code>&lt;br&gt;<code>human-escalation</code></td><td>–</td></tr>
+<tr><td><code>country</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>customerId</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>customer_support_agent</code></td><td><code>analyze-conversation</code></td><td><code>customer-support-agent</code>&lt;br&gt;<code>Event_0awr7ai</code>&lt;br&gt;<code>Event_0wq1cjd</code>&lt;br&gt;<code>Event_0nnnt3i</code></td></tr>
+<tr><td><code>final_judge_agent</code></td><td><code>analyze-conversation</code></td><td>–</td></tr>
+<tr><td><code>items</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>orderItems</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>paymentAmount</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>properties</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>quantity</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>recommendation</code></td><td><code>human-intervention</code>&lt;br&gt;<code>review-conversation</code>&lt;br&gt;<code>human-escalation</code></td><td>–</td></tr>
+<tr><td><code>robotId</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>shipmentAddress</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>street</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>toolCall</code></td><td><code>load-customer-data</code>&lt;br&gt;<code>search-knowledge-base</code>&lt;br&gt;<code>send-agent-reply</code>&lt;br&gt;<code>inform-user-about-escalation</code>&lt;br&gt;<code>calculate-discount</code>&lt;br&gt;<code>order-items</code></td><td>–</td></tr>
+<tr><td><code>toolCallResult</code></td><td>–</td><td><code>load-customer-data</code>&lt;br&gt;<code>load-product-catalog</code>&lt;br&gt;<code>search-knowledge-base</code>&lt;br&gt;<code>user-message-received</code>&lt;br&gt;<code>calculate-discount</code>&lt;br&gt;<code>order-items</code></td></tr>
+<tr><td><code>type</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>upgradeId</code></td><td><code>order-items</code></td><td>–</td></tr>
+<tr><td><code>userName</code></td><td><code>customer-support-agent</code></td><td><code>StartEvent_1</code></td></tr>
+<tr><td><code>userRequest</code></td><td><code>customer-support-agent</code></td><td><code>StartEvent_1</code></td></tr>
+</table>
+<h3>Order Process (<code>order-process</code>)</h3>
+<ul>
+<li>Leading version: <code>bpmn/order-process.bpmn</code>, deployed</li>
+<li>Deployed by: <code>ccon-cpt-demo</code></li>
+</ul>
+<table>
+<tr><th>Element</th><th>Kind</th><th>Work type</th><th>Performer</th><th>Details</th></tr>
+<tr><td>New order (<code>StartEvent_1</code>)</td><td>start-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Order placed (<code>Event_1snhrfw</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Create order (<code>Activity_0vwnn4s</code>)</td><td>service-task</td><td><code>create-order</code></td><td><code>io.camunda.demo.workers.CreateOrderWorker#createOrder</code> – text</td><td>–</td></tr>
+<tr><td>Charge payment method (<code>Activity_0bb6x6r</code>)</td><td>service-task</td><td><code>charge-payment-method</code></td><td><code>io.camunda.demo.workers.ChargePaymentMethodWorker#chargePaymentMethod</code> – text</td><td>–</td></tr>
+<tr><td>Prepare shipping (<code>Activity_0kfsyd9</code>)</td><td>service-task</td><td><code>prepare-shipping</code></td><td><code>io.camunda.demo.workers.PrepareShippingWorker#prepareShipping</code> – text</td><td>–</td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>PROCESS_STEP_WITHOUT_CODE</td><td>DDDLENS-140 Step Analyse conversation of process Customer support agent has the work type io.camunda.agenticai:aiagent:1, but no code performs it.</td></tr>
+<tr><td>WARNING</td><td>PROCESS_STEP_WITHOUT_CODE</td><td>DDDLENS-140 Step Customer support agent of process Customer support agent has the work type io.camunda.agenticai:aiagent-job-worker:1, but no code performs it.</td></tr>
+<tr><td>WARNING</td><td>PROCESS_STEP_WITHOUT_CODE</td><td>DDDLENS-140 Step Inform user about escalation of process Customer support agent has the work type send-chat-message, but no code performs it.</td></tr>
+<tr><td>WARNING</td><td>PROCESS_STEP_WITHOUT_CODE</td><td>DDDLENS-140 Step Report error to user of process Customer support agent has the work type send-chat-message, but no code performs it.</td></tr>
+<tr><td>WARNING</td><td>PROCESS_STEP_WITHOUT_CODE</td><td>DDDLENS-140 Step Send agent reply of process Customer support agent has the work type send-chat-message, but no code performs it.</td></tr>
+<tr><td>WARNING</td><td>MESSAGE_WITHOUT_SENDER</td><td>DDDLENS-144 Process Customer support agent waits for message user-message, but no code sends it.</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case CustomerDatabaseService: the chain ends at CustomerRepository (port without adapter).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case KnowledgeBaseService: the chain ends at KnowledgeBaseRepository (port without adapter).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case OrderDatabaseService: the chain ends at CustomerRepository (port without adapter).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case OrderDatabaseService: the chain ends at OrderRepository (port without adapter).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case OrderDatabaseService: the chain ends at RobotRepository (port without adapter).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case OrderDatabaseService: the chain ends at UpgradeRepository (port without adapter).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case ProductCatalogService: the chain ends at RobotRepository (port without adapter).</td></tr>
+<tr><td>INFO</td><td>USE_CASE_CHAIN_OPEN</td><td>DDDLENS-117 Use case ProductCatalogService: the chain ends at UpgradeRepository (port without adapter).</td></tr>
+<tr><td>INFO</td><td>PROCESS_ERROR_UNUSED</td><td>DDDLENS-145 Process Customer support agent declares error AGENT_ERROR, but no code throws it.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable city, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable conversation_outcome, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable conversation_summary, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable country, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable customerId, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable final_judge_agent, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable items, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable orderItems, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable paymentAmount, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable properties, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable quantity, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable recommendation, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable robotId, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable shipmentAddress, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable street, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable toolCall, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable type, which neither the code nor the model sets.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Customer support agent reads variable upgradeId, which neither the code nor the model sets.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/saig0/ccon-2026-cpt-demo @ <code>8ad8f15798ecc64bd695a17d9519ba548b9a18a0</code></li>
+<li>34 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+</ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>4</td><td><code>CustomerDatabaseService</code>, <code>KnowledgeBaseService</code>, <code>OrderDatabaseService</code>, <code>ProductCatalogService</code></td></tr>
+</table>
+
+</body>
+</html>

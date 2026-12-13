@@ -1,0 +1,170 @@
+<svg version="1.1" baseProfile="full" width="1351.0" height="842.0" viewBox="0 0 1351 842" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 120
+	#padding: 16
+	#.application: fill=#D5E8D4 bold
+	#.notanalysed: fill=#F8CECC bold dashed
+	#.frontend: fill=#DAE8FC bold
+	#.partner: fill=#EAEAEA bold
+	#.client: fill=#FFFFFF
+	#.LG:fill=#FFFFFF italic
+	[&lt;LG&gt; Legend |
+	[&lt;application&gt; analysed application]
+	[&lt;database&gt; database (found in the code: kind of access on the connection)]
+	]
+	[&lt;application&gt; miragon-training]
+	[miragon-training] - [&lt;lollipop&gt; BikeSubscriptionMessageController]
+	[miragon-training] - [&lt;lollipop&gt; StartBikeSubscriptionController]
+	[miragon-training] - [&lt;lollipop&gt; SearchProcessInstancesController]
+	[miragon-training] - [&lt;lollipop&gt; ConfirmSubscriptionController]
+	[miragon-training] - [&lt;lollipop&gt; SubscribeToNewsletterController]
+	[&lt;database&gt; miragon-training database]
+	[miragon-training] -&gt; JPA, Spring Data [miragon-training database]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="842.0" width="1351.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(16, 16)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M495.6 330.0 L979 9 L1150 9 L1150.0 9.0 " fill="none"></path>
+					<path d="M519.7 330.0 L979 147 L1150 147 L1150.0 147.0 " fill="none"></path>
+					<path d="M540.0 343.3 L979 285 L1150 285 L1150.0 285.0 " fill="none"></path>
+					<path d="M540.0 364.7 L979 423 L1150 423 L1150.0 423.0 " fill="none"></path>
+					<path d="M519.7 378.0 L979 561 L1150 561 L1150.0 561.0 " fill="none"></path>
+					<text x="889.0" y="758.0" stroke="none">JPA, Spring Data</text>
+					<path d="M492.7 378.0 L979 730 L1019 730 L1019.0 730.0 " fill="none"></path>
+					<path d="M999.0 746.0 L1019.0 730.0 L999.0 714.0 L1039.0 730.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="10.0" height="200.0" width="919.0" data-name="Legend"></rect>
+							<path d="M0.0 58.0 L919.0 58.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 10)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="443.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 58)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(16, 16)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="analysed application">
+										<g fill="#D5E8D4" stroke="#33322E" data-name="analysed application">
+											<rect x="0.0" y="16.0" height="48.0" width="195.0" data-name="analysed application"></rect>
+										</g>
+										<g transform="translate(0, 16)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="analysed application" data-compartment="0">
+											<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="analysed application" data-compartment="0">
+												<text x="81.5" y="14.1" stroke="none" text-anchor="middle" data-name="analysed application" data-compartment="0">analysed application</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="database (found in the code: kind of access on the connection)">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="database (found in the code: kind of access on the connection)">
+											<rect x="315.0" y="16.0" height="48.0" width="532.0" stroke="none" data-name="database (found in the code: kind of access on the connection)"></rect>
+											<path d="M315.0 16.0 L315.0 64.0" fill="none" data-name="database (found in the code: kind of access on the connection)"></path>
+											<path d="M847.0 16.0 L847.0 64.0" fill="none" data-name="database (found in the code: kind of access on the connection)"></path>
+											<ellipse cx="581.0" cy="16.0" rx="266.0" ry="12.0" data-name="database (found in the code: kind of access on the connection)"></ellipse>
+											<path d="M847.0 64.0 L846.7 64.6 L845.7 65.2 L844.0 65.8 L841.7 66.4 L838.8 67.0 L835.2 67.5 L831.0 68.1 L826.1 68.7 L820.7 69.2 L814.6 69.7 L808.0 70.3 L800.8 70.8 L793.0 71.2 L784.8 71.7 L776.0 72.2 L766.7 72.6 L757.0 73.0 L746.8 73.4 L736.3 73.7 L725.3 74.1 L714.0 74.4 L702.4 74.7 L690.4 74.9 L678.2 75.2 L665.7 75.4 L653.0 75.6 L640.2 75.7 L627.2 75.8 L614.1 75.9 L600.9 76.0 L587.6 76.0 L574.4 76.0 L561.1 76.0 L547.9 75.9 L534.8 75.8 L521.8 75.7 L509.0 75.6 L496.3 75.4 L483.8 75.2 L471.6 74.9 L459.6 74.7 L448.0 74.4 L436.7 74.1 L425.7 73.7 L415.2 73.4 L405.0 73.0 L395.3 72.6 L386.0 72.2 L377.2 71.7 L369.0 71.2 L361.2 70.8 L354.0 70.3 L347.4 69.7 L341.3 69.2 L335.9 68.7 L331.0 68.1 L326.8 67.5 L323.2 67.0 L320.3 66.4 L318.0 65.8 L316.3 65.2 L315.3 64.6 L315.0 64.0" data-name="database (found in the code: kind of access on the connection)"></path>
+										</g>
+										<g transform="translate(315, 24)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="database (found in the code: kind of access on the connection)" data-compartment="0">
+											<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="database (found in the code: kind of access on the connection)" data-compartment="0">
+												<text x="250.0" y="14.1" stroke="none" text-anchor="middle" data-name="database (found in the code: kind of access on the connection)" data-compartment="0">database (found in the code: kind of access on the connection)</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="miragon-training">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="miragon-training">
+							<rect x="379.0" y="330.0" height="48.0" width="161.0" data-name="miragon-training"></rect>
+						</g>
+						<g transform="translate(379, 330)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="miragon-training" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="miragon-training" data-compartment="0">
+								<text x="64.5" y="14.1" stroke="none" text-anchor="middle" data-name="miragon-training" data-compartment="0">miragon-training</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="BikeSubscriptionMessageController">
+						<g fill="#eee8d5" stroke="#33322E" data-name="BikeSubscriptionMessageController">
+							<circle r="7.2" cx="1159.0" cy="9.0" data-name="BikeSubscriptionMessageController"></circle>
+						</g>
+						<g transform="translate(1002.5, 2)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="BikeSubscriptionMessageController" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="BikeSubscriptionMessageController" data-compartment="0">
+								<text x="140.5" y="14.1" stroke="none" text-anchor="middle" data-name="BikeSubscriptionMessageController" data-compartment="0">BikeSubscriptionMessageController</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="StartBikeSubscriptionController">
+						<g fill="#eee8d5" stroke="#33322E" data-name="StartBikeSubscriptionController">
+							<circle r="7.2" cx="1159.0" cy="147.0" data-name="StartBikeSubscriptionController"></circle>
+						</g>
+						<g transform="translate(1020, 140)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="StartBikeSubscriptionController" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="StartBikeSubscriptionController" data-compartment="0">
+								<text x="123.0" y="14.1" stroke="none" text-anchor="middle" data-name="StartBikeSubscriptionController" data-compartment="0">StartBikeSubscriptionController</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SearchProcessInstancesController">
+						<g fill="#eee8d5" stroke="#33322E" data-name="SearchProcessInstancesController">
+							<circle r="7.2" cx="1159.0" cy="285.0" data-name="SearchProcessInstancesController"></circle>
+						</g>
+						<g transform="translate(1006, 278)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SearchProcessInstancesController" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="SearchProcessInstancesController" data-compartment="0">
+								<text x="137.0" y="14.1" stroke="none" text-anchor="middle" data-name="SearchProcessInstancesController" data-compartment="0">SearchProcessInstancesController</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="ConfirmSubscriptionController">
+						<g fill="#eee8d5" stroke="#33322E" data-name="ConfirmSubscriptionController">
+							<circle r="7.2" cx="1159.0" cy="423.0" data-name="ConfirmSubscriptionController"></circle>
+						</g>
+						<g transform="translate(1025, 416)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ConfirmSubscriptionController" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="ConfirmSubscriptionController" data-compartment="0">
+								<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="ConfirmSubscriptionController" data-compartment="0">ConfirmSubscriptionController</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SubscribeToNewsletterController">
+						<g fill="#eee8d5" stroke="#33322E" data-name="SubscribeToNewsletterController">
+							<circle r="7.2" cx="1159.0" cy="561.0" data-name="SubscribeToNewsletterController"></circle>
+						</g>
+						<g transform="translate(1013.5, 554)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SubscribeToNewsletterController" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="SubscribeToNewsletterController" data-compartment="0">
+								<text x="129.5" y="14.1" stroke="none" text-anchor="middle" data-name="SubscribeToNewsletterController" data-compartment="0">SubscribeToNewsletterController</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="miragon-training database">
+						<g fill="#eee8d5" stroke="#33322E" data-name="miragon-training database">
+							<rect x="1039.0" y="706.0" height="48.0" width="240.0" stroke="none" data-name="miragon-training database"></rect>
+							<path d="M1039.0 706.0 L1039.0 754.0" fill="none" data-name="miragon-training database"></path>
+							<path d="M1279.0 706.0 L1279.0 754.0" fill="none" data-name="miragon-training database"></path>
+							<ellipse cx="1159.0" cy="706.0" rx="120.0" ry="12.0" data-name="miragon-training database"></ellipse>
+							<path d="M1279.0 754.0 L1278.9 754.6 L1278.4 755.2 L1277.7 755.8 L1276.6 756.4 L1275.3 757.0 L1273.7 757.5 L1271.8 758.1 L1269.6 758.7 L1267.1 759.2 L1264.4 759.7 L1261.4 760.3 L1258.1 760.8 L1254.7 761.2 L1250.9 761.7 L1247.0 762.2 L1242.8 762.6 L1238.4 763.0 L1233.8 763.4 L1229.0 763.7 L1224.1 764.1 L1219.0 764.4 L1213.7 764.7 L1208.4 764.9 L1202.8 765.2 L1197.2 765.4 L1191.5 765.6 L1185.7 765.7 L1179.8 765.8 L1173.9 765.9 L1168.0 766.0 L1162.0 766.0 L1156.0 766.0 L1150.0 766.0 L1144.1 765.9 L1138.2 765.8 L1132.3 765.7 L1126.5 765.6 L1120.8 765.4 L1115.2 765.2 L1109.6 764.9 L1104.3 764.7 L1099.0 764.4 L1093.9 764.1 L1089.0 763.7 L1084.2 763.4 L1079.6 763.0 L1075.2 762.6 L1071.0 762.2 L1067.1 761.7 L1063.3 761.2 L1059.9 760.8 L1056.6 760.3 L1053.6 759.7 L1050.9 759.2 L1048.4 758.7 L1046.2 758.1 L1044.3 757.5 L1042.7 757.0 L1041.4 756.4 L1040.3 755.8 L1039.6 755.2 L1039.1 754.6 L1039.0 754.0" data-name="miragon-training database"></path>
+						</g>
+						<g transform="translate(1039, 714)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="miragon-training database" data-compartment="0">
+							<g transform="translate(16, 16)" fill="#33322E" text-align="center" data-name="miragon-training database" data-compartment="0">
+								<text x="104.0" y="14.1" stroke="none" text-anchor="middle" data-name="miragon-training database" data-compartment="0">miragon-training database</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

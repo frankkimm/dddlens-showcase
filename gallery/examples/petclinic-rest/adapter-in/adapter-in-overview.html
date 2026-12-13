@@ -16,8 +16,8 @@
 <body>
 <header><h1>Inbound adapter overview</h1><a href="../index.html">Overview of all diagrams</a></header>
 <div id="diagram">Loading diagram ...</div>
-<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.2.0</footer>
-<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT</footer>
+<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 #.CT:fill=#D5E8D4 bold
 #.API:fill=#EEE8D5 bold
 #.AM:fill=#DAE8FC bold
@@ -60,7 +60,18 @@ spr — spring-petclinic-rest
 ]
 ]
 
-[<PA> ⟦rest:spr⟧ OwnerRestControllerV1 <<PrimaryAdapter>> ]
+[<PA> ⟦rest:spr⟧ OwnerRestControllerV1 <<PrimaryAdapter>> |
+|
++ OwnerDto listOwners(lastName: String)
++ OwnerDto getOwner(ownerId: Integer)
++ OwnerDto addOwner(OwnerFieldsDto)
++ OwnerDto updateOwner(ownerId: Integer, OwnerFieldsDto)
++ OwnerDto deleteOwner(ownerId: Integer)
++ PetDto addPetToOwner(ownerId: Integer, PetFieldsDto)
++ ResponseEntity<Void> updateOwnersPet(ownerId: Integer, petId: Integer, PetFieldsDto)
++ VisitDto addVisitToOwner(ownerId: Integer, petId: Integer, VisitFieldsDto)
++ PetDto getOwnersPet(ownerId: Integer, petId: Integer)
+]
 [<AS> ⟦service:spr⟧ ClinicService <<ApplicationService>> |
 |
 + Pet findPetById(id: int)
@@ -95,22 +106,65 @@ spr — spring-petclinic-rest
 + void deleteSpecialty(Specialty)
 + List<Specialty> findSpecialtiesByNameIn(Set<String>)
 ]
-[<PA> ⟦rest:spr⟧ PetRestControllerV1 <<PrimaryAdapter>> ]
-[<PA> ⟦rest:spr⟧ PetTypeRestControllerV1 <<PrimaryAdapter>> ]
+[<PA> ⟦rest:spr⟧ PetRestControllerV1 <<PrimaryAdapter>> |
+|
++ PetDto getPet(petId: Integer)
++ PetDto listPets()
++ PetDto updatePet(petId: Integer, PetDto)
++ PetDto deletePet(petId: Integer)
+]
+[<PA> ⟦rest:spr⟧ PetTypeRestControllerV1 <<PrimaryAdapter>> |
+|
++ PetTypeDto listPetTypes()
++ PetTypeDto getPetType(petTypeId: Integer)
++ PetTypeDto addPetType(PetTypeFieldsDto)
++ PetTypeDto updatePetType(petTypeId: Integer, PetTypeDto)
++ PetTypeDto deletePetType(petTypeId: Integer)
+]
 [<PA> ⟦rest:spr⟧ RootRestControllerV1 <<PrimaryAdapter>> |
 |
 + void redirectToSwagger(HttpServletResponse)
 ]
-[<PA> ⟦rest:spr⟧ SpecialtyRestControllerV1 <<PrimaryAdapter>> ]
-[<PA> ⟦rest:spr⟧ UserRestControllerV1 <<PrimaryAdapter>> ]
+[<PA> ⟦rest:spr⟧ SpecialtyRestControllerV1 <<PrimaryAdapter>> |
+|
++ SpecialtyDto listSpecialties()
++ SpecialtyDto getSpecialty(specialtyId: Integer)
++ SpecialtyDto addSpecialty(SpecialtyDto)
++ SpecialtyDto updateSpecialty(specialtyId: Integer, SpecialtyDto)
++ SpecialtyDto deleteSpecialty(specialtyId: Integer)
+]
+[<PA> ⟦rest:spr⟧ UserRestControllerV1 <<PrimaryAdapter>> |
+|
++ UserDto addUser(UserDto)
+]
 [<AS> ⟦service:spr⟧ UserService <<ApplicationService>> |
 |
 + void saveUser(User)
 ]
-[<PA> ⟦rest:spr⟧ VetRestControllerV1 <<PrimaryAdapter>> ]
-[<PA> ⟦rest:spr⟧ VisitRestControllerV1 <<PrimaryAdapter>> ]
-[<PA> ⟦rest:spr⟧ OwnerRestControllerV2 <<PrimaryAdapter>> ]
-[<PA> ⟦rest:spr⟧ PetRestControllerV2 <<PrimaryAdapter>> ]
+[<PA> ⟦rest:spr⟧ VetRestControllerV1 <<PrimaryAdapter>> |
+|
++ VetDto listVets()
++ VetDto getVet(vetId: Integer)
++ VetDto addVet(VetDto)
++ VetDto updateVet(vetId: Integer, VetDto)
++ VetDto deleteVet(vetId: Integer)
+]
+[<PA> ⟦rest:spr⟧ VisitRestControllerV1 <<PrimaryAdapter>> |
+|
++ VisitDto listVisits()
++ VisitDto getVisit(visitId: Integer)
++ VisitDto addVisit(VisitDto)
++ VisitDto updateVisit(visitId: Integer, VisitFieldsDto)
++ VisitDto deleteVisit(visitId: Integer)
+]
+[<PA> ⟦rest:spr⟧ OwnerRestControllerV2 <<PrimaryAdapter>> |
+|
++ OwnerPageDto listOwnersPage(lastName: String, page: Integer, size: Integer)
+]
+[<PA> ⟦rest:spr⟧ PetRestControllerV2 <<PrimaryAdapter>> |
+|
++ PetPageDto listPetsPage(page: Integer, size: Integer)
+]
 
 [<PA>⟦rest:spr⟧ OwnerRestControllerV1 <<PrimaryAdapter>>]  -> [<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]
 [<PA>⟦rest:spr⟧ PetRestControllerV1 <<PrimaryAdapter>>]  -> [<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]
@@ -122,8 +176,8 @@ spr — spring-petclinic-rest
 [<PA>⟦rest:spr⟧ OwnerRestControllerV2 <<PrimaryAdapter>>]  -> [<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]
 [<PA>⟦rest:spr⟧ PetRestControllerV2 <<PrimaryAdapter>>]  -> [<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]
 </script>
-<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script src="../assets/graphre-0.1.3.js"></script>
+<script src="../assets/nomnoml-1.7.0.js"></script>
 <script>
   var source = document.getElementById('source').textContent;
   try {

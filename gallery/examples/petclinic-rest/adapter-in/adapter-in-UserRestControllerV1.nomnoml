@@ -1,4 +1,4 @@
-// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+// versions: petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 #.CT:fill=#D5E8D4 bold
 #.API:fill=#EEE8D5 bold
 #.AM:fill=#DAE8FC bold
@@ -43,7 +43,10 @@ spr — spring-petclinic-rest
 ]
 ]
 
-[<PA> ⟦rest:spr⟧ UserRestControllerV1 <<PrimaryAdapter>> ]
+[<PA> ⟦rest:spr⟧ UserRestControllerV1 <<PrimaryAdapter>> |
+|
++ UserDto addUser(UserDto)
+]
 [<AS> ⟦service:spr⟧ UserService <<ApplicationService>> |
 |
 + void saveUser(User)

@@ -1,0 +1,87 @@
+// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<R> Repository]
+[<PP> PrimaryPort]
+[<SP> SecondaryPort]
+[<CT> Controller]
+[<AD> Adapter]
+[<JR> JpaRepository]
+[<TB> Table]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+adapter — adapter
+]
+[<LGS> Modules |
+e1tj — exercise-1-testing-java
+]
+]
+[<AF> Callers <<Layer>>|
+[<CT> ⟦adapter:e1tj⟧ ConfirmSubscriptionController <<Controller>> ]
+]
+[<AF> Use case <<Layer>>|
+[<PP> ⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<PrimaryPort>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦app:e1tj⟧ ConfirmSubscriptionService <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<AR> ⟦d:e1tj⟧ NewsletterSubscription <<AggregateRoot>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<SP> ⟦app:e1tj⟧ NewsletterSubscriptionProcess <<SecondaryPort>> ]
+[<R> ⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>> ]
+]
+[<AF> Outbound adapters <<Layer>>|
+[<AD> ⟦adapter:e1tj⟧ NewsletterSubscriptionPersistenceAdapter <<Adapter>> ]
+[<AD> ⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter <<Adapter>> ]
+]
+[<AF> Persistence <<Layer>>|
+[<JR> ⟦adapter:e1tj⟧ NewsletterSubscriptionJpaRepository <<JpaRepository>> ]
+]
+[<AF> Endpoints <<Layer>>|
+[<TB> newslettersubscriptionentity (W) <<Table>> ]
+]
+[<CT>⟦adapter:e1tj⟧ ConfirmSubscriptionController <<Controller>>]  -> [<PP>⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<PrimaryPort>>]
+[<JR>⟦adapter:e1tj⟧ NewsletterSubscriptionJpaRepository <<JpaRepository>>]  -> [<TB>newslettersubscriptionentity (W) <<Table>>]
+[<AD>⟦adapter:e1tj⟧ NewsletterSubscriptionPersistenceAdapter <<Adapter>>]  -> [<JR>⟦adapter:e1tj⟧ NewsletterSubscriptionJpaRepository <<JpaRepository>>]
+[<PP>⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<PrimaryPort>>]  -> [<AS>⟦app:e1tj⟧ ConfirmSubscriptionService <<ApplicationService>>]
+[<SP>⟦app:e1tj⟧ NewsletterSubscriptionProcess <<SecondaryPort>>]  -> [<AD>⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter <<Adapter>>]
+[<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]  -> [<AD>⟦adapter:e1tj⟧ NewsletterSubscriptionPersistenceAdapter <<Adapter>>]
+[<AS>⟦app:e1tj⟧ ConfirmSubscriptionService <<ApplicationService>>]  -> [<SP>⟦app:e1tj⟧ NewsletterSubscriptionProcess <<SecondaryPort>>]
+[<AS>⟦app:e1tj⟧ ConfirmSubscriptionService <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ ConfirmSubscriptionService <<ApplicationService>>]  -> [<AR>⟦d:e1tj⟧ NewsletterSubscription <<AggregateRoot>>]

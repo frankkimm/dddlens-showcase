@@ -1,0 +1,196 @@
+<svg version="1.1" baseProfile="full" width="1237.0" height="322.0" viewBox="0 0 1237 322" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	]
+	[&lt;LGS&gt; Layers |
+	model — model
+	]
+	[&lt;LGS&gt; Modules |
+	c2cd — ccon-2026-cpt-demo
+	]
+	]
+	[&lt;AF&gt; Upgrade &lt;&lt;Aggregate&gt;&gt;|
+	// !!! io.camunda.demo.model.Upgrade !!!
+	[&lt;AR&gt; ⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt; |
+	id: Long
+	name: String
+	description: String
+	price: BigDecimal
+	|
+	+ void setDescription(String)
+	+ void setName(String)
+	+ void setPrice(BigDecimal)
+	]
+	]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="322.0" width="1237.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)">
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="29.0" height="208.0" width="709.0" data-name="Legend"></rect>
+							<path d="M0.0 61.0 L709.0 61.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 29)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="346.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 61)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="191.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L191.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="87.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="231.0" y="28.0" height="64.0" width="138.0" data-name="Layers"></rect>
+											<path d="M231.0 60.0 L369.0 60.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(231, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(231, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">model — model</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="409.0" y="28.0" height="64.0" width="244.0" data-name="Modules"></rect>
+											<path d="M409.0 60.0 L653.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(409, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="114.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(409, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">c2cd — ccon-2026-cpt-demo</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="749.0" y="0.0" height="266.0" width="432.0" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M749.0 32.0 L952.0 32.0 L968.0 16.0 L968.0 0.0" fill="none" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(749, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">Upgrade &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(749, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Upgrade &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<g data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="178.0" width="376.0" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L376.0 32.0" fill="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;"></path>
+											<path d="M0.0 113.0 L376.0 113.0" fill="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="180.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Long</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">name: String</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">description: String</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">price: BigDecimal</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 113)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setDescription(String)</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setName(String)</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:c2cd⟧ Upgrade &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setPrice(BigDecimal)</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

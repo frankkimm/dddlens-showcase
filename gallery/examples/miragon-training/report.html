@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">2</td></tr>
+<tr><td>VALUE_OBJECT</td><td style="text-align: right">2</td></tr>
+<tr><td>IDENTITY</td><td style="text-align: right">4</td></tr>
+<tr><td>REPOSITORY</td><td style="text-align: right">4</td></tr>
+<tr><td>APPLICATION_SERVICE</td><td style="text-align: right">26</td></tr>
+<tr><td>DOMAIN_COMMAND</td><td style="text-align: right">2</td></tr>
+<tr><td>OUTBOUND_SERVICE</td><td style="text-align: right">4</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">4</td></tr>
+<tr><td>INFO</td><td style="text-align: right">1</td></tr>
+<tr><td>Source files</td><td style="text-align: right">74</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">2496</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>io.miragon.example.adapter.process.generated.BikeSubscriptionSignupProcessApi</code> (553), <code>io.miragon.example.adapter.process.generated.NewsletterSubscriptionProcessApi</code> (379), <code>io.miragon.example.domain.bike.BikeSubscription</code> (81), <code>io.miragon.example.adapter.process.config.ProcessEngineApi</code> (67), <code>io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionEntity</code> (62)</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter</code></td><td>REPOSITORY</td><td></td><td>HEURISTIC inheritRoleToSubtypes via BikeSubscriptionRepository</td><td></td></tr>
+<tr><td><code>io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter</code></td><td>REPOSITORY</td><td></td><td>HEURISTIC inheritRoleToSubtypes via NewsletterSubscriptionRepository</td><td></td></tr>
+<tr><td><code>io.miragon.example.adapter.outbound.zeebe.bike.BikeSubscriptionProcessAdapter</code></td><td>OUTBOUND_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via BikeSubscriptionProcess</td><td></td></tr>
+<tr><td><code>io.miragon.example.adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter</code></td><td>OUTBOUND_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via NewsletterSubscriptionProcess</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.ShipBikeUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase$Command</code></td><td>DOMAIN_COMMAND</td><td></td><td>YAML_RULE commands (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase</code></td><td>APPLICATION_SERVICE</td><td></td><td>YAML_RULE use-cases (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command</code></td><td>DOMAIN_COMMAND</td><td></td><td>YAML_RULE commands (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess</code></td><td>OUTBOUND_SERVICE</td><td></td><td>YAML_RULE outbound-ports (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[application.port.outbound.bike.BikeSubscriptionRepository]</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess</code></td><td>OUTBOUND_SERVICE</td><td></td><td>YAML_RULE outbound-ports (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[application.port.outbound.newsletter.NewsletterSubscriptionRepository]</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.bike.CheckBikeAvailabilityService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via CheckBikeAvailabilityUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.bike.NotifyBikeCancelationService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via NotifyBikeCancelationUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.bike.SendBikeConfirmationMailService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via SendBikeConfirmationMailUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.bike.SendBikeWelcomeMailService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via SendBikeWelcomeMailUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.bike.SendPaymentReminderService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via SendPaymentReminderUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.bike.SendRejectionMailService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via SendRejectionMailUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.bike.ShipBikeService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via ShipBikeUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.bike.StartBikeSubscriptionService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via StartBikeSubscriptionUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.newsletter.AbortSubscriptionService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via AbortSubscriptionUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.newsletter.ConfirmSubscriptionService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via ConfirmSubscriptionUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.newsletter.SendConfirmationMailService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via SendConfirmationMailUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.newsletter.SendWelcomeMailService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via SendWelcomeMailUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.application.service.newsletter.SubscribeToNewsletterService</code></td><td>APPLICATION_SERVICE</td><td></td><td>HEURISTIC inheritRoleToSubtypes via SubscribeToNewsletterUseCase</td><td></td></tr>
+<tr><td><code>io.miragon.example.domain.Email</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.domain.Name</code></td><td>VALUE_OBJECT</td><td></td><td>YAML_RULE values (priority 0)</td><td></td></tr>
+<tr><td><code>io.miragon.example.domain.NewsletterId</code></td><td>IDENTITY</td><td></td><td>YAML_RULE identities (priority 10)</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>io.miragon.example.domain.NewsletterSubscription</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.NewsletterSubscription]</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>io.miragon.example.domain.SubscriptionId</code></td><td>IDENTITY</td><td></td><td>YAML_RULE identities (priority 10)</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>io.miragon.example.domain.bike.BikeId</code></td><td>IDENTITY</td><td></td><td>YAML_RULE identities (priority 10)</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>io.miragon.example.domain.bike.BikeSubscription</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[domain.bike.BikeSubscription]</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+<tr><td><code>io.miragon.example.domain.bike.BikeSubscriptionId</code></td><td>IDENTITY</td><td></td><td>YAML_RULE identities (priority 10)</td><td>VALUE_OBJECT (YAML_RULE values (priority 0))</td></tr>
+</table>
+<h2>Use cases</h2>
+<p>Everything each use case touches; one diagram per use case in use-cases/. Use cases touching several parts are marked bold.</p>
+<table>
+<tr><th>Use case</th><th>Kind</th><th>Input</th><th>Callers</th><th>Parts</th><th>Aggregates</th><th>Endpoints</th><th>Open ends</th></tr>
+<tr><td>CheckBikeAvailabilityUseCase</td><td>WRITE</td><td></td><td>CheckBikeAvailabilityWorker</td><td></td><td>BikeSubscription (W)</td><td>table <code>bike_subscriptions</code> (W)</td><td></td></tr>
+<tr><td>NotifyBikeCancelationUseCase</td><td>WRITE</td><td></td><td>NotifyBikeCancelationWorker</td><td></td><td>BikeSubscription (W)</td><td>table <code>bike_subscriptions</code> (W)</td><td></td></tr>
+<tr><td>SendBikeConfirmationMailUseCase</td><td>READ</td><td></td><td>SendBikeConfirmationMailWorker</td><td></td><td>BikeSubscription (R)</td><td>table <code>bike_subscriptions</code> (R)</td><td></td></tr>
+<tr><td>SendBikeWelcomeMailUseCase</td><td>WRITE</td><td></td><td>SendBikeWelcomeMailWorker</td><td></td><td>BikeSubscription (W)</td><td>table <code>bike_subscriptions</code> (W)</td><td></td></tr>
+<tr><td>SendPaymentReminderUseCase</td><td>READ</td><td></td><td>SendPaymentReminderWorker</td><td></td><td>BikeSubscription (R)</td><td>table <code>bike_subscriptions</code> (R)</td><td></td></tr>
+<tr><td>SendRejectionMailUseCase</td><td>READ</td><td></td><td>SendRejectionMailWorker</td><td></td><td>BikeSubscription (R)</td><td>table <code>bike_subscriptions</code> (R)</td><td></td></tr>
+<tr><td>ShipBikeUseCase</td><td>WRITE</td><td></td><td>ShipBikeWorker</td><td></td><td>BikeSubscription (W)</td><td>table <code>bike_subscriptions</code> (W)</td><td></td></tr>
+<tr><td>StartBikeSubscriptionUseCase</td><td>WRITE</td><td>StartBikeSubscriptionUseCase.Command</td><td>StartBikeSubscriptionController</td><td></td><td>BikeSubscription (W)</td><td>table <code>bike_subscriptions</code> (W)</td><td></td></tr>
+<tr><td>AbortSubscriptionUseCase</td><td>WRITE</td><td></td><td>AbortRegistrationWorker</td><td></td><td>NewsletterSubscription (W)</td><td>table <code>newslettersubscriptionentity</code> (W)</td><td></td></tr>
+<tr><td>ConfirmSubscriptionUseCase</td><td>WRITE</td><td></td><td>ConfirmSubscriptionController</td><td></td><td>NewsletterSubscription (W)</td><td>table <code>newslettersubscriptionentity</code> (W)</td><td></td></tr>
+<tr><td>SendConfirmationMailUseCase</td><td>READ</td><td></td><td>SendConfirmationMailWorker</td><td></td><td>NewsletterSubscription (R)</td><td>table <code>newslettersubscriptionentity</code> (R)</td><td></td></tr>
+<tr><td>SendWelcomeMailUseCase</td><td>READ</td><td></td><td>SendWelcomeMailWorker</td><td></td><td>NewsletterSubscription (R)</td><td>table <code>newslettersubscriptionentity</code> (R)</td><td></td></tr>
+<tr><td>SubscribeToNewsletterUseCase</td><td>WRITE</td><td>SubscribeToNewsletterUseCase.Command</td><td>SubscribeToNewsletterController</td><td></td><td>NewsletterSubscription (W)</td><td>table <code>newslettersubscriptionentity</code> (W)</td><td></td></tr>
+</table>
+<h3>Use cases per table</h3>
+<table>
+<tr><th>Endpoint</th><th>Use cases</th></tr>
+<tr><td><code>bike_subscriptions</code></td><td>CheckBikeAvailabilityUseCase, NotifyBikeCancelationUseCase, SendBikeConfirmationMailUseCase, SendBikeWelcomeMailUseCase, SendPaymentReminderUseCase, SendRejectionMailUseCase, ShipBikeUseCase, StartBikeSubscriptionUseCase</td></tr>
+<tr><td><code>newslettersubscriptionentity</code></td><td>AbortSubscriptionUseCase, ConfirmSubscriptionUseCase, SendConfirmationMailUseCase, SendWelcomeMailUseCase, SubscribeToNewsletterUseCase</td></tr>
+</table>
+<h2>Processes</h2>
+<p>BPMN processes of the application: their versions, where they are deployed, and for each element the work type it hands to code and the code that performs it.</p>
+<h3>Bike Subscription Signup (<code>bike-subscription-signup</code>)</h3>
+<ul>
+<li>Leading version: <code>bpmn/bike-subscription.bpmn</code>, deployed</li>
+<li>Deployed by: <code>miragon-training</code></li>
+</ul>
+<table>
+<tr><th>Element</th><th>Kind</th><th>Work type</th><th>Performer</th><th>Details</th></tr>
+<tr><td>Subscription requested (<code>StartEvent_SubscriptionRequested</code>)</td><td>start-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Check bike availability (<code>Activity_CheckAvailability</code>)</td><td>service-task</td><td><code>bike.checkAvailability</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.bike.CheckBikeAvailabilityWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Available? (<code>Gateway_BikeAvailable</code>)</td><td>gateway-exclusive</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Send rejection mail (<code>Activity_SendRejectionMail</code>)</td><td>service-task</td><td><code>bike.sendRejectionMail</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.bike.SendRejectionMailWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Offer not possible (<code>EndEvent_OfferNotPossible</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Send confirmation mail (<code>Activity_SendConfirmationMail</code>)</td><td>service-task</td><td><code>bike.sendConfirmationMail</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.bike.SendBikeConfirmationMailWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Wait for first payment (<code>Activity_WaitForPayment</code>)</td><td>receive-task</td><td>–</td><td>–</td><td>✉ <code>Message_PaymentReceived</code></td></tr>
+<tr><td>Every 3 days (<code>Timer_Every3Days</code>)</td><td>boundary-event (timer)</td><td>–</td><td>–</td><td>⏱ <code>PT72H</code>&lt;br&gt;@ <code>Activity_WaitForPayment</code></td></tr>
+<tr><td>Remind about payment (<code>Activity_SendPaymentReminder</code>)</td><td>service-task</td><td><code>bike.sendPaymentReminder</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.bike.SendPaymentReminderWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Customer reminded (<code>EndEvent_CustomerReminded</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Request canceled (<code>Message_RequestCanceledEvent</code>)</td><td>boundary-event (message)</td><td>–</td><td>–</td><td>✉ <code>Message_RequestCanceled</code>&lt;br&gt;@ <code>Activity_WaitForPayment</code></td></tr>
+<tr><td>Notify about cancelation (<code>Activity_NotifyAboutCancelation</code>)</td><td>service-task</td><td><code>bike.notifyCancelation</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.bike.NotifyBikeCancelationWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Subscription request canceled (<code>EndEvent_RequestCanceled</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Ship bike (<code>Activity_ShipBike</code>)</td><td>service-task</td><td><code>bike.shipBike</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.bike.ShipBikeWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Bike received (<code>Activity_WaitForDelivery</code>)</td><td>receive-task</td><td>–</td><td>–</td><td>✉ <code>Message_BikeReceived</code></td></tr>
+<tr><td>Send welcome Mail (<code>Activity_SendWelcomeMail</code>)</td><td>service-task</td><td><code>bike.sendWelcomeMail</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.bike.SendBikeWelcomeMailWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Subscription active (<code>EndEvent_SubscriptionActive</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+</table>
+<table>
+<tr><th>Message</th><th>Element</th><th>Sent by</th><th>Channel</th></tr>
+<tr><td><code>Message_PaymentReceived</code></td><td><code>Activity_WaitForPayment</code></td><td>–</td><td>–</td></tr>
+<tr><td><code>Message_RequestCanceled</code></td><td><code>Message_RequestCanceledEvent</code></td><td>–</td><td>–</td></tr>
+<tr><td><code>Message_BikeReceived</code></td><td><code>Activity_WaitForDelivery</code></td><td>–</td><td>–</td></tr>
+</table>
+<table>
+<tr><th>Variable</th><th>Read by</th><th>Written by</th></tr>
+<tr><td><code>subscriptionId</code></td><td><code>Activity_CheckAvailability</code>&lt;br&gt;<code>Activity_SendRejectionMail</code>&lt;br&gt;<code>Activity_SendConfirmationMail</code>&lt;br&gt;<code>Activity_SendPaymentReminder</code>&lt;br&gt;<code>Activity_NotifyAboutCancelation</code>&lt;br&gt;<code>Activity_ShipBike</code>&lt;br&gt;<code>Activity_SendWelcomeMail</code></td><td><code>StartEvent_SubscriptionRequested</code></td></tr>
+</table>
+<h3>newsletter-subscription (<code>newsletter-subscription</code>)</h3>
+<ul>
+<li>Leading version: <code>bpmn/newsletter.bpmn</code>, deployed</li>
+<li>Deployed by: <code>miragon-training</code></li>
+</ul>
+<table>
+<tr><th>Element</th><th>Kind</th><th>Work type</th><th>Performer</th><th>Details</th></tr>
+<tr><td>Abort registration (<code>Activity_AbortRegistration</code>)</td><td>service-task</td><td><code>newsletter.abortRegistration</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.newsletter.AbortRegistrationWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>After 3 days (<code>Timer_After3Days</code>)</td><td>boundary-event (timer)</td><td>–</td><td>–</td><td>⏱ <code>PT2M30S</code>&lt;br&gt;@ <code>SubProcess_ConfirmSubscription</code></td></tr>
+<tr><td>Registration aborted (<code>EndEvent_RegistrationAborted</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Registration completed (<code>EndEvent_RegistrationCompleted</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Send Welcome-Mail (<code>Activity_SendWelcomeMail</code>)</td><td>service-task</td><td><code>newsletter.sendWelcomeMail</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.newsletter.SendWelcomeMailWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Subscription Confirmation (<code>SubProcess_ConfirmSubscription</code>)</td><td>sub-process</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Confirm subscription (<code>Activity_ConfirmRegistration</code>)</td><td>receive-task</td><td>–</td><td>–</td><td>✉ <code>Message_SubscriptionConfirmed</code></td></tr>
+<tr><td>Every day (<code>Timer_EveryDay</code>)</td><td>boundary-event (timer)</td><td>–</td><td>–</td><td>⏱ <code>PT1M</code>&lt;br&gt;@ <code>Activity_ConfirmRegistration</code></td></tr>
+<tr><td>Send confirmation mail (<code>Activity_SendConfirmationMail</code>)</td><td>service-task</td><td><code>newsletter.sendConfirmationMail</code></td><td><code>io.miragon.example.adapter.inbound.zeebe.newsletter.SendConfirmationMailWorker#handle</code> – text</td><td>–</td></tr>
+<tr><td>Subscription confirmed (<code>EndEvent_SubscriptionConfirmed</code>)</td><td>end-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Subscription requested (<code>StartEvent_RequestReceived</code>)</td><td>start-event</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Submit newsletter form (<code>StartEvent_SubmitRegistrationForm</code>)</td><td>start-event</td><td>–</td><td>–</td><td>–</td></tr>
+</table>
+<table>
+<tr><th>Message</th><th>Element</th><th>Sent by</th><th>Channel</th></tr>
+<tr><td><code>Message_SubscriptionConfirmed</code></td><td><code>Activity_ConfirmRegistration</code></td><td>–</td><td>–</td></tr>
+</table>
+<table>
+<tr><th>Variable</th><th>Read by</th><th>Written by</th></tr>
+<tr><td><code>subscriptionId</code></td><td><code>Activity_SendConfirmationMail</code></td><td><code>StartEvent_RequestReceived</code>&lt;br&gt;<code>StartEvent_SubmitRegistrationForm</code></td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>MESSAGE_WITHOUT_SENDER</td><td>DDDLENS-144 Process Bike Subscription Signup waits for message Message_BikeReceived, but no code sends it.</td></tr>
+<tr><td>WARNING</td><td>MESSAGE_WITHOUT_SENDER</td><td>DDDLENS-144 Process Bike Subscription Signup waits for message Message_PaymentReceived, but no code sends it.</td></tr>
+<tr><td>WARNING</td><td>MESSAGE_WITHOUT_SENDER</td><td>DDDLENS-144 Process Bike Subscription Signup waits for message Message_RequestCanceled, but no code sends it.</td></tr>
+<tr><td>WARNING</td><td>MESSAGE_WITHOUT_SENDER</td><td>DDDLENS-144 Process newsletter-subscription waits for message Message_SubscriptionConfirmed, but no code sends it.</td></tr>
+<tr><td>INFO</td><td>PROCESS_VARIABLE_UNSET</td><td>DDDLENS-148 Process Bike Subscription Signup reads variable bikeAvailable, which neither the code nor the model sets.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/miragon-trainings/c8-developer-training-exercises @ <code>ea8fc7c042d51490091cc29178224143845bf498</code></li>
+<li>74 source file(s) compiled, 0 skipped, 0 type(s) not available</li>
+</ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>technicalPackages</code></td><td>1</td><td><code>adapter.process.config..</code></td></tr>
+<tr><td><code>adapterGroups</code></td><td>2</td><td><code>BikeSubscriptionPersistenceAdapter → BikeSubscription</code>, <code>NewsletterSubscriptionPersistenceAdapter → NewsletterSubscription</code></td></tr>
+</table>
+
+</body>
+</html>

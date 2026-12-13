@@ -1,0 +1,252 @@
+<svg version="1.1" baseProfile="full" width="2081.0" height="336.0" viewBox="0 0 2081 336" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;OS&gt; OutboundService]
+	[&lt;AD&gt; Adapter]
+	]
+	[&lt;LGS&gt; Layers |
+	app — Application
+	adapter — adapter
+	]
+	[&lt;LGS&gt; Modules |
+	e1tj — exercise-1-testing-java
+	]
+	]
+	
+	[&lt;AD&gt; ⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt; ]
+	[&lt;OS&gt; ⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt; |
+	|
+	+ long startSubscription(BikeSubscriptionId, BikeId)
+	+ void sendPaymentReceived(BikeSubscriptionId)
+	+ void sendRequestCanceled(BikeSubscriptionId)
+	+ void sendBikeReceived(BikeSubscriptionId)
+	]
+	[&lt;AD&gt; ⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt; ]
+	[&lt;OS&gt; ⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt; |
+	|
+	+ long submitForm(SubscriptionId)
+	+ void confirmSubscription(SubscriptionId)
+	]
+	
+	[&lt;OS&gt;⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;]  &lt;:-- [&lt;AD&gt;⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;]
+	[&lt;OS&gt;⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;]  &lt;:-- [&lt;AD&gt;⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="336.0" width="2081.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M1166.5 177.8 L1166.5 228 L1166.5 248 L1166.5 248.0 " fill="none"></path>
+					</g>
+					<path d="M1171.8 177.8 L1166.5 177.8 L1161.2 177.8 L1166.5 164.5 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1744.0 161.3 L1744 228 L1744 248 L1744.0 248.0 " fill="none"></path>
+					</g>
+					<path d="M1749.3 161.3 L1744.0 161.3 L1738.7 161.3 L1744.0 148.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="879.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L879.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="431.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="327.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L327.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="155.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="OutboundService">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="OutboundService">
+															<rect x="0.0" y="0.0" height="32.0" width="153.0" data-name="OutboundService"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="OutboundService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="OutboundService" data-compartment="0">
+																<text x="68.5" y="14.1" stroke="none" text-anchor="middle" data-name="OutboundService" data-compartment="0">OutboundService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Adapter">
+														<g fill="#F8CECC" stroke="#33322E" data-name="Adapter">
+															<rect x="193.0" y="0.0" height="32.0" width="78.0" data-name="Adapter"></rect>
+														</g>
+														<g transform="translate(193, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Adapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Adapter" data-compartment="0">
+																<text x="31.0" y="14.1" stroke="none" text-anchor="middle" data-name="Adapter" data-compartment="0">Adapter</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="367.0" y="20.0" height="80.0" width="164.0" data-name="Layers"></rect>
+											<path d="M367.0 52.0 L531.0 52.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(367, 20)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="74.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(367, 52)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">adapter — adapter</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="571.0" y="28.0" height="64.0" width="252.0" data-name="Modules"></rect>
+											<path d="M571.0 60.0 L823.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(571, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(571, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">e1tj — exercise-1-testing-java</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;">
+							<rect x="910.0" y="248.0" height="32.0" width="513.0" data-name="⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(910, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+								<text x="248.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ BikeSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;">
+							<rect x="919.0" y="43.5" height="121.0" width="495.0" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;"></rect>
+							<path d="M919.0 75.5 L1414.0 75.5" fill="none" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;"></path>
+							<path d="M919.0 83.5 L1414.0 83.5" fill="none" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(919, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="0">
+								<text x="239.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(919, 75.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(919, 83.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">+ long startSubscription(BikeSubscriptionId, BikeId)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">+ void sendPaymentReceived(BikeSubscriptionId)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">+ void sendRequestCanceled(BikeSubscriptionId)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦app:e1tj⟧ BikeSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">+ void sendBikeReceived(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;">
+						<g fill="#F8CECC" stroke="#33322E" data-name="⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;">
+							<rect x="1463.0" y="248.0" height="32.0" width="562.0" data-name="⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;"></rect>
+						</g>
+						<g transform="translate(1463, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;" data-compartment="0">
+								<text x="273.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter &lt;&lt;Adapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;">
+							<rect x="1472.0" y="60.0" height="88.0" width="544.0" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;"></rect>
+							<path d="M1472.0 92.0 L2016.0 92.0" fill="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;"></path>
+							<path d="M1472.0 100.0 L2016.0 100.0" fill="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1472, 60)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="0">
+								<text x="264.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1472, 92)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1472, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">+ long submitForm(SubscriptionId)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionProcess &lt;&lt;OutboundService&gt;&gt;" data-compartment="2">+ void confirmSubscription(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

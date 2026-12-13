@@ -1,0 +1,133 @@
+// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<VO> ValueObject]
+[<DC> DomainCommand]
+[<AS> ApplicationService]
+[<R> Repository]
+[<OS> OutboundService]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+]
+[<LGS> Modules |
+e1tj — exercise-1-testing-java
+]
+]
+// !!! io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase$Command !!!
+[<DC> ⟦app:e1tj⟧ StartBikeSubscriptionUseCase$Command <<DomainCommand>> ]
+// !!! io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command !!!
+[<DC> ⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command <<DomainCommand>> ]
+// !!! io.miragon.example.application.service.newsletter.AbortSubscriptionService !!!
+[<AS> ⟦app:e1tj⟧ AbortSubscriptionUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess !!!
+[<OS> ⟦app:e1tj⟧ BikeSubscriptionProcess <<OutboundService>> ]
+// !!! io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository !!!
+[<R> ⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>> ]
+// !!! io.miragon.example.application.service.bike.CheckBikeAvailabilityService !!!
+[<AS> ⟦app:e1tj⟧ CheckBikeAvailabilityUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.newsletter.ConfirmSubscriptionService !!!
+[<AS> ⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess !!!
+[<OS> ⟦app:e1tj⟧ NewsletterSubscriptionProcess <<OutboundService>> ]
+// !!! io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository !!!
+[<R> ⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>> ]
+// !!! io.miragon.example.application.service.bike.NotifyBikeCancelationService !!!
+[<AS> ⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.bike.SendBikeConfirmationMailService !!!
+[<AS> ⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.bike.SendBikeWelcomeMailService !!!
+[<AS> ⟦app:e1tj⟧ SendBikeWelcomeMailUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.newsletter.SendConfirmationMailService !!!
+[<AS> ⟦app:e1tj⟧ SendConfirmationMailUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.bike.SendPaymentReminderService !!!
+[<AS> ⟦app:e1tj⟧ SendPaymentReminderUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.bike.SendRejectionMailService !!!
+[<AS> ⟦app:e1tj⟧ SendRejectionMailUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.newsletter.SendWelcomeMailService !!!
+[<AS> ⟦app:e1tj⟧ SendWelcomeMailUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.bike.ShipBikeService !!!
+[<AS> ⟦app:e1tj⟧ ShipBikeUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.bike.StartBikeSubscriptionService !!!
+[<AS> ⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>> ]
+// !!! io.miragon.example.application.service.newsletter.SubscribeToNewsletterService !!!
+[<AS> ⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>> ]
+[<AF> BikeSubscription <<Aggregate>>|
+// !!! io.miragon.example.domain.bike.BikeSubscription !!!
+[<AR> ⟦d:e1tj⟧ BikeSubscription <<AggregateRoot>> ]
+// !!! io.miragon.example.domain.Email !!!
+[<VO> ⟦d:e1tj⟧ Email <<ValueObject>> ]
+// !!! io.miragon.example.domain.Name !!!
+[<VO> ⟦d:e1tj⟧ Name <<ValueObject>> ]
+[<AR>⟦d:e1tj⟧ BikeSubscription <<AggregateRoot>>]  +-[<label> customerEmail] - [<VO>⟦d:e1tj⟧ Email <<ValueObject>>]
+[<AR>⟦d:e1tj⟧ BikeSubscription <<AggregateRoot>>]  +-[<label> customerName] - [<VO>⟦d:e1tj⟧ Name <<ValueObject>>]
+]
+[<AF> NewsletterSubscription <<Aggregate>>|
+// !!! io.miragon.example.domain.NewsletterSubscription !!!
+[<AR> ⟦d:e1tj⟧ NewsletterSubscription <<AggregateRoot>> ]
+// !!! io.miragon.example.domain.Email !!!
+[<VO> ⟦d:e1tj⟧ Email <<ValueObject>> ]
+// !!! io.miragon.example.domain.Name !!!
+[<VO> ⟦d:e1tj⟧ Name <<ValueObject>> ]
+[<AR>⟦d:e1tj⟧ NewsletterSubscription <<AggregateRoot>>]  +-[<label> name] - [<VO>⟦d:e1tj⟧ Name <<ValueObject>>]
+[<AR>⟦d:e1tj⟧ NewsletterSubscription <<AggregateRoot>>]  +-[<label> email] - [<VO>⟦d:e1tj⟧ Email <<ValueObject>>]
+]
+[<AS>⟦app:e1tj⟧ CheckBikeAvailabilityUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendBikeWelcomeMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendPaymentReminderUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendRejectionMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ ShipBikeUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>>]  -> [<OS>⟦app:e1tj⟧ BikeSubscriptionProcess <<OutboundService>>]
+[<AS>⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ AbortSubscriptionUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>>]  -> [<OS>⟦app:e1tj⟧ NewsletterSubscriptionProcess <<OutboundService>>]
+[<AS>⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendConfirmationMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendWelcomeMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>>]  -> [<OS>⟦app:e1tj⟧ NewsletterSubscriptionProcess <<OutboundService>>]
+[<AS>⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<DC>⟦app:e1tj⟧ StartBikeSubscriptionUseCase$Command <<DomainCommand>>]  --[<label> <<is processed by>> StartBikeSubscriptionService.start] --> [<AS>⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>>]
+[<DC>⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command <<DomainCommand>>]  --[<label> <<is processed by>> SubscribeToNewsletterService.subscribe] --> [<AS>⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>>]
+[<AS>⟦app:e1tj⟧ CheckBikeAvailabilityUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.markAvailability] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.cancel, BikeSubscription.customerEmail, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.customerEmail, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendBikeWelcomeMailUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.customerEmail, BikeSubscription.markActive, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendPaymentReminderUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.customerEmail, BikeSubscription.id, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendRejectionMailUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.customerEmail, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ ShipBikeUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.customerName, BikeSubscription.markShipped, …] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.id] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ AbortSubscriptionUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.abortRegistration, NewsletterSubscription.id] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.confirmRegistration, NewsletterSubscription.id] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendConfirmationMailUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.email] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendWelcomeMailUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.email] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.id] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]  --> [<AF> BikeSubscription <<Aggregate>>]
+[<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]  --> [<AF> NewsletterSubscription <<Aggregate>>]

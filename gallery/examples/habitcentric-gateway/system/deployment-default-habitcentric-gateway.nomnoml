@@ -1,0 +1,10 @@
+#direction: right
+#spacing: 60
+#padding: 10
+#.finding: stroke=#c62828 dashed
+#.source: fill=#eef3fd
+[<frame> hc-gateway|[<package> Workload|[<finding> Deployment: gateway-default-gateway;codecentric/habitcentric/gateway:latest;1 replica;! image-without-fixed-state;! workload-without-limits]];[<package> Service and access|[Service: gateway-default-gateway;ports 9000→http-gateway]]]
+[<source> Application: gateway-default]
+[<source> Chart: gateway 1.0.0;services/gateway/helm/gateway @ 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 (1695e6c1)]
+[<source> Application: gateway-default] -> [<source> Chart: gateway 1.0.0;services/gateway/helm/gateway @ 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 (1695e6c1)]
+[<source> Chart: gateway 1.0.0;services/gateway/helm/gateway @ 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 (1695e6c1)] -> [hc-gateway]

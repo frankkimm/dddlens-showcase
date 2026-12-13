@@ -1,5 +1,5 @@
-<svg version="1.1" baseProfile="full" width="1514.0" height="448.0" viewBox="0 0 1514 448" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
-	<desc >// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+<svg version="1.1" baseProfile="full" width="1514.0" height="488.0" viewBox="0 0 1514 488" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 	#.CT:fill=#D5E8D4 bold
 	#.API:fill=#EEE8D5 bold
 	#.AM:fill=#DAE8FC bold
@@ -44,7 +44,10 @@
 	]
 	]
 	
-	[&lt;PA&gt; ⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;PA&gt; ⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ UserDto addUser(UserDto)
+	]
 	[&lt;AS&gt; ⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt; |
 	|
 	+ void saveUser(User)
@@ -64,19 +67,19 @@
 	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
 		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
 			<g stroke="transparent" fill="#ffffff">
-				<rect x="0.0" y="0.0" height="448.0" width="1514.0" stroke="none"></rect>
+				<rect x="0.0" y="0.0" height="488.0" width="1514.0" stroke="none"></rect>
 			</g>
 			<g transform="translate(8, 8)" fill="#33322E">
 				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
-					<path d="M936.0 280.0 L936 300 L993.2120546752001 317.99929810006296 L993.2 318.0 " fill="none"></path>
-					<path d="M985.3 321.1 L993.2 318.0 L988.5 310.9 L999.6 320.0 Z"></path>
+					<path d="M936.0 320.0 L936 340 L993.2120546752001 357.99929810006296 L993.2 358.0 " fill="none"></path>
+					<path d="M985.3 361.1 L993.2 358.0 L988.5 350.9 L999.6 360.0 Z"></path>
 					<g stroke-dasharray="6 6">
-						<path d="M1292.0 160.5 L1292 228 L1292 248 L1292.0 248.0 " fill="none"></path>
+						<path d="M1292.0 160.5 L1292 228 L1292 268 L1292.0 268.0 " fill="none"></path>
 					</g>
 					<g stroke-dasharray="6 6">
-						<path d="M1292.0 280.0 L1292 300 L1234.7879453248 317.99929810006296 L1234.8 318.0 " fill="none"></path>
+						<path d="M1292.0 300.0 L1292 340 L1234.7879453248 357.99929810006296 L1234.8 358.0 " fill="none"></path>
 					</g>
-					<path d="M1239.5 310.9 L1234.8 318.0 L1242.7 321.1 L1228.4 320.0 Z"></path>
+					<path d="M1239.5 350.9 L1234.8 358.0 L1242.7 361.1 L1228.4 360.0 Z"></path>
 					<g data-name="Legend">
 						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
 							<rect x="0.0" y="0.0" height="208.0" width="1086.0" data-name="Legend"></rect>
@@ -186,7 +189,9 @@
 					</g>
 					<g data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
 						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
-							<rect x="710.5" y="248.0" height="32.0" width="451.0" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<rect x="710.5" y="248.0" height="72.0" width="451.0" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M710.5 280.0 L1161.5 280.0" fill="none" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M710.5 288.0 L1161.5 288.0" fill="none" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
 						</g>
 						<g transform="translate(710.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
 							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
@@ -194,25 +199,36 @@
 								
 							</g>
 						</g>
+						<g transform="translate(710.5, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(710.5, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦rest:spr⟧ UserRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ UserDto addUser(UserDto)</text>
+								
+							</g>
+						</g>
 					</g>
 					<g data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;">
 						<g fill="#eee8d5" stroke="#33322E" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;">
-							<rect x="900.5" y="320.0" height="72.0" width="427.0" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></rect>
-							<path d="M900.5 352.0 L1327.5 352.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
-							<path d="M900.5 360.0 L1327.5 360.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<rect x="900.5" y="360.0" height="72.0" width="427.0" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M900.5 392.0 L1327.5 392.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M900.5 400.0 L1327.5 400.0" fill="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;"></path>
 						</g>
-						<g transform="translate(900.5, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+						<g transform="translate(900.5, 360)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
 							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
 								<text x="205.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;</text>
 								
 							</g>
 						</g>
-						<g transform="translate(900.5, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+						<g transform="translate(900.5, 392)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
 							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
 								
 							</g>
 						</g>
-						<g transform="translate(900.5, 360)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+						<g transform="translate(900.5, 400)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
 							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
 								<text x="0.0" y="14.1" stroke="none" data-name="⟦service:spr⟧ UserService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void saveUser(User)</text>
 								
@@ -242,7 +258,7 @@
 					</g>
 					<g data-name="&lt;&lt;is processed by&gt;&gt;">
 						
-						<g transform="translate(1201.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+						<g transform="translate(1201.5, 268)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
 							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
 								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">&lt;&lt;is processed by&gt;&gt;</text>
 								

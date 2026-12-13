@@ -1,0 +1,76 @@
+# Assignment report
+
+## Summary
+
+| DDD role / Hexagonal role | Count |
+|---|---:|
+| AGGREGATE_ROOT | 1 |
+| REPOSITORY | 1 |
+| PRIMARY_ADAPTER | 1 |
+| ERROR | 0 |
+| WARNING | 0 |
+| INFO | 0 |
+| Source files | 11 |
+| Lines of code (without blank lines) | 424 |
+| Largest classes (lines) | `de.codecentric.hc.habit.habits.Habit` (111), `de.codecentric.hc.habit.habits.HabitController` (102), `de.codecentric.hc.habit.auth.UserIdArgumentResolver` (54), `de.codecentric.hc.habit.auth.InsecureJwtDecoder` (51), `de.codecentric.hc.habit.api.doc.SwaggerConfig` (26) |
+
+## Types and roles
+
+| Type | DDD role | Hexagonal role | Source | Overruled |
+|---|---|---|---|---|
+| `de.codecentric.hc.habit.habits.Habit` | AGGREGATE_ROOT |  | YAML_CLASS classes[habits.Habit] |  |
+| `de.codecentric.hc.habit.habits.HabitController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:layered |  |
+| `de.codecentric.hc.habit.habits.HabitRepository` | REPOSITORY |  | YAML_CLASS classes[habits.HabitRepository] |  |
+
+## Findings
+
+none
+
+
+## Basis
+
+- Classes from: sources compiled by dddlens (sources requested)
+- Repository: https://github.com/codecentric/habitcentric @ `1695e6c1ec521019bf1d6e764cfc469a5260fdb0`
+- 11 source file(s) compiled, 0 skipped, 16 type(s) not available
+
+### Not available from sources
+
+These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.
+
+| Type | Referred to by |
+|---|---|
+| `AllArgsConstructor` | `de.codecentric.hc.habit.habits.Habit` |
+| `Builder` | `de.codecentric.hc.habit.habits.Habit` |
+| `EqualsAndHashCode` | `de.codecentric.hc.habit.habits.Habit` |
+| `Getter` | `de.codecentric.hc.habit.habits.Habit` |
+| `Info` | `de.codecentric.hc.habit.api.doc.SwaggerConfig` |
+| `NoArgsConstructor` | `de.codecentric.hc.habit.habits.Habit` |
+| `OpenAPI` | `de.codecentric.hc.habit.api.doc.SwaggerConfig` |
+| `Operation` | `de.codecentric.hc.habit.habits.HabitController` |
+| `Parameter` | `de.codecentric.hc.habit.habits.HabitController` |
+| `SecurityRequirement` | `de.codecentric.hc.habit.habits.HabitController` |
+| `SecurityScheme` | `de.codecentric.hc.habit.api.doc.SwaggerConfig` |
+| `Setter` | `de.codecentric.hc.habit.auth.UserIdArgumentResolver`, `de.codecentric.hc.habit.habits.Habit` |
+| `Slf4j` | `de.codecentric.hc.habit.habits.HabitController` |
+| `ToString` | `de.codecentric.hc.habit.habits.Habit` |
+| `io.swagger` | `de.codecentric.hc.habit.api.doc.SwaggerConfig`, `de.codecentric.hc.habit.habits.HabitController` |
+| `lombok` | `de.codecentric.hc.habit.auth.UserIdArgumentResolver`, `de.codecentric.hc.habit.habits.Habit`, `de.codecentric.hc.habit.habits.HabitController` |
+
+### Methods that could not be compiled (no calls)
+
+- `de.codecentric.hc.habit.api.doc.SwaggerConfig#apiInfo`
+- `de.codecentric.hc.habit.habits.Habit#from`
+- `de.codecentric.hc.habit.habits.HabitController#createHabit`
+- `de.codecentric.hc.habit.habits.HabitController#handleDatabaseException`
+
+### Dependencies that could not be resolved
+
+- `"net.lbruun.springboot:preliquibase-spring-boot-starter:$versions.preliquibase" (dependency not readable from the Gradle build)`
+- `"org.springdoc:springdoc-openapi-starter-webmvc-ui:$versions.springdoc" (dependency not readable from the Gradle build)`
+
+## Conventions
+
+| Convention | Decided | Examples |
+|---|---|---|
+| `profileRules` | 1 | `HabitController` |
+| `nestedTypes` | 5 | `Habit.HabitCreated`, `Habit.HabitDeleted`, `Habit.ModificationRequest`, `Habit.Schedule`, `Habit.Schedule.Frequency` |

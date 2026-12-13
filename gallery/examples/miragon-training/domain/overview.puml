@@ -1,0 +1,118 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Overview
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "BikeSubscription" as F_BikeSubscription <<Aggregate>> {
+  class "⟦d:e1tj⟧ BikeSubscription" as C_BikeSubscription__BikeSubscription <<AggregateRoot>>
+  class "⟦d:e1tj⟧ Email" as C_BikeSubscription__Email <<ValueObject>>
+  class "⟦d:e1tj⟧ Name" as C_BikeSubscription__Name <<ValueObject>>
+  C_BikeSubscription__BikeSubscription *-- C_BikeSubscription__Email : customerEmail
+  C_BikeSubscription__BikeSubscription *-- C_BikeSubscription__Name : customerName
+}
+package "NewsletterSubscription" as F_NewsletterSubscription <<Aggregate>> {
+  class "⟦d:e1tj⟧ NewsletterSubscription" as C_NewsletterSubscription__NewsletterSubscription <<AggregateRoot>>
+  class "⟦d:e1tj⟧ Email" as C_NewsletterSubscription__Email <<ValueObject>>
+  class "⟦d:e1tj⟧ Name" as C_NewsletterSubscription__Name <<ValueObject>>
+  C_NewsletterSubscription__NewsletterSubscription *-- C_NewsletterSubscription__Name : name
+  C_NewsletterSubscription__NewsletterSubscription *-- C_NewsletterSubscription__Email : email
+}
+class "⟦app:e1tj⟧ StartBikeSubscriptionUseCase$Command" as C_StartBikeSubscriptionUseCase_Command <<DomainCommand>>
+class "⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command" as C_SubscribeToNewsletterUseCase_Command <<DomainCommand>>
+class "⟦app:e1tj⟧ AbortSubscriptionUseCase" as C_AbortSubscriptionUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ BikeSubscriptionProcess" as C_BikeSubscriptionProcess <<OutboundService>>
+class "⟦app:e1tj⟧ BikeSubscriptionRepository" as C_BikeSubscriptionRepository <<Repository>>
+class "⟦app:e1tj⟧ CheckBikeAvailabilityUseCase" as C_CheckBikeAvailabilityUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ ConfirmSubscriptionUseCase" as C_ConfirmSubscriptionUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ NewsletterSubscriptionProcess" as C_NewsletterSubscriptionProcess <<OutboundService>>
+class "⟦app:e1tj⟧ NewsletterSubscriptionRepository" as C_NewsletterSubscriptionRepository <<Repository>>
+class "⟦app:e1tj⟧ NotifyBikeCancelationUseCase" as C_NotifyBikeCancelationUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ SendBikeConfirmationMailUseCase" as C_SendBikeConfirmationMailUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ SendBikeWelcomeMailUseCase" as C_SendBikeWelcomeMailUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ SendConfirmationMailUseCase" as C_SendConfirmationMailUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ SendPaymentReminderUseCase" as C_SendPaymentReminderUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ SendRejectionMailUseCase" as C_SendRejectionMailUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ SendWelcomeMailUseCase" as C_SendWelcomeMailUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ ShipBikeUseCase" as C_ShipBikeUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ StartBikeSubscriptionUseCase" as C_StartBikeSubscriptionUseCase <<ApplicationService>>
+class "⟦app:e1tj⟧ SubscribeToNewsletterUseCase" as C_SubscribeToNewsletterUseCase <<ApplicationService>>
+C_CheckBikeAvailabilityUseCase --> C_BikeSubscriptionRepository
+C_NotifyBikeCancelationUseCase --> C_BikeSubscriptionRepository
+C_SendBikeConfirmationMailUseCase --> C_BikeSubscriptionRepository
+C_SendBikeWelcomeMailUseCase --> C_BikeSubscriptionRepository
+C_SendPaymentReminderUseCase --> C_BikeSubscriptionRepository
+C_SendRejectionMailUseCase --> C_BikeSubscriptionRepository
+C_ShipBikeUseCase --> C_BikeSubscriptionRepository
+C_StartBikeSubscriptionUseCase --> C_BikeSubscriptionProcess
+C_StartBikeSubscriptionUseCase --> C_BikeSubscriptionRepository
+C_AbortSubscriptionUseCase --> C_NewsletterSubscriptionRepository
+C_ConfirmSubscriptionUseCase --> C_NewsletterSubscriptionProcess
+C_ConfirmSubscriptionUseCase --> C_NewsletterSubscriptionRepository
+C_SendConfirmationMailUseCase --> C_NewsletterSubscriptionRepository
+C_SendWelcomeMailUseCase --> C_NewsletterSubscriptionRepository
+C_SubscribeToNewsletterUseCase --> C_NewsletterSubscriptionProcess
+C_SubscribeToNewsletterUseCase --> C_NewsletterSubscriptionRepository
+C_StartBikeSubscriptionUseCase_Command ..> C_StartBikeSubscriptionUseCase : «is processed by» StartBikeSubscriptionService.start
+C_SubscribeToNewsletterUseCase_Command ..> C_SubscribeToNewsletterUseCase : «is processed by» SubscribeToNewsletterService.subscribe
+C_CheckBikeAvailabilityUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.markAvailability
+C_NotifyBikeCancelationUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.cancel, BikeSubscription.customerEmail, Email.value
+C_SendBikeConfirmationMailUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.customerEmail, Email.value
+C_SendBikeWelcomeMailUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.customerEmail, BikeSubscription.markActive, Email.value
+C_SendPaymentReminderUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.customerEmail, BikeSubscription.id, Email.value
+C_SendRejectionMailUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.customerEmail, Email.value
+C_ShipBikeUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.customerName, BikeSubscription.markShipped, …
+C_StartBikeSubscriptionUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.id
+C_AbortSubscriptionUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.abortRegistration, NewsletterSubscription.id
+C_ConfirmSubscriptionUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.confirmRegistration, NewsletterSubscription.id
+C_SendConfirmationMailUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.email
+C_SendWelcomeMailUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.email
+C_SubscribeToNewsletterUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.id
+C_BikeSubscriptionRepository ..> C_BikeSubscription__BikeSubscription
+C_NewsletterSubscriptionRepository ..> C_NewsletterSubscription__NewsletterSubscription
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | e1tj — exercise-1-testing-java |
+|<#FFFFCC> ValueObject | app — Application |  |
+|<#FFB266> DomainCommand |  |  |
+|<#EEE8D5> ApplicationService |  |  |
+|<#C0C0C0> Repository |  |  |
+|<#C0C0C0> OutboundService |  |  |
+endlegend
+right footer miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

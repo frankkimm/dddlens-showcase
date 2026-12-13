@@ -1,0 +1,302 @@
+<svg version="1.1" baseProfile="full" width="1772.0" height="819.0" viewBox="0 0 1772 819" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;R&gt; Repository]
+	]
+	[&lt;LGS&gt; Layers |
+	model — model
+	repositories — repositories
+	services — services
+	]
+	[&lt;LGS&gt; Modules |
+	c2cd — ccon-2026-cpt-demo
+	]
+	]
+	// !!! io.camunda.demo.services.ProductCatalogService !!!
+	[&lt;AS&gt; ⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt; |
+	+ List&lt;RobotDto&gt; findAllRobots()
+	+ List&lt;UpgradeDto&gt; findAllUpgrades()
+	+ Optional&lt;RobotDto&gt; findRobotById(Long)
+	+ List&lt;RobotDto&gt; findRobotsByIntent(RobotIntent)
+	+ List&lt;RobotDto&gt; findRobotsByModelId(String)
+	]
+	// !!! io.camunda.demo.repositories.RobotRepository !!!
+	[&lt;R&gt; ⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt; |
+	+ List&lt;Robot&gt; findByIntent(RobotIntent)
+	+ List&lt;Robot&gt; findByModelId(String)
+	]
+	[&lt;AF&gt; Robot &lt;&lt;Aggregate&gt;&gt;|
+	// !!! io.camunda.demo.model.Robot !!!
+	[&lt;AR&gt; ⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt; |
+	id: Long
+	modelId: String
+	modelVersion: String
+	name: String
+	description: String
+	intent: RobotIntent
+	price: BigDecimal
+	compatibleUpgrades: List&lt;Upgrade&gt;
+	|
+	+ void setCompatibleUpgrades(List)
+	+ void setDescription(String)
+	+ void setIntent(RobotIntent)
+	+ void setModelId(String)
+	+ void setModelVersion(String)
+	+ void setName(String)
+	+ void setPrice(BigDecimal)
+	]
+	]
+	[&lt;AS&gt;⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;R&gt;⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; Robot &lt;&lt;Aggregate&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="819.0" width="1772.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1449.0 168.5 L1449 228 L1449 241.33333333333334 L1449.0 241.3 " fill="none"></path>
+					<path d="M1443.7 234.7 L1449.0 241.3 L1454.3 234.7 L1449.0 248.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1449.0 328.0 L1449 348 L1449 361.3333333333333 L1449.0 361.3 " fill="none"></path>
+					</g>
+					<path d="M1443.7 354.7 L1449.0 361.3 L1454.3 354.7 L1449.0 368.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1142.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1142.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="563.0" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="534.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L534.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="259.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="175.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="377.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(377, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="574.0" y="11.5" height="97.0" width="228.0" data-name="Layers"></rect>
+											<path d="M574.0 43.5 L802.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(574, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="106.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(574, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">model — model</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">repositories — repositories</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">services — services</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="842.0" y="28.0" height="64.0" width="244.0" data-name="Modules"></rect>
+											<path d="M842.0 60.0 L1086.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(842, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="114.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(842, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">c2cd — ccon-2026-cpt-demo</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1182.0" y="39.5" height="129.0" width="534.0" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1182.0 71.5 L1716.0 71.5" fill="none" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1182, 39.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="259.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1182, 71.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ List&lt;RobotDto&gt; findAllRobots()</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ List&lt;UpgradeDto&gt; findAllUpgrades()</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ Optional&lt;RobotDto&gt; findRobotById(Long)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ List&lt;RobotDto&gt; findRobotsByIntent(RobotIntent)</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="⟦services:c2cd⟧ ProductCatalogService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ List&lt;RobotDto&gt; findRobotsByModelId(String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="1223.5" y="248.0" height="80.0" width="451.0" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M1223.5 280.0 L1674.5 280.0" fill="none" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1223.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="217.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1223.5, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ List&lt;Robot&gt; findByIntent(RobotIntent)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦repositories:c2cd⟧ RobotRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ List&lt;Robot&gt; findByModelId(String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Robot &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Robot &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="1243.5" y="368.0" height="395.0" width="411.0" data-name="Robot &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M1243.5 400.0 L1425.5 400.0 L1441.5 384.0 L1441.5 368.0" fill="none" data-name="Robot &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1243.5, 368)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Robot &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Robot &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Robot &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">Robot &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1243.5, 400)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Robot &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Robot &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Robot &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<g data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="307.0" width="355.0" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L355.0 32.0" fill="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;"></path>
+											<path d="M0.0 178.0 L355.0 178.0" fill="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="169.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Long</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">modelId: String</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">modelVersion: String</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">name: String</text>
+												<text x="0.0" y="78.9" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">description: String</text>
+												<text x="0.0" y="95.1" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">intent: RobotIntent</text>
+												<text x="0.0" y="111.3" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">price: BigDecimal</text>
+												<text x="0.0" y="127.5" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">compatibleUpgrades: List&lt;Upgrade&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 178)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setCompatibleUpgrades(List)</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setDescription(String)</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setIntent(RobotIntent)</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setModelId(String)</text>
+												<text x="0.0" y="78.9" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setModelVersion(String)</text>
+												<text x="0.0" y="95.1" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setName(String)</text>
+												<text x="0.0" y="111.3" stroke="none" data-name="⟦model:c2cd⟧ Robot &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setPrice(BigDecimal)</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

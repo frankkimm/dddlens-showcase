@@ -7,10 +7,11 @@
 
 ## Overview
 
-springwolf-kafka · dddlens 0.2.0
+springwolf-kafka · dddlens 0.3.0-SNAPSHOT
 
 | Metric | Value |
 |---|---|
+| System | [system overview](index.md) |
 | Aggregates | 0 |
 | Use cases | 12 |
 | Inbound / outbound ports | 0 / 0 |

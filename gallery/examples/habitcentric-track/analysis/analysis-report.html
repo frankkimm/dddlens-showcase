@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of habitcentric-track</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Analysis of habitcentric-track</h1>
+<p><a href="../index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th></th><th></th></tr>
+<tr><td>Application</td><td>habitcentric-track unspecified</td></tr>
+<tr><td>dddlens</td><td>0.3.0-SNAPSHOT</td></tr>
+<tr><td>Status</td><td>partial</td></tr>
+<tr><td>Profile</td><td>layered (determined)</td></tr>
+<tr><td>Base package</td><td><code>de.codecentric.habitcentric.track</code></td></tr>
+<tr><td>Types in scope</td><td>7</td></tr>
+<tr><td>with a role from the proposal</td><td>6</td></tr>
+<tr><td>with a role from the code</td><td>0</td></tr>
+<tr><td>without a role (open)</td><td>1</td></tr>
+<tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
+</table>
+<h2>Profiles</h2>
+<table>
+<tr><th>Profile</th><th>Score</th><th>Coverage</th><th>Characteristics</th></tr>
+<tr><td>layered</td><td>0.50</td><td>0.50</td><td>persistence entities (mandatory, fulfilled): 1 types with a persistence annotation&lt;br&gt;no own domain layer (mandatory, fulfilled): the entities serve as domain model&lt;br&gt;repositories (mandatory, fulfilled): 1 repositories</td></tr>
+<tr><td>hexagonal</td><td>0.00</td><td>0.00</td><td>framework-free domain (mandatory, not fulfilled): no domain package&lt;br&gt;aggregate (mandatory, not fulfilled): 0 domain types with an identity held by no other&lt;br&gt;ports (mandatory, not fulfilled): 0 port interfaces outside the adapters</td></tr>
+<tr><td>hexagonal-application</td><td>0.00</td><td>0.00</td><td>ports in both directions (mandatory, not fulfilled): 0 inbound and 0 outbound ports&lt;br&gt;adapters (mandatory, not fulfilled): 0 types in the adapter packages&lt;br&gt;no aggregate (mandatory, fulfilled): 0 domain types with an identity held by no other</td></tr>
+</table>
+<p>Reason: No profile reaches 0.60 with a lead of 0.05; the best one applies, but only candidates with high confidence were taken over.</p>
+<h2>Rules</h2>
+<p>none</p>
+<h2>Single assignments</h2>
+<table>
+<tr><th>Class</th><th>Role</th><th>Details</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td><code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td><td>AGGREGATE_ROOT</td><td><code>identity: id</code></td><td>high</td><td>ANNOTATION Entity; SIGNATURE stored by (HabitTrackingRepository)</td></tr>
+<tr><td><code>de.codecentric.habitcentric.track.habit.HabitTracking$Id</code></td><td>IDENTITY</td><td></td><td>high</td><td>ANNOTATION Embeddable; SIGNATURE embedded id; SIGNATURE embedded in (HabitTracking)</td></tr>
+<tr><td><code>de.codecentric.habitcentric.track.habit.HabitTrackingController</code></td><td>PRIMARY_ADAPTER</td><td></td><td>high</td><td>ANNOTATION inbound interface; TYPE_KIND class</td></tr>
+<tr><td><code>de.codecentric.habitcentric.track.habit.HabitTrackingRepository</code></td><td>REPOSITORY</td><td><code>aggregate: HabitTracking</code></td><td>high</td><td>SIGNATURE stores (HabitTracking); NAME_SUFFIX Repository</td></tr>
+</table>
+<h2>Scope and adapters</h2>
+<ul>
+<li>Scope: <code>habit..</code></li>
+<li>Roles inherited by implementations: no</li>
+<li>Adapter section: <code>in.package: habit..</code></li>
+<li>Ignored packages: none</li>
+</ul>
+<h2>Partitioning</h2>
+<p>No bounded contexts proposed: fewer than two packages below the base package with layer packages of their own</p>
+<h2>Open</h2>
+<p>Types without a role:</p>
+<ul>
+<li><code>de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler</code></li>
+</ul>
+<p>Findings of the self-check:</p>
+<ul>
+<li>WARNING DDDLENS-103 de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler has no role.</li>
+</ul>
+<h2>Deviations</h2>
+<p>Agreement with the existing configuration: 100.0 % (8 of 8 types).</p>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>1</td><td><code>HabitTrackingController</code></td></tr>
+<tr><td><code>technicalPackages</code></td><td>1</td><td><code>error..</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>2</td><td><code>HabitTracking.DateTracked</code>, <code>HabitTracking.DateUntracked</code></td></tr>
+</table>
+<h2>Next steps</h2>
+<ul>
+<li>Check the rules and single assignments marked uncertain and the open types.</li>
+<li>No writing use case was found; set diagrams.allUseCases: true to draw sequences of reading use cases too.</li>
+<li>Topic diagrams and flows (diagrams.topics, diagrams.aggregateFlows) are not proposed.</li>
+<li>Groups of outbound adapters (adapters.out.groups) are not proposed.</li>
+<li>Title and language of the output (output.title, output.language) are not proposed.</li>
+<li>Read and write relations (readsFrom, writesTo, projectionOf) are proposed only where the code shows them.</li>
+</ul>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/codecentric/habitcentric @ <code>1695e6c1ec521019bf1d6e764cfc469a5260fdb0</code></li>
+<li>19 source file(s) compiled, 0 skipped, 8 type(s) not available</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>AllArgsConstructor</code></td><td><code>de.codecentric.habitcentric.track.auth.AuthError</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code>, <code>de.codecentric.habitcentric.track.habit.HabitTrackingError</code></td></tr>
+<tr><td><code>Builder</code></td><td><code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code></td></tr>
+<tr><td><code>EqualsAndHashCode</code></td><td><code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td></tr>
+<tr><td><code>Getter</code></td><td><code>de.codecentric.habitcentric.track.auth.AuthError</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorException</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code>, <code>de.codecentric.habitcentric.track.habit.HabitTrackingError</code></td></tr>
+<tr><td><code>NoArgsConstructor</code></td><td><code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td></tr>
+<tr><td><code>Setter</code></td><td><code>de.codecentric.habitcentric.track.auth.UserIdArgumentResolver</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td></tr>
+<tr><td><code>ToString</code></td><td><code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td></tr>
+<tr><td><code>lombok</code></td><td><code>de.codecentric.habitcentric.track.auth.AuthError</code>, <code>de.codecentric.habitcentric.track.auth.UserIdArgumentResolver</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorException</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code>, <code>de.codecentric.habitcentric.track.habit.HabitTrackingError</code></td></tr>
+</table>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#&lt;init&gt;</code></li>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#getCode</code></li>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#getDetailTemplate</code></li>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#getStatusCode</code></li>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#getTitle</code></li>
+<li><code>de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#handle</code></li>
+<li><code>de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#toResponse</code></li>
+<li><code>de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#toResponseError</code></li>
+<li><code>de.codecentric.habitcentric.track.error.ApiErrorResponse.Error#&lt;init&gt;</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTracking#from</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#&lt;init&gt;</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#getCode</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#getDetailTemplate</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#getStatusCode</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#getTitle</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler#handle</code></li>
+</ul>
+
+</body>
+</html>

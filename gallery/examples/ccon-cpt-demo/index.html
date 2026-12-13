@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ccon-cpt-demo – diagrams</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  h3 { font-size: 14px; margin-top: 24px; }
+  a { color: #0b5cad; }
+  .switch label { margin-right: 12px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+</style>
+</head>
+<body>
+<h1>ccon-cpt-demo – diagrams</h1>
+<p>ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT</p>
+<p><a href="report.html">Assignment report</a> · <a href="system/index.html">System overview</a></p>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<ul>
+<li><a href="#sequence-diagrams">Sequence diagrams</a>
+<ul>
+<li><a href="#sequence-orderdatabase">Sequence OrderDatabase</a></li>
+</ul></li>
+<li><a href="#domain-model">Domain model</a>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#aggregate-customer">Aggregate Customer</a></li>
+<li><a href="#aggregate-knowledgebaseentry">Aggregate KnowledgeBaseEntry</a></li>
+<li><a href="#aggregate-order">Aggregate Order</a></li>
+<li><a href="#aggregate-robot">Aggregate Robot</a></li>
+<li><a href="#aggregate-upgrade">Aggregate Upgrade</a></li>
+</ul></li>
+<li><a href="#use-cases">Use cases</a>
+<ul>
+<li><a href="#use-case-customerdatabaseservice">Use case CustomerDatabaseService</a></li>
+<li><a href="#use-case-knowledgebaseservice">Use case KnowledgeBaseService</a></li>
+<li><a href="#use-case-orderdatabaseservice">Use case OrderDatabaseService</a></li>
+<li><a href="#use-case-productcatalogservice">Use case ProductCatalogService</a></li>
+</ul></li>
+</ul>
+<h2 id="sequence-diagrams">Sequence diagrams</h2>
+<h3 id="sequence-orderdatabase">Sequence OrderDatabase</h3>
+<div class="figure">
+<a href="sequences/sequence-OrderDatabase.plantuml.svg"><img src="sequences/sequence-OrderDatabase.plantuml.svg" alt="Sequence OrderDatabase"></a>
+<p><a href="sequences/sequence-OrderDatabase.puml">PlantUML</a></p>
+</div>
+<h2 id="domain-model">Domain model</h2>
+<h3 id="overview">Overview</h3>
+<div class="figure">
+<a href="domain/overview.plantuml.svg" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"><img src="domain/overview.plantuml.svg" alt="Overview" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"></a>
+<p><a href="domain/overview.puml">PlantUML</a> · <a href="domain/overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-customer">Aggregate Customer</h3>
+<div class="figure">
+<a href="domain/aggregate-Customer.plantuml.svg" data-default="domain/aggregate-Customer.plantuml.svg" data-alternative="domain/aggregate-Customer.svg"><img src="domain/aggregate-Customer.plantuml.svg" alt="Aggregate Customer" data-default="domain/aggregate-Customer.plantuml.svg" data-alternative="domain/aggregate-Customer.svg"></a>
+<p><a href="domain/aggregate-Customer.puml">PlantUML</a> · <a href="domain/aggregate-Customer.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-knowledgebaseentry">Aggregate KnowledgeBaseEntry</h3>
+<div class="figure">
+<a href="domain/aggregate-KnowledgeBaseEntry.plantuml.svg" data-default="domain/aggregate-KnowledgeBaseEntry.plantuml.svg" data-alternative="domain/aggregate-KnowledgeBaseEntry.svg"><img src="domain/aggregate-KnowledgeBaseEntry.plantuml.svg" alt="Aggregate KnowledgeBaseEntry" data-default="domain/aggregate-KnowledgeBaseEntry.plantuml.svg" data-alternative="domain/aggregate-KnowledgeBaseEntry.svg"></a>
+<p><a href="domain/aggregate-KnowledgeBaseEntry.puml">PlantUML</a> · <a href="domain/aggregate-KnowledgeBaseEntry.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-order">Aggregate Order</h3>
+<div class="figure">
+<a href="domain/aggregate-Order.plantuml.svg" data-default="domain/aggregate-Order.plantuml.svg" data-alternative="domain/aggregate-Order.svg"><img src="domain/aggregate-Order.plantuml.svg" alt="Aggregate Order" data-default="domain/aggregate-Order.plantuml.svg" data-alternative="domain/aggregate-Order.svg"></a>
+<p><a href="domain/aggregate-Order.puml">PlantUML</a> · <a href="domain/aggregate-Order.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-robot">Aggregate Robot</h3>
+<div class="figure">
+<a href="domain/aggregate-Robot.plantuml.svg" data-default="domain/aggregate-Robot.plantuml.svg" data-alternative="domain/aggregate-Robot.svg"><img src="domain/aggregate-Robot.plantuml.svg" alt="Aggregate Robot" data-default="domain/aggregate-Robot.plantuml.svg" data-alternative="domain/aggregate-Robot.svg"></a>
+<p><a href="domain/aggregate-Robot.puml">PlantUML</a> · <a href="domain/aggregate-Robot.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-upgrade">Aggregate Upgrade</h3>
+<div class="figure">
+<a href="domain/aggregate-Upgrade.plantuml.svg" data-default="domain/aggregate-Upgrade.plantuml.svg" data-alternative="domain/aggregate-Upgrade.svg"><img src="domain/aggregate-Upgrade.plantuml.svg" alt="Aggregate Upgrade" data-default="domain/aggregate-Upgrade.plantuml.svg" data-alternative="domain/aggregate-Upgrade.svg"></a>
+<p><a href="domain/aggregate-Upgrade.puml">PlantUML</a> · <a href="domain/aggregate-Upgrade.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="use-cases">Use cases</h2>
+<h3 id="use-case-customerdatabaseservice">Use case CustomerDatabaseService</h3>
+<div class="figure">
+<a href="use-cases/use-case-CustomerDatabaseService.plantuml.svg" data-default="use-cases/use-case-CustomerDatabaseService.plantuml.svg" data-alternative="use-cases/use-case-CustomerDatabaseService.svg"><img src="use-cases/use-case-CustomerDatabaseService.plantuml.svg" alt="Use case CustomerDatabaseService" data-default="use-cases/use-case-CustomerDatabaseService.plantuml.svg" data-alternative="use-cases/use-case-CustomerDatabaseService.svg"></a>
+<p><a href="use-cases/use-case-CustomerDatabaseService.puml">PlantUML</a> · <a href="use-cases/use-case-CustomerDatabaseService.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-knowledgebaseservice">Use case KnowledgeBaseService</h3>
+<div class="figure">
+<a href="use-cases/use-case-KnowledgeBaseService.plantuml.svg" data-default="use-cases/use-case-KnowledgeBaseService.plantuml.svg" data-alternative="use-cases/use-case-KnowledgeBaseService.svg"><img src="use-cases/use-case-KnowledgeBaseService.plantuml.svg" alt="Use case KnowledgeBaseService" data-default="use-cases/use-case-KnowledgeBaseService.plantuml.svg" data-alternative="use-cases/use-case-KnowledgeBaseService.svg"></a>
+<p><a href="use-cases/use-case-KnowledgeBaseService.puml">PlantUML</a> · <a href="use-cases/use-case-KnowledgeBaseService.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-orderdatabaseservice">Use case OrderDatabaseService</h3>
+<div class="figure">
+<a href="use-cases/use-case-OrderDatabaseService.plantuml.svg" data-default="use-cases/use-case-OrderDatabaseService.plantuml.svg" data-alternative="use-cases/use-case-OrderDatabaseService.svg"><img src="use-cases/use-case-OrderDatabaseService.plantuml.svg" alt="Use case OrderDatabaseService" data-default="use-cases/use-case-OrderDatabaseService.plantuml.svg" data-alternative="use-cases/use-case-OrderDatabaseService.svg"></a>
+<p><a href="use-cases/use-case-OrderDatabaseService.puml">PlantUML</a> · <a href="use-cases/use-case-OrderDatabaseService.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-productcatalogservice">Use case ProductCatalogService</h3>
+<div class="figure">
+<a href="use-cases/use-case-ProductCatalogService.plantuml.svg" data-default="use-cases/use-case-ProductCatalogService.plantuml.svg" data-alternative="use-cases/use-case-ProductCatalogService.svg"><img src="use-cases/use-case-ProductCatalogService.plantuml.svg" alt="Use case ProductCatalogService" data-default="use-cases/use-case-ProductCatalogService.plantuml.svg" data-alternative="use-cases/use-case-ProductCatalogService.svg"></a>
+<p><a href="use-cases/use-case-ProductCatalogService.puml">PlantUML</a> · <a href="use-cases/use-case-ProductCatalogService.html">interactive (nomnoml)</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+</body>
+</html>

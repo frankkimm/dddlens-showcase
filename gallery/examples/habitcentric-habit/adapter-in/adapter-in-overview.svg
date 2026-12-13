@@ -1,0 +1,175 @@
+<svg version="1.1" baseProfile="full" width="1270.0" height="264.0" viewBox="0 0 1270 264" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: habitcentric-habit unspecified · dddlens 0.3.0-SNAPSHOT
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.PA:fill=#DAE8FC bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;PA&gt; PrimaryAdapter]
+	]
+	[&lt;LGS&gt; Layers |
+	habits — habits
+	]
+	[&lt;LGS&gt; Modules |
+	hab — habit
+	]
+	]
+	
+	[&lt;PA&gt; ⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ Iterable&lt;Habit&gt; getHabits(userId: String)
+	+ Habit getHabit(id: String, userId: String)
+	+ ResponseEntity&lt;Void&gt; createHabit(ModificationRequest, userId: String)
+	+ ResponseEntity deleteHabit(id: String, userId: String)
+	]
+	
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="264.0" width="1270.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)">
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="579.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L579.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="281.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="194.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L194.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="89.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="PrimaryAdapter">
+														<g fill="#DAE8FC" stroke="#33322E" data-name="PrimaryAdapter">
+															<rect x="0.0" y="0.0" height="32.0" width="138.0" data-name="PrimaryAdapter"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="PrimaryAdapter" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PrimaryAdapter" data-compartment="0">
+																<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="PrimaryAdapter" data-compartment="0">PrimaryAdapter</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="234.0" y="28.0" height="64.0" width="138.0" data-name="Layers"></rect>
+											<path d="M234.0 60.0 L372.0 60.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(234, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(234, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">habits — habits</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="412.0" y="28.0" height="64.0" width="111.0" data-name="Modules"></rect>
+											<path d="M412.0 60.0 L523.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(412, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="47.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(412, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">hab — habit</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;">
+						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;">
+							<rect x="619.0" y="43.5" height="121.0" width="595.0" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M619.0 75.5 L1214.0 75.5" fill="none" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M619.0 83.5 L1214.0 83.5" fill="none" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+						</g>
+						<g transform="translate(619, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+								<text x="289.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(619, 75.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(619, 83.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ Iterable&lt;Habit&gt; getHabits(userId: String)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ Habit getHabit(id: String, userId: String)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;Void&gt; createHabit(ModificationRequest, userId: String)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦habits:hab⟧ HabitController &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ ResponseEntity deleteHabit(id: String, userId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

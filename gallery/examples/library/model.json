@@ -1,187 +1,243 @@
 {
   "formatVersion": 1,
   "generator": {
-    "dddlens": "0.2.0",
+    "dddlens": "0.3.0-SNAPSHOT",
     "extensions": [
       {
         "id": "api-asyncapi",
         "kind": "api-description",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "api-openapi",
         "kind": "api-description",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "argocd",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "asciidoc",
         "kind": "page-format",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "backstage",
+        "kind": "catalog",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "helm",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "html",
         "kind": "page-format",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "istio",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java",
         "kind": "language",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-domainlifecycles",
         "kind": "role-source",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-feign",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-javalin",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-jaxrs",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-jmolecules",
         "kind": "role-source",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-jms",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-jpa",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-kafka",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-libraries",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-mapstruct",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-microprofile",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-mybatis",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-quarkus",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-rabbitmq",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-smallrye",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-spring",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-spring-data",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "java-spring-web",
         "kind": "technology",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-zeebe",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "json",
         "kind": "export",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "kubernetes",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "markdown",
         "kind": "page-format",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "openshift",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "process-zeebe",
+        "kind": "process-model",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       },
       {
         "id": "typescript",
         "kind": "language",
-        "version": "0.2.0",
+        "version": "0.3.0-SNAPSHOT",
         "origin": "built-in",
         "enabled": true
       }
@@ -204,7 +260,8 @@
     "ignoredPackages": [],
     "revision": {
       "commit": "5225ff7a0f0c1e0751b91cdd64f925cd001d7555",
-      "dirty": false
+      "dirty": false,
+      "repository": "https://github.com/ddd-by-examples/library"
     },
     "code": {
       "files": 85,

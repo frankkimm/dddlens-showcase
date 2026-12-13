@@ -16,8 +16,8 @@
 <body>
 <header><h1>Inbound adapter VisitRestControllerV1</h1><a href="../index.html">Overview of all diagrams</a></header>
 <div id="diagram">Loading diagram ...</div>
-<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.2.0</footer>
-<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT</footer>
+<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 #.CT:fill=#D5E8D4 bold
 #.API:fill=#EEE8D5 bold
 #.AM:fill=#DAE8FC bold
@@ -62,7 +62,14 @@ spr — spring-petclinic-rest
 ]
 ]
 
-[<PA> ⟦rest:spr⟧ VisitRestControllerV1 <<PrimaryAdapter>> ]
+[<PA> ⟦rest:spr⟧ VisitRestControllerV1 <<PrimaryAdapter>> |
+|
++ VisitDto listVisits()
++ VisitDto getVisit(visitId: Integer)
++ VisitDto addVisit(VisitDto)
++ VisitDto updateVisit(visitId: Integer, VisitFieldsDto)
++ VisitDto deleteVisit(visitId: Integer)
+]
 [<AS> ⟦service:spr⟧ ClinicService <<ApplicationService>> |
 |
 + Pet findPetById(id: int)
@@ -149,8 +156,8 @@ id: Integer
 [<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]  --[<label> provides] --> [<AR>⟦model:spr⟧ Specialty <<AggregateRoot>>]
 [<AR>⟦model:spr⟧ Specialty <<AggregateRoot>>]  --[<label> <<is processed by>>] --> [<AS>⟦service:spr⟧ ClinicService <<ApplicationService>>]
 </script>
-<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script src="../assets/graphre-0.1.3.js"></script>
+<script src="../assets/nomnoml-1.7.0.js"></script>
 <script>
   var source = document.getElementById('source').textContent;
   try {

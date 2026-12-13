@@ -1,0 +1,701 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.3.0-SNAPSHOT",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "argocd",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "backstage",
+        "kind": "catalog",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "helm",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "istio",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-zeebe",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "kubernetes",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "openshift",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "process-zeebe",
+        "kind": "process-model",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "de.codecentric.habitcentric.track",
+    "version": "unspecified",
+    "scope": [
+      "habit.."
+    ],
+    "ignoredPackages": [
+      "error.."
+    ],
+    "revision": {
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "dirty": false,
+      "repository": "https://github.com/codecentric/habitcentric"
+    },
+    "code": {
+      "files": 19,
+      "lines": 614,
+      "largest": [
+        {
+          "type": "de.codecentric.habitcentric.track.habit.HabitTracking",
+          "lines": 103
+        },
+        {
+          "type": "de.codecentric.habitcentric.track.habit.HabitTrackingController",
+          "lines": 65
+        },
+        {
+          "type": "de.codecentric.habitcentric.track.auth.UserIdArgumentResolver",
+          "lines": 54
+        },
+        {
+          "type": "de.codecentric.habitcentric.track.auth.InsecureJwtDecoder",
+          "lines": 50
+        },
+        {
+          "type": "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+          "lines": 49
+        }
+      ]
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 19,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AllArgsConstructor": [
+        "de.codecentric.habitcentric.track.auth.AuthError",
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking",
+        "de.codecentric.habitcentric.track.habit.HabitTrackingError"
+      ],
+      "Builder": [
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse"
+      ],
+      "EqualsAndHashCode": [
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking"
+      ],
+      "Getter": [
+        "de.codecentric.habitcentric.track.auth.AuthError",
+        "de.codecentric.habitcentric.track.error.ApiErrorException",
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking",
+        "de.codecentric.habitcentric.track.habit.HabitTrackingError"
+      ],
+      "NoArgsConstructor": [
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking"
+      ],
+      "Setter": [
+        "de.codecentric.habitcentric.track.auth.UserIdArgumentResolver",
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking"
+      ],
+      "ToString": [
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking"
+      ],
+      "lombok": [
+        "de.codecentric.habitcentric.track.auth.AuthError",
+        "de.codecentric.habitcentric.track.auth.UserIdArgumentResolver",
+        "de.codecentric.habitcentric.track.error.ApiErrorException",
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking",
+        "de.codecentric.habitcentric.track.habit.HabitTrackingError"
+      ]
+    },
+    "uncompilableMethods": [
+      "de.codecentric.habitcentric.track.auth.AuthError#<init>",
+      "de.codecentric.habitcentric.track.auth.AuthError#getCode",
+      "de.codecentric.habitcentric.track.auth.AuthError#getDetailTemplate",
+      "de.codecentric.habitcentric.track.auth.AuthError#getStatusCode",
+      "de.codecentric.habitcentric.track.auth.AuthError#getTitle",
+      "de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#handle",
+      "de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#toResponse",
+      "de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#toResponseError",
+      "de.codecentric.habitcentric.track.error.ApiErrorResponse.Error#<init>",
+      "de.codecentric.habitcentric.track.habit.HabitTracking#from",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#<init>",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#getCode",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#getDetailTemplate",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#getStatusCode",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#getTitle",
+      "de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler#handle"
+    ],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/codecentric/habitcentric",
+      "requested": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0"
+    }
+  },
+  "types": [
+    {
+      "name": "de.codecentric.habitcentric.track.habit.HabitTracking",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[habit.HabitTracking]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      },
+      "fields": {
+        "id": "de.codecentric.habitcentric.track.habit.HabitTracking$Id",
+        "trackings": "java.time.LocalDate"
+      }
+    },
+    {
+      "name": "de.codecentric.habitcentric.track.habit.HabitTracking$DateTracked",
+      "kind": "RECORD",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      },
+      "fields": {
+        "userId": "java.lang.String",
+        "habitId": "java.util.UUID",
+        "trackDate": "java.time.LocalDate"
+      }
+    },
+    {
+      "name": "de.codecentric.habitcentric.track.habit.HabitTracking$DateUntracked",
+      "kind": "RECORD",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      },
+      "fields": {
+        "userId": "java.lang.String",
+        "habitId": "java.util.UUID",
+        "trackDate": "java.time.LocalDate"
+      }
+    },
+    {
+      "name": "de.codecentric.habitcentric.track.habit.HabitTracking$Id",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[habit.HabitTracking.Id]",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      },
+      "fields": {
+        "userId": "java.lang.String",
+        "habitId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "de.codecentric.habitcentric.track.habit.HabitTrackingController",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      },
+      "fields": {
+        "repository": "de.codecentric.habitcentric.track.habit.HabitTrackingRepository"
+      }
+    },
+    {
+      "name": "de.codecentric.habitcentric.track.habit.HabitTrackingError",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      },
+      "fields": {
+        "code": "java.lang.String",
+        "title": "java.lang.String",
+        "detailTemplate": "java.lang.String",
+        "statusCode": "int"
+      }
+    },
+    {
+      "name": "de.codecentric.habitcentric.track.habit.HabitTrackingErrorException",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      }
+    },
+    {
+      "name": "de.codecentric.habitcentric.track.habit.HabitTrackingRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[habit.HabitTrackingRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "de.codecentric.habitcentric.track.habit.HabitTracking"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      }
+    },
+    {
+      "name": "de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habit",
+          "abbreviation": "habit"
+        },
+        "module": "track"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "de.codecentric.habitcentric.track.habit.HabitTracking",
+      "to": "de.codecentric.habitcentric.track.habit.HabitTracking$Id",
+      "kind": "IDENTIFIED_BY",
+      "label": "id",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "de.codecentric.habitcentric.track.habit.HabitTrackingRepository",
+      "to": "de.codecentric.habitcentric.track.habit.HabitTracking",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    }
+  ],
+  "findings": [
+    {
+      "category": "UNASSIGNED_IN_SCOPE",
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler",
+      "message": "de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler has no role."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "de.codecentric.habitcentric.track.habit.HabitTrackingController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [
+        {
+          "type": "de.codecentric.habitcentric.track.habit.HabitTracking",
+          "table": "habittracking",
+          "members": [
+            {
+              "name": "id",
+              "type": "Id",
+              "kind": "EMBEDDED_KEY",
+              "column": null
+            },
+            {
+              "name": "trackings",
+              "type": "Set<LocalDate>",
+              "kind": "COLLECTION",
+              "column": "tracked_dates"
+            }
+          ],
+          "embeddedKeys": [
+            {
+              "type": "de.codecentric.habitcentric.track.habit.HabitTracking$Id",
+              "field": "id",
+              "columns": [
+                {
+                  "name": "userId",
+                  "type": "String",
+                  "kind": "COLUMN",
+                  "column": "userId"
+                },
+                {
+                  "name": "habitId",
+                  "type": "UUID",
+                  "kind": "COLUMN",
+                  "column": "habitId"
+                }
+              ]
+            }
+          ],
+          "collectionTables": [
+            {
+              "table": "tracked_dates",
+              "field": "trackings",
+              "joinColumn": "habit_id",
+              "elementColumn": "tracking_date",
+              "elementType": "LocalDate"
+            }
+          ]
+        }
+      ],
+      "foreignKeys": []
+    },
+    "mappings": [],
+    "configuration": [
+      {
+        "key": "spring.datasource.password",
+        "readers": []
+      },
+      {
+        "key": "spring.datasource.url",
+        "readers": []
+      },
+      {
+        "key": "spring.datasource.username",
+        "readers": []
+      },
+      {
+        "key": "spring.kafka.bootstrap-servers",
+        "readers": []
+      },
+      {
+        "key": "spring.kafka.properties.sasl.jaas.config",
+        "readers": []
+      }
+    ]
+  },
+  "diagrams": [
+    {
+      "kind": "DOMAIN_OVERVIEW",
+      "id": "overview",
+      "title": "Overview",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-HabitTracking",
+      "title": "Aggregate HabitTracking",
+      "subject": "de.codecentric.habitcentric.track.habit.HabitTracking",
+      "nomnoml": "domain/aggregate-HabitTracking.svg",
+      "plantUml": "domain/aggregate-HabitTracking.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_OVERVIEW",
+      "id": "adapter-in-overview",
+      "title": "Inbound adapter overview",
+      "nomnoml": "adapter-in/adapter-in-overview.svg",
+      "plantUml": "adapter-in/adapter-in-overview.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-HabitTrackingController",
+      "title": "Inbound adapter HabitTrackingController",
+      "subject": "de.codecentric.habitcentric.track.habit.HabitTrackingController",
+      "nomnoml": "adapter-in/adapter-in-HabitTrackingController.svg",
+      "plantUml": "adapter-in/adapter-in-HabitTrackingController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_OVERVIEW",
+      "id": "adapter-out-overview",
+      "title": "Outbound adapter overview",
+      "nomnoml": "adapter-out/adapter-out-overview.svg",
+      "plantUml": "adapter-out/adapter-out-overview.plantuml.svg"
+    }
+  ]
+}

@@ -1,0 +1,981 @@
+<svg version="1.1" baseProfile="full" width="9849.0" height="376.0" viewBox="0 0 9849 376" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AS&gt; ApplicationService]
+	[&lt;CT&gt; Controller]
+	]
+	[&lt;LGS&gt; Layers |
+	app — Application
+	adapter — adapter
+	]
+	[&lt;LGS&gt; Modules |
+	e1tj — exercise-1-testing-java
+	]
+	]
+	
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt; |
+	|
+	+ ResponseEntity&lt;Void&gt; paymentReceived(subscriptionId: UUID)
+	+ ResponseEntity&lt;Void&gt; cancelRequest(subscriptionId: UUID)
+	+ ResponseEntity&lt;Void&gt; bikeReceived(subscriptionId: UUID)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt; |
+	|
+	+ ResponseEntity&lt;SubscriptionResponse&gt; startSubscription(SubscriptionRequest)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ BikeSubscriptionId start(Command)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt; |
+	|
+	+ ResponseEntity&lt;List&lt;ProcessInstance&gt;&gt; getAllProcessInstances()
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt; |
+	|
+	+ ResponseEntity&lt;Void&gt; confirmSubscription(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void confirm(SubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt; |
+	|
+	+ ResponseEntity&lt;Response&gt; subscribeToNewsletter(SubscriptionForm)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ SubscriptionId subscribe(Command)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ Map&lt;String, Object&gt; handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ boolean checkAvailability(BikeSubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void notifyCancelation(BikeSubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void sendConfirmationMail(BikeSubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void sendWelcomeMail(BikeSubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void sendPaymentReminder(BikeSubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void sendRejectionMail(BikeSubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void shipBike(BikeSubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void abort(SubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void sendConfirmationMail(SubscriptionId)
+	]
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void sendWelcomeMail(SubscriptionId)
+	]
+	
+	[&lt;CT&gt;⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="376.0" width="9849.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1867.5 140.0 L1867.5 228 L1867.5 241.33333333333334 L1867.5 241.3 " fill="none"></path>
+					<path d="M1862.2 234.7 L1867.5 241.3 L1872.8 234.7 L1867.5 248.0 Z"></path>
+					<path d="M3113.0 140.0 L3113 228 L3113 241.33333333333334 L3113.0 241.3 " fill="none"></path>
+					<path d="M3107.7 234.7 L3113.0 241.3 L3118.3 234.7 L3113.0 248.0 Z"></path>
+					<path d="M3723.0 140.0 L3723 228 L3723 241.33333333333334 L3723.0 241.3 " fill="none"></path>
+					<path d="M3717.7 234.7 L3723.0 241.3 L3728.3 234.7 L3723.0 248.0 Z"></path>
+					<path d="M4318.0 140.0 L4318 228 L4318 241.33333333333334 L4318.0 241.3 " fill="none"></path>
+					<path d="M4312.7 234.7 L4318.0 241.3 L4323.3 234.7 L4318.0 248.0 Z"></path>
+					<path d="M4908.5 140.0 L4908.5 228 L4908.5 241.33333333333334 L4908.5 241.3 " fill="none"></path>
+					<path d="M4903.2 234.7 L4908.5 241.3 L4913.8 234.7 L4908.5 248.0 Z"></path>
+					<path d="M5518.5 140.0 L5518.5 228 L5518.5 241.33333333333334 L5518.5 241.3 " fill="none"></path>
+					<path d="M5513.2 234.7 L5518.5 241.3 L5523.8 234.7 L5518.5 248.0 Z"></path>
+					<path d="M6132.0 140.0 L6132 228 L6132 241.33333333333334 L6132.0 241.3 " fill="none"></path>
+					<path d="M6126.7 234.7 L6132.0 241.3 L6137.3 234.7 L6132.0 248.0 Z"></path>
+					<path d="M6735.0 140.0 L6735 228 L6735 241.33333333333334 L6735.0 241.3 " fill="none"></path>
+					<path d="M6729.7 234.7 L6735.0 241.3 L6740.3 234.7 L6735.0 248.0 Z"></path>
+					<path d="M7321.5 140.0 L7321.5 228 L7321.5 241.33333333333334 L7321.5 241.3 " fill="none"></path>
+					<path d="M7316.2 234.7 L7321.5 241.3 L7326.8 234.7 L7321.5 248.0 Z"></path>
+					<path d="M7849.5 140.0 L7849.5 228 L7849.5 241.33333333333334 L7849.5 241.3 " fill="none"></path>
+					<path d="M7844.2 234.7 L7849.5 241.3 L7854.8 234.7 L7849.5 248.0 Z"></path>
+					<path d="M8374.0 140.0 L8374 228 L8374 241.33333333333334 L8374.0 241.3 " fill="none"></path>
+					<path d="M8368.7 234.7 L8374.0 241.3 L8379.3 234.7 L8374.0 248.0 Z"></path>
+					<path d="M8950.5 140.0 L8950.5 228 L8950.5 241.33333333333334 L8950.5 241.3 " fill="none"></path>
+					<path d="M8945.2 234.7 L8950.5 241.3 L8955.8 234.7 L8950.5 248.0 Z"></path>
+					<path d="M9530.0 140.0 L9530 228 L9530 241.33333333333334 L9530.0 241.3 " fill="none"></path>
+					<path d="M9524.7 234.7 L9530.0 241.3 L9535.3 234.7 L9530.0 248.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="903.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L903.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="443.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="351.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L351.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="167.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="0.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="202.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(202, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="391.0" y="20.0" height="80.0" width="164.0" data-name="Layers"></rect>
+											<path d="M391.0 52.0 L555.0 52.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(391, 20)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="74.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(391, 52)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">adapter — adapter</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="595.0" y="28.0" height="64.0" width="252.0" data-name="Modules"></rect>
+											<path d="M595.0 60.0 L847.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(595, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(595, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">e1tj — exercise-1-testing-java</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;">
+							<rect x="943.0" y="51.5" height="105.0" width="551.0" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M943.0 83.5 L1494.0 83.5" fill="none" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M943.0 91.5 L1494.0 91.5" fill="none" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(943, 51.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="267.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(943, 83.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(943, 91.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;Void&gt; paymentReceived(subscriptionId: UUID)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;Void&gt; cancelRequest(subscriptionId: UUID)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦adapter:e1tj⟧ BikeSubscriptionMessageController &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;Void&gt; bikeReceived(subscriptionId: UUID)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;">
+							<rect x="1534.0" y="68.0" height="72.0" width="667.0" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M1534.0 100.0 L2201.0 100.0" fill="none" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M1534.0 108.0 L2201.0 108.0" fill="none" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1534, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="325.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1534, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1534, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ StartBikeSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;SubscriptionResponse&gt; startSubscription(SubscriptionRequest)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1593.0" y="248.0" height="72.0" width="549.0" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1593.0 280.0 L2142.0 280.0" fill="none" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M1593.0 288.0 L2142.0 288.0" fill="none" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1593, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="266.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1593, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1593, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ StartBikeSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ BikeSubscriptionId start(Command)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;">
+							<rect x="2241.0" y="68.0" height="72.0" width="557.0" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M2241.0 100.0 L2798.0 100.0" fill="none" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M2241.0 108.0 L2798.0 108.0" fill="none" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2241, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="270.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2241, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(2241, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SearchProcessInstancesController &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;List&lt;ProcessInstance&gt;&gt; getAllProcessInstances()</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;">
+							<rect x="2838.0" y="68.0" height="72.0" width="550.0" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M2838.0 100.0 L3388.0 100.0" fill="none" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M2838.0 108.0 L3388.0 108.0" fill="none" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2838, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="267.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2838, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(2838, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ ConfirmSubscriptionController &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;Void&gt; confirmSubscription(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="2843.5" y="248.0" height="72.0" width="539.0" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M2843.5 280.0 L3382.5 280.0" fill="none" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M2843.5 288.0 L3382.5 288.0" fill="none" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2843.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="261.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2843.5, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(2843.5, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void confirm(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;">
+							<rect x="3428.0" y="68.0" height="72.0" width="590.0" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M3428.0 100.0 L4018.0 100.0" fill="none" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M3428.0 108.0 L4018.0 108.0" fill="none" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(3428, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="287.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3428, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(3428, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SubscribeToNewsletterController &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ ResponseEntity&lt;Response&gt; subscribeToNewsletter(SubscriptionForm)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="3442.0" y="248.0" height="72.0" width="562.0" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M3442.0 280.0 L4004.0 280.0" fill="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M3442.0 288.0 L4004.0 288.0" fill="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(3442, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="273.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3442, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(3442, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ SubscriptionId subscribe(Command)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="4070.5" y="68.0" height="72.0" width="495.0" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M4070.5 100.0 L4565.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M4070.5 108.0 L4565.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(4070.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="239.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(4070.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(4070.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ Map&lt;String, Object&gt; handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="4044.0" y="248.0" height="72.0" width="548.0" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M4044.0 280.0 L4592.0 280.0" fill="none" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M4044.0 288.0 L4592.0 288.0" fill="none" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(4044, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="266.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(4044, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(4044, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ CheckBikeAvailabilityUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ boolean checkAvailability(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="4658.5" y="68.0" height="72.0" width="500.0" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M4658.5 100.0 L5158.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M4658.5 108.0 L5158.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(4658.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="242.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(4658.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(4658.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="4632.0" y="248.0" height="72.0" width="553.0" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M4632.0 280.0 L5185.0 280.0" fill="none" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M4632.0 288.0 L5185.0 288.0" fill="none" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(4632, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="268.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(4632, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(4632, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void notifyCancelation(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="5251.5" y="68.0" height="72.0" width="534.0" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M5251.5 100.0 L5785.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M5251.5 108.0 L5785.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(5251.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="259.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(5251.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(5251.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="5225.0" y="248.0" height="72.0" width="587.0" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M5225.0 280.0 L5812.0 280.0" fill="none" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M5225.0 288.0 L5812.0 288.0" fill="none" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(5225, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="285.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(5225, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(5225, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SendBikeConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void sendConfirmationMail(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="5878.5" y="68.0" height="72.0" width="507.0" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M5878.5 100.0 L6385.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M5878.5 108.0 L6385.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(5878.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="245.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(5878.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(5878.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="5852.0" y="248.0" height="72.0" width="560.0" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M5852.0 280.0 L6412.0 280.0" fill="none" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M5852.0 288.0 L6412.0 288.0" fill="none" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(5852, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="272.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(5852, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(5852, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SendBikeWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void sendWelcomeMail(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="6478.5" y="68.0" height="72.0" width="513.0" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M6478.5 100.0 L6991.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M6478.5 108.0 L6991.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(6478.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="248.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(6478.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(6478.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SendPaymentReminderWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="6452.0" y="248.0" height="72.0" width="566.0" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M6452.0 280.0 L7018.0 280.0" fill="none" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M6452.0 288.0 L7018.0 288.0" fill="none" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(6452, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="275.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(6452, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(6452, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SendPaymentReminderUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void sendPaymentReminder(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="7084.5" y="68.0" height="72.0" width="474.0" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M7084.5 100.0 L7558.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M7084.5 108.0 L7558.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(7084.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="229.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(7084.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(7084.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SendRejectionMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="7058.0" y="248.0" height="72.0" width="527.0" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M7058.0 280.0 L7585.0 280.0" fill="none" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M7058.0 288.0 L7585.0 288.0" fill="none" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(7058, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="255.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(7058, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(7058, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SendRejectionMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void sendRejectionMail(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="7651.5" y="68.0" height="72.0" width="396.0" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M7651.5 100.0 L8047.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M7651.5 108.0 L8047.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(7651.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="190.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(7651.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(7651.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ ShipBikeWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="7625.0" y="248.0" height="72.0" width="449.0" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M7625.0 280.0 L8074.0 280.0" fill="none" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M7625.0 288.0 L8074.0 288.0" fill="none" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(7625, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="216.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(7625, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(7625, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ ShipBikeUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void shipBike(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="8142.0" y="68.0" height="72.0" width="464.0" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M8142.0 100.0 L8606.0 100.0" fill="none" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M8142.0 108.0 L8606.0 108.0" fill="none" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(8142, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="224.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(8142, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(8142, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ AbortRegistrationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="8114.0" y="248.0" height="72.0" width="520.0" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M8114.0 280.0 L8634.0 280.0" fill="none" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M8114.0 288.0 L8634.0 288.0" fill="none" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(8114, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="252.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(8114, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(8114, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void abort(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="8700.5" y="68.0" height="72.0" width="500.0" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M8700.5 100.0 L9200.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M8700.5 108.0 L9200.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(8700.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="242.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(8700.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(8700.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SendConfirmationMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="8674.0" y="248.0" height="72.0" width="553.0" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M8674.0 280.0 L9227.0 280.0" fill="none" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M8674.0 288.0 L9227.0 288.0" fill="none" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(8674, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="268.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(8674, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(8674, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void sendConfirmationMail(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="9293.5" y="68.0" height="72.0" width="473.0" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M9293.5 100.0 L9766.5 100.0" fill="none" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M9293.5 108.0 L9766.5 108.0" fill="none" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(9293.5, 68)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="228.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(9293.5, 100)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(9293.5, 108)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ SendWelcomeMailWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="9267.0" y="248.0" height="72.0" width="526.0" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M9267.0 280.0 L9793.0 280.0" fill="none" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M9267.0 288.0 L9793.0 288.0" fill="none" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(9267, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="255.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(9267, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(9267, 288)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void sendWelcomeMail(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

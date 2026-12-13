@@ -1,6 +1,6 @@
 # springwolf-amqp – diagrams
 
-springwolf-amqp unspecified · dddlens 0.2.0
+springwolf-amqp unspecified · dddlens 0.3.0-SNAPSHOT
 
 - [Use cases](#use-cases)
   - [Use case ExampleConsumer](#use-case-exampleconsumer)

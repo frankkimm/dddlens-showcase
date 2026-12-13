@@ -39,7 +39,10 @@ skinparam class {
   BackgroundColor<<Table>> #FFF2CC
   BackgroundColor<<ValueObject>> #FFFFCC
 }
-class "⟦rest:spr⟧ UserRestControllerV1" as C_UserRestControllerV1 <<PrimaryAdapter>>
+class "⟦rest:spr⟧ UserRestControllerV1" as C_UserRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +UserDto addUser(UserDto)
+}
 class "⟦service:spr⟧ UserService" as C_UserService <<ApplicationService>> {
   --
   {method} +void saveUser(User)
@@ -59,5 +62,5 @@ legend top left
 |<#EEE8D5> ApplicationService | rest — rest |  |
 |<#DAE8FC> PrimaryAdapter | service — service |  |
 endlegend
-right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+right footer petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 @enduml

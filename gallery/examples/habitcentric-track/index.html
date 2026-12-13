@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>habitcentric-track – diagrams</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  h3 { font-size: 14px; margin-top: 24px; }
+  a { color: #0b5cad; }
+  .switch label { margin-right: 12px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+</style>
+</head>
+<body>
+<h1>habitcentric-track – diagrams</h1>
+<p>habitcentric-track unspecified · dddlens 0.3.0-SNAPSHOT</p>
+<p><a href="report.html">Assignment report</a> · <a href="system/index.html">System overview</a></p>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<ul>
+<li><a href="#domain-model">Domain model</a>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#aggregate-habittracking">Aggregate HabitTracking</a></li>
+</ul></li>
+<li><a href="#inbound-adapters">Inbound adapters</a>
+<ul>
+<li><a href="#inbound-adapter-overview">Inbound adapter overview</a></li>
+<li><a href="#inbound-adapter-habittrackingcontroller">Inbound adapter HabitTrackingController</a></li>
+</ul></li>
+<li><a href="#outbound-adapters">Outbound adapters</a>
+<ul>
+<li><a href="#outbound-adapter-overview">Outbound adapter overview</a></li>
+</ul></li>
+</ul>
+<h2 id="domain-model">Domain model</h2>
+<h3 id="overview">Overview</h3>
+<div class="figure">
+<a href="domain/overview.plantuml.svg" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"><img src="domain/overview.plantuml.svg" alt="Overview" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"></a>
+<p><a href="domain/overview.puml">PlantUML</a> · <a href="domain/overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-habittracking">Aggregate HabitTracking</h3>
+<div class="figure">
+<a href="domain/aggregate-HabitTracking.plantuml.svg" data-default="domain/aggregate-HabitTracking.plantuml.svg" data-alternative="domain/aggregate-HabitTracking.svg"><img src="domain/aggregate-HabitTracking.plantuml.svg" alt="Aggregate HabitTracking" data-default="domain/aggregate-HabitTracking.plantuml.svg" data-alternative="domain/aggregate-HabitTracking.svg"></a>
+<p><a href="domain/aggregate-HabitTracking.puml">PlantUML</a> · <a href="domain/aggregate-HabitTracking.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="inbound-adapters">Inbound adapters</h2>
+<h3 id="inbound-adapter-overview">Inbound adapter overview</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-overview.plantuml.svg" data-default="adapter-in/adapter-in-overview.plantuml.svg" data-alternative="adapter-in/adapter-in-overview.svg"><img src="adapter-in/adapter-in-overview.plantuml.svg" alt="Inbound adapter overview" data-default="adapter-in/adapter-in-overview.plantuml.svg" data-alternative="adapter-in/adapter-in-overview.svg"></a>
+<p><a href="adapter-in/adapter-in-overview.puml">PlantUML</a> · <a href="adapter-in/adapter-in-overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-habittrackingcontroller">Inbound adapter HabitTrackingController</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-HabitTrackingController.plantuml.svg" data-default="adapter-in/adapter-in-HabitTrackingController.plantuml.svg" data-alternative="adapter-in/adapter-in-HabitTrackingController.svg"><img src="adapter-in/adapter-in-HabitTrackingController.plantuml.svg" alt="Inbound adapter HabitTrackingController" data-default="adapter-in/adapter-in-HabitTrackingController.plantuml.svg" data-alternative="adapter-in/adapter-in-HabitTrackingController.svg"></a>
+<p><a href="adapter-in/adapter-in-HabitTrackingController.puml">PlantUML</a> · <a href="adapter-in/adapter-in-HabitTrackingController.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="outbound-adapters">Outbound adapters</h2>
+<h3 id="outbound-adapter-overview">Outbound adapter overview</h3>
+<div class="figure">
+<a href="adapter-out/adapter-out-overview.plantuml.svg" data-default="adapter-out/adapter-out-overview.plantuml.svg" data-alternative="adapter-out/adapter-out-overview.svg"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" data-default="adapter-out/adapter-out-overview.plantuml.svg" data-alternative="adapter-out/adapter-out-overview.svg"></a>
+<p><a href="adapter-out/adapter-out-overview.puml">PlantUML</a> · <a href="adapter-out/adapter-out-overview.html">interactive (nomnoml)</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+</body>
+</html>

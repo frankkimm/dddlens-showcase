@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>AGGREGATE_ROOT</td><td style="text-align: right">1</td></tr>
+<tr><td>IDENTITY</td><td style="text-align: right">1</td></tr>
+<tr><td>REPOSITORY</td><td style="text-align: right">1</td></tr>
+<tr><td>PRIMARY_ADAPTER</td><td style="text-align: right">1</td></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">1</td></tr>
+<tr><td>INFO</td><td style="text-align: right">0</td></tr>
+<tr><td>Source files</td><td style="text-align: right">19</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">614</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>de.codecentric.habitcentric.track.habit.HabitTracking</code> (103), <code>de.codecentric.habitcentric.track.habit.HabitTrackingController</code> (65), <code>de.codecentric.habitcentric.track.auth.UserIdArgumentResolver</code> (54), <code>de.codecentric.habitcentric.track.auth.InsecureJwtDecoder</code> (50), <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code> (49)</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+<tr><td><code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td><td>AGGREGATE_ROOT</td><td></td><td>YAML_CLASS classes[habit.HabitTracking]</td><td></td></tr>
+<tr><td><code>de.codecentric.habitcentric.track.habit.HabitTracking$Id</code></td><td>IDENTITY</td><td></td><td>YAML_CLASS classes[habit.HabitTracking.Id]</td><td></td></tr>
+<tr><td><code>de.codecentric.habitcentric.track.habit.HabitTrackingController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:layered</td><td></td></tr>
+<tr><td><code>de.codecentric.habitcentric.track.habit.HabitTrackingRepository</code></td><td>REPOSITORY</td><td></td><td>YAML_CLASS classes[habit.HabitTrackingRepository]</td><td></td></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler has no role.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/codecentric/habitcentric @ <code>1695e6c1ec521019bf1d6e764cfc469a5260fdb0</code></li>
+<li>19 source file(s) compiled, 0 skipped, 8 type(s) not available</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>AllArgsConstructor</code></td><td><code>de.codecentric.habitcentric.track.auth.AuthError</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code>, <code>de.codecentric.habitcentric.track.habit.HabitTrackingError</code></td></tr>
+<tr><td><code>Builder</code></td><td><code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code></td></tr>
+<tr><td><code>EqualsAndHashCode</code></td><td><code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td></tr>
+<tr><td><code>Getter</code></td><td><code>de.codecentric.habitcentric.track.auth.AuthError</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorException</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code>, <code>de.codecentric.habitcentric.track.habit.HabitTrackingError</code></td></tr>
+<tr><td><code>NoArgsConstructor</code></td><td><code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td></tr>
+<tr><td><code>Setter</code></td><td><code>de.codecentric.habitcentric.track.auth.UserIdArgumentResolver</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td></tr>
+<tr><td><code>ToString</code></td><td><code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code></td></tr>
+<tr><td><code>lombok</code></td><td><code>de.codecentric.habitcentric.track.auth.AuthError</code>, <code>de.codecentric.habitcentric.track.auth.UserIdArgumentResolver</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorException</code>, <code>de.codecentric.habitcentric.track.error.ApiErrorResponse</code>, <code>de.codecentric.habitcentric.track.habit.HabitTracking</code>, <code>de.codecentric.habitcentric.track.habit.HabitTrackingError</code></td></tr>
+</table>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#&lt;init&gt;</code></li>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#getCode</code></li>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#getDetailTemplate</code></li>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#getStatusCode</code></li>
+<li><code>de.codecentric.habitcentric.track.auth.AuthError#getTitle</code></li>
+<li><code>de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#handle</code></li>
+<li><code>de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#toResponse</code></li>
+<li><code>de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#toResponseError</code></li>
+<li><code>de.codecentric.habitcentric.track.error.ApiErrorResponse.Error#&lt;init&gt;</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTracking#from</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#&lt;init&gt;</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#getCode</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#getDetailTemplate</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#getStatusCode</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.HabitTrackingError#getTitle</code></li>
+<li><code>de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler#handle</code></li>
+</ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>profileRules</code></td><td>1</td><td><code>HabitTrackingController</code></td></tr>
+<tr><td><code>technicalPackages</code></td><td>1</td><td><code>error..</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>2</td><td><code>HabitTracking.DateTracked</code>, <code>HabitTracking.DateUntracked</code></td></tr>
+</table>
+
+</body>
+</html>

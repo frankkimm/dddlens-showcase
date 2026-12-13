@@ -1,0 +1,90 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Overview
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Order" as F_Order <<Aggregate>> {
+  class "⟦model:c2cd⟧ Order" as C_Order__Order <<AggregateRoot>>
+  class "⟦model:c2cd⟧ OrderItem" as C_Order__OrderItem <<Entity>>
+  C_Order__Order *-- C_Order__OrderItem : items 0..*
+}
+package "Customer" as F_Customer <<Aggregate>> {
+  class "⟦model:c2cd⟧ Customer" as C_Customer__Customer <<AggregateRoot>>
+}
+package "KnowledgeBaseEntry" as F_KnowledgeBaseEntry <<Aggregate>> {
+  class "⟦model:c2cd⟧ KnowledgeBaseEntry" as C_KnowledgeBaseEntry__KnowledgeBaseEntry <<AggregateRoot>>
+}
+package "Robot" as F_Robot <<Aggregate>> {
+  class "⟦model:c2cd⟧ Robot" as C_Robot__Robot <<AggregateRoot>>
+}
+package "Upgrade" as F_Upgrade <<Aggregate>> {
+  class "⟦model:c2cd⟧ Upgrade" as C_Upgrade__Upgrade <<AggregateRoot>>
+}
+class "⟦services:c2cd⟧ CustomerDatabaseService" as C_CustomerDatabaseService <<ApplicationService>>
+class "⟦repositories:c2cd⟧ CustomerRepository" as C_CustomerRepository <<Repository>>
+class "⟦repositories:c2cd⟧ KnowledgeBaseRepository" as C_KnowledgeBaseRepository <<Repository>>
+class "⟦services:c2cd⟧ KnowledgeBaseService" as C_KnowledgeBaseService <<ApplicationService>>
+class "⟦services:c2cd⟧ OrderDatabaseService" as C_OrderDatabaseService <<ApplicationService>>
+class "⟦repositories:c2cd⟧ OrderRepository" as C_OrderRepository <<Repository>>
+class "⟦services:c2cd⟧ ProductCatalogService" as C_ProductCatalogService <<ApplicationService>>
+class "⟦repositories:c2cd⟧ RobotRepository" as C_RobotRepository <<Repository>>
+class "⟦repositories:c2cd⟧ UpgradeRepository" as C_UpgradeRepository <<Repository>>
+C_CustomerDatabaseService --> C_CustomerRepository
+C_KnowledgeBaseService --> C_KnowledgeBaseRepository
+C_OrderDatabaseService --> C_CustomerRepository
+C_OrderDatabaseService --> C_OrderRepository
+C_OrderDatabaseService --> C_RobotRepository
+C_OrderDatabaseService --> C_UpgradeRepository
+C_ProductCatalogService --> C_RobotRepository
+C_ProductCatalogService --> C_UpgradeRepository
+C_OrderDatabaseService ..> C_Order__Order : «calls» Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …
+C_CustomerRepository ..> C_Customer__Customer
+C_KnowledgeBaseRepository ..> C_KnowledgeBaseEntry__KnowledgeBaseEntry
+C_OrderRepository ..> C_Order__Order
+C_RobotRepository ..> C_Robot__Robot
+C_UpgradeRepository ..> C_Upgrade__Upgrade
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | c2cd — ccon-2026-cpt-demo |
+|<#88AAFF> Entity | repositories — repositories |  |
+|<#EEE8D5> ApplicationService | services — services |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

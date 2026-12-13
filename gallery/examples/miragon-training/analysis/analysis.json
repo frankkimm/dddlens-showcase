@@ -1,0 +1,449 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.3.0-SNAPSHOT"
+  },
+  "application": {
+    "name": "miragon-training",
+    "version": "1.0-SNAPSHOT"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 74,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/miragon-trainings/c8-developer-training-exercises",
+      "requested": "ea8fc7c042d51490091cc29178224143845bf498",
+      "commit": "ea8fc7c042d51490091cc29178224143845bf498"
+    }
+  },
+  "status": "complete",
+  "basePackage": "io.miragon.example",
+  "profile": {
+    "selected": "hexagonal",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "hexagonal",
+      "score": 1,
+      "coverage": 1,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "10 types in domain.. without framework references"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "2 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "17 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 1,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "13 inbound and 4 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "103 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "2 domain types with an identity held by no other"
+        }
+      ]
+    },
+    {
+      "name": "layered",
+      "score": 0,
+      "coverage": 0.117,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "2 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "a framework-free domain package exists"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "2 repositories"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "application..",
+      "domain.."
+    ],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": true,
+    "adapters": {
+      "apiModelPackage": null,
+      "inPackage": "adapter.inbound..",
+      "outPackage": "adapter.outbound..",
+      "portPackage": "application.port.outbound..",
+      "liquibaseChangelogs": null
+    }
+  },
+  "rules": [
+    {
+      "id": "identities",
+      "package": "domain..",
+      "kind": "record",
+      "nameSuffix": "Id",
+      "supertype": null,
+      "roles": [
+        "IDENTITY"
+      ],
+      "query": false,
+      "priority": 10,
+      "confidence": "medium",
+      "matches": [
+        "io.miragon.example.domain.NewsletterId",
+        "io.miragon.example.domain.SubscriptionId",
+        "io.miragon.example.domain.bike.BikeId",
+        "io.miragon.example.domain.bike.BikeSubscriptionId"
+      ],
+      "evidence": [
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Id"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "record"
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "package": "domain..",
+      "kind": "record",
+      "nameSuffix": null,
+      "supertype": null,
+      "roles": [
+        "VALUE_OBJECT"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "medium",
+      "matches": [
+        "io.miragon.example.domain.Email",
+        "io.miragon.example.domain.Name",
+        "io.miragon.example.domain.NewsletterId",
+        "io.miragon.example.domain.NewsletterSubscription",
+        "io.miragon.example.domain.SubscriptionId",
+        "io.miragon.example.domain.bike.BikeId",
+        "io.miragon.example.domain.bike.BikeSubscription",
+        "io.miragon.example.domain.bike.BikeSubscriptionId"
+      ],
+      "evidence": [
+        {
+          "kind": "TYPE_KIND",
+          "value": "record"
+        },
+        {
+          "kind": "PACKAGE",
+          "value": "domain.."
+        }
+      ]
+    },
+    {
+      "id": "commands",
+      "package": "application.port.inbound..",
+      "kind": "record",
+      "nameSuffix": null,
+      "supertype": null,
+      "roles": [
+        "DOMAIN_COMMAND"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase$Command",
+        "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command"
+      ],
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "parameter of a use case"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Command"
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "package": "application.port.inbound..",
+      "kind": "interface",
+      "nameSuffix": null,
+      "supertype": null,
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+        "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+        "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase",
+        "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+        "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase",
+        "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase",
+        "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+        "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+        "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+        "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+        "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase",
+        "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase",
+        "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase"
+      ],
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "single method"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "UseCase"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        }
+      ]
+    },
+    {
+      "id": "outbound-ports",
+      "package": "application.port.outbound..",
+      "kind": "interface",
+      "nameSuffix": "Process",
+      "supertype": null,
+      "roles": [
+        "OUTBOUND_SERVICE"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+        "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess"
+      ],
+      "evidence": [
+        {
+          "kind": "SUPERTYPE",
+          "value": "implemented by an adapter"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "class": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "io.miragon.example.domain.bike.BikeSubscription"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "loads and saves",
+          "detail": "BikeSubscription"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        },
+        {
+          "kind": "PACKAGE",
+          "value": "application.port.outbound.bike.."
+        }
+      ]
+    },
+    {
+      "class": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "io.miragon.example.domain.NewsletterSubscription"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "loads and saves",
+          "detail": "NewsletterSubscription"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "interface"
+        },
+        {
+          "kind": "PACKAGE",
+          "value": "application.port.outbound.newsletter.."
+        }
+      ]
+    },
+    {
+      "class": "io.miragon.example.domain.NewsletterSubscription",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "loaded and saved",
+          "detail": "NewsletterSubscriptionRepository"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "identity field",
+          "detail": "id"
+        },
+        {
+          "kind": "PACKAGE",
+          "value": "domain.."
+        }
+      ]
+    },
+    {
+      "class": "io.miragon.example.domain.bike.BikeSubscription",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "loaded and saved",
+          "detail": "BikeSubscriptionRepository"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "identity field",
+          "detail": "id"
+        },
+        {
+          "kind": "PACKAGE",
+          "value": "domain.bike.."
+        }
+      ]
+    }
+  ],
+  "open": [],
+  "typesInScope": 40,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Bike Subscription Signup",
+        "Message_BikeReceived"
+      ]
+    },
+    {
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Bike Subscription Signup",
+        "Message_PaymentReceived"
+      ]
+    },
+    {
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Bike Subscription Signup",
+        "Message_RequestCanceled"
+      ]
+    },
+    {
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "newsletter-subscription",
+        "Message_SubscriptionConfirmed"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Bike Subscription Signup",
+        "bikeAvailable"
+      ]
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 40,
+    "matching": 40,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

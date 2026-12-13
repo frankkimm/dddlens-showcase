@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggregate BikeSubscription</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Aggregate BikeSubscription</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT</footer>
+<script type="text/plain" id="source">// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<VO> ValueObject]
+[<DC> DomainCommand]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+]
+[<LGS> Modules |
+e1tj — exercise-1-testing-java
+]
+]
+// !!! io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase$Command !!!
+[<DC> ⟦app:e1tj⟧ StartBikeSubscriptionUseCase$Command <<DomainCommand>> |
+bikeId: BikeId
+email: Email
+name: Name
+]
+// !!! io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository !!!
+[<R> ⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>> |
++ BikeSubscription find(BikeSubscriptionId)
++ BikeSubscription save(BikeSubscription)
++ BikeSubscription search(BikeSubscriptionId)
+]
+// !!! io.miragon.example.application.service.bike.CheckBikeAvailabilityService !!!
+[<AS> ⟦app:e1tj⟧ CheckBikeAvailabilityUseCase <<ApplicationService>> |
++ boolean checkAvailability(BikeSubscriptionId)
+]
+// !!! io.miragon.example.application.service.bike.NotifyBikeCancelationService !!!
+[<AS> ⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>> |
++ void notifyCancelation(BikeSubscriptionId)
+]
+// !!! io.miragon.example.application.service.bike.SendBikeConfirmationMailService !!!
+[<AS> ⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<ApplicationService>> |
++ void sendConfirmationMail(BikeSubscriptionId)
+]
+// !!! io.miragon.example.application.service.bike.SendBikeWelcomeMailService !!!
+[<AS> ⟦app:e1tj⟧ SendBikeWelcomeMailUseCase <<ApplicationService>> |
++ void sendWelcomeMail(BikeSubscriptionId)
+]
+// !!! io.miragon.example.application.service.bike.SendPaymentReminderService !!!
+[<AS> ⟦app:e1tj⟧ SendPaymentReminderUseCase <<ApplicationService>> |
++ void sendPaymentReminder(BikeSubscriptionId)
+]
+// !!! io.miragon.example.application.service.bike.SendRejectionMailService !!!
+[<AS> ⟦app:e1tj⟧ SendRejectionMailUseCase <<ApplicationService>> |
++ void sendRejectionMail(BikeSubscriptionId)
+]
+// !!! io.miragon.example.application.service.bike.ShipBikeService !!!
+[<AS> ⟦app:e1tj⟧ ShipBikeUseCase <<ApplicationService>> |
++ void shipBike(BikeSubscriptionId)
+]
+// !!! io.miragon.example.application.service.bike.StartBikeSubscriptionService !!!
+[<AS> ⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>> |
++ BikeSubscriptionId start(StartBikeSubscriptionUseCase.Command)
+]
+[<AF> BikeSubscription <<Aggregate>>|
+// !!! io.miragon.example.domain.bike.BikeSubscription !!!
+[<AR> ⟦d:e1tj⟧ BikeSubscription <<AggregateRoot>> |
+id: BikeSubscriptionId
+bikeId: BikeId
+customerEmail: Email
+customerName: Name
+requestDate: LocalDateTime
+status: BikeSubscriptionStatus
+bikeAvailable: Boolean
+|
++ BikeSubscription cancel()
++ BikeSubscription markActive()
++ BikeSubscription markAvailability(boolean)
++ BikeSubscription markPaymentReceived()
++ BikeSubscription markShipped()
+]
+// !!! io.miragon.example.domain.Email !!!
+[<VO> ⟦d:e1tj⟧ Email <<ValueObject>> |
+value: String
+]
+// !!! io.miragon.example.domain.Name !!!
+[<VO> ⟦d:e1tj⟧ Name <<ValueObject>> |
+value: String
+]
+[<AR>⟦d:e1tj⟧ BikeSubscription <<AggregateRoot>>]  +-[<label> customerEmail] - [<VO>⟦d:e1tj⟧ Email <<ValueObject>>]
+[<AR>⟦d:e1tj⟧ BikeSubscription <<AggregateRoot>>]  +-[<label> customerName] - [<VO>⟦d:e1tj⟧ Name <<ValueObject>>]
+]
+[<AS>⟦app:e1tj⟧ CheckBikeAvailabilityUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendBikeWelcomeMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendPaymentReminderUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendRejectionMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ ShipBikeUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<DC>⟦app:e1tj⟧ StartBikeSubscriptionUseCase$Command <<DomainCommand>>]  --[<label> <<is processed by>> StartBikeSubscriptionService.start] --> [<AS>⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>>]
+[<AS>⟦app:e1tj⟧ CheckBikeAvailabilityUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.markAvailability] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.cancel, BikeSubscription.customerEmail, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.customerEmail, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendBikeWelcomeMailUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.customerEmail, BikeSubscription.markActive, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendPaymentReminderUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.customerEmail, BikeSubscription.id, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendRejectionMailUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.customerEmail, Email.value] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ ShipBikeUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.customerName, BikeSubscription.markShipped, …] --> [<AF> BikeSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>>]  --[<label> <<calls>> BikeSubscription.bikeId, BikeSubscription.id] --> [<AF> BikeSubscription <<Aggregate>>]
+[<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]  --> [<AF> BikeSubscription <<Aggregate>>]
+</script>
+<script src="../assets/graphre-0.1.3.js"></script>
+<script src="../assets/nomnoml-1.7.0.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>

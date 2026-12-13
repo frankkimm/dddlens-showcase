@@ -39,7 +39,10 @@ skinparam class {
   BackgroundColor<<Table>> #FFF2CC
   BackgroundColor<<ValueObject>> #FFFFCC
 }
-class "⟦rest:spr⟧ OwnerRestControllerV2" as C_OwnerRestControllerV2 <<PrimaryAdapter>>
+class "⟦rest:spr⟧ OwnerRestControllerV2" as C_OwnerRestControllerV2 <<PrimaryAdapter>> {
+  --
+  {method} +OwnerPageDto listOwnersPage(lastName: String, page: Integer, size: Integer)
+}
 class "⟦service:spr⟧ ClinicService" as C_ClinicService <<ApplicationService>> {
   --
   {method} +Pet findPetById(id: int)
@@ -131,5 +134,5 @@ legend top left
 |<#EEE8D5> ApplicationService | rest — rest |  |
 |<#DAE8FC> PrimaryAdapter | service — service |  |
 endlegend
-right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+right footer petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 @enduml

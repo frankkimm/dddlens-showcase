@@ -14,6 +14,12 @@
 # deviations are reported, not checked.
 # modules: the layer of each Maven module (DOMAIN, APPLICATION, INBOUND_ADAPTER, OUTBOUND_ADAPTER, CONFIGURATION, MIXED,
 # UNDETERMINED); only for projects of several modules.
+# processes: BPMN processes taken from the models and workers of each project: identifier to deployed and the work types
+# bound to code; processFindings: codes of findings the run must report.
+# deployment: resources taken from the charts and manifests of the project (environment, kind, name) that must be
+# rendered and assigned to the application; the release is named after the chart and the environment, as dddlens names
+# a chart of the workspace file. deploymentKnownLimit: a limit of the rendering; the deviations are reported, not
+# checked.
 version: 1
 applications:
   dddsample:
@@ -335,3 +341,77 @@ applications:
         - { name: CRUD-topic-exchange-1, technology: rabbit, direction: in, contract: CRUD-topic-exchange-1 }
         - { name: example-topic-exchange, technology: rabbit, direction: in, contract: example-topic-exchange }
         - { name: example-topic-exchange, technology: rabbit, direction: out, contract: example-topic-exchange }
+  miragon-training:
+    set: extension
+    url: https://github.com/miragon-trainings/c8-developer-training-exercises
+    license: MIT
+    gallery: true
+    # Two models under src/main/resources/bpmn, deployed by @Deployment(resources = "classpath:bpmn/*.bpmn"); ten
+    # workers @JobWorker(type = ServiceTasks.X). The messages are correlated through ProcessEngineApi with a name from
+    # an enum, so no sender is known (DDDLENS-144); bikeAvailable is set by a worker at run time (DDDLENS-148).
+    processes:
+      bike-subscription-signup:
+        deployed: true
+        bound: [bike.checkAvailability, bike.sendRejectionMail, bike.sendConfirmationMail, bike.sendPaymentReminder,
+          bike.notifyCancelation, bike.shipBike, bike.sendWelcomeMail]
+      newsletter-subscription:
+        deployed: true
+        bound: [newsletter.abortRegistration, newsletter.sendWelcomeMail, newsletter.sendConfirmationMail]
+    processFindings: [DDDLENS-144, DDDLENS-148]
+  ccon-cpt-demo:
+    set: extension
+    url: https://github.com/saig0/ccon-2026-cpt-demo
+    license: Apache-2.0
+    gallery: true
+    # order-process.bpmn and customer-support-agent.bpmn, deployed by @Deployment; six workers @JobWorker(type = "…").
+    # send-chat-message and the connectors of Camunda (io.camunda.agenticai:…) have no worker in the code
+    # (DDDLENS-140); the chat sends user-message from outside (DDDLENS-144).
+    processes:
+      order-process:
+        deployed: true
+        bound: [create-order, charge-payment-method, prepare-shipping]
+      customer-support-agent-process:
+        deployed: true
+        bound: [load-customer-data, load-product-catalog, search-knowledge-base]
+    processFindings: [DDDLENS-140, DDDLENS-144]
+  habitcentric-habit:
+    set: extension
+    gallery: true
+    url: https://github.com/codecentric/habitcentric
+    license: MIT
+    # services/habit/helm/habit: Deployment and Service named habit.fullname (release name and chart name), image
+    # codecentric/habitcentric/habit; the environment istio adds the rules of infrastructure/istio/config.
+    deployment:
+      resources:
+        - { environment: default, kind: Deployment, name: habit-default-habit }
+        - { environment: default, kind: Service, name: habit-default-habit }
+        - { environment: istio, kind: Deployment, name: habit-istio-habit }
+        - { environment: istio, kind: Service, name: habit-istio-habit }
+    # The chart depends on the chart postgresql of Bitnami, not in its charts/ directory, and its own templates
+    # use templates of it: dddlens reports the missing dependency and leaves the chart unrendered; offline, the
+    # showcase does not load dependencies, so the deviations are reported only.
+    deploymentKnownLimit: templates use the dependency postgresql, not in charts/
+  habitcentric-track:
+    set: extension
+    gallery: true
+    url: https://github.com/codecentric/habitcentric
+    license: MIT
+    # services/track/helm/track, built like the chart of habit.
+    deployment:
+      resources:
+        - { environment: default, kind: Deployment, name: track-default-track }
+        - { environment: default, kind: Service, name: track-default-track }
+        - { environment: istio, kind: Deployment, name: track-istio-track }
+        - { environment: istio, kind: Service, name: track-istio-track }
+    deploymentKnownLimit: templates use the dependency postgresql, not in charts/
+  habitcentric-gateway:
+    set: extension
+    gallery: true
+    url: https://github.com/codecentric/habitcentric
+    license: MIT
+    # services/gateway/helm/gateway: Deployment and Service named gateway.fullname, image
+    # codecentric/habitcentric/gateway; ingress and service account are switched off in values.yaml.
+    deployment:
+      resources:
+        - { environment: default, kind: Deployment, name: gateway-default-gateway }
+        - { environment: default, kind: Service, name: gateway-default-gateway }

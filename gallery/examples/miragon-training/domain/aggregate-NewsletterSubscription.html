@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggregate NewsletterSubscription</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #222222; }
+  header { padding: 12px 16px; border-bottom: 1px solid #dddddd; }
+  header a { font-size: 14px; color: #0b5cad; }
+  h1 { font-size: 18px; margin: 0; }
+  #diagram { padding: 16px; overflow: auto; }
+  #diagram svg { max-width: none; }
+</style>
+</head>
+<body>
+<header><h1>Aggregate NewsletterSubscription</h1><a href="../index.html">Overview of all diagrams</a></header>
+<div id="diagram">Loading diagram ...</div>
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT</footer>
+<script type="text/plain" id="source">// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<VO> ValueObject]
+[<DC> DomainCommand]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+]
+[<LGS> Modules |
+e1tj — exercise-1-testing-java
+]
+]
+// !!! io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command !!!
+[<DC> ⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command <<DomainCommand>> |
+email: Email
+name: Name
+newsletterId: NewsletterId
+]
+// !!! io.miragon.example.application.service.newsletter.AbortSubscriptionService !!!
+[<AS> ⟦app:e1tj⟧ AbortSubscriptionUseCase <<ApplicationService>> |
++ void abort(SubscriptionId)
+]
+// !!! io.miragon.example.application.service.newsletter.ConfirmSubscriptionService !!!
+[<AS> ⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>> |
++ void confirm(SubscriptionId)
+]
+// !!! io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository !!!
+[<R> ⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>> |
++ void delete(SubscriptionId)
++ NewsletterSubscription find(SubscriptionId)
++ void save(NewsletterSubscription)
++ NewsletterSubscription search(SubscriptionId)
+]
+// !!! io.miragon.example.application.service.newsletter.SendConfirmationMailService !!!
+[<AS> ⟦app:e1tj⟧ SendConfirmationMailUseCase <<ApplicationService>> |
++ void sendConfirmationMail(SubscriptionId)
+]
+// !!! io.miragon.example.application.service.newsletter.SendWelcomeMailService !!!
+[<AS> ⟦app:e1tj⟧ SendWelcomeMailUseCase <<ApplicationService>> |
++ void sendWelcomeMail(SubscriptionId)
+]
+// !!! io.miragon.example.application.service.newsletter.SubscribeToNewsletterService !!!
+[<AS> ⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>> |
++ SubscriptionId subscribe(SubscribeToNewsletterUseCase.Command)
+]
+[<AF> NewsletterSubscription <<Aggregate>>|
+// !!! io.miragon.example.domain.NewsletterSubscription !!!
+[<AR> ⟦d:e1tj⟧ NewsletterSubscription <<AggregateRoot>> |
+id: SubscriptionId
+name: Name
+email: Email
+newsletter: NewsletterId
+registrationDate: LocalDateTime
+status: SubscriptionStatus
+|
++ NewsletterSubscription abortRegistration()
++ NewsletterSubscription confirmRegistration()
+]
+// !!! io.miragon.example.domain.Email !!!
+[<VO> ⟦d:e1tj⟧ Email <<ValueObject>> |
+value: String
+]
+// !!! io.miragon.example.domain.Name !!!
+[<VO> ⟦d:e1tj⟧ Name <<ValueObject>> |
+value: String
+]
+[<AR>⟦d:e1tj⟧ NewsletterSubscription <<AggregateRoot>>]  +-[<label> name] - [<VO>⟦d:e1tj⟧ Name <<ValueObject>>]
+[<AR>⟦d:e1tj⟧ NewsletterSubscription <<AggregateRoot>>]  +-[<label> email] - [<VO>⟦d:e1tj⟧ Email <<ValueObject>>]
+]
+[<AS>⟦app:e1tj⟧ AbortSubscriptionUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendConfirmationMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendWelcomeMailUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]
+[<DC>⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command <<DomainCommand>>]  --[<label> <<is processed by>> SubscribeToNewsletterService.subscribe] --> [<AS>⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>>]
+[<AS>⟦app:e1tj⟧ AbortSubscriptionUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.abortRegistration, NewsletterSubscription.id] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.confirmRegistration, NewsletterSubscription.id] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendConfirmationMailUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.email] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SendWelcomeMailUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.email] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<AS>⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>>]  --[<label> <<calls>> NewsletterSubscription.id] --> [<AF> NewsletterSubscription <<Aggregate>>]
+[<R>⟦app:e1tj⟧ NewsletterSubscriptionRepository <<Repository>>]  --> [<AF> NewsletterSubscription <<Aggregate>>]
+</script>
+<script src="../assets/graphre-0.1.3.js"></script>
+<script src="../assets/nomnoml-1.7.0.js"></script>
+<script>
+  var source = document.getElementById('source').textContent;
+  try {
+    document.getElementById('diagram').innerHTML = nomnoml.renderSvg(source);
+  } catch (e) {
+    document.getElementById('diagram').textContent = 'The diagram could not be rendered: ' + e;
+  }
+</script>
+</body>
+</html>

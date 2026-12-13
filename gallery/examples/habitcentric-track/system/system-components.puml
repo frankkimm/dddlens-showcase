@@ -1,0 +1,15 @@
+@startuml
+skinparam componentStyle rectangle
+left to right direction
+title System – components
+component "habitcentric-track" as p1 #D5E8D4
+interface "HabitTrackingController" as i1
+p1 -- i1
+database "habitcentric-track database" as p2 #FFF2CC
+p1 --> p2 : JPA, Spring Data
+legend top left
+|= Legend |
+|<#D5E8D4> analysed application |
+|<#FFF2CC> database (found in the code: kind of access on the connection) |
+endlegend
+@enduml

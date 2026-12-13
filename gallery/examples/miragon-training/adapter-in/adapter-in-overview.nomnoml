@@ -1,0 +1,170 @@
+// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: down
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AS> ApplicationService]
+[<CT> Controller]
+]
+[<LGS> Layers |
+app — Application
+adapter — adapter
+]
+[<LGS> Modules |
+e1tj — exercise-1-testing-java
+]
+]
+
+[<CT> ⟦adapter:e1tj⟧ BikeSubscriptionMessageController <<Controller>> |
+|
++ ResponseEntity<Void> paymentReceived(subscriptionId: UUID)
++ ResponseEntity<Void> cancelRequest(subscriptionId: UUID)
++ ResponseEntity<Void> bikeReceived(subscriptionId: UUID)
+]
+[<CT> ⟦adapter:e1tj⟧ StartBikeSubscriptionController <<Controller>> |
+|
++ ResponseEntity<SubscriptionResponse> startSubscription(SubscriptionRequest)
+]
+[<AS> ⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>> |
+|
++ BikeSubscriptionId start(Command)
+]
+[<CT> ⟦adapter:e1tj⟧ SearchProcessInstancesController <<Controller>> |
+|
++ ResponseEntity<List<ProcessInstance>> getAllProcessInstances()
+]
+[<CT> ⟦adapter:e1tj⟧ ConfirmSubscriptionController <<Controller>> |
+|
++ ResponseEntity<Void> confirmSubscription(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>> |
+|
++ void confirm(SubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ SubscribeToNewsletterController <<Controller>> |
+|
++ ResponseEntity<Response> subscribeToNewsletter(SubscriptionForm)
+]
+[<AS> ⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>> |
+|
++ SubscriptionId subscribe(Command)
+]
+[<CT> ⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker <<Controller>> |
+|
++ Map<String, Object> handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ CheckBikeAvailabilityUseCase <<ApplicationService>> |
+|
++ boolean checkAvailability(BikeSubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ NotifyBikeCancelationWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>> |
+|
++ void notifyCancelation(BikeSubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<ApplicationService>> |
+|
++ void sendConfirmationMail(BikeSubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ SendBikeWelcomeMailUseCase <<ApplicationService>> |
+|
++ void sendWelcomeMail(BikeSubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ SendPaymentReminderWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ SendPaymentReminderUseCase <<ApplicationService>> |
+|
++ void sendPaymentReminder(BikeSubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ SendRejectionMailWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ SendRejectionMailUseCase <<ApplicationService>> |
+|
++ void sendRejectionMail(BikeSubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ ShipBikeWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ ShipBikeUseCase <<ApplicationService>> |
+|
++ void shipBike(BikeSubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ AbortRegistrationWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ AbortSubscriptionUseCase <<ApplicationService>> |
+|
++ void abort(SubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ SendConfirmationMailWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ SendConfirmationMailUseCase <<ApplicationService>> |
+|
++ void sendConfirmationMail(SubscriptionId)
+]
+[<CT> ⟦adapter:e1tj⟧ SendWelcomeMailWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<AS> ⟦app:e1tj⟧ SendWelcomeMailUseCase <<ApplicationService>> |
+|
++ void sendWelcomeMail(SubscriptionId)
+]
+
+[<CT>⟦adapter:e1tj⟧ StartBikeSubscriptionController <<Controller>>]  -> [<AS>⟦app:e1tj⟧ StartBikeSubscriptionUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ ConfirmSubscriptionController <<Controller>>]  -> [<AS>⟦app:e1tj⟧ ConfirmSubscriptionUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ SubscribeToNewsletterController <<Controller>>]  -> [<AS>⟦app:e1tj⟧ SubscribeToNewsletterUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ CheckBikeAvailabilityWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ CheckBikeAvailabilityUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ NotifyBikeCancelationWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ SendBikeWelcomeMailWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ SendBikeWelcomeMailUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ SendPaymentReminderWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ SendPaymentReminderUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ SendRejectionMailWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ SendRejectionMailUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ ShipBikeWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ ShipBikeUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ AbortRegistrationWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ AbortSubscriptionUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ SendConfirmationMailWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ SendConfirmationMailUseCase <<ApplicationService>>]
+[<CT>⟦adapter:e1tj⟧ SendWelcomeMailWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ SendWelcomeMailUseCase <<ApplicationService>>]

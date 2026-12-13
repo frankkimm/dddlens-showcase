@@ -1,0 +1,312 @@
+<svg version="1.1" baseProfile="full" width="1999.0" height="592.0" viewBox="0 0 1999 592" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.CT:fill=#D5E8D4 bold
+	#.API:fill=#EEE8D5 bold
+	#.AM:fill=#DAE8FC bold
+	#.AD:fill=#F8CECC bold
+	#.JR:fill=#C0C0C0 bold
+	#.JE:fill=#FFE6CC bold
+	#.JK:fill=#FFF2CC bold
+	#.TB:fill=#FFF2CC bold
+	#.AR:fill=#88FF88 bold
+	#.E:fill=#88AAFF bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.RM:fill=#FFCCE5 bold
+	#.ND:fill=#EAEAEA
+	#.PS:fill=#FFF4E5 bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font: Helvetica
+	#direction: down
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;I&gt; Identity]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;CT&gt; Controller]
+	[&lt;PS&gt; ProcessStep]
+	]
+	[&lt;LGS&gt; Layers |
+	d — Domain
+	app — Application
+	adapter — adapter
+	]
+	[&lt;LGS&gt; Modules |
+	e1tj — exercise-1-testing-java
+	]
+	]
+	
+	[&lt;CT&gt; ⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt; |
+	|
+	+ void handle(subscriptionId: String)
+	]
+	[&lt;PS&gt; Notify about cancelation &lt;&lt;ProcessStep&gt;&gt; |
+	Bike Subscription Signup
+	]
+	[&lt;AS&gt; ⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	|
+	+ void notifyCancelation(BikeSubscriptionId)
+	]
+	[&lt;I&gt; ⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt; |
+	value: UUID
+	]
+	
+	[&lt;PS&gt;Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;]  -[&lt;label&gt; performs] -&gt; [&lt;CT&gt;⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;]
+	[&lt;CT&gt;⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;]  -&gt; [&lt;AS&gt;⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;I&gt;⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt;] --&gt; [&lt;AS&gt;⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="592.0" width="1999.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M1389.0 136.0 L1389 228 L1389 264 L1389.0 264.0 " fill="none"></path>
+					<path d="M1389.0 296.0 L1389 332 L1389 345.3333333333333 L1389.0 345.3 " fill="none"></path>
+					<path d="M1383.7 338.7 L1389.0 345.3 L1394.3 338.7 L1389.0 352.0 Z"></path>
+					<path d="M1389.0 424.0 L1389 444 L1450.5510601668295 462.1175262514715 L1450.6 462.1 " fill="none"></path>
+					<path d="M1442.6 465.4 L1450.6 462.1 L1445.7 455.1 L1456.9 464.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1769.5 312.0 L1769.5 332 L1769.5 372 L1769.5 372.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1769.5 404.0 L1769.5 444 L1707.9489398331705 462.1175262514715 L1707.9 462.1 " fill="none"></path>
+					</g>
+					<path d="M1712.8 455.1 L1707.9 462.1 L1715.9 465.4 L1701.6 464.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1173.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1173.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="578.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="621.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L621.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="302.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="Identity">
+														<g fill="#FFFFCC" stroke="#33322E" data-name="Identity">
+															<rect x="0.0" y="0.0" height="32.0" width="74.0" data-name="Identity"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Identity" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Identity" data-compartment="0">
+																<text x="29.0" y="14.1" stroke="none" text-anchor="middle" data-name="Identity" data-compartment="0">Identity</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="114.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(114, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Controller">
+														<g fill="#D5E8D4" stroke="#33322E" data-name="Controller">
+															<rect x="316.0" y="0.0" height="32.0" width="93.0" data-name="Controller"></rect>
+														</g>
+														<g transform="translate(316, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Controller" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Controller" data-compartment="0">
+																<text x="38.5" y="14.1" stroke="none" text-anchor="middle" data-name="Controller" data-compartment="0">Controller</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ProcessStep">
+														<g fill="#FFF4E5" stroke="#33322E" data-name="ProcessStep">
+															<rect x="449.0" y="0.0" height="32.0" width="116.0" data-name="ProcessStep"></rect>
+														</g>
+														<g transform="translate(449, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ProcessStep" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ProcessStep" data-compartment="0">
+																<text x="50.0" y="14.1" stroke="none" text-anchor="middle" data-name="ProcessStep" data-compartment="0">ProcessStep</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="661.0" y="11.5" height="97.0" width="164.0" data-name="Layers"></rect>
+											<path d="M661.0 43.5 L825.0 43.5" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(661, 11.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="74.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(661, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">d — Domain</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="Layers" data-compartment="1">adapter — adapter</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="865.0" y="28.0" height="64.0" width="252.0" data-name="Modules"></rect>
+											<path d="M865.0 60.0 L1117.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(865, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(865, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">e1tj — exercise-1-testing-java</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;">
+						<g fill="#D5E8D4" stroke="#33322E" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;">
+							<rect x="1139.0" y="352.0" height="72.0" width="500.0" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;"></rect>
+							<path d="M1139.0 384.0 L1639.0 384.0" fill="none" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;"></path>
+							<path d="M1139.0 392.0 L1639.0 392.0" fill="none" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1139, 352)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">
+								<text x="242.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="0">⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1139, 384)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1139, 392)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦adapter:e1tj⟧ NotifyBikeCancelationWorker &lt;&lt;Controller&gt;&gt;" data-compartment="2">+ void handle(subscriptionId: String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;">
+						<g fill="#FFF4E5" stroke="#33322E" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;">
+							<rect x="1213.0" y="72.0" height="64.0" width="352.0" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;"></rect>
+							<path d="M1213.0 104.0 L1565.0 104.0" fill="none" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1213, 72)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;" data-compartment="0">
+								<text x="168.0" y="14.1" stroke="none" text-anchor="middle" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;" data-compartment="0">Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1213, 104)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Notify about cancelation &lt;&lt;ProcessStep&gt;&gt;" data-compartment="1">Bike Subscription Signup</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1302.8" y="464.0" height="72.0" width="553.0" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1302.8 496.0 L1855.8 496.0" fill="none" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+							<path d="M1302.8 504.0 L1855.8 504.0" fill="none" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1302.75, 464)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="268.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1302.75, 496)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1302.75, 504)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ NotifyBikeCancelationUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="2">+ void notifyCancelation(BikeSubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;">
+						<g fill="#FFFFCC" stroke="#33322E" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;">
+							<rect x="1596.0" y="248.0" height="64.0" width="347.0" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;"></rect>
+							<path d="M1596.0 280.0 L1943.0 280.0" fill="none" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1596, 248)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="0">
+								<text x="165.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="0">⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1596, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦d:e1tj⟧ BikeSubscriptionId &lt;&lt;Identity&gt;&gt;" data-compartment="1">value: UUID</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="performs">
+						
+						<g transform="translate(1346, 264)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="performs" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="performs" data-compartment="0">
+								<text x="35.0" y="14.1" stroke="none" text-anchor="middle" data-name="performs" data-compartment="0">performs</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;is processed by&gt;&gt;">
+						
+						<g transform="translate(1679, 372)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">
+								<text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;is processed by&gt;&gt;" data-compartment="0">&lt;&lt;is processed by&gt;&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

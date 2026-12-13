@@ -1,0 +1,135 @@
+<svg version="1.1" baseProfile="full" width="1646.0" height="561.0" viewBox="0 0 1646 561" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#direction: right
+	#spacing: 60
+	#padding: 10
+	#.finding: stroke=#c62828 dashed
+	#.source: fill=#eef3fd
+	[&lt;frame&gt; hc-gateway|[&lt;package&gt; Workload|[&lt;finding&gt; Deployment: gateway-default-gateway;codecentric/habitcentric/gateway:latest;1 replica;! image-without-fixed-state;! workload-without-limits]];[&lt;package&gt; Service and access|[Service: gateway-default-gateway;ports 9000→http-gateway]]]
+	[&lt;source&gt; Application: gateway-default]
+	[&lt;source&gt; Chart: gateway 1.0.0;services/gateway/helm/gateway @ 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 (1695e6c1)]
+	[&lt;source&gt; Application: gateway-default] -&gt; [&lt;source&gt; Chart: gateway 1.0.0;services/gateway/helm/gateway @ 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 (1695e6c1)]
+	[&lt;source&gt; Chart: gateway 1.0.0;services/gateway/helm/gateway @ 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 (1695e6c1)] -&gt; [hc-gateway]
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="561.0" width="1646.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(10, 10)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M243.0 250.5 L273 250.5 L293 250.5 L293.0 250.5 " fill="none"></path>
+					<path d="M283.0 258.5 L293.0 250.5 L283.0 242.5 L303.0 250.5 Z"></path>
+					<path d="M1078.0 250.5 L1108 250.5 L1128 250.5 L1128.0 250.5 " fill="none"></path>
+					<path d="M1118.0 258.5 L1128.0 250.5 L1118.0 242.5 L1138.0 250.5 Z"></path>
+					<g data-name="hc-gateway">
+						<g fill="#eee8d5" stroke="#33322E" data-name="hc-gateway">
+							<rect x="1138.0" y="0.0" height="501.0" width="448.0" data-name="hc-gateway"></rect>
+							<path d="M1138.0 36.0 L1240.0 36.0 L1258.0 18.0 L1258.0 0.0" fill="none" data-name="hc-gateway"></path>
+						</g>
+						<g transform="translate(1138, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="hc-gateway" data-compartment="0">
+							<g transform="translate(10, 10)" fill="#33322E" text-align="left" data-name="hc-gateway" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="hc-gateway" data-compartment="0">hc-gateway</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1138, 36)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="hc-gateway" data-compartment="1">
+							<g transform="translate(10, 10)" fill="#33322E" data-name="hc-gateway" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="hc-gateway" data-compartment="1">
+									<g data-name="Workload">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="Workload">
+											<rect x="0.0" y="36.0" height="161.0" width="388.0" data-name="Workload"></rect>
+											<path d="M0.0 36.0 L0.0 0.0 L95.0 0.0 L95.0 36.0 Z" data-name="Workload"></path>
+											<path d="M0.0 36.0 L388.0 36.0" fill="none" data-name="Workload"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Workload" data-compartment="0">
+											<g transform="translate(10, 10)" fill="#33322E" text-align="left" data-name="Workload" data-compartment="0">
+												<text x="0.0" y="14.1" stroke="none" data-name="Workload" data-compartment="0">Workload</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 36)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Workload" data-compartment="1">
+											<g transform="translate(10, 10)" fill="#33322E" data-name="Workload" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Workload" data-compartment="1">
+													<g data-name="Deployment: gateway-default-gateway">
+														<g fill="#eee8d5" stroke="#c62828" stroke-dasharray="6 6" data-name="Deployment: gateway-default-gateway">
+															<rect x="0.0" y="0.0" height="101.0" width="328.0" data-name="Deployment: gateway-default-gateway"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Deployment: gateway-default-gateway" data-compartment="0">
+															<g transform="translate(10, 10)" fill="#c62828" text-align="center" data-name="Deployment: gateway-default-gateway" data-compartment="0">
+																<text x="154.0" y="14.1" stroke="none" text-anchor="middle" data-name="Deployment: gateway-default-gateway" data-compartment="0">Deployment: gateway-default-gateway</text>
+																<text x="154.0" y="30.3" stroke="none" text-anchor="middle" data-name="Deployment: gateway-default-gateway" data-compartment="0">codecentric/habitcentric/gateway:latest</text>
+																<text x="154.0" y="46.5" stroke="none" text-anchor="middle" data-name="Deployment: gateway-default-gateway" data-compartment="0">1 replica</text>
+																<text x="154.0" y="62.7" stroke="none" text-anchor="middle" data-name="Deployment: gateway-default-gateway" data-compartment="0">! image-without-fixed-state</text>
+																<text x="154.0" y="78.9" stroke="none" text-anchor="middle" data-name="Deployment: gateway-default-gateway" data-compartment="0">! workload-without-limits</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Service and access">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="Service and access">
+											<rect x="20.5" y="293.0" height="112.0" width="347.0" data-name="Service and access"></rect>
+											<path d="M20.5 293.0 L20.5 257.0 L195.5 257.0 L195.5 293.0 Z" data-name="Service and access"></path>
+											<path d="M20.5 293.0 L367.5 293.0" fill="none" data-name="Service and access"></path>
+										</g>
+										<g transform="translate(20.5, 257)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Service and access" data-compartment="0">
+											<g transform="translate(10, 10)" fill="#33322E" text-align="left" data-name="Service and access" data-compartment="0">
+												<text x="0.0" y="14.1" stroke="none" data-name="Service and access" data-compartment="0">Service and access</text>
+												
+											</g>
+										</g>
+										<g transform="translate(20.5, 293)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Service and access" data-compartment="1">
+											<g transform="translate(10, 10)" fill="#33322E" data-name="Service and access" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Service and access" data-compartment="1">
+													<g data-name="Service: gateway-default-gateway">
+														<g fill="#eee8d5" stroke="#33322E" data-name="Service: gateway-default-gateway">
+															<rect x="0.0" y="0.0" height="52.0" width="287.0" data-name="Service: gateway-default-gateway"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Service: gateway-default-gateway" data-compartment="0">
+															<g transform="translate(10, 10)" fill="#33322E" text-align="center" data-name="Service: gateway-default-gateway" data-compartment="0">
+																<text x="133.5" y="14.1" stroke="none" text-anchor="middle" data-name="Service: gateway-default-gateway" data-compartment="0">Service: gateway-default-gateway</text>
+																<text x="133.5" y="30.3" stroke="none" text-anchor="middle" data-name="Service: gateway-default-gateway" data-compartment="0">ports 9000→http-gateway</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="Application: gateway-default">
+						<g fill="#eef3fd" stroke="#33322E" data-name="Application: gateway-default">
+							<rect x="0.0" y="232.5" height="36.0" width="243.0" data-name="Application: gateway-default"></rect>
+						</g>
+						<g transform="translate(0, 232.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Application: gateway-default" data-compartment="0">
+							<g transform="translate(10, 10)" fill="#33322E" text-align="center" data-name="Application: gateway-default" data-compartment="0">
+								<text x="111.5" y="14.1" stroke="none" text-anchor="middle" data-name="Application: gateway-default" data-compartment="0">Application: gateway-default</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Chart: gateway 1.0.0">
+						<g fill="#eef3fd" stroke="#33322E" data-name="Chart: gateway 1.0.0">
+							<rect x="303.0" y="224.5" height="52.0" width="775.0" data-name="Chart: gateway 1.0.0"></rect>
+						</g>
+						<g transform="translate(303, 224.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Chart: gateway 1.0.0" data-compartment="0">
+							<g transform="translate(10, 10)" fill="#33322E" text-align="center" data-name="Chart: gateway 1.0.0" data-compartment="0">
+								<text x="377.5" y="14.1" stroke="none" text-anchor="middle" data-name="Chart: gateway 1.0.0" data-compartment="0">Chart: gateway 1.0.0</text>
+								<text x="377.5" y="30.3" stroke="none" text-anchor="middle" data-name="Chart: gateway 1.0.0" data-compartment="0">services/gateway/helm/gateway @ 1695e6c1ec521019bf1d6e764cfc469a5260fdb0 (1695e6c1)</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

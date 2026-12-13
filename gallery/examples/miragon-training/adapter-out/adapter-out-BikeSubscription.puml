@@ -1,0 +1,67 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Outbound adapter BikeSubscription
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+class "⟦adapter:e1tj⟧ BikeSubscriptionPersistenceAdapter" as C_BikeSubscriptionPersistenceAdapter <<Adapter>>
+class "⟦app:e1tj⟧ BikeSubscriptionRepository" as C_BikeSubscriptionRepository <<Repository>> {
+  --
+  {method} +BikeSubscription save(BikeSubscription)
+  {method} +BikeSubscription find(BikeSubscriptionId)
+  {method} +BikeSubscription search(BikeSubscriptionId)
+}
+class "⟦adapter:e1tj⟧ BikeSubscriptionEntity" as C_BikeSubscriptionEntity <<JpaEntity>> {
+  {field} id: UUID (id, PK)
+  {field} bikeId: UUID (bikeId)
+  {field} customerEmail: String (customerEmail)
+  {field} customerName: String (customerName)
+  {field} status: BikeSubscriptionStatus (status)
+  {field} requestDate: LocalDateTime (requestDate)
+  {field} bikeAvailable: Boolean (bikeAvailable)
+}
+C_BikeSubscriptionRepository <|.. C_BikeSubscriptionPersistenceAdapter
+C_BikeSubscriptionPersistenceAdapter ..> C_BikeSubscriptionEntity : uses
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#C0C0C0> Repository | app — Application | e1tj — exercise-1-testing-java |
+|<#F8CECC> Adapter | adapter — adapter |  |
+|<#FFE6CC> JpaEntity |  |  |
+endlegend
+right footer miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

@@ -1,0 +1,128 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate BikeSubscription
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "BikeSubscription" as F_BikeSubscription <<Aggregate>> {
+  class "⟦d:e1tj⟧ BikeSubscription" as C_BikeSubscription__BikeSubscription <<AggregateRoot>> {
+    {field} id: BikeSubscriptionId
+    {field} bikeId: BikeId
+    {field} customerEmail: Email
+    {field} customerName: Name
+    {field} requestDate: LocalDateTime
+    {field} status: BikeSubscriptionStatus
+    {field} bikeAvailable: Boolean
+    --
+    {method} +BikeSubscription cancel()
+    {method} +BikeSubscription markActive()
+    {method} +BikeSubscription markAvailability(boolean)
+    {method} +BikeSubscription markPaymentReceived()
+    {method} +BikeSubscription markShipped()
+  }
+  class "⟦d:e1tj⟧ Email" as C_BikeSubscription__Email <<ValueObject>> {
+    {field} value: String
+  }
+  class "⟦d:e1tj⟧ Name" as C_BikeSubscription__Name <<ValueObject>> {
+    {field} value: String
+  }
+  C_BikeSubscription__BikeSubscription *-- C_BikeSubscription__Email : customerEmail
+  C_BikeSubscription__BikeSubscription *-- C_BikeSubscription__Name : customerName
+}
+class "⟦app:e1tj⟧ StartBikeSubscriptionUseCase$Command" as C_StartBikeSubscriptionUseCase_Command <<DomainCommand>> {
+  {field} bikeId: BikeId
+  {field} email: Email
+  {field} name: Name
+}
+class "⟦app:e1tj⟧ BikeSubscriptionRepository" as C_BikeSubscriptionRepository <<Repository>> {
+  {field} + BikeSubscription find(BikeSubscriptionId)
+  {field} + BikeSubscription save(BikeSubscription)
+  {field} + BikeSubscription search(BikeSubscriptionId)
+}
+class "⟦app:e1tj⟧ CheckBikeAvailabilityUseCase" as C_CheckBikeAvailabilityUseCase <<ApplicationService>> {
+  {field} + boolean checkAvailability(BikeSubscriptionId)
+}
+class "⟦app:e1tj⟧ NotifyBikeCancelationUseCase" as C_NotifyBikeCancelationUseCase <<ApplicationService>> {
+  {field} + void notifyCancelation(BikeSubscriptionId)
+}
+class "⟦app:e1tj⟧ SendBikeConfirmationMailUseCase" as C_SendBikeConfirmationMailUseCase <<ApplicationService>> {
+  {field} + void sendConfirmationMail(BikeSubscriptionId)
+}
+class "⟦app:e1tj⟧ SendBikeWelcomeMailUseCase" as C_SendBikeWelcomeMailUseCase <<ApplicationService>> {
+  {field} + void sendWelcomeMail(BikeSubscriptionId)
+}
+class "⟦app:e1tj⟧ SendPaymentReminderUseCase" as C_SendPaymentReminderUseCase <<ApplicationService>> {
+  {field} + void sendPaymentReminder(BikeSubscriptionId)
+}
+class "⟦app:e1tj⟧ SendRejectionMailUseCase" as C_SendRejectionMailUseCase <<ApplicationService>> {
+  {field} + void sendRejectionMail(BikeSubscriptionId)
+}
+class "⟦app:e1tj⟧ ShipBikeUseCase" as C_ShipBikeUseCase <<ApplicationService>> {
+  {field} + void shipBike(BikeSubscriptionId)
+}
+class "⟦app:e1tj⟧ StartBikeSubscriptionUseCase" as C_StartBikeSubscriptionUseCase <<ApplicationService>> {
+  {field} + BikeSubscriptionId start(StartBikeSubscriptionUseCase.Command)
+}
+C_CheckBikeAvailabilityUseCase --> C_BikeSubscriptionRepository
+C_NotifyBikeCancelationUseCase --> C_BikeSubscriptionRepository
+C_SendBikeConfirmationMailUseCase --> C_BikeSubscriptionRepository
+C_SendBikeWelcomeMailUseCase --> C_BikeSubscriptionRepository
+C_SendPaymentReminderUseCase --> C_BikeSubscriptionRepository
+C_SendRejectionMailUseCase --> C_BikeSubscriptionRepository
+C_ShipBikeUseCase --> C_BikeSubscriptionRepository
+C_StartBikeSubscriptionUseCase --> C_BikeSubscriptionRepository
+C_StartBikeSubscriptionUseCase_Command ..> C_StartBikeSubscriptionUseCase : «is processed by» StartBikeSubscriptionService.start
+C_CheckBikeAvailabilityUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.markAvailability
+C_NotifyBikeCancelationUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.cancel, BikeSubscription.customerEmail, Email.value
+C_SendBikeConfirmationMailUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.customerEmail, Email.value
+C_SendBikeWelcomeMailUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.customerEmail, BikeSubscription.markActive, Email.value
+C_SendPaymentReminderUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.customerEmail, BikeSubscription.id, Email.value
+C_SendRejectionMailUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.customerEmail, Email.value
+C_ShipBikeUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.customerName, BikeSubscription.markShipped, …
+C_StartBikeSubscriptionUseCase ..> C_BikeSubscription__BikeSubscription : «calls» BikeSubscription.bikeId, BikeSubscription.id
+C_BikeSubscriptionRepository ..> C_BikeSubscription__BikeSubscription
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | e1tj — exercise-1-testing-java |
+|<#FFFFCC> ValueObject | app — Application |  |
+|<#FFB266> DomainCommand |  |  |
+|<#EEE8D5> ApplicationService |  |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

@@ -1,6 +1,6 @@
 # library – diagrams
 
-library 0.0.1-SNAPSHOT · dddlens 0.2.0
+library 0.0.1-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence CheckingOutBookOnHold](#sequence-checkingoutbookonhold)

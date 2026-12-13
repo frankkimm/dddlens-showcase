@@ -1,0 +1,182 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "miragon-training",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "miragon-training",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [
+        {
+          "interface": "io.miragon.example.adapter.inbound.rest.bike.BikeSubscriptionMessageController",
+          "adapter": "io.miragon.example.adapter.inbound.rest.bike.BikeSubscriptionMessageController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "paymentReceived",
+              "http": {
+                "method": "POST",
+                "path": "/api/bike-subscriptions/{subscriptionId}/payment-received"
+              }
+            },
+            {
+              "name": "cancelRequest",
+              "http": {
+                "method": "POST",
+                "path": "/api/bike-subscriptions/{subscriptionId}/cancel"
+              }
+            },
+            {
+              "name": "bikeReceived",
+              "http": {
+                "method": "POST",
+                "path": "/api/bike-subscriptions/{subscriptionId}/bike-received"
+              }
+            }
+          ]
+        },
+        {
+          "interface": "io.miragon.example.adapter.inbound.rest.bike.StartBikeSubscriptionController",
+          "adapter": "io.miragon.example.adapter.inbound.rest.bike.StartBikeSubscriptionController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "startSubscription",
+              "http": {
+                "method": "POST",
+                "path": "/api/bike-subscriptions"
+              }
+            }
+          ]
+        },
+        {
+          "interface": "io.miragon.example.adapter.inbound.rest.helpers.SearchProcessInstancesController",
+          "adapter": "io.miragon.example.adapter.inbound.rest.helpers.SearchProcessInstancesController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "getAllProcessInstances",
+              "http": {
+                "method": "GET",
+                "path": "/api/process-instances"
+              }
+            }
+          ]
+        },
+        {
+          "interface": "io.miragon.example.adapter.inbound.rest.newsletter.ConfirmSubscriptionController",
+          "adapter": "io.miragon.example.adapter.inbound.rest.newsletter.ConfirmSubscriptionController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "confirmSubscription",
+              "http": {
+                "method": "POST",
+                "path": "/api/subscriptions/confirm/{subscriptionId}"
+              }
+            }
+          ]
+        },
+        {
+          "interface": "io.miragon.example.adapter.inbound.rest.newsletter.SubscribeToNewsletterController",
+          "adapter": "io.miragon.example.adapter.inbound.rest.newsletter.SubscribeToNewsletterController",
+          "kind": "rest",
+          "operations": [
+            {
+              "name": "subscribeToNewsletter",
+              "http": {
+                "method": "POST",
+                "path": "/api/subscriptions/subscribe"
+              }
+            }
+          ]
+        }
+      ],
+      "clients": [],
+      "database": {
+        "name": "miragon-training database",
+        "access": [
+          "jpa",
+          "spring-data"
+        ],
+        "evidence": [
+          "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionEntity",
+          "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionEntity",
+          "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository"
+        ]
+      }
+    },
+    {
+      "name": "miragon-training database",
+      "type": "external",
+      "kind": "database",
+      "description": "found in the code: JPA, Spring Data"
+    }
+  ],
+  "interfaceRelations": [],
+  "processLinks": [
+    {
+      "application": "miragon-training",
+      "process": "bike-subscription-signup",
+      "name": "Bike Subscription Signup",
+      "deployed": true,
+      "performers": [
+        "miragon-training"
+      ]
+    },
+    {
+      "application": "miragon-training",
+      "process": "newsletter-subscription",
+      "name": "newsletter-subscription",
+      "deployed": true,
+      "performers": [
+        "miragon-training"
+      ]
+    }
+  ],
+  "contextRelations": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "miragon-training",
+      "subject": "io.miragon.example.adapter.inbound.rest.bike.BikeSubscriptionMessageController",
+      "message": "miragon-training offers io.miragon.example.adapter.inbound.rest.bike.BikeSubscriptionMessageController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "miragon-training",
+      "subject": "io.miragon.example.adapter.inbound.rest.bike.StartBikeSubscriptionController",
+      "message": "miragon-training offers io.miragon.example.adapter.inbound.rest.bike.StartBikeSubscriptionController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "miragon-training",
+      "subject": "io.miragon.example.adapter.inbound.rest.helpers.SearchProcessInstancesController",
+      "message": "miragon-training offers io.miragon.example.adapter.inbound.rest.helpers.SearchProcessInstancesController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "miragon-training",
+      "subject": "io.miragon.example.adapter.inbound.rest.newsletter.ConfirmSubscriptionController",
+      "message": "miragon-training offers io.miragon.example.adapter.inbound.rest.newsletter.ConfirmSubscriptionController, but no relation of the system reaches it"
+    },
+    {
+      "severity": "info",
+      "category": "interface-without-consumer",
+      "participant": "miragon-training",
+      "subject": "io.miragon.example.adapter.inbound.rest.newsletter.SubscribeToNewsletterController",
+      "message": "miragon-training offers io.miragon.example.adapter.inbound.rest.newsletter.SubscribeToNewsletterController, but no relation of the system reaches it"
+    }
+  ]
+}

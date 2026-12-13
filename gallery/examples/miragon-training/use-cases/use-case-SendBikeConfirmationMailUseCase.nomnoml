@@ -1,0 +1,81 @@
+// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.AF:visual=frame align=left
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.PP:fill=#D5E8D4 bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: right
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<R> Repository]
+[<PP> PrimaryPort]
+[<CT> Controller]
+[<AD> Adapter]
+[<JR> JpaRepository]
+[<TB> Table]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+adapter — adapter
+]
+[<LGS> Modules |
+e1tj — exercise-1-testing-java
+]
+]
+[<AF> Callers <<Layer>>|
+[<CT> ⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker <<Controller>> ]
+]
+[<AF> Use case <<Layer>>|
+[<PP> ⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<PrimaryPort>> ]
+]
+[<AF> Application <<Layer>>|
+[<AS> ⟦app:e1tj⟧ SendBikeConfirmationMailService <<ApplicationService>> ]
+]
+[<AF> Domain <<Layer>>|
+[<AR> ⟦d:e1tj⟧ BikeSubscription <<AggregateRoot>> ]
+]
+[<AF> Outbound ports <<Layer>>|
+[<R> ⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>> ]
+]
+[<AF> Outbound adapters <<Layer>>|
+[<AD> ⟦adapter:e1tj⟧ BikeSubscriptionPersistenceAdapter <<Adapter>> ]
+]
+[<AF> Persistence <<Layer>>|
+[<JR> ⟦adapter:e1tj⟧ BikeSubscriptionJpaRepository <<JpaRepository>> ]
+]
+[<AF> Endpoints <<Layer>>|
+[<TB> bike_subscriptions (R) <<Table>> ]
+]
+[<CT>⟦adapter:e1tj⟧ SendBikeConfirmationMailWorker <<Controller>>]  -> [<PP>⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<PrimaryPort>>]
+[<JR>⟦adapter:e1tj⟧ BikeSubscriptionJpaRepository <<JpaRepository>>]  -> [<TB>bike_subscriptions (R) <<Table>>]
+[<AD>⟦adapter:e1tj⟧ BikeSubscriptionPersistenceAdapter <<Adapter>>]  -> [<JR>⟦adapter:e1tj⟧ BikeSubscriptionJpaRepository <<JpaRepository>>]
+[<PP>⟦app:e1tj⟧ SendBikeConfirmationMailUseCase <<PrimaryPort>>]  -> [<AS>⟦app:e1tj⟧ SendBikeConfirmationMailService <<ApplicationService>>]
+[<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]  -> [<AD>⟦adapter:e1tj⟧ BikeSubscriptionPersistenceAdapter <<Adapter>>]
+[<AS>⟦app:e1tj⟧ SendBikeConfirmationMailService <<ApplicationService>>]  -> [<R>⟦app:e1tj⟧ BikeSubscriptionRepository <<Repository>>]
+[<AS>⟦app:e1tj⟧ SendBikeConfirmationMailService <<ApplicationService>>]  -> [<AR>⟦d:e1tj⟧ BikeSubscription <<AggregateRoot>>]

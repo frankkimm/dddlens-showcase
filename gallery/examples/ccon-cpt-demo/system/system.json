@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "participants": [
+    {
+      "name": "ccon-cpt-demo",
+      "type": "application",
+      "status": "analysed",
+      "boundedContexts": [
+        {
+          "name": "ccon-cpt-demo",
+          "kind": "REGULAR",
+          "implicit": true
+        }
+      ],
+      "offered": [],
+      "clients": [],
+      "database": {
+        "name": "ccon-cpt-demo database",
+        "access": [
+          "jpa",
+          "spring-data"
+        ],
+        "evidence": [
+          "io.camunda.demo.model.Customer",
+          "io.camunda.demo.model.KnowledgeBaseEntry",
+          "io.camunda.demo.model.Order",
+          "io.camunda.demo.repositories.CustomerRepository",
+          "io.camunda.demo.repositories.KnowledgeBaseRepository",
+          "io.camunda.demo.repositories.OrderRepository"
+        ]
+      }
+    },
+    {
+      "name": "ccon-cpt-demo database",
+      "type": "external",
+      "kind": "database",
+      "description": "found in the code: JPA, Spring Data"
+    }
+  ],
+  "interfaceRelations": [],
+  "processLinks": [
+    {
+      "application": "ccon-cpt-demo",
+      "process": "customer-support-agent-process",
+      "name": "Customer support agent",
+      "deployed": true,
+      "performers": [
+        "ccon-cpt-demo"
+      ],
+      "calls": [
+        {
+          "element": "order-items",
+          "process": "order-process",
+          "application": "ccon-cpt-demo",
+          "key": "order-process"
+        }
+      ]
+    },
+    {
+      "application": "ccon-cpt-demo",
+      "process": "order-process",
+      "name": "Order Process",
+      "deployed": true,
+      "performers": [
+        "ccon-cpt-demo"
+      ]
+    }
+  ],
+  "contextRelations": [],
+  "findings": []
+}

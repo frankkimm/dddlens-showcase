@@ -1,0 +1,96 @@
+// versions: ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<E> Entity]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+model — model
+repositories — repositories
+services — services
+]
+[<LGS> Modules |
+c2cd — ccon-2026-cpt-demo
+]
+]
+// !!! io.camunda.demo.services.CustomerDatabaseService !!!
+[<AS> ⟦services:c2cd⟧ CustomerDatabaseService <<ApplicationService>> ]
+// !!! io.camunda.demo.repositories.CustomerRepository !!!
+[<R> ⟦repositories:c2cd⟧ CustomerRepository <<Repository>> ]
+// !!! io.camunda.demo.repositories.KnowledgeBaseRepository !!!
+[<R> ⟦repositories:c2cd⟧ KnowledgeBaseRepository <<Repository>> ]
+// !!! io.camunda.demo.services.KnowledgeBaseService !!!
+[<AS> ⟦services:c2cd⟧ KnowledgeBaseService <<ApplicationService>> ]
+// !!! io.camunda.demo.services.OrderDatabaseService !!!
+[<AS> ⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>> ]
+// !!! io.camunda.demo.repositories.OrderRepository !!!
+[<R> ⟦repositories:c2cd⟧ OrderRepository <<Repository>> ]
+// !!! io.camunda.demo.services.ProductCatalogService !!!
+[<AS> ⟦services:c2cd⟧ ProductCatalogService <<ApplicationService>> ]
+// !!! io.camunda.demo.repositories.RobotRepository !!!
+[<R> ⟦repositories:c2cd⟧ RobotRepository <<Repository>> ]
+// !!! io.camunda.demo.repositories.UpgradeRepository !!!
+[<R> ⟦repositories:c2cd⟧ UpgradeRepository <<Repository>> ]
+[<AF> Customer <<Aggregate>>|
+// !!! io.camunda.demo.model.Customer !!!
+[<AR> ⟦model:c2cd⟧ Customer <<AggregateRoot>> ]
+]
+[<AF> KnowledgeBaseEntry <<Aggregate>>|
+// !!! io.camunda.demo.model.KnowledgeBaseEntry !!!
+[<AR> ⟦model:c2cd⟧ KnowledgeBaseEntry <<AggregateRoot>> ]
+]
+[<AF> Order <<Aggregate>>|
+// !!! io.camunda.demo.model.Order !!!
+[<AR> ⟦model:c2cd⟧ Order <<AggregateRoot>> ]
+// !!! io.camunda.demo.model.OrderItem !!!
+[<E> ⟦model:c2cd⟧ OrderItem <<Entity>> ]
+[<AR>⟦model:c2cd⟧ Order <<AggregateRoot>>]  +-[<label> items 0..*] - [<E>⟦model:c2cd⟧ OrderItem <<Entity>>]
+]
+[<AF> Robot <<Aggregate>>|
+// !!! io.camunda.demo.model.Robot !!!
+[<AR> ⟦model:c2cd⟧ Robot <<AggregateRoot>> ]
+]
+[<AF> Upgrade <<Aggregate>>|
+// !!! io.camunda.demo.model.Upgrade !!!
+[<AR> ⟦model:c2cd⟧ Upgrade <<AggregateRoot>> ]
+]
+[<AS>⟦services:c2cd⟧ CustomerDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ CustomerRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ KnowledgeBaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ KnowledgeBaseRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ CustomerRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ OrderRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ RobotRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ UpgradeRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ ProductCatalogService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ RobotRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ ProductCatalogService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ UpgradeRepository <<Repository>>]
+[<AS>⟦services:c2cd⟧ OrderDatabaseService <<ApplicationService>>]  --[<label> <<calls>> Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …] --> [<AF> Order <<Aggregate>>]
+[<R>⟦repositories:c2cd⟧ CustomerRepository <<Repository>>]  --> [<AF> Customer <<Aggregate>>]
+[<R>⟦repositories:c2cd⟧ KnowledgeBaseRepository <<Repository>>]  --> [<AF> KnowledgeBaseEntry <<Aggregate>>]
+[<R>⟦repositories:c2cd⟧ OrderRepository <<Repository>>]  --> [<AF> Order <<Aggregate>>]
+[<R>⟦repositories:c2cd⟧ RobotRepository <<Repository>>]  --> [<AF> Robot <<Aggregate>>]
+[<R>⟦repositories:c2cd⟧ UpgradeRepository <<Repository>>]  --> [<AF> Upgrade <<Aggregate>>]

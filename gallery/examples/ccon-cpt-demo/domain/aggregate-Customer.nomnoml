@@ -1,0 +1,79 @@
+// versions: ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.AF:visual=frame align=left
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.PP:fill=#D5E8D4 bold
+#.SP:fill=#FFE6CC bold
+#.PT:fill=#FFF2CC bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.E:fill=#88AAFF bold
+#.RM:fill=#FFCCE5 bold
+#.APM:fill=#E1D5E7 bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font:Helvetica
+#direction:down
+#acycler: greedy
+#ranker: network-simplex
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<AR> AggregateRoot]
+[<AS> ApplicationService]
+[<R> Repository]
+]
+[<LGS> Layers |
+model — model
+repositories — repositories
+services — services
+]
+[<LGS> Modules |
+c2cd — ccon-2026-cpt-demo
+]
+]
+// !!! io.camunda.demo.services.CustomerDatabaseService !!!
+[<AS> ⟦services:c2cd⟧ CustomerDatabaseService <<ApplicationService>> |
++ List<CustomerDto> findAllCustomers()
++ Optional<CustomerDto> findCustomerById(Long)
++ Optional<CustomerDto> findCustomerByName(String)
+]
+// !!! io.camunda.demo.repositories.CustomerRepository !!!
+[<R> ⟦repositories:c2cd⟧ CustomerRepository <<Repository>> |
++ Optional<Customer> findByName(String)
+]
+[<AF> Customer <<Aggregate>>|
+// !!! io.camunda.demo.model.Customer !!!
+[<AR> ⟦model:c2cd⟧ Customer <<AggregateRoot>> |
+id: Long
+name: String
+email: String
+addressStreet: String
+addressCity: String
+addressCountry: String
+paymentMethod: String
+paymentReference: String
+canBuyRobots: boolean
+canBuySecurityRobots: boolean
+orders: List<Order>
+|
++ void setAddressCity(String)
++ void setAddressCountry(String)
++ void setAddressStreet(String)
++ void setCanBuyRobots(boolean)
++ void setCanBuySecurityRobots(boolean)
++ void setEmail(String)
++ void setName(String)
++ void setOrders(List)
++ void setPaymentMethod(String)
++ void setPaymentReference(String)
+]
+]
+[<AS>⟦services:c2cd⟧ CustomerDatabaseService <<ApplicationService>>]  -> [<R>⟦repositories:c2cd⟧ CustomerRepository <<Repository>>]
+[<R>⟦repositories:c2cd⟧ CustomerRepository <<Repository>>]  --> [<AF> Customer <<Aggregate>>]

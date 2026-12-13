@@ -1,0 +1,647 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.3.0-SNAPSHOT",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "argocd",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "backstage",
+        "kind": "catalog",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "helm",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "istio",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-zeebe",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "kubernetes",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "openshift",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "process-zeebe",
+        "kind": "process-model",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "de.codecentric.hc.habit",
+    "version": "unspecified",
+    "scope": [
+      "habits.."
+    ],
+    "ignoredPackages": [],
+    "revision": {
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "dirty": false,
+      "repository": "https://github.com/codecentric/habitcentric"
+    },
+    "code": {
+      "files": 11,
+      "lines": 424,
+      "largest": [
+        {
+          "type": "de.codecentric.hc.habit.habits.Habit",
+          "lines": 111
+        },
+        {
+          "type": "de.codecentric.hc.habit.habits.HabitController",
+          "lines": 102
+        },
+        {
+          "type": "de.codecentric.hc.habit.auth.UserIdArgumentResolver",
+          "lines": 54
+        },
+        {
+          "type": "de.codecentric.hc.habit.auth.InsecureJwtDecoder",
+          "lines": 51
+        },
+        {
+          "type": "de.codecentric.hc.habit.api.doc.SwaggerConfig",
+          "lines": 26
+        }
+      ]
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 11,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AllArgsConstructor": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "Builder": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "EqualsAndHashCode": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "Getter": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "Info": [
+        "de.codecentric.hc.habit.api.doc.SwaggerConfig"
+      ],
+      "NoArgsConstructor": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "OpenAPI": [
+        "de.codecentric.hc.habit.api.doc.SwaggerConfig"
+      ],
+      "Operation": [
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "Parameter": [
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "SecurityRequirement": [
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "SecurityScheme": [
+        "de.codecentric.hc.habit.api.doc.SwaggerConfig"
+      ],
+      "Setter": [
+        "de.codecentric.hc.habit.auth.UserIdArgumentResolver",
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "Slf4j": [
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "ToString": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "io.swagger": [
+        "de.codecentric.hc.habit.api.doc.SwaggerConfig",
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "lombok": [
+        "de.codecentric.hc.habit.auth.UserIdArgumentResolver",
+        "de.codecentric.hc.habit.habits.Habit",
+        "de.codecentric.hc.habit.habits.HabitController"
+      ]
+    },
+    "uncompilableMethods": [
+      "de.codecentric.hc.habit.api.doc.SwaggerConfig#apiInfo",
+      "de.codecentric.hc.habit.habits.Habit#from",
+      "de.codecentric.hc.habit.habits.HabitController#createHabit",
+      "de.codecentric.hc.habit.habits.HabitController#handleDatabaseException"
+    ],
+    "unresolvedDependencies": [
+      "\"net.lbruun.springboot:preliquibase-spring-boot-starter:$versions.preliquibase\" (dependency not readable from the Gradle build)",
+      "\"org.springdoc:springdoc-openapi-starter-webmvc-ui:$versions.springdoc\" (dependency not readable from the Gradle build)"
+    ],
+    "repository": {
+      "url": "https://github.com/codecentric/habitcentric",
+      "requested": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0"
+    }
+  },
+  "types": [
+    {
+      "name": "de.codecentric.hc.habit.habits.Habit",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[habits.Habit]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "habits",
+          "abbreviation": "habits"
+        },
+        "module": "habit"
+      },
+      "fields": {
+        "id": "java.util.UUID",
+        "name": "java.lang.String",
+        "schedule": "de.codecentric.hc.habit.habits.Habit$Schedule",
+        "userId": "java.lang.String"
+      }
+    },
+    {
+      "name": "de.codecentric.hc.habit.habits.Habit$HabitCreated",
+      "kind": "RECORD",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habits",
+          "abbreviation": "habits"
+        },
+        "module": "habit"
+      },
+      "fields": {
+        "habitId": "java.util.UUID",
+        "userId": "java.lang.String",
+        "name": "java.lang.String",
+        "frequency": "de.codecentric.hc.habit.habits.Habit$Schedule$Frequency",
+        "repetitions": "java.lang.Integer"
+      }
+    },
+    {
+      "name": "de.codecentric.hc.habit.habits.Habit$HabitDeleted",
+      "kind": "RECORD",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habits",
+          "abbreviation": "habits"
+        },
+        "module": "habit"
+      },
+      "fields": {
+        "habitId": "java.util.UUID"
+      }
+    },
+    {
+      "name": "de.codecentric.hc.habit.habits.Habit$ModificationRequest",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habits",
+          "abbreviation": "habits"
+        },
+        "module": "habit"
+      },
+      "fields": {
+        "name": "java.lang.String",
+        "schedule": "de.codecentric.hc.habit.habits.Habit$Schedule"
+      }
+    },
+    {
+      "name": "de.codecentric.hc.habit.habits.Habit$Schedule",
+      "kind": "CLASS",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habits",
+          "abbreviation": "habits"
+        },
+        "module": "habit"
+      },
+      "fields": {
+        "repetitions": "java.lang.Integer",
+        "frequency": "de.codecentric.hc.habit.habits.Habit$Schedule$Frequency"
+      }
+    },
+    {
+      "name": "de.codecentric.hc.habit.habits.Habit$Schedule$Frequency",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "habits",
+          "abbreviation": "habits"
+        },
+        "module": "habit"
+      }
+    },
+    {
+      "name": "de.codecentric.hc.habit.habits.HabitController",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "HEXAGONAL",
+          "role": "PRIMARY_ADAPTER",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "habits",
+          "abbreviation": "habits"
+        },
+        "module": "habit"
+      },
+      "fields": {
+        "repository": "de.codecentric.hc.habit.habits.HabitRepository"
+      }
+    },
+    {
+      "name": "de.codecentric.hc.habit.habits.HabitRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[habits.HabitRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "de.codecentric.hc.habit.habits.Habit"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "habits",
+          "abbreviation": "habits"
+        },
+        "module": "habit"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "de.codecentric.hc.habit.habits.HabitRepository",
+      "to": "de.codecentric.hc.habit.habits.Habit",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    }
+  ],
+  "findings": [],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "de.codecentric.hc.habit.habits.HabitController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [
+        {
+          "type": "de.codecentric.hc.habit.habits.Habit",
+          "table": "habit",
+          "members": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "name"
+            },
+            {
+              "name": "schedule",
+              "type": "Schedule",
+              "kind": "COLUMN",
+              "column": "schedule"
+            },
+            {
+              "name": "userId",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "userId"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        }
+      ],
+      "foreignKeys": []
+    },
+    "mappings": [],
+    "configuration": [
+      {
+        "key": "spring.datasource.password",
+        "readers": []
+      },
+      {
+        "key": "spring.datasource.url",
+        "readers": []
+      },
+      {
+        "key": "spring.datasource.username",
+        "readers": []
+      },
+      {
+        "key": "spring.kafka.bootstrap-servers",
+        "readers": []
+      },
+      {
+        "key": "spring.kafka.properties.sasl.jaas.config",
+        "readers": []
+      }
+    ]
+  },
+  "diagrams": [
+    {
+      "kind": "DOMAIN_OVERVIEW",
+      "id": "overview",
+      "title": "Overview",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Habit",
+      "title": "Aggregate Habit",
+      "subject": "de.codecentric.hc.habit.habits.Habit",
+      "nomnoml": "domain/aggregate-Habit.svg",
+      "plantUml": "domain/aggregate-Habit.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_OVERVIEW",
+      "id": "adapter-in-overview",
+      "title": "Inbound adapter overview",
+      "nomnoml": "adapter-in/adapter-in-overview.svg",
+      "plantUml": "adapter-in/adapter-in-overview.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-HabitController",
+      "title": "Inbound adapter HabitController",
+      "subject": "de.codecentric.hc.habit.habits.HabitController",
+      "nomnoml": "adapter-in/adapter-in-HabitController.svg",
+      "plantUml": "adapter-in/adapter-in-HabitController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_OVERVIEW",
+      "id": "adapter-out-overview",
+      "title": "Outbound adapter overview",
+      "nomnoml": "adapter-out/adapter-out-overview.svg",
+      "plantUml": "adapter-out/adapter-out-overview.plantuml.svg"
+    }
+  ]
+}

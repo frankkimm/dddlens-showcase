@@ -1,0 +1,64 @@
+// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+#.CT:fill=#D5E8D4 bold
+#.API:fill=#EEE8D5 bold
+#.AM:fill=#DAE8FC bold
+#.AD:fill=#F8CECC bold
+#.JR:fill=#C0C0C0 bold
+#.JE:fill=#FFE6CC bold
+#.JK:fill=#FFF2CC bold
+#.TB:fill=#FFF2CC bold
+#.AR:fill=#88FF88 bold
+#.E:fill=#88AAFF bold
+#.VO:fill=#FFFFCC bold
+#.V:fill=#FFFFCC bold
+#.I:fill=#FFFFCC bold
+#.DC:fill=#FFB266 bold
+#.DE:fill=#CCFFFF bold
+#.AS:bold
+#.DS:fill=#E0E0E0 bold
+#.R:fill=#C0C0C0 bold
+#.OS:fill=#C0C0C0 bold
+#.QH:fill=#C0C0C0 bold
+#.RM:fill=#FFCCE5 bold
+#.ND:fill=#EAEAEA
+#.PS:fill=#FFF4E5 bold
+#.LG:fill=#FFFFFF italic
+#.LGS:fill=#FFFFFF
+#font: Helvetica
+#direction: down
+#background: transparent
+[<LG> Legend |
+[<LGS> Roles |
+[<I> Identity]
+[<AS> ApplicationService]
+[<CT> Controller]
+[<PS> ProcessStep]
+]
+[<LGS> Layers |
+d — Domain
+app — Application
+adapter — adapter
+]
+[<LGS> Modules |
+e1tj — exercise-1-testing-java
+]
+]
+
+[<CT> ⟦adapter:e1tj⟧ NotifyBikeCancelationWorker <<Controller>> |
+|
++ void handle(subscriptionId: String)
+]
+[<PS> Notify about cancelation <<ProcessStep>> |
+Bike Subscription Signup
+]
+[<AS> ⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>> |
+|
++ void notifyCancelation(BikeSubscriptionId)
+]
+[<I> ⟦d:e1tj⟧ BikeSubscriptionId <<Identity>> |
+value: UUID
+]
+
+[<PS>Notify about cancelation <<ProcessStep>>]  -[<label> performs] -> [<CT>⟦adapter:e1tj⟧ NotifyBikeCancelationWorker <<Controller>>]
+[<CT>⟦adapter:e1tj⟧ NotifyBikeCancelationWorker <<Controller>>]  -> [<AS>⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>>]
+[<I>⟦d:e1tj⟧ BikeSubscriptionId <<Identity>>]  --[<label> <<is processed by>>] --> [<AS>⟦app:e1tj⟧ NotifyBikeCancelationUseCase <<ApplicationService>>]

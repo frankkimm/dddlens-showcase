@@ -39,7 +39,18 @@ skinparam class {
   BackgroundColor<<Table>> #FFF2CC
   BackgroundColor<<ValueObject>> #FFFFCC
 }
-class "⟦rest:spr⟧ OwnerRestControllerV1" as C_OwnerRestControllerV1 <<PrimaryAdapter>>
+class "⟦rest:spr⟧ OwnerRestControllerV1" as C_OwnerRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +OwnerDto listOwners(lastName: String)
+  {method} +OwnerDto getOwner(ownerId: Integer)
+  {method} +OwnerDto addOwner(OwnerFieldsDto)
+  {method} +OwnerDto updateOwner(ownerId: Integer, OwnerFieldsDto)
+  {method} +OwnerDto deleteOwner(ownerId: Integer)
+  {method} +PetDto addPetToOwner(ownerId: Integer, PetFieldsDto)
+  {method} +ResponseEntity<Void> updateOwnersPet(ownerId: Integer, petId: Integer, PetFieldsDto)
+  {method} +VisitDto addVisitToOwner(ownerId: Integer, petId: Integer, VisitFieldsDto)
+  {method} +PetDto getOwnersPet(ownerId: Integer, petId: Integer)
+}
 class "⟦service:spr⟧ ClinicService" as C_ClinicService <<ApplicationService>> {
   --
   {method} +Pet findPetById(id: int)
@@ -131,5 +142,5 @@ legend top left
 |<#EEE8D5> ApplicationService | rest — rest |  |
 |<#DAE8FC> PrimaryAdapter | service — service |  |
 endlegend
-right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+right footer petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 @enduml

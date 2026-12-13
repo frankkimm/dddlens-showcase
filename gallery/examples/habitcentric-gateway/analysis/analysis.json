@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.3.0-SNAPSHOT"
+  },
+  "application": {
+    "name": "habitcentric-gateway",
+    "version": "unspecified"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 7,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AllArgsConstructor": [
+        "de.codecentric.hc.gateway.security.ApplicationUser",
+        "de.codecentric.hc.gateway.security.SecurityConfig"
+      ],
+      "Getter": [
+        "de.codecentric.hc.gateway.security.ApplicationUser",
+        "de.codecentric.hc.gateway.security.GatewayAuthConfig"
+      ],
+      "Setter": [
+        "de.codecentric.hc.gateway.security.GatewayAuthConfig"
+      ],
+      "lombok": [
+        "de.codecentric.hc.gateway.security.ApplicationUser",
+        "de.codecentric.hc.gateway.security.GatewayAuthConfig",
+        "de.codecentric.hc.gateway.security.SecurityConfig"
+      ]
+    },
+    "uncompilableMethods": [
+      "de.codecentric.hc.gateway.security.ApplicationUser#<init>",
+      "de.codecentric.hc.gateway.security.ApplicationUser.Role#<clinit>",
+      "de.codecentric.hc.gateway.security.ApplicationUser.Username#<clinit>",
+      "de.codecentric.hc.gateway.security.SecurityConfig#<init>",
+      "de.codecentric.hc.gateway.security.SecurityConfig#commonConfig",
+      "de.codecentric.hc.gateway.security.SecurityConfig#configureAuthorization",
+      "de.codecentric.hc.gateway.security.SecurityConfig#passwordEncoder",
+      "de.codecentric.hc.gateway.security.SecurityConfig#springSecurityFilterChain",
+      "de.codecentric.hc.gateway.security.SecurityConfig#userAuthoritiesMapper",
+      "de.codecentric.hc.gateway.security.SecurityConfig#userDetailsService"
+    ],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/codecentric/habitcentric",
+      "requested": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0"
+    }
+  },
+  "status": "partial",
+  "basePackage": "de.codecentric.hc.gateway",
+  "profile": {
+    "selected": "hexagonal",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "no domain package"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 0 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "0 domain types with an identity held by no other"
+        }
+      ]
+    },
+    {
+      "name": "layered",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 repositories"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": null
+  },
+  "rules": [],
+  "classes": [],
+  "open": [],
+  "typesInScope": 0,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-110",
+      "severity": "INFO",
+      "type": null,
+      "arguments": []
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 0,
+    "matching": 0,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

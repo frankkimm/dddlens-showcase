@@ -1,0 +1,262 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.3.0-SNAPSHOT"
+  },
+  "application": {
+    "name": "habitcentric-habit",
+    "version": "unspecified"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 11,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AllArgsConstructor": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "Builder": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "EqualsAndHashCode": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "Getter": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "Info": [
+        "de.codecentric.hc.habit.api.doc.SwaggerConfig"
+      ],
+      "NoArgsConstructor": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "OpenAPI": [
+        "de.codecentric.hc.habit.api.doc.SwaggerConfig"
+      ],
+      "Operation": [
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "Parameter": [
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "SecurityRequirement": [
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "SecurityScheme": [
+        "de.codecentric.hc.habit.api.doc.SwaggerConfig"
+      ],
+      "Setter": [
+        "de.codecentric.hc.habit.auth.UserIdArgumentResolver",
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "Slf4j": [
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "ToString": [
+        "de.codecentric.hc.habit.habits.Habit"
+      ],
+      "io.swagger": [
+        "de.codecentric.hc.habit.api.doc.SwaggerConfig",
+        "de.codecentric.hc.habit.habits.HabitController"
+      ],
+      "lombok": [
+        "de.codecentric.hc.habit.auth.UserIdArgumentResolver",
+        "de.codecentric.hc.habit.habits.Habit",
+        "de.codecentric.hc.habit.habits.HabitController"
+      ]
+    },
+    "uncompilableMethods": [
+      "de.codecentric.hc.habit.api.doc.SwaggerConfig#apiInfo",
+      "de.codecentric.hc.habit.habits.Habit#from",
+      "de.codecentric.hc.habit.habits.HabitController#createHabit",
+      "de.codecentric.hc.habit.habits.HabitController#handleDatabaseException"
+    ],
+    "unresolvedDependencies": [
+      "\"net.lbruun.springboot:preliquibase-spring-boot-starter:$versions.preliquibase\" (dependency not readable from the Gradle build)",
+      "\"org.springdoc:springdoc-openapi-starter-webmvc-ui:$versions.springdoc\" (dependency not readable from the Gradle build)"
+    ],
+    "repository": {
+      "url": "https://github.com/codecentric/habitcentric",
+      "requested": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0"
+    }
+  },
+  "status": "partial",
+  "basePackage": "de.codecentric.hc.habit",
+  "profile": {
+    "selected": "layered",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "layered",
+      "score": 0.571,
+      "coverage": 0.571,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "1 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "1 repositories"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "no domain package"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 0 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "0 domain types with an identity held by no other"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "habits.."
+    ],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": {
+      "apiModelPackage": null,
+      "inPackage": "habits..",
+      "outPackage": null,
+      "portPackage": null,
+      "liquibaseChangelogs": null
+    }
+  },
+  "rules": [],
+  "classes": [
+    {
+      "class": "de.codecentric.hc.habit.habits.Habit",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "HabitRepository"
+        }
+      ]
+    },
+    {
+      "class": "de.codecentric.hc.habit.habits.HabitController",
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "class": "de.codecentric.hc.habit.habits.HabitRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "de.codecentric.hc.habit.habits.Habit"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Habit"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    }
+  ],
+  "open": [],
+  "typesInScope": 7,
+  "codeRoles": 0,
+  "findings": [],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 7,
+    "matching": 7,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

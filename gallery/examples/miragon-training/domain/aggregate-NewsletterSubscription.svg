@@ -1,0 +1,599 @@
+<svg version="1.1" baseProfile="full" width="3221.5" height="1090.0" viewBox="0 0 3221.5 1090" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;VO&gt; ValueObject]
+	[&lt;DC&gt; DomainCommand]
+	[&lt;AS&gt; ApplicationService]
+	[&lt;R&gt; Repository]
+	]
+	[&lt;LGS&gt; Layers |
+	d — Domain
+	app — Application
+	]
+	[&lt;LGS&gt; Modules |
+	e1tj — exercise-1-testing-java
+	]
+	]
+	// !!! io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command !!!
+	[&lt;DC&gt; ⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt; |
+	email: Email
+	name: Name
+	newsletterId: NewsletterId
+	]
+	// !!! io.miragon.example.application.service.newsletter.AbortSubscriptionService !!!
+	[&lt;AS&gt; ⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	+ void abort(SubscriptionId)
+	]
+	// !!! io.miragon.example.application.service.newsletter.ConfirmSubscriptionService !!!
+	[&lt;AS&gt; ⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	+ void confirm(SubscriptionId)
+	]
+	// !!! io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository !!!
+	[&lt;R&gt; ⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt; |
+	+ void delete(SubscriptionId)
+	+ NewsletterSubscription find(SubscriptionId)
+	+ void save(NewsletterSubscription)
+	+ NewsletterSubscription search(SubscriptionId)
+	]
+	// !!! io.miragon.example.application.service.newsletter.SendConfirmationMailService !!!
+	[&lt;AS&gt; ⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	+ void sendConfirmationMail(SubscriptionId)
+	]
+	// !!! io.miragon.example.application.service.newsletter.SendWelcomeMailService !!!
+	[&lt;AS&gt; ⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	+ void sendWelcomeMail(SubscriptionId)
+	]
+	// !!! io.miragon.example.application.service.newsletter.SubscribeToNewsletterService !!!
+	[&lt;AS&gt; ⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt; |
+	+ SubscriptionId subscribe(SubscribeToNewsletterUseCase.Command)
+	]
+	[&lt;AF&gt; NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;|
+	// !!! io.miragon.example.domain.NewsletterSubscription !!!
+	[&lt;AR&gt; ⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt; |
+	id: SubscriptionId
+	name: Name
+	email: Email
+	newsletter: NewsletterId
+	registrationDate: LocalDateTime
+	status: SubscriptionStatus
+	|
+	+ NewsletterSubscription abortRegistration()
+	+ NewsletterSubscription confirmRegistration()
+	]
+	// !!! io.miragon.example.domain.Email !!!
+	[&lt;VO&gt; ⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt; |
+	value: String
+	]
+	// !!! io.miragon.example.domain.Name !!!
+	[&lt;VO&gt; ⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt; |
+	value: String
+	]
+	[&lt;AR&gt;⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; name] - [&lt;VO&gt;⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;]
+	[&lt;AR&gt;⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; email] - [&lt;VO&gt;⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;]
+	]
+	[&lt;AS&gt;⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;]  -&gt; [&lt;R&gt;⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;]
+	[&lt;DC&gt;⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;]  --[&lt;label&gt; &lt;&lt;is processed by&gt;&gt; SubscribeToNewsletterService.subscribe] --&gt; [&lt;AS&gt;⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; NewsletterSubscription.abortRegistration, NewsletterSubscription.id] --&gt; [&lt;AF&gt; NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; NewsletterSubscription.confirmRegistration, NewsletterSubscription.id] --&gt; [&lt;AF&gt; NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; NewsletterSubscription.email] --&gt; [&lt;AF&gt; NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; NewsletterSubscription.email] --&gt; [&lt;AF&gt; NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;AS&gt;⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; NewsletterSubscription.id] --&gt; [&lt;AF&gt; NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;]
+	[&lt;R&gt;⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="1090.0" width="3221.5" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M302.2 384.0 L294.5 404 L1368.3442194762972 465.4428442707081 L1368.3 465.4 " fill="none"></path>
+					<path d="M1361.4 470.4 L1368.3 465.4 L1362.0 459.7 L1375.0 465.8 Z"></path>
+					<path d="M795.8 384.0 L673.25 404 L1368.3544766969342 459.49229581770464 L1368.4 459.5 " fill="none"></path>
+					<path d="M1361.3 464.3 L1368.4 459.5 L1362.1 453.6 L1375.0 460.0 Z"></path>
+					<path d="M1639.2 384.0 L1631.5 404 L1631.5 417.3333333333333 L1631.5 417.3 " fill="none"></path>
+					<path d="M1626.2 410.7 L1631.5 417.3 L1636.8 410.7 L1631.5 424.0 Z"></path>
+					<path d="M2065.0 384.0 L1961.25 404 L1881.5350439754227 422.4933863104781 L1881.5 422.5 " fill="none"></path>
+					<path d="M1886.8 415.8 L1881.5 422.5 L1889.2 426.2 L1875.0 424.0 Z"></path>
+					<path d="M2660.5 384.0 L2546.75 404 L1894.6435005184244 458.5054872552205 L1894.6 458.5 " fill="none"></path>
+					<path d="M1900.8 452.6 L1894.6 458.5 L1901.7 463.3 L1888.0 459.1 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2842.5 152.5 L2842.5 228 L2842.5 248 L2842.5 248.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2842.5 280.0 L2842.5 300 L2842.5 313.3333333333333 L2842.5 313.3 " fill="none"></path>
+					</g>
+					<path d="M2837.2 306.7 L2842.5 313.3 L2847.8 306.7 L2842.5 320.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M326.8 384.0 L334.5 404 L318.6830065359477 464.5 L318.7 464.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M314.5 496.5 L314.5 557 L1314.4455845104815 742.8537604718434 L1314.4 742.9 " fill="none"></path>
+					</g>
+					<path d="M1306.9 746.9 L1314.4 742.9 L1308.9 736.4 L1321.0 744.1 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1004.3 384.0 L1012 404 L996.1830065359477 464.5 L996.2 464.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M992.0 496.5 L992 557 L1314.7615063164003 678.6167313413579 L1314.8 678.6 " fill="none"></path>
+					</g>
+					<path d="M1306.6 681.3 L1314.8 678.6 L1310.4 671.3 L1321.0 681.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1817.5 384.0 L1921.25 404 L2277.1323529411766 464.5 L2277.1 464.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2319.1 496.5 L2121.75 557 L1987.8942806471985 627.7350266011083 L1987.9 627.7 " fill="none"></path>
+					</g>
+					<path d="M1991.3 619.9 L1987.9 627.7 L1996.3 629.3 L1982.0 630.8 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2400.7 384.0 L2506.75 404 L2399.5898692810456 464.5 L2399.6 464.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2428.9 496.5 L2647 557 L1988.4681895635558 721.3848868844364 L1988.5 721.4 " fill="none"></path>
+					</g>
+					<path d="M1993.6 714.6 L1988.5 721.4 L1996.2 724.9 L1982.0 723.0 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M2842.5 384.0 L2842.5 404 L2842.5 464.5 L2842.5 464.5 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M2842.5 496.5 L2842.5 557 L1988.52612555318 735.1801073048151 L1988.5 735.2 " fill="none"></path>
+					</g>
+					<path d="M1994.0 728.6 L1988.5 735.2 L1996.1 739.0 L1982.0 736.5 Z"></path>
+					<g stroke-dasharray="6 6">
+						<path d="M1631.5 537.0 L1631.5 557 L1632.5748346605512 570.3548206573499 L1632.6 570.4 " fill="none"></path>
+					</g>
+					<path d="M1626.7 564.1 L1632.6 570.4 L1637.4 563.3 L1633.1 577.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="1050.5" y="0.0" height="208.0" width="1429.0" data-name="Legend"></rect>
+							<path d="M1050.5 32.0 L2479.5 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(1050.5, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="706.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1050.5, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="882.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L882.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="433.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ValueObject">
+														<g fill="#FFFFCC" stroke="#33322E" data-name="ValueObject">
+															<rect x="175.0" y="0.0" height="32.0" width="112.0" data-name="ValueObject"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ValueObject" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ValueObject" data-compartment="0">
+																<text x="48.0" y="14.1" stroke="none" text-anchor="middle" data-name="ValueObject" data-compartment="0">ValueObject</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="DomainCommand">
+														<g fill="#FFB266" stroke="#33322E" data-name="DomainCommand">
+															<rect x="327.0" y="0.0" height="32.0" width="156.0" data-name="DomainCommand"></rect>
+														</g>
+														<g transform="translate(327, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainCommand" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainCommand" data-compartment="0">
+																<text x="70.0" y="14.1" stroke="none" text-anchor="middle" data-name="DomainCommand" data-compartment="0">DomainCommand</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="523.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(523, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="725.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(725, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="922.0" y="20.0" height="80.0" width="159.0" data-name="Layers"></rect>
+											<path d="M922.0 52.0 L1081.0 52.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(922, 20)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="71.5" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(922, 52)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">d — Domain</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">app — Application</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="1121.0" y="28.0" height="64.0" width="252.0" data-name="Modules"></rect>
+											<path d="M1121.0 60.0 L1373.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(1121, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="118.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(1121, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">e1tj — exercise-1-testing-java</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;">
+						<g fill="#FFB266" stroke="#33322E" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;">
+							<rect x="2519.5" y="55.5" height="97.0" width="646.0" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;"></rect>
+							<path d="M2519.5 87.5 L3165.5 87.5" fill="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2519.5, 55.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">
+								<text x="315.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2519.5, 87.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">email: Email</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">name: Name</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command &lt;&lt;DomainCommand&gt;&gt;" data-compartment="1">newsletterId: NewsletterId</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="54.5" y="320.0" height="64.0" width="520.0" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M54.5 352.0 L574.5 352.0" fill="none" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(54.5, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="252.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(54.5, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ AbortSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ void abort(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="722.5" y="320.0" height="64.0" width="539.0" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M722.5 352.0 L1261.5 352.0" fill="none" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(722.5, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="261.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(722.5, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ ConfirmSubscriptionUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ void confirm(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="1375.0" y="424.0" height="113.0" width="513.0" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M1375.0 456.0 L1888.0 456.0" fill="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1375, 424)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="248.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1375, 456)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ void delete(SubscriptionId)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ NewsletterSubscription find(SubscriptionId)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ void save(NewsletterSubscription)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦app:e1tj⟧ NewsletterSubscriptionRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ NewsletterSubscription search(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1375.0" y="320.0" height="64.0" width="553.0" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1375.0 352.0 L1928.0 352.0" fill="none" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1375, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="268.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1375, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SendConfirmationMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ void sendConfirmationMail(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1968.0" y="320.0" height="64.0" width="526.0" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1968.0 352.0 L2494.0 352.0" fill="none" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1968, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="255.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1968, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SendWelcomeMailUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ void sendWelcomeMail(SubscriptionId)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="2554.0" y="320.0" height="64.0" width="577.0" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M2554.0 352.0 L3131.0 352.0" fill="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(2554, 320)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="280.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2554, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦app:e1tj⟧ SubscribeToNewsletterUseCase &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ SubscriptionId subscribe(SubscribeToNewsletterUseCase.Command)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="1321.0" y="577.0" height="457.0" width="661.0" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M1321.0 609.0 L1637.0 609.0 L1653.0 593.0 L1653.0 577.0" fill="none" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1321, 577)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1321, 609)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<path d="M154.6 203.9 L142 213 L142 233 L142.0 233.0 " fill="none" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M165.2 202.8 L154.6 203.9 L159.0 194.1 L169.7 193.0 Z" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M142.0 265.0 L142 285 L142 305 L142.0 305.0 " fill="none" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<path d="M451.9 203.9 L464.5 213 L464.5 233 L464.5 233.0 " fill="none" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M447.5 194.1 L451.9 203.9 L441.3 202.8 L436.8 193.0 Z" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M464.5 265.0 L464.5 285 L464.5 305 L464.5 305.0 " fill="none" data-name="NewsletterSubscription &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="82.3" y="0.0" height="193.0" width="442.0" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M82.3 32.0 L524.3 32.0" fill="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;"></path>
+											<path d="M82.3 145.0 L524.3 145.0" fill="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(82.25, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="213.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(82.25, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: SubscriptionId</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">name: Name</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">email: Email</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">newsletter: NewsletterId</text>
+												<text x="0.0" y="78.9" stroke="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">registrationDate: LocalDateTime</text>
+												<text x="0.0" y="95.1" stroke="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">status: SubscriptionStatus</text>
+												
+											</g>
+										</g>
+										<g transform="translate(82.25, 145)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ NewsletterSubscription abortRegistration()</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦d:e1tj⟧ NewsletterSubscription &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ NewsletterSubscription confirmRegistration()</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;">
+										<g fill="#FFFFCC" stroke="#33322E" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;">
+											<rect x="324.0" y="305.0" height="64.0" width="281.0" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;"></rect>
+											<path d="M324.0 337.0 L605.0 337.0" fill="none" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;"></path>
+										</g>
+										<g transform="translate(324, 305)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+												<text x="132.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(324, 337)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦d:e1tj⟧ Email &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">value: String</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;">
+										<g fill="#FFFFCC" stroke="#33322E" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;">
+											<rect x="0.0" y="305.0" height="64.0" width="284.0" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;"></rect>
+											<path d="M0.0 337.0 L284.0 337.0" fill="none" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 305)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">
+												<text x="134.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="0">⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 337)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦d:e1tj⟧ Name &lt;&lt;ValueObject&gt;&gt;" data-compartment="1">value: String</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="name">
+										
+										<g transform="translate(112, 233)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="name" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="name" data-compartment="0">
+												<text x="22.0" y="14.1" stroke="none" text-anchor="middle" data-name="name" data-compartment="0">name</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="email">
+										
+										<g transform="translate(435.5, 233)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="email" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="email" data-compartment="0">
+												<text x="21.0" y="14.1" stroke="none" text-anchor="middle" data-name="email" data-compartment="0">email</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;is processed by&gt;&gt; SubscribeToNewsletterService.subscribe">
+						
+						<g transform="translate(2588, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;is processed by&gt;&gt; SubscribeToNewsletterService.subscribe" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;is processed by&gt;&gt; SubscribeToNewsletterService.subscribe" data-compartment="0">
+								<text x="246.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;is processed by&gt;&gt; SubscribeToNewsletterService.subscribe" data-compartment="0">&lt;&lt;is processed by&gt;&gt; SubscribeToNewsletterService.subscribe</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.abortRegistration, NewsletterSubscription.id">
+						
+						<g transform="translate(0, 464.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.abortRegistration, NewsletterSubscription.id" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.abortRegistration, NewsletterSubscription.id" data-compartment="0">
+								<text x="306.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.abortRegistration, NewsletterSubscription.id" data-compartment="0">&lt;&lt;calls&gt;&gt; NewsletterSubscription.abortRegistration, NewsletterSubscription.id</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.confirmRegistration, NewsletterSubscription.id">
+						
+						<g transform="translate(669, 464.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.confirmRegistration, NewsletterSubscription.id" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.confirmRegistration, NewsletterSubscription.id" data-compartment="0">
+								<text x="315.0" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.confirmRegistration, NewsletterSubscription.id" data-compartment="0">&lt;&lt;calls&gt;&gt; NewsletterSubscription.confirmRegistration, NewsletterSubscription.id</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.email">
+						
+						<g transform="translate(2208.75, 464.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.email" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.email" data-compartment="0">
+								<text x="154.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.email" data-compartment="0">&lt;&lt;calls&gt;&gt; NewsletterSubscription.email</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.id">
+						
+						<g transform="translate(2694, 464.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.id" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.id" data-compartment="0">
+								<text x="140.5" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; NewsletterSubscription.id" data-compartment="0">&lt;&lt;calls&gt;&gt; NewsletterSubscription.id</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

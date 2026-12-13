@@ -39,7 +39,18 @@ skinparam class {
   BackgroundColor<<Table>> #FFF2CC
   BackgroundColor<<ValueObject>> #FFFFCC
 }
-class "⟦rest:spr⟧ OwnerRestControllerV1" as C_OwnerRestControllerV1 <<PrimaryAdapter>>
+class "⟦rest:spr⟧ OwnerRestControllerV1" as C_OwnerRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +OwnerDto listOwners(lastName: String)
+  {method} +OwnerDto getOwner(ownerId: Integer)
+  {method} +OwnerDto addOwner(OwnerFieldsDto)
+  {method} +OwnerDto updateOwner(ownerId: Integer, OwnerFieldsDto)
+  {method} +OwnerDto deleteOwner(ownerId: Integer)
+  {method} +PetDto addPetToOwner(ownerId: Integer, PetFieldsDto)
+  {method} +ResponseEntity<Void> updateOwnersPet(ownerId: Integer, petId: Integer, PetFieldsDto)
+  {method} +VisitDto addVisitToOwner(ownerId: Integer, petId: Integer, VisitFieldsDto)
+  {method} +PetDto getOwnersPet(ownerId: Integer, petId: Integer)
+}
 class "⟦service:spr⟧ ClinicService" as C_ClinicService <<ApplicationService>> {
   --
   {method} +Pet findPetById(id: int)
@@ -74,22 +85,65 @@ class "⟦service:spr⟧ ClinicService" as C_ClinicService <<ApplicationService>
   {method} +void deleteSpecialty(Specialty)
   {method} +List<Specialty> findSpecialtiesByNameIn(Set<String>)
 }
-class "⟦rest:spr⟧ PetRestControllerV1" as C_PetRestControllerV1 <<PrimaryAdapter>>
-class "⟦rest:spr⟧ PetTypeRestControllerV1" as C_PetTypeRestControllerV1 <<PrimaryAdapter>>
+class "⟦rest:spr⟧ PetRestControllerV1" as C_PetRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +PetDto getPet(petId: Integer)
+  {method} +PetDto listPets()
+  {method} +PetDto updatePet(petId: Integer, PetDto)
+  {method} +PetDto deletePet(petId: Integer)
+}
+class "⟦rest:spr⟧ PetTypeRestControllerV1" as C_PetTypeRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +PetTypeDto listPetTypes()
+  {method} +PetTypeDto getPetType(petTypeId: Integer)
+  {method} +PetTypeDto addPetType(PetTypeFieldsDto)
+  {method} +PetTypeDto updatePetType(petTypeId: Integer, PetTypeDto)
+  {method} +PetTypeDto deletePetType(petTypeId: Integer)
+}
 class "⟦rest:spr⟧ RootRestControllerV1" as C_RootRestControllerV1 <<PrimaryAdapter>> {
   --
   {method} +void redirectToSwagger(HttpServletResponse)
 }
-class "⟦rest:spr⟧ SpecialtyRestControllerV1" as C_SpecialtyRestControllerV1 <<PrimaryAdapter>>
-class "⟦rest:spr⟧ UserRestControllerV1" as C_UserRestControllerV1 <<PrimaryAdapter>>
+class "⟦rest:spr⟧ SpecialtyRestControllerV1" as C_SpecialtyRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +SpecialtyDto listSpecialties()
+  {method} +SpecialtyDto getSpecialty(specialtyId: Integer)
+  {method} +SpecialtyDto addSpecialty(SpecialtyDto)
+  {method} +SpecialtyDto updateSpecialty(specialtyId: Integer, SpecialtyDto)
+  {method} +SpecialtyDto deleteSpecialty(specialtyId: Integer)
+}
+class "⟦rest:spr⟧ UserRestControllerV1" as C_UserRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +UserDto addUser(UserDto)
+}
 class "⟦service:spr⟧ UserService" as C_UserService <<ApplicationService>> {
   --
   {method} +void saveUser(User)
 }
-class "⟦rest:spr⟧ VetRestControllerV1" as C_VetRestControllerV1 <<PrimaryAdapter>>
-class "⟦rest:spr⟧ VisitRestControllerV1" as C_VisitRestControllerV1 <<PrimaryAdapter>>
-class "⟦rest:spr⟧ OwnerRestControllerV2" as C_OwnerRestControllerV2 <<PrimaryAdapter>>
-class "⟦rest:spr⟧ PetRestControllerV2" as C_PetRestControllerV2 <<PrimaryAdapter>>
+class "⟦rest:spr⟧ VetRestControllerV1" as C_VetRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +VetDto listVets()
+  {method} +VetDto getVet(vetId: Integer)
+  {method} +VetDto addVet(VetDto)
+  {method} +VetDto updateVet(vetId: Integer, VetDto)
+  {method} +VetDto deleteVet(vetId: Integer)
+}
+class "⟦rest:spr⟧ VisitRestControllerV1" as C_VisitRestControllerV1 <<PrimaryAdapter>> {
+  --
+  {method} +VisitDto listVisits()
+  {method} +VisitDto getVisit(visitId: Integer)
+  {method} +VisitDto addVisit(VisitDto)
+  {method} +VisitDto updateVisit(visitId: Integer, VisitFieldsDto)
+  {method} +VisitDto deleteVisit(visitId: Integer)
+}
+class "⟦rest:spr⟧ OwnerRestControllerV2" as C_OwnerRestControllerV2 <<PrimaryAdapter>> {
+  --
+  {method} +OwnerPageDto listOwnersPage(lastName: String, page: Integer, size: Integer)
+}
+class "⟦rest:spr⟧ PetRestControllerV2" as C_PetRestControllerV2 <<PrimaryAdapter>> {
+  --
+  {method} +PetPageDto listPetsPage(page: Integer, size: Integer)
+}
 C_OwnerRestControllerV1 --> C_ClinicService
 C_PetRestControllerV1 --> C_ClinicService
 C_PetTypeRestControllerV1 --> C_ClinicService
@@ -105,5 +159,5 @@ legend top left
 |<#EEE8D5> ApplicationService | rest — rest | spr — spring-petclinic-rest |
 |<#DAE8FC> PrimaryAdapter | service — service |  |
 endlegend
-right footer petclinic-rest 4.0.2 · dddlens 0.2.0
+right footer petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 @enduml

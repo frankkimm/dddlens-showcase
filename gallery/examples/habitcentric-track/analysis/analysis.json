@@ -1,0 +1,294 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.3.0-SNAPSHOT"
+  },
+  "application": {
+    "name": "habitcentric-track",
+    "version": "unspecified"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 19,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AllArgsConstructor": [
+        "de.codecentric.habitcentric.track.auth.AuthError",
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking",
+        "de.codecentric.habitcentric.track.habit.HabitTrackingError"
+      ],
+      "Builder": [
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse"
+      ],
+      "EqualsAndHashCode": [
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking"
+      ],
+      "Getter": [
+        "de.codecentric.habitcentric.track.auth.AuthError",
+        "de.codecentric.habitcentric.track.error.ApiErrorException",
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking",
+        "de.codecentric.habitcentric.track.habit.HabitTrackingError"
+      ],
+      "NoArgsConstructor": [
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking"
+      ],
+      "Setter": [
+        "de.codecentric.habitcentric.track.auth.UserIdArgumentResolver",
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking"
+      ],
+      "ToString": [
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking"
+      ],
+      "lombok": [
+        "de.codecentric.habitcentric.track.auth.AuthError",
+        "de.codecentric.habitcentric.track.auth.UserIdArgumentResolver",
+        "de.codecentric.habitcentric.track.error.ApiErrorException",
+        "de.codecentric.habitcentric.track.error.ApiErrorResponse",
+        "de.codecentric.habitcentric.track.habit.HabitTracking",
+        "de.codecentric.habitcentric.track.habit.HabitTrackingError"
+      ]
+    },
+    "uncompilableMethods": [
+      "de.codecentric.habitcentric.track.auth.AuthError#<init>",
+      "de.codecentric.habitcentric.track.auth.AuthError#getCode",
+      "de.codecentric.habitcentric.track.auth.AuthError#getDetailTemplate",
+      "de.codecentric.habitcentric.track.auth.AuthError#getStatusCode",
+      "de.codecentric.habitcentric.track.auth.AuthError#getTitle",
+      "de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#handle",
+      "de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#toResponse",
+      "de.codecentric.habitcentric.track.error.ApiErrorExceptionHandler#toResponseError",
+      "de.codecentric.habitcentric.track.error.ApiErrorResponse.Error#<init>",
+      "de.codecentric.habitcentric.track.habit.HabitTracking#from",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#<init>",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#getCode",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#getDetailTemplate",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#getStatusCode",
+      "de.codecentric.habitcentric.track.habit.HabitTrackingError#getTitle",
+      "de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler#handle"
+    ],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/codecentric/habitcentric",
+      "requested": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0"
+    }
+  },
+  "status": "partial",
+  "basePackage": "de.codecentric.habitcentric.track",
+  "profile": {
+    "selected": "layered",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "layered",
+      "score": 0.5,
+      "coverage": 0.5,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "1 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "1 repositories"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "no domain package"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 0 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "0 domain types with an identity held by no other"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "habit.."
+    ],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": {
+      "apiModelPackage": null,
+      "inPackage": "habit..",
+      "outPackage": null,
+      "portPackage": null,
+      "liquibaseChangelogs": null
+    }
+  },
+  "rules": [],
+  "classes": [
+    {
+      "class": "de.codecentric.habitcentric.track.habit.HabitTracking",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "HabitTrackingRepository"
+        }
+      ]
+    },
+    {
+      "class": "de.codecentric.habitcentric.track.habit.HabitTracking$Id",
+      "roles": [
+        "IDENTITY"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Embeddable"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "embedded id"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "embedded in",
+          "detail": "HabitTracking"
+        }
+      ]
+    },
+    {
+      "class": "de.codecentric.habitcentric.track.habit.HabitTrackingController",
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "details": {},
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound interface"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "class": "de.codecentric.habitcentric.track.habit.HabitTrackingRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "de.codecentric.habitcentric.track.habit.HabitTracking"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "HabitTracking"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    }
+  ],
+  "open": [
+    "de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler"
+  ],
+  "typesInScope": 7,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler",
+      "arguments": [
+        "de.codecentric.habitcentric.track.habit.validation.ConstraintViolationExceptionHandler"
+      ]
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 8,
+    "matching": 8,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

@@ -1,0 +1,2341 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.3.0-SNAPSHOT",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "argocd",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "backstage",
+        "kind": "catalog",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "helm",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "istio",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-zeebe",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "kubernetes",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "openshift",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "process-zeebe",
+        "kind": "process-model",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "io.camunda.demo",
+    "version": "1.0.0-SNAPSHOT",
+    "scope": [
+      "model..",
+      "repositories..",
+      "services.."
+    ],
+    "ignoredPackages": [],
+    "revision": {
+      "commit": "8ad8f15798ecc64bd695a17d9519ba548b9a18a0",
+      "dirty": false,
+      "repository": "https://github.com/saig0/ccon-2026-cpt-demo"
+    },
+    "code": {
+      "files": 34,
+      "lines": 1346,
+      "largest": [
+        {
+          "type": "io.camunda.demo.model.Order",
+          "lines": 142
+        },
+        {
+          "type": "io.camunda.demo.model.Customer",
+          "lines": 133
+        },
+        {
+          "type": "io.camunda.demo.services.OrderDatabaseService",
+          "lines": 126
+        },
+        {
+          "type": "io.camunda.demo.model.Robot",
+          "lines": 116
+        },
+        {
+          "type": "io.camunda.demo.model.OrderItem",
+          "lines": 79
+        }
+      ]
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 34,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/saig0/ccon-2026-cpt-demo",
+      "requested": "8ad8f15798ecc64bd695a17d9519ba548b9a18a0",
+      "commit": "8ad8f15798ecc64bd695a17d9519ba548b9a18a0"
+    }
+  },
+  "types": [
+    {
+      "name": "io.camunda.demo.model.Customer",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Customer]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "id": "java.lang.Long",
+        "name": "java.lang.String",
+        "email": "java.lang.String",
+        "addressStreet": "java.lang.String",
+        "addressCity": "java.lang.String",
+        "addressCountry": "java.lang.String",
+        "paymentMethod": "java.lang.String",
+        "paymentReference": "java.lang.String",
+        "canBuyRobots": "boolean",
+        "canBuySecurityRobots": "boolean",
+        "orders": "io.camunda.demo.model.Order"
+      }
+    },
+    {
+      "name": "io.camunda.demo.model.KnowledgeBaseEntry",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.KnowledgeBaseEntry]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "id": "java.lang.Long",
+        "problem": "java.lang.String",
+        "keywords": "java.lang.String",
+        "solution": "java.lang.String"
+      }
+    },
+    {
+      "name": "io.camunda.demo.model.Order",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Order]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "id": "java.lang.Long",
+        "customer": "io.camunda.demo.model.Customer",
+        "orderDate": "java.time.LocalDate",
+        "shipmentAddressStreet": "java.lang.String",
+        "shipmentAddressCity": "java.lang.String",
+        "shipmentAddressCountry": "java.lang.String",
+        "estimatedDeliveryDate": "java.time.LocalDate",
+        "paymentDate": "java.time.LocalDate",
+        "status": "io.camunda.demo.model.OrderStatus",
+        "paymentAmount": "java.math.BigDecimal",
+        "items": "io.camunda.demo.model.OrderItem"
+      }
+    },
+    {
+      "name": "io.camunda.demo.model.OrderItem",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "ENTITY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.OrderItem]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "id": "java.lang.Long",
+        "order": "io.camunda.demo.model.Order",
+        "robot": "io.camunda.demo.model.Robot",
+        "upgrade": "io.camunda.demo.model.Upgrade",
+        "quantity": "int"
+      }
+    },
+    {
+      "name": "io.camunda.demo.model.OrderStatus",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "ccon-2026-cpt-demo"
+      }
+    },
+    {
+      "name": "io.camunda.demo.model.Robot",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Robot]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "id": "java.lang.Long",
+        "modelId": "java.lang.String",
+        "modelVersion": "java.lang.String",
+        "name": "java.lang.String",
+        "description": "java.lang.String",
+        "intent": "io.camunda.demo.model.RobotIntent",
+        "price": "java.math.BigDecimal",
+        "compatibleUpgrades": "io.camunda.demo.model.Upgrade"
+      }
+    },
+    {
+      "name": "io.camunda.demo.model.RobotIntent",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "ccon-2026-cpt-demo"
+      }
+    },
+    {
+      "name": "io.camunda.demo.model.Upgrade",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[model.Upgrade]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "model",
+          "abbreviation": "model"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "id": "java.lang.Long",
+        "name": "java.lang.String",
+        "description": "java.lang.String",
+        "price": "java.math.BigDecimal"
+      }
+    },
+    {
+      "name": "io.camunda.demo.repositories.CustomerRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repositories.CustomerRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.camunda.demo.model.Customer"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repositories",
+          "abbreviation": "repositories"
+        },
+        "module": "ccon-2026-cpt-demo"
+      }
+    },
+    {
+      "name": "io.camunda.demo.repositories.KnowledgeBaseRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repositories.KnowledgeBaseRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.camunda.demo.model.KnowledgeBaseEntry"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repositories",
+          "abbreviation": "repositories"
+        },
+        "module": "ccon-2026-cpt-demo"
+      }
+    },
+    {
+      "name": "io.camunda.demo.repositories.OrderRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repositories.OrderRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.camunda.demo.model.Order"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repositories",
+          "abbreviation": "repositories"
+        },
+        "module": "ccon-2026-cpt-demo"
+      }
+    },
+    {
+      "name": "io.camunda.demo.repositories.RobotRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repositories.RobotRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.camunda.demo.model.Robot"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repositories",
+          "abbreviation": "repositories"
+        },
+        "module": "ccon-2026-cpt-demo"
+      }
+    },
+    {
+      "name": "io.camunda.demo.repositories.UpgradeRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[repositories.UpgradeRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.camunda.demo.model.Upgrade"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "repositories",
+          "abbreviation": "repositories"
+        },
+        "module": "ccon-2026-cpt-demo"
+      }
+    },
+    {
+      "name": "io.camunda.demo.services.CustomerDatabaseService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "services",
+          "abbreviation": "services"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "customerRepository": "io.camunda.demo.repositories.CustomerRepository"
+      }
+    },
+    {
+      "name": "io.camunda.demo.services.KnowledgeBaseService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "services",
+          "abbreviation": "services"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "knowledgeBaseRepository": "io.camunda.demo.repositories.KnowledgeBaseRepository"
+      }
+    },
+    {
+      "name": "io.camunda.demo.services.OrderDatabaseService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "services",
+          "abbreviation": "services"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "orderRepository": "io.camunda.demo.repositories.OrderRepository",
+        "customerRepository": "io.camunda.demo.repositories.CustomerRepository",
+        "robotRepository": "io.camunda.demo.repositories.RobotRepository",
+        "upgradeRepository": "io.camunda.demo.repositories.UpgradeRepository"
+      }
+    },
+    {
+      "name": "io.camunda.demo.services.ProductCatalogService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "CONVENTION",
+            "ref": "profileRules:layered",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "services",
+          "abbreviation": "services"
+        },
+        "module": "ccon-2026-cpt-demo"
+      },
+      "fields": {
+        "robotRepository": "io.camunda.demo.repositories.RobotRepository",
+        "upgradeRepository": "io.camunda.demo.repositories.UpgradeRepository"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "io.camunda.demo.model.Order",
+      "to": "io.camunda.demo.model.OrderItem",
+      "kind": "CONTAINS",
+      "label": "items",
+      "cardinality": "MANY"
+    },
+    {
+      "from": "io.camunda.demo.repositories.CustomerRepository",
+      "to": "io.camunda.demo.model.Customer",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.repositories.KnowledgeBaseRepository",
+      "to": "io.camunda.demo.model.KnowledgeBaseEntry",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.repositories.OrderRepository",
+      "to": "io.camunda.demo.model.Order",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.repositories.RobotRepository",
+      "to": "io.camunda.demo.model.Robot",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.repositories.UpgradeRepository",
+      "to": "io.camunda.demo.model.Upgrade",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.services.CustomerDatabaseService",
+      "to": "io.camunda.demo.repositories.CustomerRepository",
+      "kind": "USES",
+      "label": "customerRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.services.KnowledgeBaseService",
+      "to": "io.camunda.demo.repositories.KnowledgeBaseRepository",
+      "kind": "USES",
+      "label": "knowledgeBaseRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.services.OrderDatabaseService",
+      "to": "io.camunda.demo.repositories.CustomerRepository",
+      "kind": "USES",
+      "label": "customerRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.services.OrderDatabaseService",
+      "to": "io.camunda.demo.repositories.OrderRepository",
+      "kind": "USES",
+      "label": "orderRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.services.OrderDatabaseService",
+      "to": "io.camunda.demo.repositories.RobotRepository",
+      "kind": "USES",
+      "label": "robotRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.services.OrderDatabaseService",
+      "to": "io.camunda.demo.repositories.UpgradeRepository",
+      "kind": "USES",
+      "label": "upgradeRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.services.ProductCatalogService",
+      "to": "io.camunda.demo.repositories.RobotRepository",
+      "kind": "USES",
+      "label": "robotRepository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.camunda.demo.services.ProductCatalogService",
+      "to": "io.camunda.demo.repositories.UpgradeRepository",
+      "kind": "USES",
+      "label": "upgradeRepository",
+      "cardinality": "ONE"
+    }
+  ],
+  "findings": [
+    {
+      "category": "PROCESS_STEP_WITHOUT_CODE",
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Step Analyse conversation of process Customer support agent has the work type io.camunda.agenticai:aiagent:1, but no code performs it."
+    },
+    {
+      "category": "PROCESS_STEP_WITHOUT_CODE",
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Step Customer support agent of process Customer support agent has the work type io.camunda.agenticai:aiagent-job-worker:1, but no code performs it."
+    },
+    {
+      "category": "PROCESS_STEP_WITHOUT_CODE",
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Step Inform user about escalation of process Customer support agent has the work type send-chat-message, but no code performs it."
+    },
+    {
+      "category": "PROCESS_STEP_WITHOUT_CODE",
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Step Report error to user of process Customer support agent has the work type send-chat-message, but no code performs it."
+    },
+    {
+      "category": "PROCESS_STEP_WITHOUT_CODE",
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Step Send agent reply of process Customer support agent has the work type send-chat-message, but no code performs it."
+    },
+    {
+      "category": "MESSAGE_WITHOUT_SENDER",
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Process Customer support agent waits for message user-message, but no code sends it."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.camunda.demo.services.CustomerDatabaseService",
+      "message": "Use case CustomerDatabaseService: the chain ends at CustomerRepository (port without adapter)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.camunda.demo.services.KnowledgeBaseService",
+      "message": "Use case KnowledgeBaseService: the chain ends at KnowledgeBaseRepository (port without adapter)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.camunda.demo.services.OrderDatabaseService",
+      "message": "Use case OrderDatabaseService: the chain ends at CustomerRepository (port without adapter)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.camunda.demo.services.OrderDatabaseService",
+      "message": "Use case OrderDatabaseService: the chain ends at OrderRepository (port without adapter)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.camunda.demo.services.OrderDatabaseService",
+      "message": "Use case OrderDatabaseService: the chain ends at RobotRepository (port without adapter)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.camunda.demo.services.OrderDatabaseService",
+      "message": "Use case OrderDatabaseService: the chain ends at UpgradeRepository (port without adapter)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.camunda.demo.services.ProductCatalogService",
+      "message": "Use case ProductCatalogService: the chain ends at RobotRepository (port without adapter)."
+    },
+    {
+      "category": "USE_CASE_CHAIN_OPEN",
+      "code": "DDDLENS-117",
+      "severity": "INFO",
+      "type": "io.camunda.demo.services.ProductCatalogService",
+      "message": "Use case ProductCatalogService: the chain ends at UpgradeRepository (port without adapter)."
+    },
+    {
+      "category": "PROCESS_ERROR_UNUSED",
+      "code": "DDDLENS-145",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent declares error AGENT_ERROR, but no code throws it."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable city, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable conversation_outcome, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable conversation_summary, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable country, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable customerId, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable final_judge_agent, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable items, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable orderItems, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable paymentAmount, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable properties, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable quantity, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable recommendation, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable robotId, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable shipmentAddress, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable street, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable toolCall, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable type, which neither the code nor the model sets."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Customer support agent reads variable upgradeId, which neither the code nor the model sets."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "io.camunda.demo.workers.ChargePaymentMethodWorker",
+        "apis": [],
+        "services": [
+          "io.camunda.demo.services.OrderDatabaseService"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.camunda.demo.workers.CreateOrderWorker",
+        "apis": [],
+        "services": [
+          "io.camunda.demo.services.OrderDatabaseService"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.camunda.demo.workers.KnowledgeBaseWorker",
+        "apis": [],
+        "services": [
+          "io.camunda.demo.services.KnowledgeBaseService"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.camunda.demo.workers.LoadCustomerDataWorker",
+        "apis": [],
+        "services": [
+          "io.camunda.demo.services.CustomerDatabaseService"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.camunda.demo.workers.LoadProductCatalogWorker",
+        "apis": [],
+        "services": [
+          "io.camunda.demo.services.ProductCatalogService"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.camunda.demo.workers.PrepareShippingWorker",
+        "apis": [],
+        "services": [
+          "io.camunda.demo.services.OrderDatabaseService"
+        ],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [],
+    "persistence": {
+      "entities": [],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "useCases": [
+    {
+      "entry": "io.camunda.demo.services.CustomerDatabaseService",
+      "entryKind": "SERVICE",
+      "kind": "READ",
+      "participants": [
+        {
+          "type": "io.camunda.demo.workers.LoadCustomerDataWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.camunda.demo.services.CustomerDatabaseService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.repositories.CustomerRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.camunda.demo.model.Customer",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [],
+      "openEnds": [
+        {
+          "at": "io.camunda.demo.repositories.CustomerRepository",
+          "reason": "PORT_WITHOUT_ADAPTER"
+        }
+      ],
+      "edges": [
+        {
+          "from": "io.camunda.demo.services.CustomerDatabaseService",
+          "to": "io.camunda.demo.repositories.CustomerRepository"
+        },
+        {
+          "from": "io.camunda.demo.workers.LoadCustomerDataWorker",
+          "to": "io.camunda.demo.services.CustomerDatabaseService"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.camunda.demo.services.CustomerDatabaseService",
+          "method": "findAllCustomers",
+          "to": "io.camunda.demo.repositories.CustomerRepository",
+          "called": "findAll",
+          "line": 27
+        },
+        {
+          "from": "io.camunda.demo.services.CustomerDatabaseService",
+          "method": "findCustomerById",
+          "to": "io.camunda.demo.repositories.CustomerRepository",
+          "called": "findById",
+          "line": 32
+        },
+        {
+          "from": "io.camunda.demo.services.CustomerDatabaseService",
+          "method": "findCustomerByName",
+          "to": "io.camunda.demo.repositories.CustomerRepository",
+          "called": "findByName",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "entry": "io.camunda.demo.services.KnowledgeBaseService",
+      "entryKind": "SERVICE",
+      "kind": "READ",
+      "participants": [
+        {
+          "type": "io.camunda.demo.workers.KnowledgeBaseWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.camunda.demo.services.KnowledgeBaseService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.repositories.KnowledgeBaseRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.camunda.demo.model.KnowledgeBaseEntry",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [],
+      "openEnds": [
+        {
+          "at": "io.camunda.demo.repositories.KnowledgeBaseRepository",
+          "reason": "PORT_WITHOUT_ADAPTER"
+        }
+      ],
+      "edges": [
+        {
+          "from": "io.camunda.demo.services.KnowledgeBaseService",
+          "to": "io.camunda.demo.repositories.KnowledgeBaseRepository"
+        },
+        {
+          "from": "io.camunda.demo.workers.KnowledgeBaseWorker",
+          "to": "io.camunda.demo.services.KnowledgeBaseService"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.camunda.demo.services.KnowledgeBaseService",
+          "method": "findAll",
+          "to": "io.camunda.demo.repositories.KnowledgeBaseRepository",
+          "called": "findAll",
+          "line": 26
+        },
+        {
+          "from": "io.camunda.demo.services.KnowledgeBaseService",
+          "method": "findByKeyword",
+          "to": "io.camunda.demo.repositories.KnowledgeBaseRepository",
+          "called": "findByKeyword",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "entry": "io.camunda.demo.services.OrderDatabaseService",
+      "entryKind": "SERVICE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.camunda.demo.workers.ChargePaymentMethodWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.camunda.demo.workers.CreateOrderWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.camunda.demo.workers.PrepareShippingWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.camunda.demo.services.OrderDatabaseService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.model.Order",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.model.OrderItem",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.repositories.CustomerRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.repositories.OrderRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.repositories.RobotRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.repositories.UpgradeRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.camunda.demo.model.Customer",
+          "access": "READ"
+        },
+        {
+          "aggregate": "io.camunda.demo.model.Order",
+          "access": "WRITE"
+        },
+        {
+          "aggregate": "io.camunda.demo.model.Robot",
+          "access": "READ"
+        },
+        {
+          "aggregate": "io.camunda.demo.model.Upgrade",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [],
+      "openEnds": [
+        {
+          "at": "io.camunda.demo.repositories.CustomerRepository",
+          "reason": "PORT_WITHOUT_ADAPTER"
+        },
+        {
+          "at": "io.camunda.demo.repositories.OrderRepository",
+          "reason": "PORT_WITHOUT_ADAPTER"
+        },
+        {
+          "at": "io.camunda.demo.repositories.RobotRepository",
+          "reason": "PORT_WITHOUT_ADAPTER"
+        },
+        {
+          "at": "io.camunda.demo.repositories.UpgradeRepository",
+          "reason": "PORT_WITHOUT_ADAPTER"
+        }
+      ],
+      "edges": [
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "to": "io.camunda.demo.model.Order"
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "to": "io.camunda.demo.model.OrderItem"
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "to": "io.camunda.demo.repositories.CustomerRepository"
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "to": "io.camunda.demo.repositories.OrderRepository"
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "to": "io.camunda.demo.repositories.RobotRepository"
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "to": "io.camunda.demo.repositories.UpgradeRepository"
+        },
+        {
+          "from": "io.camunda.demo.workers.ChargePaymentMethodWorker",
+          "to": "io.camunda.demo.services.OrderDatabaseService"
+        },
+        {
+          "from": "io.camunda.demo.workers.CreateOrderWorker",
+          "to": "io.camunda.demo.services.OrderDatabaseService"
+        },
+        {
+          "from": "io.camunda.demo.workers.PrepareShippingWorker",
+          "to": "io.camunda.demo.services.OrderDatabaseService"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "chargePaymentMethod",
+          "to": "io.camunda.demo.model.Order",
+          "called": "setPaymentDate",
+          "line": 116
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "chargePaymentMethod",
+          "to": "io.camunda.demo.model.Order",
+          "called": "setStatus",
+          "line": 117
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "createOrder",
+          "to": "io.camunda.demo.model.Order",
+          "called": "<init>",
+          "line": 68
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "createOrder",
+          "to": "io.camunda.demo.model.Order",
+          "called": "getItems",
+          "line": 97
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "prepareShipping",
+          "to": "io.camunda.demo.model.Order",
+          "called": "setEstimatedDeliveryDate",
+          "line": 134
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "prepareShipping",
+          "to": "io.camunda.demo.model.Order",
+          "called": "setStatus",
+          "line": 135
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "createOrder",
+          "to": "io.camunda.demo.model.OrderItem",
+          "called": "<init>",
+          "line": 86
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "createOrder",
+          "to": "io.camunda.demo.repositories.CustomerRepository",
+          "called": "findById",
+          "line": 59
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "chargePaymentMethod",
+          "to": "io.camunda.demo.repositories.OrderRepository",
+          "called": "findById",
+          "line": 113
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "chargePaymentMethod",
+          "to": "io.camunda.demo.repositories.OrderRepository",
+          "called": "save",
+          "line": 118
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "createOrder",
+          "to": "io.camunda.demo.repositories.OrderRepository",
+          "called": "save",
+          "line": 100
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "prepareShipping",
+          "to": "io.camunda.demo.repositories.OrderRepository",
+          "called": "findById",
+          "line": 131
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "prepareShipping",
+          "to": "io.camunda.demo.repositories.OrderRepository",
+          "called": "save",
+          "line": 136
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "createOrder",
+          "to": "io.camunda.demo.repositories.RobotRepository",
+          "called": "findById",
+          "line": 81
+        },
+        {
+          "from": "io.camunda.demo.services.OrderDatabaseService",
+          "method": "createOrder",
+          "to": "io.camunda.demo.repositories.UpgradeRepository",
+          "called": "findById",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "entry": "io.camunda.demo.services.ProductCatalogService",
+      "entryKind": "SERVICE",
+      "kind": "READ",
+      "participants": [
+        {
+          "type": "io.camunda.demo.workers.LoadProductCatalogWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.camunda.demo.services.ProductCatalogService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.repositories.RobotRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.camunda.demo.repositories.UpgradeRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.camunda.demo.model.Robot",
+          "access": "READ"
+        },
+        {
+          "aggregate": "io.camunda.demo.model.Upgrade",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [],
+      "openEnds": [
+        {
+          "at": "io.camunda.demo.repositories.RobotRepository",
+          "reason": "PORT_WITHOUT_ADAPTER"
+        },
+        {
+          "at": "io.camunda.demo.repositories.UpgradeRepository",
+          "reason": "PORT_WITHOUT_ADAPTER"
+        }
+      ],
+      "edges": [
+        {
+          "from": "io.camunda.demo.services.ProductCatalogService",
+          "to": "io.camunda.demo.repositories.RobotRepository"
+        },
+        {
+          "from": "io.camunda.demo.services.ProductCatalogService",
+          "to": "io.camunda.demo.repositories.UpgradeRepository"
+        },
+        {
+          "from": "io.camunda.demo.workers.LoadProductCatalogWorker",
+          "to": "io.camunda.demo.services.ProductCatalogService"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.camunda.demo.services.ProductCatalogService",
+          "method": "findAllRobots",
+          "to": "io.camunda.demo.repositories.RobotRepository",
+          "called": "findAll",
+          "line": 33
+        },
+        {
+          "from": "io.camunda.demo.services.ProductCatalogService",
+          "method": "findRobotById",
+          "to": "io.camunda.demo.repositories.RobotRepository",
+          "called": "findById",
+          "line": 48
+        },
+        {
+          "from": "io.camunda.demo.services.ProductCatalogService",
+          "method": "findRobotsByIntent",
+          "to": "io.camunda.demo.repositories.RobotRepository",
+          "called": "findByIntent",
+          "line": 38
+        },
+        {
+          "from": "io.camunda.demo.services.ProductCatalogService",
+          "method": "findRobotsByModelId",
+          "to": "io.camunda.demo.repositories.RobotRepository",
+          "called": "findByModelId",
+          "line": 43
+        },
+        {
+          "from": "io.camunda.demo.services.ProductCatalogService",
+          "method": "findAllUpgrades",
+          "to": "io.camunda.demo.repositories.UpgradeRepository",
+          "called": "findAll",
+          "line": 53
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-OrderDatabase",
+      "title": "Sequence OrderDatabase",
+      "subject": "io.camunda.demo.services.OrderDatabaseService",
+      "plantUml": "sequences/sequence-OrderDatabase.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_OVERVIEW",
+      "id": "overview",
+      "title": "Overview",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Customer",
+      "title": "Aggregate Customer",
+      "subject": "io.camunda.demo.model.Customer",
+      "nomnoml": "domain/aggregate-Customer.svg",
+      "plantUml": "domain/aggregate-Customer.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-KnowledgeBaseEntry",
+      "title": "Aggregate KnowledgeBaseEntry",
+      "subject": "io.camunda.demo.model.KnowledgeBaseEntry",
+      "nomnoml": "domain/aggregate-KnowledgeBaseEntry.svg",
+      "plantUml": "domain/aggregate-KnowledgeBaseEntry.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Order",
+      "title": "Aggregate Order",
+      "subject": "io.camunda.demo.model.Order",
+      "nomnoml": "domain/aggregate-Order.svg",
+      "plantUml": "domain/aggregate-Order.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Robot",
+      "title": "Aggregate Robot",
+      "subject": "io.camunda.demo.model.Robot",
+      "nomnoml": "domain/aggregate-Robot.svg",
+      "plantUml": "domain/aggregate-Robot.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-Upgrade",
+      "title": "Aggregate Upgrade",
+      "subject": "io.camunda.demo.model.Upgrade",
+      "nomnoml": "domain/aggregate-Upgrade.svg",
+      "plantUml": "domain/aggregate-Upgrade.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-CustomerDatabaseService",
+      "title": "Use case CustomerDatabaseService",
+      "subject": "io.camunda.demo.services.CustomerDatabaseService",
+      "nomnoml": "use-cases/use-case-CustomerDatabaseService.svg",
+      "plantUml": "use-cases/use-case-CustomerDatabaseService.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-KnowledgeBaseService",
+      "title": "Use case KnowledgeBaseService",
+      "subject": "io.camunda.demo.services.KnowledgeBaseService",
+      "nomnoml": "use-cases/use-case-KnowledgeBaseService.svg",
+      "plantUml": "use-cases/use-case-KnowledgeBaseService.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-OrderDatabaseService",
+      "title": "Use case OrderDatabaseService",
+      "subject": "io.camunda.demo.services.OrderDatabaseService",
+      "nomnoml": "use-cases/use-case-OrderDatabaseService.svg",
+      "plantUml": "use-cases/use-case-OrderDatabaseService.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-ProductCatalogService",
+      "title": "Use case ProductCatalogService",
+      "subject": "io.camunda.demo.services.ProductCatalogService",
+      "nomnoml": "use-cases/use-case-ProductCatalogService.svg",
+      "plantUml": "use-cases/use-case-ProductCatalogService.plantuml.svg"
+    }
+  ],
+  "processes": {
+    "processes": [
+      {
+        "id": "customer-support-agent-process",
+        "name": "Customer support agent",
+        "executable": true,
+        "deployed": true,
+        "deployedBy": [
+          "ccon-cpt-demo"
+        ],
+        "versions": [
+          {
+            "path": "bpmn/customer-support-agent.bpmn",
+            "application": "ccon-cpt-demo",
+            "file": "processes/customer-support-agent-process.bpmn",
+            "deployed": true,
+            "layout": true,
+            "elements": [
+              {
+                "id": "customer-support-agent",
+                "name": "Customer support agent",
+                "kind": "sub-process",
+                "workType": "io.camunda.agenticai:aiagent-job-worker:1",
+                "retries": "3",
+                "reads": [
+                  "userName",
+                  "userRequest"
+                ],
+                "writes": [
+                  "customer_support_agent"
+                ],
+                "line": 4
+              },
+              {
+                "id": "load-customer-data",
+                "name": "Load customer data",
+                "kind": "service-task",
+                "parent": "customer-support-agent",
+                "workType": "load-customer-data",
+                "reads": [
+                  "toolCall"
+                ],
+                "writes": [
+                  "toolCallResult"
+                ],
+                "line": 40,
+                "bindings": [
+                  {
+                    "application": "ccon-cpt-demo",
+                    "type": "io.camunda.demo.workers.LoadCustomerDataWorker",
+                    "method": "loadCustomerData",
+                    "line": 37,
+                    "workType": "load-customer-data",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "load-product-catalog",
+                "name": "Load product catalog",
+                "kind": "service-task",
+                "parent": "customer-support-agent",
+                "workType": "load-product-catalog",
+                "writes": [
+                  "toolCallResult"
+                ],
+                "line": 50,
+                "bindings": [
+                  {
+                    "application": "ccon-cpt-demo",
+                    "type": "io.camunda.demo.workers.LoadProductCatalogWorker",
+                    "method": "loadProductCatalog",
+                    "line": 27,
+                    "workType": "load-product-catalog",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "search-knowledge-base",
+                "name": "Search knowledge base",
+                "kind": "service-task",
+                "parent": "customer-support-agent",
+                "workType": "search-knowledge-base",
+                "reads": [
+                  "toolCall"
+                ],
+                "writes": [
+                  "toolCallResult"
+                ],
+                "line": 59,
+                "bindings": [
+                  {
+                    "application": "ccon-cpt-demo",
+                    "type": "io.camunda.demo.workers.KnowledgeBaseWorker",
+                    "method": "searchKnowledgeBase",
+                    "line": 37,
+                    "workType": "search-knowledge-base",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "Event_08njjqe",
+                "name": "Human escalation",
+                "kind": "intermediate-throw-event",
+                "eventDefinition": "escalation",
+                "parent": "customer-support-agent",
+                "line": 69
+              },
+              {
+                "id": "send-agent-reply",
+                "name": "Send agent reply",
+                "kind": "service-task",
+                "parent": "customer-support-agent",
+                "workType": "send-chat-message",
+                "reads": [
+                  "toolCall"
+                ],
+                "writes": [
+                  "conversation"
+                ],
+                "line": 73
+              },
+              {
+                "id": "user-message-received",
+                "name": "User message received",
+                "kind": "intermediate-catch-event",
+                "eventDefinition": "message",
+                "parent": "customer-support-agent",
+                "message": "Message_06m1mqc",
+                "writes": [
+                  "conversation",
+                  "toolCallResult"
+                ],
+                "line": 84
+              },
+              {
+                "id": "inform-user-about-escalation",
+                "name": "Inform user about escalation",
+                "kind": "service-task",
+                "parent": "customer-support-agent",
+                "workType": "send-chat-message",
+                "reads": [
+                  "toolCall"
+                ],
+                "line": 95
+              },
+              {
+                "id": "calculate-discount",
+                "name": "Calculate discount",
+                "kind": "business-rule-task",
+                "parent": "customer-support-agent",
+                "decision": "discount",
+                "reads": [
+                  "toolCall"
+                ],
+                "writes": [
+                  "toolCallResult"
+                ],
+                "line": 106
+              },
+              {
+                "id": "order-items",
+                "name": "Order items",
+                "kind": "call-activity",
+                "parent": "customer-support-agent",
+                "calledProcess": "order-process",
+                "reads": [
+                  "city",
+                  "country",
+                  "customerId",
+                  "items",
+                  "orderItems",
+                  "paymentAmount",
+                  "properties",
+                  "quantity",
+                  "robotId",
+                  "shipmentAddress",
+                  "street",
+                  "toolCall",
+                  "type",
+                  "upgradeId"
+                ],
+                "writes": [
+                  "toolCallResult"
+                ],
+                "line": 117
+              },
+              {
+                "id": "StartEvent_1",
+                "name": "New conversation",
+                "kind": "start-event",
+                "writes": [
+                  "agent_context",
+                  "conversation",
+                  "conversationId",
+                  "userName",
+                  "userRequest"
+                ],
+                "line": 129
+              },
+              {
+                "id": "Event_0awr7ai",
+                "name": "Human escalation",
+                "kind": "boundary-event",
+                "eventDefinition": "escalation",
+                "attachedTo": "customer-support-agent",
+                "writes": [
+                  "customer_support_agent"
+                ],
+                "line": 141
+              },
+              {
+                "id": "Event_0wq1cjd",
+                "name": "Agent error",
+                "kind": "boundary-event",
+                "eventDefinition": "error",
+                "attachedTo": "customer-support-agent",
+                "error": "Error_05qvyqa",
+                "writes": [
+                  "customer_support_agent"
+                ],
+                "line": 150
+              },
+              {
+                "id": "Event_0nnnt3i",
+                "name": "After 15 minutes",
+                "kind": "boundary-event",
+                "eventDefinition": "timer",
+                "attachedTo": "customer-support-agent",
+                "timer": {
+                  "kind": "duration",
+                  "expression": "PT15M"
+                },
+                "writes": [
+                  "customer_support_agent"
+                ],
+                "line": 159
+              },
+              {
+                "id": "analyze-conversation",
+                "name": "Analyse conversation",
+                "kind": "service-task",
+                "workType": "io.camunda.agenticai:aiagent:1",
+                "retries": "3",
+                "reads": [
+                  "conversation",
+                  "customer_support_agent",
+                  "final_judge_agent"
+                ],
+                "line": 170
+              },
+              {
+                "id": "Gateway_0beapgz",
+                "kind": "gateway-exclusive",
+                "line": 205
+              },
+              {
+                "id": "Event_0flsbgi",
+                "name": "Conversation ended",
+                "kind": "end-event",
+                "line": 213
+              },
+              {
+                "id": "report-error-to-user",
+                "name": "Report error to user",
+                "kind": "service-task",
+                "workType": "send-chat-message",
+                "line": 223
+              },
+              {
+                "id": "human-intervention",
+                "name": "Human intervention",
+                "kind": "user-task",
+                "reads": [
+                  "conversationId",
+                  "conversation_summary",
+                  "recommendation"
+                ],
+                "line": 233
+              },
+              {
+                "id": "review-conversation",
+                "name": "Review conversation",
+                "kind": "user-task",
+                "reads": [
+                  "conversationId",
+                  "conversation_summary",
+                  "recommendation"
+                ],
+                "line": 248
+              },
+              {
+                "id": "Gateway_0v9d8eg",
+                "kind": "gateway-exclusive",
+                "line": 264
+              },
+              {
+                "id": "human-escalation",
+                "name": "Human escalation",
+                "kind": "user-task",
+                "reads": [
+                  "conversationId",
+                  "conversation_summary",
+                  "recommendation"
+                ],
+                "line": 274
+              }
+            ],
+            "flows": [
+              {
+                "id": "Flow_1c80qxp",
+                "source": "send-agent-reply",
+                "target": "user-message-received",
+                "line": 94
+              },
+              {
+                "id": "Flow_0ebyntt",
+                "source": "inform-user-about-escalation",
+                "target": "Event_08njjqe",
+                "line": 105
+              },
+              {
+                "id": "Flow_15xih2a",
+                "source": "StartEvent_1",
+                "target": "customer-support-agent",
+                "line": 128
+              },
+              {
+                "id": "Flow_0aurxhe",
+                "source": "customer-support-agent",
+                "target": "analyze-conversation",
+                "line": 204
+              },
+              {
+                "id": "Flow_0vb3t2g",
+                "source": "analyze-conversation",
+                "target": "Gateway_0beapgz",
+                "line": 212
+              },
+              {
+                "id": "Flow_0zjlis5",
+                "source": "Gateway_0beapgz",
+                "target": "Event_0flsbgi",
+                "name": "All fine",
+                "line": 216
+              },
+              {
+                "id": "Flow_03eg1we",
+                "source": "Gateway_0beapgz",
+                "target": "report-error-to-user",
+                "name": "Agent error",
+                "condition": "=conversation_outcome = \"AGENT_ERROR\"",
+                "line": 217
+              },
+              {
+                "id": "Flow_1a1dxhb",
+                "source": "Gateway_0beapgz",
+                "target": "review-conversation",
+                "name": "Agent improvements",
+                "condition": "=conversation_outcome = \"AGENT_IMPROVEMENTS\"",
+                "line": 220
+              },
+              {
+                "id": "Flow_0imduyu",
+                "source": "report-error-to-user",
+                "target": "human-intervention",
+                "line": 263
+              },
+              {
+                "id": "Flow_1nqvwus",
+                "source": "Event_0wq1cjd",
+                "target": "Gateway_0v9d8eg",
+                "line": 270
+              },
+              {
+                "id": "Flow_13k83b5",
+                "source": "Gateway_0v9d8eg",
+                "target": "analyze-conversation",
+                "line": 271
+              },
+              {
+                "id": "Flow_0ggrnzm",
+                "source": "Event_0nnnt3i",
+                "target": "Gateway_0v9d8eg",
+                "line": 272
+              },
+              {
+                "id": "Flow_1lzr9vc",
+                "source": "Event_0awr7ai",
+                "target": "Gateway_0v9d8eg",
+                "line": 273
+              },
+              {
+                "id": "Flow_03whjw8",
+                "source": "Gateway_0beapgz",
+                "target": "human-escalation",
+                "name": "Human esclation",
+                "condition": "=conversation_outcome = \"HUMAN_ESCALATION\"",
+                "line": 289
+              }
+            ],
+            "messages": [
+              {
+                "id": "Message_06m1mqc",
+                "name": "user-message",
+                "correlation": "=conversationId",
+                "line": 296
+              }
+            ],
+            "errors": [
+              {
+                "id": "Error_05qvyqa",
+                "name": "Agent error",
+                "code": "AGENT_ERROR",
+                "line": 302
+              },
+              {
+                "id": "Error_0ozvhc1",
+                "name": "Compliance violation",
+                "code": "COMPLIANCE_VIOLATION",
+                "line": 303
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "order-process",
+        "name": "Order Process",
+        "executable": true,
+        "deployed": true,
+        "deployedBy": [
+          "ccon-cpt-demo"
+        ],
+        "versions": [
+          {
+            "path": "bpmn/order-process.bpmn",
+            "application": "ccon-cpt-demo",
+            "file": "processes/order-process.bpmn",
+            "deployed": true,
+            "layout": true,
+            "elements": [
+              {
+                "id": "StartEvent_1",
+                "name": "New order",
+                "kind": "start-event",
+                "line": 4
+              },
+              {
+                "id": "Event_1snhrfw",
+                "name": "Order placed",
+                "kind": "end-event",
+                "line": 10
+              },
+              {
+                "id": "Activity_0vwnn4s",
+                "name": "Create order",
+                "kind": "service-task",
+                "workType": "create-order",
+                "line": 14,
+                "bindings": [
+                  {
+                    "application": "ccon-cpt-demo",
+                    "type": "io.camunda.demo.workers.CreateOrderWorker",
+                    "method": "createOrder",
+                    "line": 35,
+                    "workType": "create-order",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "Activity_0bb6x6r",
+                "name": "Charge payment method",
+                "kind": "service-task",
+                "workType": "charge-payment-method",
+                "line": 21,
+                "bindings": [
+                  {
+                    "application": "ccon-cpt-demo",
+                    "type": "io.camunda.demo.workers.ChargePaymentMethodWorker",
+                    "method": "chargePaymentMethod",
+                    "line": 34,
+                    "workType": "charge-payment-method",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "Activity_0kfsyd9",
+                "name": "Prepare shipping",
+                "kind": "service-task",
+                "workType": "prepare-shipping",
+                "line": 28,
+                "bindings": [
+                  {
+                    "application": "ccon-cpt-demo",
+                    "type": "io.camunda.demo.workers.PrepareShippingWorker",
+                    "method": "prepareShipping",
+                    "line": 35,
+                    "workType": "prepare-shipping",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              }
+            ],
+            "flows": [
+              {
+                "id": "Flow_0pc9u2x",
+                "source": "StartEvent_1",
+                "target": "Activity_0vwnn4s",
+                "line": 7
+              },
+              {
+                "id": "Flow_1n1z8hh",
+                "source": "Activity_0vwnn4s",
+                "target": "Activity_0bb6x6r",
+                "line": 8
+              },
+              {
+                "id": "Flow_09g4rfy",
+                "source": "Activity_0bb6x6r",
+                "target": "Activity_0kfsyd9",
+                "line": 9
+              },
+              {
+                "id": "Flow_1eb95c3",
+                "source": "Activity_0kfsyd9",
+                "target": "Event_1snhrfw",
+                "line": 13
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "performers": [
+      {
+        "type": "io.camunda.demo.workers.ChargePaymentMethodWorker",
+        "method": "chargePaymentMethod",
+        "line": 34,
+        "workType": "charge-payment-method",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.camunda.demo.workers.CreateOrderWorker",
+        "method": "createOrder",
+        "line": 35,
+        "workType": "create-order",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.camunda.demo.workers.KnowledgeBaseWorker",
+        "method": "searchKnowledgeBase",
+        "line": 37,
+        "workType": "search-knowledge-base",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.camunda.demo.workers.LoadCustomerDataWorker",
+        "method": "loadCustomerData",
+        "line": 37,
+        "workType": "load-customer-data",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.camunda.demo.workers.LoadProductCatalogWorker",
+        "method": "loadProductCatalog",
+        "line": 27,
+        "workType": "load-product-catalog",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.camunda.demo.workers.PrepareShippingWorker",
+        "method": "prepareShipping",
+        "line": 35,
+        "workType": "prepare-shipping",
+        "typeSource": "literal",
+        "kind": "step"
+      }
+    ],
+    "deployments": [
+      {
+        "type": "io.camunda.demo.ProcessOrderApplication",
+        "resources": [
+          "classpath*:/bpmn/**/*.bpmn",
+          "classpath*:/bpmn/**/*.dmn",
+          "classpath*:/bpmn/**/*.form"
+        ],
+        "source": "literal"
+      }
+    ]
+  }
+}

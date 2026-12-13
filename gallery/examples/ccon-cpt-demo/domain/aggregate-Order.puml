@@ -1,0 +1,94 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate Order
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Order" as F_Order <<Aggregate>> {
+  class "⟦model:c2cd⟧ Order" as C_Order__Order <<AggregateRoot>> {
+    {field} id: Long
+    {field} customer: Customer
+    {field} orderDate: LocalDate
+    {field} shipmentAddressStreet: String
+    {field} shipmentAddressCity: String
+    {field} shipmentAddressCountry: String
+    {field} estimatedDeliveryDate: LocalDate
+    {field} paymentDate: LocalDate
+    {field} status: OrderStatus
+    {field} paymentAmount: BigDecimal
+    {field} items: List<OrderItem>
+    --
+    {method} +void setCustomer(Customer)
+    {method} +void setEstimatedDeliveryDate(LocalDate)
+    {method} +void setItems(List)
+    {method} +void setOrderDate(LocalDate)
+    {method} +void setPaymentAmount(BigDecimal)
+    {method} +void setPaymentDate(LocalDate)
+    {method} +void setShipmentAddressCity(String)
+    {method} +void setShipmentAddressCountry(String)
+    {method} +void setShipmentAddressStreet(String)
+    {method} +void setStatus(OrderStatus)
+  }
+  class "⟦model:c2cd⟧ OrderItem" as C_Order__OrderItem <<Entity>> {
+    {field} id: Long
+    {field} order: Order
+    {field} robot: Robot
+    {field} upgrade: Upgrade
+    {field} quantity: int
+    --
+    {method} +void setOrder(Order)
+    {method} +void setQuantity(int)
+    {method} +void setRobot(Robot)
+    {method} +void setUpgrade(Upgrade)
+  }
+  C_Order__Order *-- C_Order__OrderItem : items 0..*
+}
+class "⟦services:c2cd⟧ OrderDatabaseService" as C_OrderDatabaseService <<ApplicationService>> {
+  {field} + OrderDto chargePaymentMethod(Long)
+  {field} + OrderDto createOrder(OrderRequestDto)
+  {field} + OrderDto prepareShipping(Long)
+}
+C_OrderDatabaseService ..> C_Order__Order : «calls» Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | c2cd — ccon-2026-cpt-demo |
+|<#88AAFF> Entity | services — services |  |
+|<#EEE8D5> ApplicationService |  |  |
+endlegend
+right footer ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

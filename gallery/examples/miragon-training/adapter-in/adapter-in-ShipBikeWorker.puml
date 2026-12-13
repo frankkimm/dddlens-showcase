@@ -1,0 +1,67 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Inbound adapter ShipBikeWorker
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+class "⟦adapter:e1tj⟧ ShipBikeWorker" as C_ShipBikeWorker <<Controller>> {
+  --
+  {method} +void handle(subscriptionId: String)
+}
+class "Ship bike" as C_Ship_bike <<ProcessStep>> {
+  {field} Bike Subscription Signup
+}
+class "⟦app:e1tj⟧ ShipBikeUseCase" as C_ShipBikeUseCase <<ApplicationService>> {
+  --
+  {method} +void shipBike(BikeSubscriptionId)
+}
+class "⟦d:e1tj⟧ BikeSubscriptionId" as C_BikeSubscriptionId <<Identity>> {
+  {field} value: UUID
+}
+C_Ship_bike --> C_ShipBikeWorker : performs
+C_ShipBikeWorker --> C_ShipBikeUseCase
+C_BikeSubscriptionId ..> C_ShipBikeUseCase : «is processed by»
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#FFFFCC> Identity | d — Domain | e1tj — exercise-1-testing-java |
+|<#EEE8D5> ApplicationService | app — Application |  |
+|<#D5E8D4> Controller | adapter — adapter |  |
+|<#FFFFFF> ProcessStep |  |  |
+endlegend
+right footer miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

@@ -1,6 +1,6 @@
 # petclinic-rest – diagrams
 
-petclinic-rest 4.0.2 · dddlens 0.2.0
+petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence ClinicServiceImpl](#sequence-clinicserviceimpl)

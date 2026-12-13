@@ -1,5 +1,5 @@
 <svg version="1.1" baseProfile="full" width="2572.5" height="1207.0" viewBox="0 0 2572.5 1207" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
-	<desc >// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+	<desc >// versions: petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 	#.CT:fill=#D5E8D4 bold
 	#.API:fill=#EEE8D5 bold
 	#.AM:fill=#DAE8FC bold
@@ -44,7 +44,13 @@
 	]
 	]
 	
-	[&lt;PA&gt; ⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; ]
+	[&lt;PA&gt; ⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt; |
+	|
+	+ PetDto getPet(petId: Integer)
+	+ PetDto listPets()
+	+ PetDto updatePet(petId: Integer, PetDto)
+	+ PetDto deletePet(petId: Integer)
+	]
 	[&lt;AS&gt; ⟦service:spr⟧ ClinicService &lt;&lt;ApplicationService&gt;&gt; |
 	|
 	+ Pet findPetById(id: int)
@@ -140,7 +146,7 @@
 			</g>
 			<g transform="translate(8, 8)" fill="#33322E">
 				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
-					<path d="M2263.0 120.0 L2263 228 L2263 241.33333333333334 L2263.0 241.3 " fill="none"></path>
+					<path d="M2263.0 164.5 L2263 228 L2263 241.33333333333334 L2263.0 241.3 " fill="none"></path>
 					<path d="M2257.7 234.7 L2263.0 241.3 L2268.3 234.7 L2263.0 248.0 Z"></path>
 					<g stroke-dasharray="6 6">
 						<path d="M2009.5 587.6 L1013.25 826 L1111.25 851.2 L1111.3 851.2 " fill="none"></path>
@@ -335,11 +341,27 @@
 					</g>
 					<g data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
 						<g fill="#DAE8FC" stroke="#33322E" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;">
-							<rect x="2043.0" y="88.0" height="32.0" width="440.0" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<rect x="2043.0" y="43.5" height="121.0" width="440.0" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></rect>
+							<path d="M2043.0 75.5 L2483.0 75.5" fill="none" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
+							<path d="M2043.0 83.5 L2483.0 83.5" fill="none" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;"></path>
 						</g>
-						<g transform="translate(2043, 88)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
+						<g transform="translate(2043, 43.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
 							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">
 								<text x="212.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="0">⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2043, 75.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(2043, 83.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ PetDto getPet(petId: Integer)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ PetDto listPets()</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ PetDto updatePet(petId: Integer, PetDto)</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="⟦rest:spr⟧ PetRestControllerV1 &lt;&lt;PrimaryAdapter&gt;&gt;" data-compartment="2">+ PetDto deletePet(petId: Integer)</text>
 								
 							</g>
 						</g>

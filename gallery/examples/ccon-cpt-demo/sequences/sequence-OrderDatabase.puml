@@ -1,0 +1,46 @@
+@startuml
+title Sequence OrderDatabase
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam participant {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<EntityManager>> #C0C0C0
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<Repository>> #C0C0C0
+}
+participant "⟦services:c2cd⟧ OrderDatabaseService" as P1 <<ApplicationService>>
+participant "⟦repositories:c2cd⟧ OrderRepository" as P2 <<Repository>>
+participant "⟦model:c2cd⟧ Order" as P3 <<AggregateRoot>>
+[-> P1 : createOrder(OrderRequestDto)
+activate P1
+P1 -> P2 : save(Object)
+deactivate P1
+[-> P1 : chargePaymentMethod(Long)
+activate P1
+P1 -> P3 : setPaymentDate(LocalDate)
+P1 -> P3 : setStatus(OrderStatus)
+P1 -> P2 : save(Object)
+deactivate P1
+[-> P1 : prepareShipping(Long)
+activate P1
+P1 -> P3 : setEstimatedDeliveryDate(LocalDate)
+P1 -> P3 : setStatus(OrderStatus)
+P1 -> P2 : save(Object)
+deactivate P1
+[-> P1 : isBlank(String)
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | c2cd — ccon-2026-cpt-demo |
+|<#EEE8D5> ApplicationService | repositories — repositories |  |
+|<#C0C0C0> Repository | services — services |  |
+endlegend
+right footer ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

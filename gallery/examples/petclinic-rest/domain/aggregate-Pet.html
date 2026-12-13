@@ -16,8 +16,8 @@
 <body>
 <header><h1>Aggregate Pet</h1><a href="../index.html">Overview of all diagrams</a></header>
 <div id="diagram">Loading diagram ...</div>
-<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.2.0</footer>
-<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.2.0
+<footer style="padding: 0 16px 12px; text-align: right; font-size: 11px; color: #777777;">petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT</footer>
+<script type="text/plain" id="source">// versions: petclinic-rest 4.0.2 · dddlens 0.3.0-SNAPSHOT
 #.AF:visual=frame align=left
 #.AS:bold
 #.DS:fill=#E0E0E0 bold
@@ -224,8 +224,8 @@ visits: Set<Visit>
 [<R>⟦repository:spr⟧ JpaPetTypeRepositoryImpl <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetTypeRepository <<Repository>>]
 [<R>⟦repository:spr⟧ SpringDataPetRepository <<Repository>>]  --:> [<R>⟦repository:spr⟧ PetRepository <<Repository>>]
 </script>
-<script src="https://cdn.jsdelivr.net/npm/graphre@0.1.3/dist/graphre.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/nomnoml@1.7.0/dist/nomnoml.js"></script>
+<script src="../assets/graphre-0.1.3.js"></script>
+<script src="../assets/nomnoml-1.7.0.js"></script>
 <script>
   var source = document.getElementById('source').textContent;
   try {

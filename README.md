@@ -35,6 +35,9 @@ The repositories are fetched once into `target/repositories` and reused. Results
 `target/showcase/index.html` (with dddlens version and commit), the outputs per application below
 `target/showcase/<name>/`.
 
+The section `deployments` of the workspace file names the Helm charts and Istio rules of habitcentric with their
+environments; each of its applications is run with these deliveries, and the operations view of dddlens shows them.
+
 `public-examples/dddlens-workspace.yaml` also opens in the web UI of dddlens: the configurations next to it are the
 proposals of the last update. dddlens describing itself is part of the dddlens repository (`src/dddlens/`) and is
 published there.
@@ -44,7 +47,7 @@ published there.
 | Path | Content |
 |---|---|
 | `public-examples/dddlens-workspace.yaml` | the public repositories with fixed commits |
-| `public-examples/expectations.yaml` | what is expected per repository, taken from the code and documentation of each project |
+| `public-examples/expectations.yaml` | what is expected per repository, taken from the code and documentation of each project; for repositories with Helm charts also the rendered resources per environment (`deployment`) |
 | `public-examples/<name>/dddlens.yaml` | the configuration dddlens proposes for each repository, checked in so that the workspace opens in the web UI; the run compares a fresh proposal with it |
 | `src/test/java/…/ShowcaseIT.java` | the run and its checks |
 | `gallery/examples/` | diagrams and reports of the repositories with an open licence |

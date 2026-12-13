@@ -75,8 +75,5 @@ partitions:
     packages: [system..]
 
 output:
-  formats: [nomnoml, plantuml, html, svg]
-  svg:
-    sources: [plantuml, nomnoml]
   documentation:
     enabled: true

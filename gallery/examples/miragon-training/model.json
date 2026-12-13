@@ -1,0 +1,5044 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.3.0-SNAPSHOT",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "argocd",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "backstage",
+        "kind": "catalog",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "helm",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "istio",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-zeebe",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "kubernetes",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "openshift",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "process-zeebe",
+        "kind": "process-model",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "io.miragon.example",
+    "version": "1.0-SNAPSHOT",
+    "scope": [
+      "application..",
+      "domain.."
+    ],
+    "ignoredPackages": [
+      "adapter.process.config.."
+    ],
+    "revision": {
+      "commit": "ea8fc7c042d51490091cc29178224143845bf498",
+      "dirty": false,
+      "repository": "https://github.com/miragon-trainings/c8-developer-training-exercises"
+    },
+    "code": {
+      "files": 74,
+      "lines": 2496,
+      "largest": [
+        {
+          "type": "io.miragon.example.adapter.process.generated.BikeSubscriptionSignupProcessApi",
+          "lines": 553
+        },
+        {
+          "type": "io.miragon.example.adapter.process.generated.NewsletterSubscriptionProcessApi",
+          "lines": 379
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "lines": 81
+        },
+        {
+          "type": "io.miragon.example.adapter.process.config.ProcessEngineApi",
+          "lines": 67
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionEntity",
+          "lines": 62
+        }
+      ]
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 74,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/miragon-trainings/c8-developer-training-exercises",
+      "requested": "ea8fc7c042d51490091cc29178224143845bf498",
+      "commit": "ea8fc7c042d51490091cc29178224143845bf498"
+    }
+  },
+  "types": [
+    {
+      "name": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via BikeSubscriptionRepository",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.miragon.example.domain.bike.BikeSubscription"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "adapter",
+          "abbreviation": "adapter"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "jpaRepository": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+        "mapper": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionEntityMapper"
+      }
+    },
+    {
+      "name": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via NewsletterSubscriptionRepository",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.miragon.example.domain.NewsletterSubscription"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "adapter",
+          "abbreviation": "adapter"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+        "mapper": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionEntityMapper"
+      }
+    },
+    {
+      "name": "io.miragon.example.adapter.outbound.zeebe.bike.BikeSubscriptionProcessAdapter",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "OUTBOUND_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via BikeSubscriptionProcess",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "adapter",
+          "abbreviation": "adapter"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "engineApi": "io.miragon.example.adapter.process.config.ProcessEngineApi"
+      }
+    },
+    {
+      "name": "io.miragon.example.adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "OUTBOUND_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via NewsletterSubscriptionProcess",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "adapter",
+          "abbreviation": "adapter"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "engineApi": "io.miragon.example.adapter.process.config.ProcessEngineApi"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase$Command",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_COMMAND",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "commands",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "bikeId": "io.miragon.example.domain.bike.BikeId",
+        "email": "io.miragon.example.domain.Email",
+        "name": "io.miragon.example.domain.Name"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "use-cases",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "DOMAIN_COMMAND",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "commands",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "email": "io.miragon.example.domain.Email",
+        "name": "io.miragon.example.domain.Name",
+        "newsletterId": "io.miragon.example.domain.NewsletterId"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "OUTBOUND_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "outbound-ports",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[application.port.outbound.bike.BikeSubscriptionRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.miragon.example.domain.bike.BikeSubscription"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "OUTBOUND_SERVICE",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "outbound-ports",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "kind": "INTERFACE",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "REPOSITORY",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[application.port.outbound.newsletter.NewsletterSubscriptionRepository]",
+            "priority": 0
+          },
+          "details": {
+            "aggregate": "io.miragon.example.domain.NewsletterSubscription"
+          },
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via CheckBikeAvailabilityUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+        "random": "java.util.Random"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via NotifyBikeCancelationUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via SendBikeConfirmationMailUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via SendBikeWelcomeMailUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via SendPaymentReminderUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.bike.SendRejectionMailService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via SendRejectionMailUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.bike.ShipBikeService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via ShipBikeUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via StartBikeSubscriptionUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+        "processPort": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via AbortSubscriptionUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via ConfirmSubscriptionUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+        "processPort": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via SendConfirmationMailUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via SendWelcomeMailUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+      }
+    },
+    {
+      "name": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+      "kind": "CLASS",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "APPLICATION_SERVICE",
+          "source": {
+            "kind": "HEURISTIC",
+            "ref": "inheritRoleToSubtypes via SubscribeToNewsletterUseCase",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Application",
+          "abbreviation": "app"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "repository": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+        "processPort": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.Email",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "value": "java.lang.String"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.Name",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "VALUE_OBJECT",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "values",
+            "priority": 0
+          },
+          "details": {},
+          "overruled": []
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "value": "java.lang.String"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.NewsletterId",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "identities",
+            "priority": 10
+          },
+          "details": {},
+          "overruled": [
+            {
+              "role": "VALUE_OBJECT",
+              "source": {
+                "kind": "YAML_RULE",
+                "ref": "values",
+                "priority": 0
+              }
+            }
+          ]
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "value": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.NewsletterSubscription",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.NewsletterSubscription]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": [
+            {
+              "role": "VALUE_OBJECT",
+              "source": {
+                "kind": "YAML_RULE",
+                "ref": "values",
+                "priority": 0
+              }
+            }
+          ]
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "id": "io.miragon.example.domain.SubscriptionId",
+        "name": "io.miragon.example.domain.Name",
+        "email": "io.miragon.example.domain.Email",
+        "newsletter": "io.miragon.example.domain.NewsletterId",
+        "registrationDate": "java.time.LocalDateTime",
+        "status": "io.miragon.example.domain.SubscriptionStatus"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.SubscriptionId",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "identities",
+            "priority": 10
+          },
+          "details": {},
+          "overruled": [
+            {
+              "role": "VALUE_OBJECT",
+              "source": {
+                "kind": "YAML_RULE",
+                "ref": "values",
+                "priority": 0
+              }
+            }
+          ]
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "value": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.SubscriptionStatus",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.bike.BikeId",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "identities",
+            "priority": 10
+          },
+          "details": {},
+          "overruled": [
+            {
+              "role": "VALUE_OBJECT",
+              "source": {
+                "kind": "YAML_RULE",
+                "ref": "values",
+                "priority": 0
+              }
+            }
+          ]
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "value": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.bike.BikeSubscription",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "AGGREGATE_ROOT",
+          "source": {
+            "kind": "YAML_CLASS",
+            "ref": "classes[domain.bike.BikeSubscription]",
+            "priority": 0
+          },
+          "details": {
+            "identityField": "id"
+          },
+          "overruled": [
+            {
+              "role": "VALUE_OBJECT",
+              "source": {
+                "kind": "YAML_RULE",
+                "ref": "values",
+                "priority": 0
+              }
+            }
+          ]
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "id": "io.miragon.example.domain.bike.BikeSubscriptionId",
+        "bikeId": "io.miragon.example.domain.bike.BikeId",
+        "customerEmail": "io.miragon.example.domain.Email",
+        "customerName": "io.miragon.example.domain.Name",
+        "requestDate": "java.time.LocalDateTime",
+        "status": "io.miragon.example.domain.bike.BikeSubscriptionStatus",
+        "bikeAvailable": "java.lang.Boolean"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "RECORD",
+      "roles": [
+        {
+          "family": "DDD",
+          "role": "IDENTITY",
+          "source": {
+            "kind": "YAML_RULE",
+            "ref": "identities",
+            "priority": 10
+          },
+          "details": {},
+          "overruled": [
+            {
+              "role": "VALUE_OBJECT",
+              "source": {
+                "kind": "YAML_RULE",
+                "ref": "values",
+                "priority": 0
+              }
+            }
+          ]
+        }
+      ],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      },
+      "fields": {
+        "value": "java.util.UUID"
+      }
+    },
+    {
+      "name": "io.miragon.example.domain.bike.BikeSubscriptionStatus",
+      "kind": "ENUM",
+      "roles": [],
+      "placement": {
+        "layer": {
+          "name": "Domain",
+          "abbreviation": "d"
+        },
+        "module": "exercise-1-testing-java"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "checkAvailability",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "notifyCancelation",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendConfirmationMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendWelcomeMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendPaymentReminder",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendRejectionMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "shipBike",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "PROVIDES",
+      "label": "start",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase$Command",
+      "to": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+      "kind": "PROCESSES",
+      "label": "start",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase$Command",
+      "to": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+      "kind": "PROCESSES",
+      "label": "start",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "abort",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "confirm",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "sendConfirmationMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "sendWelcomeMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "PROVIDES",
+      "label": "subscribe",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command",
+      "to": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+      "kind": "PROCESSES",
+      "label": "subscribe",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command",
+      "to": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+      "kind": "PROCESSES",
+      "label": "subscribe",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+      "to": "io.miragon.example.domain.bike.BikeId",
+      "kind": "USES",
+      "label": "startSubscription",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendBikeReceived",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendPaymentReceived",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendRequestCanceled",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "startSubscription",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "to": "io.miragon.example.domain.bike.BikeSubscription",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "find",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "search",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "confirmSubscription",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "submitForm",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "to": "io.miragon.example.domain.NewsletterSubscription",
+      "kind": "MANAGES",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "delete",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "find",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "search",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+      "to": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "checkAvailability",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+      "to": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "notifyCancelation",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+      "to": "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendConfirmationMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+      "to": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendWelcomeMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+      "to": "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendPaymentReminder",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendRejectionMailService",
+      "to": "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendRejectionMailService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.SendRejectionMailService",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "sendRejectionMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.ShipBikeService",
+      "to": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.ShipBikeService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.ShipBikeService",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "USES",
+      "label": "shipBike",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+      "to": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+      "kind": "USES",
+      "label": "processPort",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+      "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "PROVIDES",
+      "label": "start",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+      "to": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+      "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "abort",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+      "to": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+      "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+      "kind": "USES",
+      "label": "processPort",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+      "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "confirm",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+      "to": "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+      "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "sendConfirmationMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+      "to": "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+      "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "USES",
+      "label": "sendWelcomeMail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+      "to": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+      "kind": "IMPLEMENTS",
+      "label": null,
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+      "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+      "kind": "USES",
+      "label": "processPort",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+      "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+      "kind": "USES",
+      "label": "repository",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "PROVIDES",
+      "label": "subscribe",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.domain.NewsletterSubscription",
+      "to": "io.miragon.example.domain.Email",
+      "kind": "CONTAINS",
+      "label": "email",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.domain.NewsletterSubscription",
+      "to": "io.miragon.example.domain.Name",
+      "kind": "CONTAINS",
+      "label": "name",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.domain.NewsletterSubscription",
+      "to": "io.miragon.example.domain.SubscriptionId",
+      "kind": "IDENTIFIED_BY",
+      "label": "id",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.domain.bike.BikeSubscription",
+      "to": "io.miragon.example.domain.Email",
+      "kind": "CONTAINS",
+      "label": "customerEmail",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.domain.bike.BikeSubscription",
+      "to": "io.miragon.example.domain.Name",
+      "kind": "CONTAINS",
+      "label": "customerName",
+      "cardinality": "ONE"
+    },
+    {
+      "from": "io.miragon.example.domain.bike.BikeSubscription",
+      "to": "io.miragon.example.domain.bike.BikeSubscriptionId",
+      "kind": "IDENTIFIED_BY",
+      "label": "id",
+      "cardinality": "ONE"
+    }
+  ],
+  "findings": [
+    {
+      "category": "MESSAGE_WITHOUT_SENDER",
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Process Bike Subscription Signup waits for message Message_BikeReceived, but no code sends it."
+    },
+    {
+      "category": "MESSAGE_WITHOUT_SENDER",
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Process Bike Subscription Signup waits for message Message_PaymentReceived, but no code sends it."
+    },
+    {
+      "category": "MESSAGE_WITHOUT_SENDER",
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Process Bike Subscription Signup waits for message Message_RequestCanceled, but no code sends it."
+    },
+    {
+      "category": "MESSAGE_WITHOUT_SENDER",
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "message": "Process newsletter-subscription waits for message Message_SubscriptionConfirmed, but no code sends it."
+    },
+    {
+      "category": "PROCESS_VARIABLE_UNSET",
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "message": "Process Bike Subscription Signup reads variable bikeAvailable, which neither the code nor the model sets."
+    }
+  ],
+  "adapters": {
+    "inbound": [
+      {
+        "type": "io.miragon.example.adapter.inbound.rest.bike.BikeSubscriptionMessageController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.rest.bike.StartBikeSubscriptionController",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.rest.helpers.SearchProcessInstancesController",
+        "apis": [],
+        "services": [],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.rest.newsletter.ConfirmSubscriptionController",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.rest.newsletter.SubscribeToNewsletterController",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.CheckBikeAvailabilityWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.NotifyBikeCancelationWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeConfirmationMailWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeWelcomeMailWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendPaymentReminderWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendRejectionMailWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.ShipBikeWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.AbortRegistrationWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendConfirmationMailWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendWelcomeMailWorker",
+        "apis": [],
+        "services": [
+          "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase"
+        ],
+        "requestModels": [],
+        "mappers": []
+      }
+    ],
+    "outbound": [
+      {
+        "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+        "ports": [
+          "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        ],
+        "clients": [],
+        "repositories": [],
+        "mappers": [],
+        "entities": [
+          "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionEntity"
+        ]
+      },
+      {
+        "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+        "ports": [
+          "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+        ],
+        "clients": [],
+        "repositories": [],
+        "mappers": [],
+        "entities": [
+          "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionEntity"
+        ]
+      },
+      {
+        "type": "io.miragon.example.adapter.outbound.zeebe.bike.BikeSubscriptionProcessAdapter",
+        "ports": [
+          "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess"
+        ],
+        "clients": [],
+        "repositories": [],
+        "mappers": [],
+        "entities": []
+      },
+      {
+        "type": "io.miragon.example.adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter",
+        "ports": [
+          "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess"
+        ],
+        "clients": [],
+        "repositories": [],
+        "mappers": [],
+        "entities": []
+      }
+    ],
+    "persistence": {
+      "entities": [
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionEntity",
+          "table": "bike_subscriptions",
+          "members": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "kind": "PRIMARY_KEY",
+              "column": "id"
+            },
+            {
+              "name": "bikeId",
+              "type": "UUID",
+              "kind": "COLUMN",
+              "column": "bikeId"
+            },
+            {
+              "name": "customerEmail",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "customerEmail"
+            },
+            {
+              "name": "customerName",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "customerName"
+            },
+            {
+              "name": "status",
+              "type": "BikeSubscriptionStatus",
+              "kind": "COLUMN",
+              "column": "status"
+            },
+            {
+              "name": "requestDate",
+              "type": "LocalDateTime",
+              "kind": "COLUMN",
+              "column": "requestDate"
+            },
+            {
+              "name": "bikeAvailable",
+              "type": "Boolean",
+              "kind": "COLUMN",
+              "column": "bikeAvailable"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionEntity",
+          "table": "newslettersubscriptionentity",
+          "members": [
+            {
+              "name": "subscriptionId",
+              "type": "UUID",
+              "kind": "PRIMARY_KEY",
+              "column": "subscription_id"
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "subscriber_name"
+            },
+            {
+              "name": "email",
+              "type": "String",
+              "kind": "COLUMN",
+              "column": "subscriber_mail"
+            },
+            {
+              "name": "newsletterId",
+              "type": "UUID",
+              "kind": "COLUMN",
+              "column": "newsletter_id"
+            },
+            {
+              "name": "registrationDate",
+              "type": "LocalDateTime",
+              "kind": "COLUMN",
+              "column": "registration_date"
+            },
+            {
+              "name": "status",
+              "type": "SubscriptionStatus",
+              "kind": "COLUMN",
+              "column": "subscription_status"
+            }
+          ],
+          "embeddedKeys": [],
+          "collectionTables": []
+        }
+      ],
+      "foreignKeys": []
+    },
+    "mappings": []
+  },
+  "useCases": [
+    {
+      "entry": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.bike.CheckBikeAvailabilityWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.bike.BikeSubscription",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "bike_subscriptions",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.bike.CheckBikeAvailabilityWorker",
+          "to": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "to": "TABLE:bike_subscriptions"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+          "to": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+          "to": "io.miragon.example.domain.bike.BikeSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+          "method": "checkAvailability",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "find",
+          "line": 26
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+          "method": "checkAvailability",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "save",
+          "line": 33
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+          "method": "checkAvailability",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "bikeId",
+          "line": 31
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.CheckBikeAvailabilityService",
+          "method": "checkAvailability",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "markAvailability",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.bike.NotifyBikeCancelationWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.bike.BikeSubscription",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "bike_subscriptions",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.bike.NotifyBikeCancelationWorker",
+          "to": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "to": "TABLE:bike_subscriptions"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+          "to": "io.miragon.example.application.service.bike.NotifyBikeCancelationService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+          "to": "io.miragon.example.domain.bike.BikeSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+          "method": "notifyCancelation",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "find",
+          "line": 23
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+          "method": "notifyCancelation",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "save",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+          "method": "notifyCancelation",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "cancel",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.NotifyBikeCancelationService",
+          "method": "notifyCancelation",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "customerEmail",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "READ",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeConfirmationMailWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.bike.BikeSubscription",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "bike_subscriptions",
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeConfirmationMailWorker",
+          "to": "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "to": "TABLE:bike_subscriptions"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase",
+          "to": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+          "to": "io.miragon.example.domain.bike.BikeSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+          "method": "sendConfirmationMail",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "find",
+          "line": 23
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+          "method": "sendConfirmationMail",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "bikeId",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeConfirmationMailService",
+          "method": "sendConfirmationMail",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "customerEmail",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeWelcomeMailWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.bike.BikeSubscription",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "bike_subscriptions",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeWelcomeMailWorker",
+          "to": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "to": "TABLE:bike_subscriptions"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+          "to": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+          "to": "io.miragon.example.domain.bike.BikeSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+          "method": "sendWelcomeMail",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "find",
+          "line": 23
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+          "method": "sendWelcomeMail",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "save",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+          "method": "sendWelcomeMail",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "customerEmail",
+          "line": 24
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendBikeWelcomeMailService",
+          "method": "sendWelcomeMail",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "markActive",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "READ",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendPaymentReminderWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.bike.BikeSubscription",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "bike_subscriptions",
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.bike.SendPaymentReminderWorker",
+          "to": "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "to": "TABLE:bike_subscriptions"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase",
+          "to": "io.miragon.example.application.service.bike.SendPaymentReminderService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+          "to": "io.miragon.example.domain.bike.BikeSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+          "method": "sendPaymentReminder",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "find",
+          "line": 23
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+          "method": "sendPaymentReminder",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "customerEmail",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendPaymentReminderService",
+          "method": "sendPaymentReminder",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "id",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "READ",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendRejectionMailWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.bike.SendRejectionMailService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.bike.BikeSubscription",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "bike_subscriptions",
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.bike.SendRejectionMailWorker",
+          "to": "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "to": "TABLE:bike_subscriptions"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase",
+          "to": "io.miragon.example.application.service.bike.SendRejectionMailService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendRejectionMailService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendRejectionMailService",
+          "to": "io.miragon.example.domain.bike.BikeSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.bike.SendRejectionMailService",
+          "method": "sendRejectionMail",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "find",
+          "line": 23
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendRejectionMailService",
+          "method": "sendRejectionMail",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "bikeId",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.SendRejectionMailService",
+          "method": "sendRejectionMail",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "customerEmail",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.bike.ShipBikeWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.bike.ShipBikeService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.bike.BikeSubscription",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "bike_subscriptions",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.bike.ShipBikeWorker",
+          "to": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "to": "TABLE:bike_subscriptions"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+          "to": "io.miragon.example.application.service.bike.ShipBikeService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.ShipBikeService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.ShipBikeService",
+          "to": "io.miragon.example.domain.bike.BikeSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.bike.ShipBikeService",
+          "method": "shipBike",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "find",
+          "line": 23
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.ShipBikeService",
+          "method": "shipBike",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "save",
+          "line": 26
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.ShipBikeService",
+          "method": "shipBike",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "bikeId",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.ShipBikeService",
+          "method": "shipBike",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "customerName",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.ShipBikeService",
+          "method": "shipBike",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "markShipped",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+      "entryKind": "USE_CASE",
+      "operations": [
+        "startSubscription"
+      ],
+      "input": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase$Command",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.rest.bike.StartBikeSubscriptionController",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.bike.BikeSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.zeebe.bike.BikeSubscriptionProcessAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.bike.BikeSubscription",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "bike_subscriptions",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.rest.bike.StartBikeSubscriptionController",
+          "to": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository",
+          "to": "TABLE:bike_subscriptions"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+          "to": "io.miragon.example.application.service.bike.StartBikeSubscriptionService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+          "to": "io.miragon.example.adapter.outbound.zeebe.bike.BikeSubscriptionProcessAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "to": "io.miragon.example.domain.bike.BikeSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "method": "start",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+          "called": "startSubscription",
+          "line": 39
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "method": "start",
+          "to": "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository",
+          "called": "save",
+          "line": 36
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "method": "start",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "<init>",
+          "line": 30
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "method": "start",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "bikeId",
+          "line": 39
+        },
+        {
+          "from": "io.miragon.example.application.service.bike.StartBikeSubscriptionService",
+          "method": "start",
+          "to": "io.miragon.example.domain.bike.BikeSubscription",
+          "called": "id",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.AbortRegistrationWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.NewsletterSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.NewsletterSubscription",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "newslettersubscriptionentity",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.newsletter.AbortRegistrationWorker",
+          "to": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "to": "TABLE:newslettersubscriptionentity"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+          "to": "io.miragon.example.application.service.newsletter.AbortSubscriptionService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+          "to": "io.miragon.example.domain.NewsletterSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+          "method": "abort",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "called": "find",
+          "line": 25
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+          "method": "abort",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "called": "save",
+          "line": 27
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+          "method": "abort",
+          "to": "io.miragon.example.domain.NewsletterSubscription",
+          "called": "abortRegistration",
+          "line": 26
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.AbortSubscriptionService",
+          "method": "abort",
+          "to": "io.miragon.example.domain.NewsletterSubscription",
+          "called": "id",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+      "entryKind": "USE_CASE",
+      "operations": [
+        "confirmSubscription"
+      ],
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.rest.newsletter.ConfirmSubscriptionController",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.NewsletterSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.NewsletterSubscription",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "newslettersubscriptionentity",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS",
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.rest.newsletter.ConfirmSubscriptionController",
+          "to": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "to": "TABLE:newslettersubscriptionentity"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+          "to": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+          "to": "io.miragon.example.adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "to": "io.miragon.example.domain.NewsletterSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "method": "confirm",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+          "called": "confirmSubscription",
+          "line": 34
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "method": "confirm",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "called": "find",
+          "line": 31
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "method": "confirm",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "called": "save",
+          "line": 33
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "method": "confirm",
+          "to": "io.miragon.example.domain.NewsletterSubscription",
+          "called": "confirmRegistration",
+          "line": 32
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.ConfirmSubscriptionService",
+          "method": "confirm",
+          "to": "io.miragon.example.domain.NewsletterSubscription",
+          "called": "id",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "READ",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendConfirmationMailWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.NewsletterSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.NewsletterSubscription",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "newslettersubscriptionentity",
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendConfirmationMailWorker",
+          "to": "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "to": "TABLE:newslettersubscriptionentity"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase",
+          "to": "io.miragon.example.application.service.newsletter.SendConfirmationMailService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+          "to": "io.miragon.example.domain.NewsletterSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+          "method": "sendConfirmationMail",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "called": "find",
+          "line": 23
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SendConfirmationMailService",
+          "method": "sendConfirmationMail",
+          "to": "io.miragon.example.domain.NewsletterSubscription",
+          "called": "email",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase",
+      "entryKind": "USE_CASE",
+      "kind": "READ",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendWelcomeMailWorker",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.NewsletterSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.NewsletterSubscription",
+          "access": "READ"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "newslettersubscriptionentity",
+          "access": "READ",
+          "uses": [
+            "READS_ENTRIES"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendWelcomeMailWorker",
+          "to": "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "to": "TABLE:newslettersubscriptionentity"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase",
+          "to": "io.miragon.example.application.service.newsletter.SendWelcomeMailService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+          "to": "io.miragon.example.domain.NewsletterSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+          "method": "sendWelcomeMail",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "called": "find",
+          "line": 23
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SendWelcomeMailService",
+          "method": "sendWelcomeMail",
+          "to": "io.miragon.example.domain.NewsletterSubscription",
+          "called": "email",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "entry": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+      "entryKind": "USE_CASE",
+      "operations": [
+        "subscribeToNewsletter"
+      ],
+      "input": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase$Command",
+      "kind": "WRITE",
+      "participants": [
+        {
+          "type": "io.miragon.example.adapter.inbound.rest.newsletter.SubscribeToNewsletterController",
+          "layer": "INBOUND_ADAPTER",
+          "reach": "CALLER"
+        },
+        {
+          "type": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+          "layer": "INBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+          "layer": "APPLICATION",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.domain.NewsletterSubscription",
+          "layer": "DOMAIN",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "layer": "OUTBOUND_PORT",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter",
+          "layer": "OUTBOUND_ADAPTER",
+          "reach": "DIRECT"
+        },
+        {
+          "type": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "layer": "PERSISTENCE",
+          "reach": "DIRECT"
+        }
+      ],
+      "aggregates": [
+        {
+          "aggregate": "io.miragon.example.domain.NewsletterSubscription",
+          "access": "WRITE"
+        }
+      ],
+      "endpoints": [
+        {
+          "kind": "TABLE",
+          "name": "newslettersubscriptionentity",
+          "access": "WRITE",
+          "uses": [
+            "INSERTS"
+          ]
+        }
+      ],
+      "openEnds": [],
+      "edges": [
+        {
+          "from": "io.miragon.example.adapter.inbound.rest.newsletter.SubscribeToNewsletterController",
+          "to": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository",
+          "to": "TABLE:newslettersubscriptionentity"
+        },
+        {
+          "from": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionJpaRepository"
+        },
+        {
+          "from": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+          "to": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+          "to": "io.miragon.example.adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "to": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+          "to": "io.miragon.example.domain.NewsletterSubscription"
+        }
+      ],
+      "steps": [
+        {
+          "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+          "method": "subscribe",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess",
+          "called": "submitForm",
+          "line": 34
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+          "method": "subscribe",
+          "to": "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository",
+          "called": "save",
+          "line": 33
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+          "method": "buildSubscription",
+          "to": "io.miragon.example.domain.NewsletterSubscription",
+          "called": "<init>",
+          "line": 40
+        },
+        {
+          "from": "io.miragon.example.application.service.newsletter.SubscribeToNewsletterService",
+          "method": "subscribe",
+          "to": "io.miragon.example.domain.NewsletterSubscription",
+          "called": "id",
+          "line": 34
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-StartBikeSubscription",
+      "title": "Sequence StartBikeSubscription",
+      "subject": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+      "plantUml": "sequences/sequence-StartBikeSubscription.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-SubscribeToNewsletter",
+      "title": "Sequence SubscribeToNewsletter",
+      "subject": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+      "plantUml": "sequences/sequence-SubscribeToNewsletter.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-CheckBikeAvailability",
+      "title": "Sequence CheckBikeAvailability",
+      "subject": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+      "plantUml": "sequences/sequence-CheckBikeAvailability.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-NotifyBikeCancelation",
+      "title": "Sequence NotifyBikeCancelation",
+      "subject": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+      "plantUml": "sequences/sequence-NotifyBikeCancelation.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-SendBikeWelcomeMail",
+      "title": "Sequence SendBikeWelcomeMail",
+      "subject": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+      "plantUml": "sequences/sequence-SendBikeWelcomeMail.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-ShipBike",
+      "title": "Sequence ShipBike",
+      "subject": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+      "plantUml": "sequences/sequence-ShipBike.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-AbortSubscription",
+      "title": "Sequence AbortSubscription",
+      "subject": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+      "plantUml": "sequences/sequence-AbortSubscription.plantuml.svg"
+    },
+    {
+      "kind": "SEQUENCE",
+      "id": "sequence-ConfirmSubscription",
+      "title": "Sequence ConfirmSubscription",
+      "subject": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+      "plantUml": "sequences/sequence-ConfirmSubscription.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_OVERVIEW",
+      "id": "overview",
+      "title": "Overview",
+      "nomnoml": "domain/overview.svg",
+      "plantUml": "domain/overview.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-NewsletterSubscription",
+      "title": "Aggregate NewsletterSubscription",
+      "subject": "io.miragon.example.domain.NewsletterSubscription",
+      "nomnoml": "domain/aggregate-NewsletterSubscription.svg",
+      "plantUml": "domain/aggregate-NewsletterSubscription.plantuml.svg"
+    },
+    {
+      "kind": "DOMAIN_AGGREGATE",
+      "id": "aggregate-BikeSubscription",
+      "title": "Aggregate BikeSubscription",
+      "subject": "io.miragon.example.domain.bike.BikeSubscription",
+      "nomnoml": "domain/aggregate-BikeSubscription.svg",
+      "plantUml": "domain/aggregate-BikeSubscription.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_OVERVIEW",
+      "id": "adapter-in-overview",
+      "title": "Inbound adapter overview",
+      "nomnoml": "adapter-in/adapter-in-overview.svg",
+      "plantUml": "adapter-in/adapter-in-overview.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-BikeSubscriptionMessageController",
+      "title": "Inbound adapter BikeSubscriptionMessageController",
+      "subject": "io.miragon.example.adapter.inbound.rest.bike.BikeSubscriptionMessageController",
+      "nomnoml": "adapter-in/adapter-in-BikeSubscriptionMessageController.svg",
+      "plantUml": "adapter-in/adapter-in-BikeSubscriptionMessageController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-StartBikeSubscriptionController",
+      "title": "Inbound adapter StartBikeSubscriptionController",
+      "subject": "io.miragon.example.adapter.inbound.rest.bike.StartBikeSubscriptionController",
+      "nomnoml": "adapter-in/adapter-in-StartBikeSubscriptionController.svg",
+      "plantUml": "adapter-in/adapter-in-StartBikeSubscriptionController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SearchProcessInstancesController",
+      "title": "Inbound adapter SearchProcessInstancesController",
+      "subject": "io.miragon.example.adapter.inbound.rest.helpers.SearchProcessInstancesController",
+      "nomnoml": "adapter-in/adapter-in-SearchProcessInstancesController.svg",
+      "plantUml": "adapter-in/adapter-in-SearchProcessInstancesController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-ConfirmSubscriptionController",
+      "title": "Inbound adapter ConfirmSubscriptionController",
+      "subject": "io.miragon.example.adapter.inbound.rest.newsletter.ConfirmSubscriptionController",
+      "nomnoml": "adapter-in/adapter-in-ConfirmSubscriptionController.svg",
+      "plantUml": "adapter-in/adapter-in-ConfirmSubscriptionController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SubscribeToNewsletterController",
+      "title": "Inbound adapter SubscribeToNewsletterController",
+      "subject": "io.miragon.example.adapter.inbound.rest.newsletter.SubscribeToNewsletterController",
+      "nomnoml": "adapter-in/adapter-in-SubscribeToNewsletterController.svg",
+      "plantUml": "adapter-in/adapter-in-SubscribeToNewsletterController.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-CheckBikeAvailabilityWorker",
+      "title": "Inbound adapter CheckBikeAvailabilityWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.bike.CheckBikeAvailabilityWorker",
+      "nomnoml": "adapter-in/adapter-in-CheckBikeAvailabilityWorker.svg",
+      "plantUml": "adapter-in/adapter-in-CheckBikeAvailabilityWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-NotifyBikeCancelationWorker",
+      "title": "Inbound adapter NotifyBikeCancelationWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.bike.NotifyBikeCancelationWorker",
+      "nomnoml": "adapter-in/adapter-in-NotifyBikeCancelationWorker.svg",
+      "plantUml": "adapter-in/adapter-in-NotifyBikeCancelationWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SendBikeConfirmationMailWorker",
+      "title": "Inbound adapter SendBikeConfirmationMailWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeConfirmationMailWorker",
+      "nomnoml": "adapter-in/adapter-in-SendBikeConfirmationMailWorker.svg",
+      "plantUml": "adapter-in/adapter-in-SendBikeConfirmationMailWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SendBikeWelcomeMailWorker",
+      "title": "Inbound adapter SendBikeWelcomeMailWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeWelcomeMailWorker",
+      "nomnoml": "adapter-in/adapter-in-SendBikeWelcomeMailWorker.svg",
+      "plantUml": "adapter-in/adapter-in-SendBikeWelcomeMailWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SendPaymentReminderWorker",
+      "title": "Inbound adapter SendPaymentReminderWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.bike.SendPaymentReminderWorker",
+      "nomnoml": "adapter-in/adapter-in-SendPaymentReminderWorker.svg",
+      "plantUml": "adapter-in/adapter-in-SendPaymentReminderWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SendRejectionMailWorker",
+      "title": "Inbound adapter SendRejectionMailWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.bike.SendRejectionMailWorker",
+      "nomnoml": "adapter-in/adapter-in-SendRejectionMailWorker.svg",
+      "plantUml": "adapter-in/adapter-in-SendRejectionMailWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-ShipBikeWorker",
+      "title": "Inbound adapter ShipBikeWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.bike.ShipBikeWorker",
+      "nomnoml": "adapter-in/adapter-in-ShipBikeWorker.svg",
+      "plantUml": "adapter-in/adapter-in-ShipBikeWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-AbortRegistrationWorker",
+      "title": "Inbound adapter AbortRegistrationWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.newsletter.AbortRegistrationWorker",
+      "nomnoml": "adapter-in/adapter-in-AbortRegistrationWorker.svg",
+      "plantUml": "adapter-in/adapter-in-AbortRegistrationWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SendConfirmationMailWorker",
+      "title": "Inbound adapter SendConfirmationMailWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendConfirmationMailWorker",
+      "nomnoml": "adapter-in/adapter-in-SendConfirmationMailWorker.svg",
+      "plantUml": "adapter-in/adapter-in-SendConfirmationMailWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_IN_DETAIL",
+      "id": "adapter-in-SendWelcomeMailWorker",
+      "title": "Inbound adapter SendWelcomeMailWorker",
+      "subject": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendWelcomeMailWorker",
+      "nomnoml": "adapter-in/adapter-in-SendWelcomeMailWorker.svg",
+      "plantUml": "adapter-in/adapter-in-SendWelcomeMailWorker.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_OVERVIEW",
+      "id": "adapter-out-overview",
+      "title": "Outbound adapter overview",
+      "nomnoml": "adapter-out/adapter-out-overview.svg",
+      "plantUml": "adapter-out/adapter-out-overview.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_DETAIL",
+      "id": "adapter-out-NewsletterSubscription",
+      "title": "Outbound adapter NewsletterSubscription",
+      "subject": "io.miragon.example.adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter",
+      "implements": [
+        "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionRepository"
+      ],
+      "nomnoml": "adapter-out/adapter-out-NewsletterSubscription.svg",
+      "plantUml": "adapter-out/adapter-out-NewsletterSubscription.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_DETAIL",
+      "id": "adapter-out-BikeSubscription",
+      "title": "Outbound adapter BikeSubscription",
+      "subject": "io.miragon.example.adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter",
+      "implements": [
+        "io.miragon.example.application.port.outbound.bike.BikeSubscriptionRepository"
+      ],
+      "nomnoml": "adapter-out/adapter-out-BikeSubscription.svg",
+      "plantUml": "adapter-out/adapter-out-BikeSubscription.plantuml.svg"
+    },
+    {
+      "kind": "ADAPTER_OUT_DETAIL",
+      "id": "adapter-out-other",
+      "title": "Outbound adapter other",
+      "subject": "io.miragon.example.adapter.outbound.zeebe.bike.BikeSubscriptionProcessAdapter",
+      "types": [
+        "io.miragon.example.adapter.outbound.zeebe.bike.BikeSubscriptionProcessAdapter",
+        "io.miragon.example.adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter"
+      ],
+      "implements": [
+        "io.miragon.example.application.port.outbound.bike.BikeSubscriptionProcess",
+        "io.miragon.example.application.port.outbound.newsletter.NewsletterSubscriptionProcess"
+      ],
+      "nomnoml": "adapter-out/adapter-out-other.svg",
+      "plantUml": "adapter-out/adapter-out-other.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-CheckBikeAvailabilityUseCase",
+      "title": "Use case CheckBikeAvailabilityUseCase",
+      "subject": "io.miragon.example.application.port.inbound.bike.CheckBikeAvailabilityUseCase",
+      "nomnoml": "use-cases/use-case-CheckBikeAvailabilityUseCase.svg",
+      "plantUml": "use-cases/use-case-CheckBikeAvailabilityUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-NotifyBikeCancelationUseCase",
+      "title": "Use case NotifyBikeCancelationUseCase",
+      "subject": "io.miragon.example.application.port.inbound.bike.NotifyBikeCancelationUseCase",
+      "nomnoml": "use-cases/use-case-NotifyBikeCancelationUseCase.svg",
+      "plantUml": "use-cases/use-case-NotifyBikeCancelationUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-SendBikeConfirmationMailUseCase",
+      "title": "Use case SendBikeConfirmationMailUseCase",
+      "subject": "io.miragon.example.application.port.inbound.bike.SendBikeConfirmationMailUseCase",
+      "nomnoml": "use-cases/use-case-SendBikeConfirmationMailUseCase.svg",
+      "plantUml": "use-cases/use-case-SendBikeConfirmationMailUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-SendBikeWelcomeMailUseCase",
+      "title": "Use case SendBikeWelcomeMailUseCase",
+      "subject": "io.miragon.example.application.port.inbound.bike.SendBikeWelcomeMailUseCase",
+      "nomnoml": "use-cases/use-case-SendBikeWelcomeMailUseCase.svg",
+      "plantUml": "use-cases/use-case-SendBikeWelcomeMailUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-SendPaymentReminderUseCase",
+      "title": "Use case SendPaymentReminderUseCase",
+      "subject": "io.miragon.example.application.port.inbound.bike.SendPaymentReminderUseCase",
+      "nomnoml": "use-cases/use-case-SendPaymentReminderUseCase.svg",
+      "plantUml": "use-cases/use-case-SendPaymentReminderUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-SendRejectionMailUseCase",
+      "title": "Use case SendRejectionMailUseCase",
+      "subject": "io.miragon.example.application.port.inbound.bike.SendRejectionMailUseCase",
+      "nomnoml": "use-cases/use-case-SendRejectionMailUseCase.svg",
+      "plantUml": "use-cases/use-case-SendRejectionMailUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-ShipBikeUseCase",
+      "title": "Use case ShipBikeUseCase",
+      "subject": "io.miragon.example.application.port.inbound.bike.ShipBikeUseCase",
+      "nomnoml": "use-cases/use-case-ShipBikeUseCase.svg",
+      "plantUml": "use-cases/use-case-ShipBikeUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-StartBikeSubscriptionUseCase",
+      "title": "Use case StartBikeSubscriptionUseCase",
+      "subject": "io.miragon.example.application.port.inbound.bike.StartBikeSubscriptionUseCase",
+      "nomnoml": "use-cases/use-case-StartBikeSubscriptionUseCase.svg",
+      "plantUml": "use-cases/use-case-StartBikeSubscriptionUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-AbortSubscriptionUseCase",
+      "title": "Use case AbortSubscriptionUseCase",
+      "subject": "io.miragon.example.application.port.inbound.newsletter.AbortSubscriptionUseCase",
+      "nomnoml": "use-cases/use-case-AbortSubscriptionUseCase.svg",
+      "plantUml": "use-cases/use-case-AbortSubscriptionUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-ConfirmSubscriptionUseCase",
+      "title": "Use case ConfirmSubscriptionUseCase",
+      "subject": "io.miragon.example.application.port.inbound.newsletter.ConfirmSubscriptionUseCase",
+      "nomnoml": "use-cases/use-case-ConfirmSubscriptionUseCase.svg",
+      "plantUml": "use-cases/use-case-ConfirmSubscriptionUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-SendConfirmationMailUseCase",
+      "title": "Use case SendConfirmationMailUseCase",
+      "subject": "io.miragon.example.application.port.inbound.newsletter.SendConfirmationMailUseCase",
+      "nomnoml": "use-cases/use-case-SendConfirmationMailUseCase.svg",
+      "plantUml": "use-cases/use-case-SendConfirmationMailUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-SendWelcomeMailUseCase",
+      "title": "Use case SendWelcomeMailUseCase",
+      "subject": "io.miragon.example.application.port.inbound.newsletter.SendWelcomeMailUseCase",
+      "nomnoml": "use-cases/use-case-SendWelcomeMailUseCase.svg",
+      "plantUml": "use-cases/use-case-SendWelcomeMailUseCase.plantuml.svg"
+    },
+    {
+      "kind": "USE_CASE",
+      "id": "use-case-SubscribeToNewsletterUseCase",
+      "title": "Use case SubscribeToNewsletterUseCase",
+      "subject": "io.miragon.example.application.port.inbound.newsletter.SubscribeToNewsletterUseCase",
+      "nomnoml": "use-cases/use-case-SubscribeToNewsletterUseCase.svg",
+      "plantUml": "use-cases/use-case-SubscribeToNewsletterUseCase.plantuml.svg"
+    }
+  ],
+  "processes": {
+    "processes": [
+      {
+        "id": "bike-subscription-signup",
+        "name": "Bike Subscription Signup",
+        "executable": true,
+        "deployed": true,
+        "deployedBy": [
+          "miragon-training"
+        ],
+        "versions": [
+          {
+            "path": "bpmn/bike-subscription.bpmn",
+            "application": "miragon-training",
+            "file": "processes/bike-subscription-signup.bpmn",
+            "deployed": true,
+            "layout": true,
+            "elements": [
+              {
+                "id": "StartEvent_SubscriptionRequested",
+                "name": "Subscription requested",
+                "kind": "start-event",
+                "writes": [
+                  "subscriptionId"
+                ],
+                "line": 38
+              },
+              {
+                "id": "Activity_CheckAvailability",
+                "name": "Check bike availability",
+                "kind": "service-task",
+                "workType": "bike.checkAvailability",
+                "reads": [
+                  "subscriptionId"
+                ],
+                "line": 50,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.bike.CheckBikeAvailabilityWorker",
+                    "method": "handle",
+                    "line": 28,
+                    "workType": "bike.checkAvailability",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "Gateway_BikeAvailable",
+                "name": "Available?",
+                "kind": "gateway-exclusive",
+                "line": 64
+              },
+              {
+                "id": "Activity_SendRejectionMail",
+                "name": "Send rejection mail",
+                "kind": "service-task",
+                "workType": "bike.sendRejectionMail",
+                "reads": [
+                  "subscriptionId"
+                ],
+                "line": 75,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendRejectionMailWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "bike.sendRejectionMail",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "EndEvent_OfferNotPossible",
+                "name": "Offer not possible",
+                "kind": "end-event",
+                "line": 88
+              },
+              {
+                "id": "Activity_SendConfirmationMail",
+                "name": "Send confirmation mail",
+                "kind": "service-task",
+                "workType": "bike.sendConfirmationMail",
+                "reads": [
+                  "subscriptionId"
+                ],
+                "line": 97,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeConfirmationMailWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "bike.sendConfirmationMail",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "Activity_WaitForPayment",
+                "name": "Wait for first payment",
+                "kind": "receive-task",
+                "message": "Message_PaymentReceived",
+                "line": 111
+              },
+              {
+                "id": "Timer_Every3Days",
+                "name": "Every 3 days",
+                "kind": "boundary-event",
+                "eventDefinition": "timer",
+                "attachedTo": "Activity_WaitForPayment",
+                "timer": {
+                  "kind": "duration",
+                  "expression": "PT72H"
+                },
+                "line": 117
+              },
+              {
+                "id": "Activity_SendPaymentReminder",
+                "name": "Remind about payment",
+                "kind": "service-task",
+                "workType": "bike.sendPaymentReminder",
+                "reads": [
+                  "subscriptionId"
+                ],
+                "line": 126,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendPaymentReminderWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "bike.sendPaymentReminder",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "EndEvent_CustomerReminded",
+                "name": "Customer reminded",
+                "kind": "end-event",
+                "line": 139
+              },
+              {
+                "id": "Message_RequestCanceledEvent",
+                "name": "Request canceled",
+                "kind": "boundary-event",
+                "eventDefinition": "message",
+                "attachedTo": "Activity_WaitForPayment",
+                "message": "Message_RequestCanceled",
+                "line": 144
+              },
+              {
+                "id": "Activity_NotifyAboutCancelation",
+                "name": "Notify about cancelation",
+                "kind": "service-task",
+                "workType": "bike.notifyCancelation",
+                "reads": [
+                  "subscriptionId"
+                ],
+                "line": 151,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.bike.NotifyBikeCancelationWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "bike.notifyCancelation",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "EndEvent_RequestCanceled",
+                "name": "Subscription request canceled",
+                "kind": "end-event",
+                "line": 164
+              },
+              {
+                "id": "Activity_ShipBike",
+                "name": "Ship bike",
+                "kind": "service-task",
+                "workType": "bike.shipBike",
+                "reads": [
+                  "subscriptionId"
+                ],
+                "line": 171,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.bike.ShipBikeWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "bike.shipBike",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "Activity_WaitForDelivery",
+                "name": "Bike received",
+                "kind": "receive-task",
+                "message": "Message_BikeReceived",
+                "line": 185
+              },
+              {
+                "id": "Activity_SendWelcomeMail",
+                "name": "Send welcome Mail",
+                "kind": "service-task",
+                "workType": "bike.sendWelcomeMail",
+                "reads": [
+                  "subscriptionId"
+                ],
+                "line": 193,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeWelcomeMailWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "bike.sendWelcomeMail",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "EndEvent_SubscriptionActive",
+                "name": "Subscription active",
+                "kind": "end-event",
+                "line": 206
+              }
+            ],
+            "flows": [
+              {
+                "id": "Flow_ToCheckAvailability",
+                "source": "StartEvent_SubscriptionRequested",
+                "target": "Activity_CheckAvailability",
+                "line": 47
+              },
+              {
+                "id": "Flow_ToGatewayAvailable",
+                "source": "Activity_CheckAvailability",
+                "target": "Gateway_BikeAvailable",
+                "line": 61
+              },
+              {
+                "id": "Flow_BikeNotAvailable",
+                "source": "Gateway_BikeAvailable",
+                "target": "Activity_SendRejectionMail",
+                "name": "No",
+                "condition": "=bikeAvailable = false",
+                "line": 71
+              },
+              {
+                "id": "Flow_ToEndNotAvailable",
+                "source": "Activity_SendRejectionMail",
+                "target": "EndEvent_OfferNotPossible",
+                "line": 86
+              },
+              {
+                "id": "Flow_BikeAvailable",
+                "source": "Gateway_BikeAvailable",
+                "target": "Activity_SendConfirmationMail",
+                "name": "Yes",
+                "condition": "=bikeAvailable = true",
+                "line": 93
+              },
+              {
+                "id": "Flow_ToWaitForPayment",
+                "source": "Activity_SendConfirmationMail",
+                "target": "Activity_WaitForPayment",
+                "line": 108
+              },
+              {
+                "id": "Flow_ToSendReminder",
+                "source": "Timer_Every3Days",
+                "target": "Activity_SendPaymentReminder",
+                "line": 124
+              },
+              {
+                "id": "Flow_ReminderSent",
+                "source": "Activity_SendPaymentReminder",
+                "target": "EndEvent_CustomerReminded",
+                "line": 137
+              },
+              {
+                "id": "Flow_ToCancelNotification",
+                "source": "Message_RequestCanceledEvent",
+                "target": "Activity_NotifyAboutCancelation",
+                "line": 149
+              },
+              {
+                "id": "Flow_ToCanceledEnd",
+                "source": "Activity_NotifyAboutCancelation",
+                "target": "EndEvent_RequestCanceled",
+                "line": 162
+              },
+              {
+                "id": "Flow_PaymentReceived",
+                "source": "Activity_WaitForPayment",
+                "target": "Activity_ShipBike",
+                "line": 169
+              },
+              {
+                "id": "Flow_ToWaitForDelivery",
+                "source": "Activity_ShipBike",
+                "target": "Activity_WaitForDelivery",
+                "line": 182
+              },
+              {
+                "id": "Flow_BikeReceived",
+                "source": "Activity_WaitForDelivery",
+                "target": "Activity_SendWelcomeMail",
+                "line": 190
+              },
+              {
+                "id": "Flow_ToEndSuccess",
+                "source": "Activity_SendWelcomeMail",
+                "target": "EndEvent_SubscriptionActive",
+                "line": 204
+              }
+            ],
+            "messages": [
+              {
+                "id": "Message_PaymentReceived",
+                "name": "Message_PaymentReceived",
+                "correlation": "=subscriptionId",
+                "line": 17
+              },
+              {
+                "id": "Message_RequestCanceled",
+                "name": "Message_RequestCanceled",
+                "correlation": "=subscriptionId",
+                "line": 23
+              },
+              {
+                "id": "Message_BikeReceived",
+                "name": "Message_BikeReceived",
+                "correlation": "=subscriptionId",
+                "line": 29
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "newsletter-subscription",
+        "executable": true,
+        "deployed": true,
+        "deployedBy": [
+          "miragon-training"
+        ],
+        "versions": [
+          {
+            "path": "bpmn/newsletter.bpmn",
+            "application": "miragon-training",
+            "file": "processes/newsletter-subscription.bpmn",
+            "deployed": true,
+            "layout": true,
+            "elements": [
+              {
+                "id": "Activity_AbortRegistration",
+                "name": "Abort registration",
+                "kind": "service-task",
+                "workType": "newsletter.abortRegistration",
+                "line": 10,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.AbortRegistrationWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "newsletter.abortRegistration",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "Timer_After3Days",
+                "name": "After 3 days",
+                "kind": "boundary-event",
+                "eventDefinition": "timer",
+                "attachedTo": "SubProcess_ConfirmSubscription",
+                "timer": {
+                  "kind": "duration",
+                  "expression": "PT2M30S"
+                },
+                "line": 17
+              },
+              {
+                "id": "EndEvent_RegistrationAborted",
+                "name": "Registration aborted",
+                "kind": "end-event",
+                "line": 28
+              },
+              {
+                "id": "EndEvent_RegistrationCompleted",
+                "name": "Registration completed",
+                "kind": "end-event",
+                "line": 31
+              },
+              {
+                "id": "Activity_SendWelcomeMail",
+                "name": "Send Welcome-Mail",
+                "kind": "service-task",
+                "workType": "newsletter.sendWelcomeMail",
+                "line": 34,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendWelcomeMailWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "newsletter.sendWelcomeMail",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "SubProcess_ConfirmSubscription",
+                "name": "Subscription Confirmation",
+                "kind": "sub-process",
+                "line": 41
+              },
+              {
+                "id": "Activity_ConfirmRegistration",
+                "name": "Confirm subscription",
+                "kind": "receive-task",
+                "parent": "SubProcess_ConfirmSubscription",
+                "message": "Message_36dkcng",
+                "line": 44
+              },
+              {
+                "id": "Timer_EveryDay",
+                "name": "Every day",
+                "kind": "boundary-event",
+                "eventDefinition": "timer",
+                "parent": "SubProcess_ConfirmSubscription",
+                "attachedTo": "Activity_ConfirmRegistration",
+                "timer": {
+                  "kind": "duration",
+                  "expression": "PT1M"
+                },
+                "line": 48
+              },
+              {
+                "id": "Activity_SendConfirmationMail",
+                "name": "Send confirmation mail",
+                "kind": "service-task",
+                "parent": "SubProcess_ConfirmSubscription",
+                "workType": "newsletter.sendConfirmationMail",
+                "reads": [
+                  "subscriptionId"
+                ],
+                "line": 58,
+                "bindings": [
+                  {
+                    "application": "miragon-training",
+                    "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendConfirmationMailWorker",
+                    "method": "handle",
+                    "line": 27,
+                    "workType": "newsletter.sendConfirmationMail",
+                    "typeSource": "literal",
+                    "origin": "work-type"
+                  }
+                ]
+              },
+              {
+                "id": "EndEvent_SubscriptionConfirmed",
+                "name": "Subscription confirmed",
+                "kind": "end-event",
+                "parent": "SubProcess_ConfirmSubscription",
+                "line": 69
+              },
+              {
+                "id": "StartEvent_RequestReceived",
+                "name": "Subscription requested",
+                "kind": "start-event",
+                "parent": "SubProcess_ConfirmSubscription",
+                "writes": [
+                  "subscriptionId"
+                ],
+                "line": 72
+              },
+              {
+                "id": "StartEvent_SubmitRegistrationForm",
+                "name": "Submit newsletter form",
+                "kind": "start-event",
+                "writes": [
+                  "subscriptionId"
+                ],
+                "line": 81
+              }
+            ],
+            "flows": [
+              {
+                "id": "Flow_09cuvzp",
+                "source": "SubProcess_ConfirmSubscription",
+                "target": "Activity_SendWelcomeMail",
+                "line": 23
+              },
+              {
+                "id": "Flow_1bsb8no",
+                "source": "Activity_AbortRegistration",
+                "target": "EndEvent_RegistrationAborted",
+                "line": 24
+              },
+              {
+                "id": "Flow_1csfyyz",
+                "source": "StartEvent_SubmitRegistrationForm",
+                "target": "SubProcess_ConfirmSubscription",
+                "line": 25
+              },
+              {
+                "id": "Flow_1i7hjid",
+                "source": "Activity_SendWelcomeMail",
+                "target": "EndEvent_RegistrationCompleted",
+                "line": 26
+              },
+              {
+                "id": "Flow_1l1lj4m",
+                "source": "Timer_After3Days",
+                "target": "Activity_AbortRegistration",
+                "line": 27
+              },
+              {
+                "id": "Flow_05i3x1y",
+                "source": "StartEvent_RequestReceived",
+                "target": "Activity_SendConfirmationMail",
+                "line": 54
+              },
+              {
+                "id": "Flow_0x4ewvb",
+                "source": "Timer_EveryDay",
+                "target": "Activity_SendConfirmationMail",
+                "line": 55
+              },
+              {
+                "id": "Flow_1bckm43",
+                "source": "Activity_SendConfirmationMail",
+                "target": "Activity_ConfirmRegistration",
+                "line": 56
+              },
+              {
+                "id": "Flow_1cpwe57",
+                "source": "Activity_ConfirmRegistration",
+                "target": "EndEvent_SubscriptionConfirmed",
+                "line": 57
+              }
+            ],
+            "messages": [
+              {
+                "id": "Message_04tc0t0",
+                "name": "Message_FormSubmitted",
+                "line": 3
+              },
+              {
+                "id": "Message_36dkcng",
+                "name": "Message_SubscriptionConfirmed",
+                "correlation": "=subscriptionId",
+                "line": 4
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "performers": [
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.CheckBikeAvailabilityWorker",
+        "method": "handle",
+        "line": 28,
+        "workType": "bike.checkAvailability",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.NotifyBikeCancelationWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "bike.notifyCancelation",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeConfirmationMailWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "bike.sendConfirmationMail",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendBikeWelcomeMailWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "bike.sendWelcomeMail",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendPaymentReminderWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "bike.sendPaymentReminder",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.SendRejectionMailWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "bike.sendRejectionMail",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.bike.ShipBikeWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "bike.shipBike",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.AbortRegistrationWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "newsletter.abortRegistration",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendConfirmationMailWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "newsletter.sendConfirmationMail",
+        "typeSource": "literal",
+        "kind": "step"
+      },
+      {
+        "type": "io.miragon.example.adapter.inbound.zeebe.newsletter.SendWelcomeMailWorker",
+        "method": "handle",
+        "line": 27,
+        "workType": "newsletter.sendWelcomeMail",
+        "typeSource": "literal",
+        "kind": "step"
+      }
+    ],
+    "deployments": [
+      {
+        "type": "io.miragon.example.adapter.process.config.EngineAutoConfiguration",
+        "resources": [
+          "classpath:bpmn/*.bpmn"
+        ],
+        "source": "literal"
+      }
+    ]
+  }
+}

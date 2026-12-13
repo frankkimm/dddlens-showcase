@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | dddsample 2.0-SNAPSHOT |
-| dddlens | 0.2.0 |
+| dddlens | 0.3.0-SNAPSHOT |
 | Status | complete |
 | Profile | layered (determined) |
 | Base package | `se.citerus.dddsample` |

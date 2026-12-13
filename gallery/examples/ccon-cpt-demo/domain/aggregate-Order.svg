@@ -1,0 +1,353 @@
+<svg version="1.1" baseProfile="full" width="1756.5" height="1190.0" viewBox="0 0 1756.5 1190" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;E&gt; Entity]
+	[&lt;AS&gt; ApplicationService]
+	]
+	[&lt;LGS&gt; Layers |
+	model — model
+	services — services
+	]
+	[&lt;LGS&gt; Modules |
+	c2cd — ccon-2026-cpt-demo
+	]
+	]
+	// !!! io.camunda.demo.services.OrderDatabaseService !!!
+	[&lt;AS&gt; ⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt; |
+	+ OrderDto chargePaymentMethod(Long)
+	+ OrderDto createOrder(OrderRequestDto)
+	+ OrderDto prepareShipping(Long)
+	]
+	[&lt;AF&gt; Order &lt;&lt;Aggregate&gt;&gt;|
+	// !!! io.camunda.demo.model.Order !!!
+	[&lt;AR&gt; ⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt; |
+	id: Long
+	customer: Customer
+	orderDate: LocalDate
+	shipmentAddressStreet: String
+	shipmentAddressCity: String
+	shipmentAddressCountry: String
+	estimatedDeliveryDate: LocalDate
+	paymentDate: LocalDate
+	status: OrderStatus
+	paymentAmount: BigDecimal
+	items: List&lt;OrderItem&gt;
+	|
+	+ void setCustomer(Customer)
+	+ void setEstimatedDeliveryDate(LocalDate)
+	+ void setItems(List)
+	+ void setOrderDate(LocalDate)
+	+ void setPaymentAmount(BigDecimal)
+	+ void setPaymentDate(LocalDate)
+	+ void setShipmentAddressCity(String)
+	+ void setShipmentAddressCountry(String)
+	+ void setShipmentAddressStreet(String)
+	+ void setStatus(OrderStatus)
+	]
+	// !!! io.camunda.demo.model.OrderItem !!!
+	[&lt;E&gt; ⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt; |
+	id: Long
+	order: Order
+	robot: Robot
+	upgrade: Upgrade
+	quantity: int
+	|
+	+ void setOrder(Order)
+	+ void setQuantity(int)
+	+ void setRobot(Robot)
+	+ void setUpgrade(Upgrade)
+	]
+	[&lt;AR&gt;⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;]  +-[&lt;label&gt; items 0..*] - [&lt;E&gt;⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;]
+	]
+	[&lt;AS&gt;⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;]  --[&lt;label&gt; &lt;&lt;calls&gt;&gt; Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …] --&gt; [&lt;AF&gt; Order &lt;&lt;Aggregate&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="bold" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="1190.0" width="1756.5" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M1353.5 152.5 L1353.5 228 L1353.5 248 L1353.5 248.0 " fill="none"></path>
+					</g>
+					<g stroke-dasharray="6 6">
+						<path d="M1353.5 280.0 L1353.5 300 L1353.5 313.3333333333333 L1353.5 313.3 " fill="none"></path>
+					</g>
+					<path d="M1348.2 306.7 L1353.5 313.3 L1358.8 306.7 L1353.5 320.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="1047.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L1047.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="515.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="493.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L493.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="238.5" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Entity">
+														<g fill="#88AAFF" stroke="#33322E" data-name="Entity">
+															<rect x="175.0" y="0.0" height="32.0" width="60.0" data-name="Entity"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Entity" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Entity" data-compartment="0">
+																<text x="22.0" y="14.1" stroke="none" text-anchor="middle" data-name="Entity" data-compartment="0">Entity</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="ApplicationService">
+														<g fill="#eee8d5" stroke="#33322E" data-name="ApplicationService">
+															<rect x="275.0" y="0.0" height="32.0" width="162.0" data-name="ApplicationService"></rect>
+														</g>
+														<g transform="translate(275, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="ApplicationService" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ApplicationService" data-compartment="0">
+																<text x="73.0" y="14.1" stroke="none" text-anchor="middle" data-name="ApplicationService" data-compartment="0">ApplicationService</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="533.0" y="20.0" height="80.0" width="174.0" data-name="Layers"></rect>
+											<path d="M533.0 52.0 L707.0 52.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(533, 20)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="79.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(533, 52)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">model — model</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="Layers" data-compartment="1">services — services</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="747.0" y="28.0" height="64.0" width="244.0" data-name="Modules"></rect>
+											<path d="M747.0 60.0 L991.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(747, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="114.0" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(747, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">c2cd — ccon-2026-cpt-demo</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;">
+							<rect x="1087.0" y="55.5" height="97.0" width="533.0" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;"></rect>
+							<path d="M1087.0 87.5 L1620.0 87.5" fill="none" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1087, 55.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">
+								<text x="258.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="0">⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1087, 87.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ OrderDto chargePaymentMethod(Long)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ OrderDto createOrder(OrderRequestDto)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦services:c2cd⟧ OrderDatabaseService &lt;&lt;ApplicationService&gt;&gt;" data-compartment="1">+ OrderDto prepareShipping(Long)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Order &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Order &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="1143.5" y="320.0" height="814.0" width="420.0" data-name="Order &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M1143.5 352.0 L1323.5 352.0 L1339.5 336.0 L1339.5 320.0" fill="none" data-name="Order &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(1143.5, 320)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">Order &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1143.5, 352)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<path d="M182.0 422.7 L182 424 L182 444 L182.0 444.0 " fill="none" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g fill="#33322E" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+										<path d="M187.3 413.3 L182.0 422.7 L176.7 413.3 L182.0 404.0 Z" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									</g>
+									<path d="M182.0 476.0 L182 496 L182 516 L182.0 516.0 " fill="none" data-name="Order &lt;&lt;Aggregate&gt;&gt;" data-compartment="1"></path>
+									<g data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="404.0" width="364.0" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L364.0 32.0" fill="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;"></path>
+											<path d="M0.0 226.0 L364.0 226.0" fill="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="174.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: Long</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">customer: Customer</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">orderDate: LocalDate</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">shipmentAddressStreet: String</text>
+												<text x="0.0" y="78.9" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">shipmentAddressCity: String</text>
+												<text x="0.0" y="95.1" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">shipmentAddressCountry: String</text>
+												<text x="0.0" y="111.3" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">estimatedDeliveryDate: LocalDate</text>
+												<text x="0.0" y="127.5" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">paymentDate: LocalDate</text>
+												<text x="0.0" y="143.7" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">status: OrderStatus</text>
+												<text x="0.0" y="159.9" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">paymentAmount: BigDecimal</text>
+												<text x="0.0" y="176.1" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">items: List&lt;OrderItem&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 226)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setCustomer(Customer)</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setEstimatedDeliveryDate(LocalDate)</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setItems(List)</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setOrderDate(LocalDate)</text>
+												<text x="0.0" y="78.9" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setPaymentAmount(BigDecimal)</text>
+												<text x="0.0" y="95.1" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setPaymentDate(LocalDate)</text>
+												<text x="0.0" y="111.3" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setShipmentAddressCity(String)</text>
+												<text x="0.0" y="127.5" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setShipmentAddressCountry(String)</text>
+												<text x="0.0" y="143.7" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setShipmentAddressStreet(String)</text>
+												<text x="0.0" y="159.9" stroke="none" data-name="⟦model:c2cd⟧ Order &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ void setStatus(OrderStatus)</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;">
+										<g fill="#88AAFF" stroke="#33322E" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;">
+											<rect x="26.0" y="516.0" height="210.0" width="312.0" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;"></rect>
+											<path d="M26.0 548.0 L338.0 548.0" fill="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;"></path>
+											<path d="M26.0 645.0 L338.0 645.0" fill="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;"></path>
+										</g>
+										<g transform="translate(26, 516)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="0">
+												<text x="148.0" y="14.1" stroke="none" text-anchor="middle" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="0">⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(26, 548)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="1">id: Long</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="1">order: Order</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="1">robot: Robot</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="1">upgrade: Upgrade</text>
+												<text x="0.0" y="78.9" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="1">quantity: int</text>
+												
+											</g>
+										</g>
+										<g transform="translate(26, 645)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="2">+ void setOrder(Order)</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="2">+ void setQuantity(int)</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="2">+ void setRobot(Robot)</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦model:c2cd⟧ OrderItem &lt;&lt;Entity&gt;&gt;" data-compartment="2">+ void setUpgrade(Upgrade)</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="items 0..*">
+										
+										<g transform="translate(137, 444)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="items 0..*" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="items 0..*" data-compartment="0">
+												<text x="37.0" y="14.1" stroke="none" text-anchor="middle" data-name="items 0..*" data-compartment="0">items 0..*</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="&lt;&lt;calls&gt;&gt; Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …">
+						
+						<g transform="translate(1006.5, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="&lt;&lt;calls&gt;&gt; Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="&lt;&lt;calls&gt;&gt; Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …" data-compartment="0">
+								<text x="339.0" y="14.1" stroke="none" text-anchor="middle" data-name="&lt;&lt;calls&gt;&gt; Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …" data-compartment="0">&lt;&lt;calls&gt;&gt; Order.getItems, Order.setEstimatedDeliveryDate, Order.setPaymentDate, …</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>miragon-training – diagrams</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  h3 { font-size: 14px; margin-top: 24px; }
+  a { color: #0b5cad; }
+  .switch label { margin-right: 12px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+</style>
+</head>
+<body>
+<h1>miragon-training – diagrams</h1>
+<p>miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT</p>
+<p><a href="report.html">Assignment report</a> · <a href="system/index.html">System overview</a></p>
+<p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
+<ul>
+<li><a href="#sequence-diagrams">Sequence diagrams</a>
+<ul>
+<li><a href="#sequence-startbikesubscription">Sequence StartBikeSubscription</a></li>
+<li><a href="#sequence-subscribetonewsletter">Sequence SubscribeToNewsletter</a></li>
+<li><a href="#sequence-checkbikeavailability">Sequence CheckBikeAvailability</a></li>
+<li><a href="#sequence-notifybikecancelation">Sequence NotifyBikeCancelation</a></li>
+<li><a href="#sequence-sendbikewelcomemail">Sequence SendBikeWelcomeMail</a></li>
+<li><a href="#sequence-shipbike">Sequence ShipBike</a></li>
+<li><a href="#sequence-abortsubscription">Sequence AbortSubscription</a></li>
+<li><a href="#sequence-confirmsubscription">Sequence ConfirmSubscription</a></li>
+</ul></li>
+<li><a href="#domain-model">Domain model</a>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#aggregate-newslettersubscription">Aggregate NewsletterSubscription</a></li>
+<li><a href="#aggregate-bikesubscription">Aggregate BikeSubscription</a></li>
+</ul></li>
+<li><a href="#inbound-adapters">Inbound adapters</a>
+<ul>
+<li><a href="#inbound-adapter-overview">Inbound adapter overview</a></li>
+<li><a href="#inbound-adapter-bikesubscriptionmessagecontroller">Inbound adapter BikeSubscriptionMessageController</a></li>
+<li><a href="#inbound-adapter-startbikesubscriptioncontroller">Inbound adapter StartBikeSubscriptionController</a></li>
+<li><a href="#inbound-adapter-searchprocessinstancescontroller">Inbound adapter SearchProcessInstancesController</a></li>
+<li><a href="#inbound-adapter-confirmsubscriptioncontroller">Inbound adapter ConfirmSubscriptionController</a></li>
+<li><a href="#inbound-adapter-subscribetonewslettercontroller">Inbound adapter SubscribeToNewsletterController</a></li>
+<li><a href="#inbound-adapter-checkbikeavailabilityworker">Inbound adapter CheckBikeAvailabilityWorker</a></li>
+<li><a href="#inbound-adapter-notifybikecancelationworker">Inbound adapter NotifyBikeCancelationWorker</a></li>
+<li><a href="#inbound-adapter-sendbikeconfirmationmailworker">Inbound adapter SendBikeConfirmationMailWorker</a></li>
+<li><a href="#inbound-adapter-sendbikewelcomemailworker">Inbound adapter SendBikeWelcomeMailWorker</a></li>
+<li><a href="#inbound-adapter-sendpaymentreminderworker">Inbound adapter SendPaymentReminderWorker</a></li>
+<li><a href="#inbound-adapter-sendrejectionmailworker">Inbound adapter SendRejectionMailWorker</a></li>
+<li><a href="#inbound-adapter-shipbikeworker">Inbound adapter ShipBikeWorker</a></li>
+<li><a href="#inbound-adapter-abortregistrationworker">Inbound adapter AbortRegistrationWorker</a></li>
+<li><a href="#inbound-adapter-sendconfirmationmailworker">Inbound adapter SendConfirmationMailWorker</a></li>
+<li><a href="#inbound-adapter-sendwelcomemailworker">Inbound adapter SendWelcomeMailWorker</a></li>
+</ul></li>
+<li><a href="#outbound-adapters">Outbound adapters</a>
+<ul>
+<li><a href="#outbound-adapter-overview">Outbound adapter overview</a></li>
+<li><a href="#outbound-adapter-newslettersubscription">Outbound adapter NewsletterSubscription</a></li>
+<li><a href="#outbound-adapter-bikesubscription">Outbound adapter BikeSubscription</a></li>
+<li><a href="#outbound-adapter-other">Outbound adapter other</a></li>
+</ul></li>
+<li><a href="#use-cases">Use cases</a>
+<ul>
+<li><a href="#use-case-checkbikeavailabilityusecase">Use case CheckBikeAvailabilityUseCase</a></li>
+<li><a href="#use-case-notifybikecancelationusecase">Use case NotifyBikeCancelationUseCase</a></li>
+<li><a href="#use-case-sendbikeconfirmationmailusecase">Use case SendBikeConfirmationMailUseCase</a></li>
+<li><a href="#use-case-sendbikewelcomemailusecase">Use case SendBikeWelcomeMailUseCase</a></li>
+<li><a href="#use-case-sendpaymentreminderusecase">Use case SendPaymentReminderUseCase</a></li>
+<li><a href="#use-case-sendrejectionmailusecase">Use case SendRejectionMailUseCase</a></li>
+<li><a href="#use-case-shipbikeusecase">Use case ShipBikeUseCase</a></li>
+<li><a href="#use-case-startbikesubscriptionusecase">Use case StartBikeSubscriptionUseCase</a></li>
+<li><a href="#use-case-abortsubscriptionusecase">Use case AbortSubscriptionUseCase</a></li>
+<li><a href="#use-case-confirmsubscriptionusecase">Use case ConfirmSubscriptionUseCase</a></li>
+<li><a href="#use-case-sendconfirmationmailusecase">Use case SendConfirmationMailUseCase</a></li>
+<li><a href="#use-case-sendwelcomemailusecase">Use case SendWelcomeMailUseCase</a></li>
+<li><a href="#use-case-subscribetonewsletterusecase">Use case SubscribeToNewsletterUseCase</a></li>
+</ul></li>
+</ul>
+<h2 id="sequence-diagrams">Sequence diagrams</h2>
+<h3 id="sequence-startbikesubscription">Sequence StartBikeSubscription</h3>
+<div class="figure">
+<a href="sequences/sequence-StartBikeSubscription.plantuml.svg"><img src="sequences/sequence-StartBikeSubscription.plantuml.svg" alt="Sequence StartBikeSubscription"></a>
+<p><a href="sequences/sequence-StartBikeSubscription.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-subscribetonewsletter">Sequence SubscribeToNewsletter</h3>
+<div class="figure">
+<a href="sequences/sequence-SubscribeToNewsletter.plantuml.svg"><img src="sequences/sequence-SubscribeToNewsletter.plantuml.svg" alt="Sequence SubscribeToNewsletter"></a>
+<p><a href="sequences/sequence-SubscribeToNewsletter.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-checkbikeavailability">Sequence CheckBikeAvailability</h3>
+<div class="figure">
+<a href="sequences/sequence-CheckBikeAvailability.plantuml.svg"><img src="sequences/sequence-CheckBikeAvailability.plantuml.svg" alt="Sequence CheckBikeAvailability"></a>
+<p><a href="sequences/sequence-CheckBikeAvailability.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-notifybikecancelation">Sequence NotifyBikeCancelation</h3>
+<div class="figure">
+<a href="sequences/sequence-NotifyBikeCancelation.plantuml.svg"><img src="sequences/sequence-NotifyBikeCancelation.plantuml.svg" alt="Sequence NotifyBikeCancelation"></a>
+<p><a href="sequences/sequence-NotifyBikeCancelation.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-sendbikewelcomemail">Sequence SendBikeWelcomeMail</h3>
+<div class="figure">
+<a href="sequences/sequence-SendBikeWelcomeMail.plantuml.svg"><img src="sequences/sequence-SendBikeWelcomeMail.plantuml.svg" alt="Sequence SendBikeWelcomeMail"></a>
+<p><a href="sequences/sequence-SendBikeWelcomeMail.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-shipbike">Sequence ShipBike</h3>
+<div class="figure">
+<a href="sequences/sequence-ShipBike.plantuml.svg"><img src="sequences/sequence-ShipBike.plantuml.svg" alt="Sequence ShipBike"></a>
+<p><a href="sequences/sequence-ShipBike.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-abortsubscription">Sequence AbortSubscription</h3>
+<div class="figure">
+<a href="sequences/sequence-AbortSubscription.plantuml.svg"><img src="sequences/sequence-AbortSubscription.plantuml.svg" alt="Sequence AbortSubscription"></a>
+<p><a href="sequences/sequence-AbortSubscription.puml">PlantUML</a></p>
+</div>
+<h3 id="sequence-confirmsubscription">Sequence ConfirmSubscription</h3>
+<div class="figure">
+<a href="sequences/sequence-ConfirmSubscription.plantuml.svg"><img src="sequences/sequence-ConfirmSubscription.plantuml.svg" alt="Sequence ConfirmSubscription"></a>
+<p><a href="sequences/sequence-ConfirmSubscription.puml">PlantUML</a></p>
+</div>
+<h2 id="domain-model">Domain model</h2>
+<h3 id="overview">Overview</h3>
+<div class="figure">
+<a href="domain/overview.plantuml.svg" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"><img src="domain/overview.plantuml.svg" alt="Overview" data-default="domain/overview.plantuml.svg" data-alternative="domain/overview.svg"></a>
+<p><a href="domain/overview.puml">PlantUML</a> · <a href="domain/overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-newslettersubscription">Aggregate NewsletterSubscription</h3>
+<div class="figure">
+<a href="domain/aggregate-NewsletterSubscription.plantuml.svg" data-default="domain/aggregate-NewsletterSubscription.plantuml.svg" data-alternative="domain/aggregate-NewsletterSubscription.svg"><img src="domain/aggregate-NewsletterSubscription.plantuml.svg" alt="Aggregate NewsletterSubscription" data-default="domain/aggregate-NewsletterSubscription.plantuml.svg" data-alternative="domain/aggregate-NewsletterSubscription.svg"></a>
+<p><a href="domain/aggregate-NewsletterSubscription.puml">PlantUML</a> · <a href="domain/aggregate-NewsletterSubscription.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="aggregate-bikesubscription">Aggregate BikeSubscription</h3>
+<div class="figure">
+<a href="domain/aggregate-BikeSubscription.plantuml.svg" data-default="domain/aggregate-BikeSubscription.plantuml.svg" data-alternative="domain/aggregate-BikeSubscription.svg"><img src="domain/aggregate-BikeSubscription.plantuml.svg" alt="Aggregate BikeSubscription" data-default="domain/aggregate-BikeSubscription.plantuml.svg" data-alternative="domain/aggregate-BikeSubscription.svg"></a>
+<p><a href="domain/aggregate-BikeSubscription.puml">PlantUML</a> · <a href="domain/aggregate-BikeSubscription.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="inbound-adapters">Inbound adapters</h2>
+<h3 id="inbound-adapter-overview">Inbound adapter overview</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-overview.plantuml.svg" data-default="adapter-in/adapter-in-overview.plantuml.svg" data-alternative="adapter-in/adapter-in-overview.svg"><img src="adapter-in/adapter-in-overview.plantuml.svg" alt="Inbound adapter overview" data-default="adapter-in/adapter-in-overview.plantuml.svg" data-alternative="adapter-in/adapter-in-overview.svg"></a>
+<p><a href="adapter-in/adapter-in-overview.puml">PlantUML</a> · <a href="adapter-in/adapter-in-overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-bikesubscriptionmessagecontroller">Inbound adapter BikeSubscriptionMessageController</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-BikeSubscriptionMessageController.plantuml.svg" data-default="adapter-in/adapter-in-BikeSubscriptionMessageController.plantuml.svg" data-alternative="adapter-in/adapter-in-BikeSubscriptionMessageController.svg"><img src="adapter-in/adapter-in-BikeSubscriptionMessageController.plantuml.svg" alt="Inbound adapter BikeSubscriptionMessageController" data-default="adapter-in/adapter-in-BikeSubscriptionMessageController.plantuml.svg" data-alternative="adapter-in/adapter-in-BikeSubscriptionMessageController.svg"></a>
+<p><a href="adapter-in/adapter-in-BikeSubscriptionMessageController.puml">PlantUML</a> · <a href="adapter-in/adapter-in-BikeSubscriptionMessageController.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-startbikesubscriptioncontroller">Inbound adapter StartBikeSubscriptionController</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-StartBikeSubscriptionController.plantuml.svg" data-default="adapter-in/adapter-in-StartBikeSubscriptionController.plantuml.svg" data-alternative="adapter-in/adapter-in-StartBikeSubscriptionController.svg"><img src="adapter-in/adapter-in-StartBikeSubscriptionController.plantuml.svg" alt="Inbound adapter StartBikeSubscriptionController" data-default="adapter-in/adapter-in-StartBikeSubscriptionController.plantuml.svg" data-alternative="adapter-in/adapter-in-StartBikeSubscriptionController.svg"></a>
+<p><a href="adapter-in/adapter-in-StartBikeSubscriptionController.puml">PlantUML</a> · <a href="adapter-in/adapter-in-StartBikeSubscriptionController.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-searchprocessinstancescontroller">Inbound adapter SearchProcessInstancesController</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SearchProcessInstancesController.plantuml.svg" data-default="adapter-in/adapter-in-SearchProcessInstancesController.plantuml.svg" data-alternative="adapter-in/adapter-in-SearchProcessInstancesController.svg"><img src="adapter-in/adapter-in-SearchProcessInstancesController.plantuml.svg" alt="Inbound adapter SearchProcessInstancesController" data-default="adapter-in/adapter-in-SearchProcessInstancesController.plantuml.svg" data-alternative="adapter-in/adapter-in-SearchProcessInstancesController.svg"></a>
+<p><a href="adapter-in/adapter-in-SearchProcessInstancesController.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SearchProcessInstancesController.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-confirmsubscriptioncontroller">Inbound adapter ConfirmSubscriptionController</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-ConfirmSubscriptionController.plantuml.svg" data-default="adapter-in/adapter-in-ConfirmSubscriptionController.plantuml.svg" data-alternative="adapter-in/adapter-in-ConfirmSubscriptionController.svg"><img src="adapter-in/adapter-in-ConfirmSubscriptionController.plantuml.svg" alt="Inbound adapter ConfirmSubscriptionController" data-default="adapter-in/adapter-in-ConfirmSubscriptionController.plantuml.svg" data-alternative="adapter-in/adapter-in-ConfirmSubscriptionController.svg"></a>
+<p><a href="adapter-in/adapter-in-ConfirmSubscriptionController.puml">PlantUML</a> · <a href="adapter-in/adapter-in-ConfirmSubscriptionController.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-subscribetonewslettercontroller">Inbound adapter SubscribeToNewsletterController</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SubscribeToNewsletterController.plantuml.svg" data-default="adapter-in/adapter-in-SubscribeToNewsletterController.plantuml.svg" data-alternative="adapter-in/adapter-in-SubscribeToNewsletterController.svg"><img src="adapter-in/adapter-in-SubscribeToNewsletterController.plantuml.svg" alt="Inbound adapter SubscribeToNewsletterController" data-default="adapter-in/adapter-in-SubscribeToNewsletterController.plantuml.svg" data-alternative="adapter-in/adapter-in-SubscribeToNewsletterController.svg"></a>
+<p><a href="adapter-in/adapter-in-SubscribeToNewsletterController.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SubscribeToNewsletterController.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-checkbikeavailabilityworker">Inbound adapter CheckBikeAvailabilityWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-CheckBikeAvailabilityWorker.plantuml.svg" data-default="adapter-in/adapter-in-CheckBikeAvailabilityWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-CheckBikeAvailabilityWorker.svg"><img src="adapter-in/adapter-in-CheckBikeAvailabilityWorker.plantuml.svg" alt="Inbound adapter CheckBikeAvailabilityWorker" data-default="adapter-in/adapter-in-CheckBikeAvailabilityWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-CheckBikeAvailabilityWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-CheckBikeAvailabilityWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-CheckBikeAvailabilityWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-notifybikecancelationworker">Inbound adapter NotifyBikeCancelationWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-NotifyBikeCancelationWorker.plantuml.svg" data-default="adapter-in/adapter-in-NotifyBikeCancelationWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-NotifyBikeCancelationWorker.svg"><img src="adapter-in/adapter-in-NotifyBikeCancelationWorker.plantuml.svg" alt="Inbound adapter NotifyBikeCancelationWorker" data-default="adapter-in/adapter-in-NotifyBikeCancelationWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-NotifyBikeCancelationWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-NotifyBikeCancelationWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-NotifyBikeCancelationWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-sendbikeconfirmationmailworker">Inbound adapter SendBikeConfirmationMailWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SendBikeConfirmationMailWorker.plantuml.svg" data-default="adapter-in/adapter-in-SendBikeConfirmationMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendBikeConfirmationMailWorker.svg"><img src="adapter-in/adapter-in-SendBikeConfirmationMailWorker.plantuml.svg" alt="Inbound adapter SendBikeConfirmationMailWorker" data-default="adapter-in/adapter-in-SendBikeConfirmationMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendBikeConfirmationMailWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-SendBikeConfirmationMailWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SendBikeConfirmationMailWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-sendbikewelcomemailworker">Inbound adapter SendBikeWelcomeMailWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SendBikeWelcomeMailWorker.plantuml.svg" data-default="adapter-in/adapter-in-SendBikeWelcomeMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendBikeWelcomeMailWorker.svg"><img src="adapter-in/adapter-in-SendBikeWelcomeMailWorker.plantuml.svg" alt="Inbound adapter SendBikeWelcomeMailWorker" data-default="adapter-in/adapter-in-SendBikeWelcomeMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendBikeWelcomeMailWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-SendBikeWelcomeMailWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SendBikeWelcomeMailWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-sendpaymentreminderworker">Inbound adapter SendPaymentReminderWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SendPaymentReminderWorker.plantuml.svg" data-default="adapter-in/adapter-in-SendPaymentReminderWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendPaymentReminderWorker.svg"><img src="adapter-in/adapter-in-SendPaymentReminderWorker.plantuml.svg" alt="Inbound adapter SendPaymentReminderWorker" data-default="adapter-in/adapter-in-SendPaymentReminderWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendPaymentReminderWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-SendPaymentReminderWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SendPaymentReminderWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-sendrejectionmailworker">Inbound adapter SendRejectionMailWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SendRejectionMailWorker.plantuml.svg" data-default="adapter-in/adapter-in-SendRejectionMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendRejectionMailWorker.svg"><img src="adapter-in/adapter-in-SendRejectionMailWorker.plantuml.svg" alt="Inbound adapter SendRejectionMailWorker" data-default="adapter-in/adapter-in-SendRejectionMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendRejectionMailWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-SendRejectionMailWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SendRejectionMailWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-shipbikeworker">Inbound adapter ShipBikeWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-ShipBikeWorker.plantuml.svg" data-default="adapter-in/adapter-in-ShipBikeWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-ShipBikeWorker.svg"><img src="adapter-in/adapter-in-ShipBikeWorker.plantuml.svg" alt="Inbound adapter ShipBikeWorker" data-default="adapter-in/adapter-in-ShipBikeWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-ShipBikeWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-ShipBikeWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-ShipBikeWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-abortregistrationworker">Inbound adapter AbortRegistrationWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-AbortRegistrationWorker.plantuml.svg" data-default="adapter-in/adapter-in-AbortRegistrationWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-AbortRegistrationWorker.svg"><img src="adapter-in/adapter-in-AbortRegistrationWorker.plantuml.svg" alt="Inbound adapter AbortRegistrationWorker" data-default="adapter-in/adapter-in-AbortRegistrationWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-AbortRegistrationWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-AbortRegistrationWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-AbortRegistrationWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-sendconfirmationmailworker">Inbound adapter SendConfirmationMailWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SendConfirmationMailWorker.plantuml.svg" data-default="adapter-in/adapter-in-SendConfirmationMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendConfirmationMailWorker.svg"><img src="adapter-in/adapter-in-SendConfirmationMailWorker.plantuml.svg" alt="Inbound adapter SendConfirmationMailWorker" data-default="adapter-in/adapter-in-SendConfirmationMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendConfirmationMailWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-SendConfirmationMailWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SendConfirmationMailWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="inbound-adapter-sendwelcomemailworker">Inbound adapter SendWelcomeMailWorker</h3>
+<div class="figure">
+<a href="adapter-in/adapter-in-SendWelcomeMailWorker.plantuml.svg" data-default="adapter-in/adapter-in-SendWelcomeMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendWelcomeMailWorker.svg"><img src="adapter-in/adapter-in-SendWelcomeMailWorker.plantuml.svg" alt="Inbound adapter SendWelcomeMailWorker" data-default="adapter-in/adapter-in-SendWelcomeMailWorker.plantuml.svg" data-alternative="adapter-in/adapter-in-SendWelcomeMailWorker.svg"></a>
+<p><a href="adapter-in/adapter-in-SendWelcomeMailWorker.puml">PlantUML</a> · <a href="adapter-in/adapter-in-SendWelcomeMailWorker.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="outbound-adapters">Outbound adapters</h2>
+<h3 id="outbound-adapter-overview">Outbound adapter overview</h3>
+<div class="figure">
+<a href="adapter-out/adapter-out-overview.plantuml.svg" data-default="adapter-out/adapter-out-overview.plantuml.svg" data-alternative="adapter-out/adapter-out-overview.svg"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" data-default="adapter-out/adapter-out-overview.plantuml.svg" data-alternative="adapter-out/adapter-out-overview.svg"></a>
+<p><a href="adapter-out/adapter-out-overview.puml">PlantUML</a> · <a href="adapter-out/adapter-out-overview.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="outbound-adapter-newslettersubscription">Outbound adapter NewsletterSubscription</h3>
+<div class="figure">
+<a href="adapter-out/adapter-out-NewsletterSubscription.plantuml.svg" data-default="adapter-out/adapter-out-NewsletterSubscription.plantuml.svg" data-alternative="adapter-out/adapter-out-NewsletterSubscription.svg"><img src="adapter-out/adapter-out-NewsletterSubscription.plantuml.svg" alt="Outbound adapter NewsletterSubscription" data-default="adapter-out/adapter-out-NewsletterSubscription.plantuml.svg" data-alternative="adapter-out/adapter-out-NewsletterSubscription.svg"></a>
+<p><a href="adapter-out/adapter-out-NewsletterSubscription.puml">PlantUML</a> · <a href="adapter-out/adapter-out-NewsletterSubscription.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="outbound-adapter-bikesubscription">Outbound adapter BikeSubscription</h3>
+<div class="figure">
+<a href="adapter-out/adapter-out-BikeSubscription.plantuml.svg" data-default="adapter-out/adapter-out-BikeSubscription.plantuml.svg" data-alternative="adapter-out/adapter-out-BikeSubscription.svg"><img src="adapter-out/adapter-out-BikeSubscription.plantuml.svg" alt="Outbound adapter BikeSubscription" data-default="adapter-out/adapter-out-BikeSubscription.plantuml.svg" data-alternative="adapter-out/adapter-out-BikeSubscription.svg"></a>
+<p><a href="adapter-out/adapter-out-BikeSubscription.puml">PlantUML</a> · <a href="adapter-out/adapter-out-BikeSubscription.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="outbound-adapter-other">Outbound adapter other</h3>
+<div class="figure">
+<a href="adapter-out/adapter-out-other.plantuml.svg" data-default="adapter-out/adapter-out-other.plantuml.svg" data-alternative="adapter-out/adapter-out-other.svg"><img src="adapter-out/adapter-out-other.plantuml.svg" alt="Outbound adapter other" data-default="adapter-out/adapter-out-other.plantuml.svg" data-alternative="adapter-out/adapter-out-other.svg"></a>
+<p><a href="adapter-out/adapter-out-other.puml">PlantUML</a> · <a href="adapter-out/adapter-out-other.html">interactive (nomnoml)</a></p>
+</div>
+<h2 id="use-cases">Use cases</h2>
+<h3 id="use-case-checkbikeavailabilityusecase">Use case CheckBikeAvailabilityUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-CheckBikeAvailabilityUseCase.plantuml.svg" data-default="use-cases/use-case-CheckBikeAvailabilityUseCase.plantuml.svg" data-alternative="use-cases/use-case-CheckBikeAvailabilityUseCase.svg"><img src="use-cases/use-case-CheckBikeAvailabilityUseCase.plantuml.svg" alt="Use case CheckBikeAvailabilityUseCase" data-default="use-cases/use-case-CheckBikeAvailabilityUseCase.plantuml.svg" data-alternative="use-cases/use-case-CheckBikeAvailabilityUseCase.svg"></a>
+<p><a href="use-cases/use-case-CheckBikeAvailabilityUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-CheckBikeAvailabilityUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-notifybikecancelationusecase">Use case NotifyBikeCancelationUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-NotifyBikeCancelationUseCase.plantuml.svg" data-default="use-cases/use-case-NotifyBikeCancelationUseCase.plantuml.svg" data-alternative="use-cases/use-case-NotifyBikeCancelationUseCase.svg"><img src="use-cases/use-case-NotifyBikeCancelationUseCase.plantuml.svg" alt="Use case NotifyBikeCancelationUseCase" data-default="use-cases/use-case-NotifyBikeCancelationUseCase.plantuml.svg" data-alternative="use-cases/use-case-NotifyBikeCancelationUseCase.svg"></a>
+<p><a href="use-cases/use-case-NotifyBikeCancelationUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-NotifyBikeCancelationUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-sendbikeconfirmationmailusecase">Use case SendBikeConfirmationMailUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-SendBikeConfirmationMailUseCase.plantuml.svg" data-default="use-cases/use-case-SendBikeConfirmationMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendBikeConfirmationMailUseCase.svg"><img src="use-cases/use-case-SendBikeConfirmationMailUseCase.plantuml.svg" alt="Use case SendBikeConfirmationMailUseCase" data-default="use-cases/use-case-SendBikeConfirmationMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendBikeConfirmationMailUseCase.svg"></a>
+<p><a href="use-cases/use-case-SendBikeConfirmationMailUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-SendBikeConfirmationMailUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-sendbikewelcomemailusecase">Use case SendBikeWelcomeMailUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-SendBikeWelcomeMailUseCase.plantuml.svg" data-default="use-cases/use-case-SendBikeWelcomeMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendBikeWelcomeMailUseCase.svg"><img src="use-cases/use-case-SendBikeWelcomeMailUseCase.plantuml.svg" alt="Use case SendBikeWelcomeMailUseCase" data-default="use-cases/use-case-SendBikeWelcomeMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendBikeWelcomeMailUseCase.svg"></a>
+<p><a href="use-cases/use-case-SendBikeWelcomeMailUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-SendBikeWelcomeMailUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-sendpaymentreminderusecase">Use case SendPaymentReminderUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-SendPaymentReminderUseCase.plantuml.svg" data-default="use-cases/use-case-SendPaymentReminderUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendPaymentReminderUseCase.svg"><img src="use-cases/use-case-SendPaymentReminderUseCase.plantuml.svg" alt="Use case SendPaymentReminderUseCase" data-default="use-cases/use-case-SendPaymentReminderUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendPaymentReminderUseCase.svg"></a>
+<p><a href="use-cases/use-case-SendPaymentReminderUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-SendPaymentReminderUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-sendrejectionmailusecase">Use case SendRejectionMailUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-SendRejectionMailUseCase.plantuml.svg" data-default="use-cases/use-case-SendRejectionMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendRejectionMailUseCase.svg"><img src="use-cases/use-case-SendRejectionMailUseCase.plantuml.svg" alt="Use case SendRejectionMailUseCase" data-default="use-cases/use-case-SendRejectionMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendRejectionMailUseCase.svg"></a>
+<p><a href="use-cases/use-case-SendRejectionMailUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-SendRejectionMailUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-shipbikeusecase">Use case ShipBikeUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-ShipBikeUseCase.plantuml.svg" data-default="use-cases/use-case-ShipBikeUseCase.plantuml.svg" data-alternative="use-cases/use-case-ShipBikeUseCase.svg"><img src="use-cases/use-case-ShipBikeUseCase.plantuml.svg" alt="Use case ShipBikeUseCase" data-default="use-cases/use-case-ShipBikeUseCase.plantuml.svg" data-alternative="use-cases/use-case-ShipBikeUseCase.svg"></a>
+<p><a href="use-cases/use-case-ShipBikeUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-ShipBikeUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-startbikesubscriptionusecase">Use case StartBikeSubscriptionUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-StartBikeSubscriptionUseCase.plantuml.svg" data-default="use-cases/use-case-StartBikeSubscriptionUseCase.plantuml.svg" data-alternative="use-cases/use-case-StartBikeSubscriptionUseCase.svg"><img src="use-cases/use-case-StartBikeSubscriptionUseCase.plantuml.svg" alt="Use case StartBikeSubscriptionUseCase" data-default="use-cases/use-case-StartBikeSubscriptionUseCase.plantuml.svg" data-alternative="use-cases/use-case-StartBikeSubscriptionUseCase.svg"></a>
+<p><a href="use-cases/use-case-StartBikeSubscriptionUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-StartBikeSubscriptionUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-abortsubscriptionusecase">Use case AbortSubscriptionUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-AbortSubscriptionUseCase.plantuml.svg" data-default="use-cases/use-case-AbortSubscriptionUseCase.plantuml.svg" data-alternative="use-cases/use-case-AbortSubscriptionUseCase.svg"><img src="use-cases/use-case-AbortSubscriptionUseCase.plantuml.svg" alt="Use case AbortSubscriptionUseCase" data-default="use-cases/use-case-AbortSubscriptionUseCase.plantuml.svg" data-alternative="use-cases/use-case-AbortSubscriptionUseCase.svg"></a>
+<p><a href="use-cases/use-case-AbortSubscriptionUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-AbortSubscriptionUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-confirmsubscriptionusecase">Use case ConfirmSubscriptionUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-ConfirmSubscriptionUseCase.plantuml.svg" data-default="use-cases/use-case-ConfirmSubscriptionUseCase.plantuml.svg" data-alternative="use-cases/use-case-ConfirmSubscriptionUseCase.svg"><img src="use-cases/use-case-ConfirmSubscriptionUseCase.plantuml.svg" alt="Use case ConfirmSubscriptionUseCase" data-default="use-cases/use-case-ConfirmSubscriptionUseCase.plantuml.svg" data-alternative="use-cases/use-case-ConfirmSubscriptionUseCase.svg"></a>
+<p><a href="use-cases/use-case-ConfirmSubscriptionUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-ConfirmSubscriptionUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-sendconfirmationmailusecase">Use case SendConfirmationMailUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-SendConfirmationMailUseCase.plantuml.svg" data-default="use-cases/use-case-SendConfirmationMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendConfirmationMailUseCase.svg"><img src="use-cases/use-case-SendConfirmationMailUseCase.plantuml.svg" alt="Use case SendConfirmationMailUseCase" data-default="use-cases/use-case-SendConfirmationMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendConfirmationMailUseCase.svg"></a>
+<p><a href="use-cases/use-case-SendConfirmationMailUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-SendConfirmationMailUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-sendwelcomemailusecase">Use case SendWelcomeMailUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-SendWelcomeMailUseCase.plantuml.svg" data-default="use-cases/use-case-SendWelcomeMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendWelcomeMailUseCase.svg"><img src="use-cases/use-case-SendWelcomeMailUseCase.plantuml.svg" alt="Use case SendWelcomeMailUseCase" data-default="use-cases/use-case-SendWelcomeMailUseCase.plantuml.svg" data-alternative="use-cases/use-case-SendWelcomeMailUseCase.svg"></a>
+<p><a href="use-cases/use-case-SendWelcomeMailUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-SendWelcomeMailUseCase.html">interactive (nomnoml)</a></p>
+</div>
+<h3 id="use-case-subscribetonewsletterusecase">Use case SubscribeToNewsletterUseCase</h3>
+<div class="figure">
+<a href="use-cases/use-case-SubscribeToNewsletterUseCase.plantuml.svg" data-default="use-cases/use-case-SubscribeToNewsletterUseCase.plantuml.svg" data-alternative="use-cases/use-case-SubscribeToNewsletterUseCase.svg"><img src="use-cases/use-case-SubscribeToNewsletterUseCase.plantuml.svg" alt="Use case SubscribeToNewsletterUseCase" data-default="use-cases/use-case-SubscribeToNewsletterUseCase.plantuml.svg" data-alternative="use-cases/use-case-SubscribeToNewsletterUseCase.svg"></a>
+<p><a href="use-cases/use-case-SubscribeToNewsletterUseCase.puml">PlantUML</a> · <a href="use-cases/use-case-SubscribeToNewsletterUseCase.html">interactive (nomnoml)</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="rendering"]').forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      document.querySelectorAll('[data-alternative]').forEach(function (element) {
+        var path = element.getAttribute('data-' + choice.value);
+        element.setAttribute(element.tagName === 'IMG' ? 'src' : 'href', path);
+      });
+    });
+  });
+</script>
+</body>
+</html>

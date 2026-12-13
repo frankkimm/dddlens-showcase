@@ -1,0 +1,110 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Aggregate NewsletterSubscription
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "NewsletterSubscription" as F_NewsletterSubscription <<Aggregate>> {
+  class "⟦d:e1tj⟧ NewsletterSubscription" as C_NewsletterSubscription__NewsletterSubscription <<AggregateRoot>> {
+    {field} id: SubscriptionId
+    {field} name: Name
+    {field} email: Email
+    {field} newsletter: NewsletterId
+    {field} registrationDate: LocalDateTime
+    {field} status: SubscriptionStatus
+    --
+    {method} +NewsletterSubscription abortRegistration()
+    {method} +NewsletterSubscription confirmRegistration()
+  }
+  class "⟦d:e1tj⟧ Email" as C_NewsletterSubscription__Email <<ValueObject>> {
+    {field} value: String
+  }
+  class "⟦d:e1tj⟧ Name" as C_NewsletterSubscription__Name <<ValueObject>> {
+    {field} value: String
+  }
+  C_NewsletterSubscription__NewsletterSubscription *-- C_NewsletterSubscription__Name : name
+  C_NewsletterSubscription__NewsletterSubscription *-- C_NewsletterSubscription__Email : email
+}
+class "⟦app:e1tj⟧ SubscribeToNewsletterUseCase$Command" as C_SubscribeToNewsletterUseCase_Command <<DomainCommand>> {
+  {field} email: Email
+  {field} name: Name
+  {field} newsletterId: NewsletterId
+}
+class "⟦app:e1tj⟧ AbortSubscriptionUseCase" as C_AbortSubscriptionUseCase <<ApplicationService>> {
+  {field} + void abort(SubscriptionId)
+}
+class "⟦app:e1tj⟧ ConfirmSubscriptionUseCase" as C_ConfirmSubscriptionUseCase <<ApplicationService>> {
+  {field} + void confirm(SubscriptionId)
+}
+class "⟦app:e1tj⟧ NewsletterSubscriptionRepository" as C_NewsletterSubscriptionRepository <<Repository>> {
+  {field} + void delete(SubscriptionId)
+  {field} + NewsletterSubscription find(SubscriptionId)
+  {field} + void save(NewsletterSubscription)
+  {field} + NewsletterSubscription search(SubscriptionId)
+}
+class "⟦app:e1tj⟧ SendConfirmationMailUseCase" as C_SendConfirmationMailUseCase <<ApplicationService>> {
+  {field} + void sendConfirmationMail(SubscriptionId)
+}
+class "⟦app:e1tj⟧ SendWelcomeMailUseCase" as C_SendWelcomeMailUseCase <<ApplicationService>> {
+  {field} + void sendWelcomeMail(SubscriptionId)
+}
+class "⟦app:e1tj⟧ SubscribeToNewsletterUseCase" as C_SubscribeToNewsletterUseCase <<ApplicationService>> {
+  {field} + SubscriptionId subscribe(SubscribeToNewsletterUseCase.Command)
+}
+C_AbortSubscriptionUseCase --> C_NewsletterSubscriptionRepository
+C_ConfirmSubscriptionUseCase --> C_NewsletterSubscriptionRepository
+C_SendConfirmationMailUseCase --> C_NewsletterSubscriptionRepository
+C_SendWelcomeMailUseCase --> C_NewsletterSubscriptionRepository
+C_SubscribeToNewsletterUseCase --> C_NewsletterSubscriptionRepository
+C_SubscribeToNewsletterUseCase_Command ..> C_SubscribeToNewsletterUseCase : «is processed by» SubscribeToNewsletterService.subscribe
+C_AbortSubscriptionUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.abortRegistration, NewsletterSubscription.id
+C_ConfirmSubscriptionUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.confirmRegistration, NewsletterSubscription.id
+C_SendConfirmationMailUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.email
+C_SendWelcomeMailUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.email
+C_SubscribeToNewsletterUseCase ..> C_NewsletterSubscription__NewsletterSubscription : «calls» NewsletterSubscription.id
+C_NewsletterSubscriptionRepository ..> C_NewsletterSubscription__NewsletterSubscription
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | e1tj — exercise-1-testing-java |
+|<#FFFFCC> ValueObject | app — Application |  |
+|<#FFB266> DomainCommand |  |  |
+|<#EEE8D5> ApplicationService |  |  |
+|<#C0C0C0> Repository |  |  |
+endlegend
+right footer miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

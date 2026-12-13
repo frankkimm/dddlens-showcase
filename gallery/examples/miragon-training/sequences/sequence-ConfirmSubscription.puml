@@ -1,0 +1,45 @@
+@startuml
+title Sequence ConfirmSubscription
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam participant {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<EntityManager>> #C0C0C0
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<Repository>> #C0C0C0
+}
+participant "⟦app:e1tj⟧ ConfirmSubscriptionService" as P1 <<ApplicationService>>
+participant "⟦adapter:e1tj⟧ NewsletterSubscriptionPersistenceAdapter" as P2 <<Adapter>>
+participant "⟦adapter:e1tj⟧ NewsletterSubscriptionJpaRepository" as P3 <<JpaRepository>>
+participant "⟦d:e1tj⟧ NewsletterSubscription" as P4 <<AggregateRoot>>
+participant "⟦adapter:e1tj⟧ NewsletterSubscriptionProcessAdapter" as P5 <<Adapter>>
+[-> P1 : confirm(SubscriptionId)
+activate P1
+P1 -> P2 : find(SubscriptionId) [NewsletterSubscriptionRepository]
+activate P2
+P2 -> P3 : findBySubscriptionId()
+deactivate P2
+P1 -> P4 : confirmRegistration()
+P1 -> P2 : save(NewsletterSubscription) [NewsletterSubscriptionRepository]
+activate P2
+P2 -> P3 : save()
+deactivate P2
+P1 -> P5 : confirmSubscription(SubscriptionId) [NewsletterSubscriptionProcess]
+deactivate P1
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | d — Domain | e1tj — exercise-1-testing-java |
+|<#EEE8D5> ApplicationService | app — Application |  |
+|<#F8CECC> Adapter | adapter — adapter |  |
+|<#C0C0C0> JpaRepository |  |  |
+endlegend
+right footer miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml

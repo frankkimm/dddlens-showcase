@@ -1,0 +1,237 @@
+<svg version="1.1" baseProfile="full" width="1256.0" height="553.0" viewBox="0 0 1256 553" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >// versions: habitcentric-habit unspecified · dddlens 0.3.0-SNAPSHOT
+	#.AF:visual=frame align=left
+	#.AS:bold
+	#.DS:fill=#E0E0E0 bold
+	#.R:fill=#C0C0C0 bold
+	#.OS:fill=#C0C0C0 bold
+	#.QH:fill=#C0C0C0 bold
+	#.PP:fill=#D5E8D4 bold
+	#.SP:fill=#FFE6CC bold
+	#.PT:fill=#FFF2CC bold
+	#.VO:fill=#FFFFCC bold
+	#.V:fill=#FFFFCC bold
+	#.I:fill=#FFFFCC bold
+	#.E:fill=#88AAFF bold
+	#.RM:fill=#FFCCE5 bold
+	#.APM:fill=#E1D5E7 bold
+	#.DC:fill=#FFB266 bold
+	#.DE:fill=#CCFFFF bold
+	#.LG:fill=#FFFFFF italic
+	#.LGS:fill=#FFFFFF
+	#font:Helvetica
+	#direction:down
+	#acycler: greedy
+	#ranker: network-simplex
+	#background: transparent
+	[&lt;LG&gt; Legend |
+	[&lt;LGS&gt; Roles |
+	[&lt;AR&gt; AggregateRoot]
+	[&lt;R&gt; Repository]
+	]
+	[&lt;LGS&gt; Layers |
+	habits — habits
+	]
+	[&lt;LGS&gt; Modules |
+	hab — habit
+	]
+	]
+	// !!! de.codecentric.hc.habit.habits.HabitRepository !!!
+	[&lt;R&gt; ⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt; |
+	+ Long deleteByIdAndUserId(UUID, String)
+	+ List&lt;Habit&gt; findAllByUserIdOrderByNameAsc(String)
+	+ Optional&lt;Habit&gt; findByIdAndUserId(UUID, String)
+	]
+	[&lt;AF&gt; Habit &lt;&lt;Aggregate&gt;&gt;|
+	// !!! de.codecentric.hc.habit.habits.Habit !!!
+	[&lt;AR&gt; ⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt; |
+	id: UUID
+	name: String
+	schedule: Habit.Schedule
+	userId: String
+	|
+	+ Habit delete()
+	+ Habit from(Habit.ModificationRequest, String)
+	]
+	]
+	[&lt;R&gt;⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;]  --&gt; [&lt;AF&gt; Habit &lt;&lt;Aggregate&gt;&gt;]
+	
+	#background: #ffffff
+	</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="#ffffff">
+				<rect x="0.0" y="0.0" height="553.0" width="1256.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M978.5 152.5 L978.5 228 L978.5 241.33333333333334 L978.5 241.3 " fill="none"></path>
+					</g>
+					<path d="M973.2 234.7 L978.5 241.3 L983.8 234.7 L978.5 248.0 Z"></path>
+					<g data-name="Legend">
+						<g fill="#FFFFFF" stroke="#33322E" data-name="Legend">
+							<rect x="0.0" y="0.0" height="208.0" width="717.0" data-name="Legend"></rect>
+							<path d="M0.0 32.0 L717.0 32.0" fill="none" data-name="Legend"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="italic" data-name="Legend" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Legend" data-compartment="0">
+								<text x="350.5" y="14.1" stroke="none" text-anchor="middle" data-name="Legend" data-compartment="0">Legend</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Legend" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Legend" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Legend" data-compartment="1">
+									<g data-name="Roles">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Roles">
+											<rect x="0.0" y="0.0" height="120.0" width="332.0" data-name="Roles"></rect>
+											<path d="M0.0 32.0 L332.0 32.0" fill="none" data-name="Roles"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Roles" data-compartment="0">
+												<text x="158.0" y="14.1" stroke="none" text-anchor="middle" data-name="Roles" data-compartment="0">Roles</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Roles" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" data-name="Roles" data-compartment="1">
+												<g transform="translate(20, 20)" data-name="Roles" data-compartment="1">
+													<g data-name="AggregateRoot">
+														<g fill="#eee8d5" stroke="#33322E" data-name="AggregateRoot">
+															<rect x="0.0" y="0.0" height="32.0" width="135.0" data-name="AggregateRoot"></rect>
+														</g>
+														<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="AggregateRoot" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AggregateRoot" data-compartment="0">
+																<text x="59.5" y="14.1" stroke="none" text-anchor="middle" data-name="AggregateRoot" data-compartment="0">AggregateRoot</text>
+																
+															</g>
+														</g>
+													</g>
+													<g data-name="Repository">
+														<g fill="#C0C0C0" stroke="#33322E" data-name="Repository">
+															<rect x="175.0" y="0.0" height="32.0" width="101.0" data-name="Repository"></rect>
+														</g>
+														<g transform="translate(175, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Repository" data-compartment="0">
+															<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Repository" data-compartment="0">
+																<text x="42.5" y="14.1" stroke="none" text-anchor="middle" data-name="Repository" data-compartment="0">Repository</text>
+																
+															</g>
+														</g>
+													</g>
+												</g>
+											</g>
+										</g>
+									</g>
+									<g data-name="Layers">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Layers">
+											<rect x="372.0" y="28.0" height="64.0" width="138.0" data-name="Layers"></rect>
+											<path d="M372.0 60.0 L510.0 60.0" fill="none" data-name="Layers"></path>
+										</g>
+										<g transform="translate(372, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Layers" data-compartment="0">
+												<text x="61.0" y="14.1" stroke="none" text-anchor="middle" data-name="Layers" data-compartment="0">Layers</text>
+												
+											</g>
+										</g>
+										<g transform="translate(372, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Layers" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Layers" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Layers" data-compartment="1">habits — habits</text>
+												
+											</g>
+										</g>
+									</g>
+									<g data-name="Modules">
+										<g fill="#FFFFFF" stroke="#33322E" data-name="Modules">
+											<rect x="550.0" y="28.0" height="64.0" width="111.0" data-name="Modules"></rect>
+											<path d="M550.0 60.0 L661.0 60.0" fill="none" data-name="Modules"></path>
+										</g>
+										<g transform="translate(550, 28)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Modules" data-compartment="0">
+												<text x="47.5" y="14.1" stroke="none" text-anchor="middle" data-name="Modules" data-compartment="0">Modules</text>
+												
+											</g>
+										</g>
+										<g transform="translate(550, 60)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Modules" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Modules" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="Modules" data-compartment="1">hab — habit</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<g data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;">
+						<g fill="#C0C0C0" stroke="#33322E" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;">
+							<rect x="757.0" y="55.5" height="97.0" width="443.0" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;"></rect>
+							<path d="M757.0 87.5 L1200.0 87.5" fill="none" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;"></path>
+						</g>
+						<g transform="translate(757, 55.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">
+								<text x="213.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;" data-compartment="0">⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(757, 87.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ Long deleteByIdAndUserId(UUID, String)</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ List&lt;Habit&gt; findAllByUserIdOrderByNameAsc(String)</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="⟦habits:hab⟧ HabitRepository &lt;&lt;Repository&gt;&gt;" data-compartment="1">+ Optional&lt;Habit&gt; findByIdAndUserId(UUID, String)</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Habit &lt;&lt;Aggregate&gt;&gt;">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Habit &lt;&lt;Aggregate&gt;&gt;">
+							<rect x="757.0" y="248.0" height="249.0" width="443.0" data-name="Habit &lt;&lt;Aggregate&gt;&gt;"></rect>
+							<path d="M757.0 280.0 L933.0 280.0 L949.0 264.0 L949.0 248.0" fill="none" data-name="Habit &lt;&lt;Aggregate&gt;&gt;"></path>
+						</g>
+						<g transform="translate(757, 248)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Habit &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Habit &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">
+								<text x="0.0" y="14.1" stroke="none" data-name="Habit &lt;&lt;Aggregate&gt;&gt;" data-compartment="0">Habit &lt;&lt;Aggregate&gt;&gt;</text>
+								
+							</g>
+						</g>
+						<g transform="translate(757, 280)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Habit &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Habit &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+								<g transform="translate(20, 20)" data-name="Habit &lt;&lt;Aggregate&gt;&gt;" data-compartment="1">
+									<g data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;">
+										<g fill="#fdf6e3" stroke="#33322E" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;">
+											<rect x="0.0" y="0.0" height="161.0" width="387.0" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;"></rect>
+											<path d="M0.0 32.0 L387.0 32.0" fill="none" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;"></path>
+											<path d="M0.0 113.0 L387.0 113.0" fill="none" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;"></path>
+										</g>
+										<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">
+												<text x="185.5" y="14.1" stroke="none" text-anchor="middle" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="0">⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">id: UUID</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">name: String</text>
+												<text x="0.0" y="46.5" stroke="none" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">schedule: Habit.Schedule</text>
+												<text x="0.0" y="62.7" stroke="none" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="1">userId: String</text>
+												
+											</g>
+										</g>
+										<g transform="translate(0, 113)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+											<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">
+												<text x="0.0" y="14.1" stroke="none" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ Habit delete()</text>
+												<text x="0.0" y="30.3" stroke="none" data-name="⟦habits:hab⟧ Habit &lt;&lt;AggregateRoot&gt;&gt;" data-compartment="2">+ Habit from(Habit.ModificationRequest, String)</text>
+												
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,414 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "dddlens": "0.3.0-SNAPSHOT",
+    "extensions": [
+      {
+        "id": "api-asyncapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "api-openapi",
+        "kind": "api-description",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "argocd",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "asciidoc",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "backstage",
+        "kind": "catalog",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "helm",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "html",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "istio",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-domainlifecycles",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-feign",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-javalin",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jaxrs",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jmolecules",
+        "kind": "role-source",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jms",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-jpa",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-kafka",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-libraries",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mapstruct",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-microprofile",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-mybatis",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-quarkus",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-rabbitmq",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-smallrye",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-data",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-spring-web",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "java-zeebe",
+        "kind": "technology",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "json",
+        "kind": "export",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "kubernetes",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "markdown",
+        "kind": "page-format",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "openshift",
+        "kind": "deployment",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "process-zeebe",
+        "kind": "process-model",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      },
+      {
+        "id": "typescript",
+        "kind": "language",
+        "version": "0.3.0-SNAPSHOT",
+        "origin": "built-in",
+        "enabled": true
+      }
+    ]
+  },
+  "language": "en",
+  "application": {
+    "basePackage": "de.codecentric.hc.gateway",
+    "version": "unspecified",
+    "scope": [],
+    "ignoredPackages": [
+      "security.."
+    ],
+    "revision": {
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "dirty": false,
+      "repository": "https://github.com/codecentric/habitcentric"
+    },
+    "code": {
+      "files": 7,
+      "lines": 243,
+      "largest": [
+        {
+          "type": "de.codecentric.hc.gateway.security.SecurityConfig",
+          "lines": 96
+        },
+        {
+          "type": "de.codecentric.hc.gateway.filters.RewriteTrackPathWithUserId",
+          "lines": 47
+        },
+        {
+          "type": "de.codecentric.hc.gateway.filters.AddRequestHeaderUserId",
+          "lines": 39
+        },
+        {
+          "type": "de.codecentric.hc.gateway.security.ApplicationUser",
+          "lines": 26
+        },
+        {
+          "type": "de.codecentric.hc.gateway.security.GatewayAuthConfig",
+          "lines": 17
+        }
+      ]
+    }
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 7,
+    "skippedFiles": [],
+    "missingTypes": {
+      "AllArgsConstructor": [
+        "de.codecentric.hc.gateway.security.ApplicationUser",
+        "de.codecentric.hc.gateway.security.SecurityConfig"
+      ],
+      "Getter": [
+        "de.codecentric.hc.gateway.security.ApplicationUser",
+        "de.codecentric.hc.gateway.security.GatewayAuthConfig"
+      ],
+      "Setter": [
+        "de.codecentric.hc.gateway.security.GatewayAuthConfig"
+      ],
+      "lombok": [
+        "de.codecentric.hc.gateway.security.ApplicationUser",
+        "de.codecentric.hc.gateway.security.GatewayAuthConfig",
+        "de.codecentric.hc.gateway.security.SecurityConfig"
+      ]
+    },
+    "uncompilableMethods": [
+      "de.codecentric.hc.gateway.security.ApplicationUser#<init>",
+      "de.codecentric.hc.gateway.security.ApplicationUser.Role#<clinit>",
+      "de.codecentric.hc.gateway.security.ApplicationUser.Username#<clinit>",
+      "de.codecentric.hc.gateway.security.SecurityConfig#<init>",
+      "de.codecentric.hc.gateway.security.SecurityConfig#commonConfig",
+      "de.codecentric.hc.gateway.security.SecurityConfig#configureAuthorization",
+      "de.codecentric.hc.gateway.security.SecurityConfig#passwordEncoder",
+      "de.codecentric.hc.gateway.security.SecurityConfig#springSecurityFilterChain",
+      "de.codecentric.hc.gateway.security.SecurityConfig#userAuthoritiesMapper",
+      "de.codecentric.hc.gateway.security.SecurityConfig#userDetailsService"
+    ],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/codecentric/habitcentric",
+      "requested": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0",
+      "commit": "1695e6c1ec521019bf1d6e764cfc469a5260fdb0"
+    }
+  },
+  "types": [],
+  "relations": [],
+  "findings": [
+    {
+      "category": "NO_ROLES_AT_ALL",
+      "code": "DDDLENS-110",
+      "severity": "INFO",
+      "type": null,
+      "message": "No type has a role; no diagram is rendered."
+    }
+  ],
+  "adapters": {
+    "inbound": [],
+    "outbound": [],
+    "persistence": {
+      "entities": [],
+      "foreignKeys": []
+    },
+    "mappings": [],
+    "configuration": [
+      {
+        "key": "gateway.auth.type",
+        "readers": []
+      },
+      {
+        "key": "gateway.target.uri.auth",
+        "readers": []
+      },
+      {
+        "key": "gateway.target.uri.habit",
+        "readers": []
+      },
+      {
+        "key": "gateway.target.uri.report",
+        "readers": []
+      },
+      {
+        "key": "gateway.target.uri.track",
+        "readers": []
+      },
+      {
+        "key": "gateway.target.uri.ui",
+        "readers": []
+      },
+      {
+        "key": "spring.cloud.gateway.routes[0].uri",
+        "readers": []
+      },
+      {
+        "key": "spring.cloud.gateway.routes[1].uri",
+        "readers": []
+      },
+      {
+        "key": "spring.cloud.gateway.routes[2].uri",
+        "readers": []
+      },
+      {
+        "key": "spring.cloud.gateway.routes[3].uri",
+        "readers": []
+      },
+      {
+        "key": "spring.security.oauth2.client.provider.keycloak.authorization-uri",
+        "readers": []
+      },
+      {
+        "key": "spring.security.oauth2.client.provider.keycloak.jwk-set-uri",
+        "readers": []
+      },
+      {
+        "key": "spring.security.oauth2.client.provider.keycloak.token-uri",
+        "readers": []
+      },
+      {
+        "key": "spring.security.oauth2.client.provider.keycloak.user-info-uri",
+        "readers": []
+      },
+      {
+        "key": "spring.security.oauth2.client.registration.keycloak.client-id",
+        "readers": []
+      },
+      {
+        "key": "spring.security.oauth2.client.registration.keycloak.client-secret",
+        "readers": []
+      }
+    ]
+  }
+}

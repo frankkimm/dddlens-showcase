@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | jpetstore 6.4.1-SNAPSHOT |
-| dddlens | 0.2.0 |
+| dddlens | 0.3.0-SNAPSHOT |
 | Status | partial |
 | Profile | hexagonal-application (determined) |
 | Base package | `org.mybatis.jpetstore` |

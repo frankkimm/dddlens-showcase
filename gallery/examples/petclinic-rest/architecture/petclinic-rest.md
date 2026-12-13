@@ -7,10 +7,11 @@
 
 ## Overview
 
-petclinic-rest · dddlens 0.2.0
+petclinic-rest · dddlens 0.3.0-SNAPSHOT
 
 | Metric | Value |
 |---|---|
+| System | [system overview](index.md) |
 | Aggregates | 7 |
 | Use cases | 2 |
 | Inbound / outbound ports | 0 / 14 |

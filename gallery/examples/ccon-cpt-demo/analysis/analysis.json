@@ -1,0 +1,662 @@
+{
+  "formatVersion": 1,
+  "generator": {
+    "name": "dddlens",
+    "version": "0.3.0-SNAPSHOT"
+  },
+  "application": {
+    "name": "ccon-cpt-demo",
+    "version": "1.0.0-SNAPSHOT"
+  },
+  "basis": {
+    "kind": "sources",
+    "reason": "sources requested",
+    "filesRead": 34,
+    "skippedFiles": [],
+    "missingTypes": {},
+    "uncompilableMethods": [],
+    "unresolvedDependencies": [],
+    "repository": {
+      "url": "https://github.com/saig0/ccon-2026-cpt-demo",
+      "requested": "8ad8f15798ecc64bd695a17d9519ba548b9a18a0",
+      "commit": "8ad8f15798ecc64bd695a17d9519ba548b9a18a0"
+    }
+  },
+  "status": "complete",
+  "basePackage": "io.camunda.demo",
+  "profile": {
+    "selected": "layered",
+    "forced": false
+  },
+  "profiles": [
+    {
+      "name": "layered",
+      "score": 1,
+      "coverage": 1,
+      "characteristics": [
+        {
+          "name": "persistence entities",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "6 types with a persistence annotation"
+        },
+        {
+          "name": "no own domain layer",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "the entities serve as domain model"
+        },
+        {
+          "name": "repositories",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "5 repositories"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "framework-free domain",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "8 types in model.. with framework references"
+        },
+        {
+          "name": "aggregate",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 domain types with an identity held by no other"
+        },
+        {
+          "name": "ports",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 port interfaces outside the adapters"
+        }
+      ]
+    },
+    {
+      "name": "hexagonal-application",
+      "score": 0,
+      "coverage": 0,
+      "characteristics": [
+        {
+          "name": "ports in both directions",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 inbound and 0 outbound ports"
+        },
+        {
+          "name": "adapters",
+          "mandatory": true,
+          "fulfilled": false,
+          "explanation": "0 types in the adapter packages"
+        },
+        {
+          "name": "no aggregate",
+          "mandatory": true,
+          "fulfilled": true,
+          "explanation": "0 domain types with an identity held by no other"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "scopePackages": [
+      "model..",
+      "repositories..",
+      "services.."
+    ],
+    "ignorePackages": [],
+    "inheritRoleToSubtypes": false,
+    "adapters": null
+  },
+  "rules": [
+    {
+      "id": "application-services",
+      "package": "services..",
+      "kind": "class",
+      "nameSuffix": null,
+      "supertype": null,
+      "roles": [
+        "APPLICATION_SERVICE"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "io.camunda.demo.services.CustomerDatabaseService",
+        "io.camunda.demo.services.KnowledgeBaseService",
+        "io.camunda.demo.services.OrderDatabaseService",
+        "io.camunda.demo.services.ProductCatalogService"
+      ],
+      "evidence": [
+        {
+          "kind": "DEPENDENCY",
+          "value": "uses repositories"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "class"
+        }
+      ]
+    },
+    {
+      "id": "ignored",
+      "package": "dto..",
+      "kind": "record",
+      "nameSuffix": null,
+      "supertype": null,
+      "roles": [],
+      "query": false,
+      "priority": 0,
+      "confidence": "medium",
+      "matches": [
+        "io.camunda.demo.dto.AddressDto",
+        "io.camunda.demo.dto.CustomerDto",
+        "io.camunda.demo.dto.KnowledgeBaseEntryDto",
+        "io.camunda.demo.dto.OrderDto",
+        "io.camunda.demo.dto.OrderItemDto",
+        "io.camunda.demo.dto.OrderItemInputDto",
+        "io.camunda.demo.dto.OrderRequestDto",
+        "io.camunda.demo.dto.PaymentInfoDto",
+        "io.camunda.demo.dto.RobotDto",
+        "io.camunda.demo.dto.UpgradeDto"
+      ],
+      "evidence": [
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Dto"
+        },
+        {
+          "kind": "TYPE_KIND",
+          "value": "record"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "class": "io.camunda.demo.model.Customer",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "CustomerRepository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.model.KnowledgeBaseEntry",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "KnowledgeBaseRepository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.model.Order",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "OrderRepository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.model.OrderItem",
+      "roles": [
+        "ENTITY"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "DEPENDENCY",
+          "value": "owned",
+          "detail": "Order"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.model.Robot",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "RobotRepository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.model.Upgrade",
+      "roles": [
+        "AGGREGATE_ROOT"
+      ],
+      "details": {
+        "identity": "id"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "Entity"
+        },
+        {
+          "kind": "SIGNATURE",
+          "value": "stored by",
+          "detail": "UpgradeRepository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.repositories.CustomerRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "io.camunda.demo.model.Customer"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Customer"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.repositories.KnowledgeBaseRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "io.camunda.demo.model.KnowledgeBaseEntry"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "KnowledgeBaseEntry"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.repositories.OrderRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "io.camunda.demo.model.Order"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Order"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.repositories.RobotRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "io.camunda.demo.model.Robot"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Robot"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    },
+    {
+      "class": "io.camunda.demo.repositories.UpgradeRepository",
+      "roles": [
+        "REPOSITORY"
+      ],
+      "details": {
+        "aggregate": "io.camunda.demo.model.Upgrade"
+      },
+      "confidence": "high",
+      "evidence": [
+        {
+          "kind": "SIGNATURE",
+          "value": "stores",
+          "detail": "Upgrade"
+        },
+        {
+          "kind": "NAME_SUFFIX",
+          "value": "Repository"
+        }
+      ]
+    }
+  ],
+  "open": [],
+  "typesInScope": 15,
+  "codeRoles": 0,
+  "findings": [
+    {
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "Analyse conversation",
+        "io.camunda.agenticai:aiagent:1"
+      ]
+    },
+    {
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "Customer support agent",
+        "io.camunda.agenticai:aiagent-job-worker:1"
+      ]
+    },
+    {
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "Inform user about escalation",
+        "send-chat-message"
+      ]
+    },
+    {
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "Report error to user",
+        "send-chat-message"
+      ]
+    },
+    {
+      "code": "DDDLENS-140",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "Send agent reply",
+        "send-chat-message"
+      ]
+    },
+    {
+      "code": "DDDLENS-144",
+      "severity": "WARNING",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "user-message"
+      ]
+    },
+    {
+      "code": "DDDLENS-145",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "AGENT_ERROR"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "city"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "conversation_outcome"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "conversation_summary"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "country"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "customerId"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "final_judge_agent"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "items"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "orderItems"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "paymentAmount"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "properties"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "quantity"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "recommendation"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "robotId"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "shipmentAddress"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "street"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "toolCall"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "type"
+      ]
+    },
+    {
+      "code": "DDDLENS-148",
+      "severity": "INFO",
+      "type": null,
+      "arguments": [
+        "Customer support agent",
+        "upgradeId"
+      ]
+    }
+  ],
+  "files": {
+    "configuration": null,
+    "proposal": "dddlens.proposed.yaml"
+  },
+  "existingProblem": null,
+  "comparison": {
+    "population": 15,
+    "matching": 15,
+    "agreement": 1,
+    "deviations": [],
+    "detailDeviations": []
+  }
+}

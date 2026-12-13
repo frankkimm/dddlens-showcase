@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment report</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Helvetica, Arial, sans-serif; color: #222222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 24px; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 12px 4px 0; border-bottom: 1px solid #dddddd; }
+  td.error { color: #b00020; }
+  code { font-size: 13px; }
+  .figure { overflow: auto; }
+  .figure img { max-width: none; border: 1px solid #dddddd; }
+  .switch label { margin-right: 12px; }
+  ul { margin: 0; padding-left: 18px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Assignment report</h1>
+<p><a href="index.html">Overview of all diagrams</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
+<tr><td>ERROR</td><td style="text-align: right">0</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">0</td></tr>
+<tr><td>INFO</td><td style="text-align: right">1</td></tr>
+<tr><td>Source files</td><td style="text-align: right">7</td></tr>
+<tr><td>Lines of code (without blank lines)</td><td style="text-align: right">243</td></tr>
+<tr><td>Largest classes (lines)</td><td style="text-align: right"><code>de.codecentric.hc.gateway.security.SecurityConfig</code> (96), <code>de.codecentric.hc.gateway.filters.RewriteTrackPathWithUserId</code> (47), <code>de.codecentric.hc.gateway.filters.AddRequestHeaderUserId</code> (39), <code>de.codecentric.hc.gateway.security.ApplicationUser</code> (26), <code>de.codecentric.hc.gateway.security.GatewayAuthConfig</code> (17)</td></tr>
+</table>
+<h2>Types and roles</h2>
+<table>
+<tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
+</table>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Category</th><th>Message</th></tr>
+<tr><td>INFO</td><td>NO_ROLES_AT_ALL</td><td>DDDLENS-110 No type has a role; no diagram is rendered.</td></tr>
+</table>
+<h2>Basis</h2>
+<ul>
+<li>Classes from: sources compiled by dddlens (sources requested)</li>
+<li>Repository: https://github.com/codecentric/habitcentric @ <code>1695e6c1ec521019bf1d6e764cfc469a5260fdb0</code></li>
+<li>7 source file(s) compiled, 0 skipped, 4 type(s) not available</li>
+</ul>
+<h3>Not available from sources</h3>
+<p>These types are referred to but exist neither in the project nor in a dependency; they are probably generated during the build. No role rests on them.</p>
+<table>
+<tr><th>Type</th><th>Referred to by</th></tr>
+<tr><td><code>AllArgsConstructor</code></td><td><code>de.codecentric.hc.gateway.security.ApplicationUser</code>, <code>de.codecentric.hc.gateway.security.SecurityConfig</code></td></tr>
+<tr><td><code>Getter</code></td><td><code>de.codecentric.hc.gateway.security.ApplicationUser</code>, <code>de.codecentric.hc.gateway.security.GatewayAuthConfig</code></td></tr>
+<tr><td><code>Setter</code></td><td><code>de.codecentric.hc.gateway.security.GatewayAuthConfig</code></td></tr>
+<tr><td><code>lombok</code></td><td><code>de.codecentric.hc.gateway.security.ApplicationUser</code>, <code>de.codecentric.hc.gateway.security.GatewayAuthConfig</code>, <code>de.codecentric.hc.gateway.security.SecurityConfig</code></td></tr>
+</table>
+<h3>Methods that could not be compiled (no calls)</h3>
+<ul>
+<li><code>de.codecentric.hc.gateway.security.ApplicationUser#&lt;init&gt;</code></li>
+<li><code>de.codecentric.hc.gateway.security.ApplicationUser.Role#&lt;clinit&gt;</code></li>
+<li><code>de.codecentric.hc.gateway.security.ApplicationUser.Username#&lt;clinit&gt;</code></li>
+<li><code>de.codecentric.hc.gateway.security.SecurityConfig#&lt;init&gt;</code></li>
+<li><code>de.codecentric.hc.gateway.security.SecurityConfig#commonConfig</code></li>
+<li><code>de.codecentric.hc.gateway.security.SecurityConfig#configureAuthorization</code></li>
+<li><code>de.codecentric.hc.gateway.security.SecurityConfig#passwordEncoder</code></li>
+<li><code>de.codecentric.hc.gateway.security.SecurityConfig#springSecurityFilterChain</code></li>
+<li><code>de.codecentric.hc.gateway.security.SecurityConfig#userAuthoritiesMapper</code></li>
+<li><code>de.codecentric.hc.gateway.security.SecurityConfig#userDetailsService</code></li>
+</ul>
+<h2>Conventions</h2>
+<table>
+<tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
+<tr><td><code>technicalPackages</code></td><td>1</td><td><code>security..</code></td></tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+@startuml
+!pragma graphattributes layout=dot; newrank=true;
+title Use case OrderDatabaseService
+set separator none
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam packageStyle frame
+skinparam package {
+  BackgroundColor #EEE8D5
+}
+skinparam class {
+  BackgroundColor<<Adapter>> #F8CECC
+  BackgroundColor<<AggregateRoot>> #88FF88
+  BackgroundColor<<Api>> #EEE8D5
+  BackgroundColor<<ApiEnum>> #DAE8FC
+  BackgroundColor<<ApiModel>> #DAE8FC
+  BackgroundColor<<ApplicationService>> #EEE8D5
+  BackgroundColor<<CollectionTable>> #FFF2CC
+  BackgroundColor<<Controller>> #D5E8D4
+  BackgroundColor<<DomainCommand>> #FFB266
+  BackgroundColor<<DomainEvent>> #CCFFFF
+  BackgroundColor<<DomainService>> #E0E0E0
+  BackgroundColor<<Dto>> #EAEAEA
+  BackgroundColor<<Entity>> #88AAFF
+  BackgroundColor<<Enum>> #FFFFCC
+  BackgroundColor<<Identity>> #FFFFCC
+  BackgroundColor<<JpaEntity>> #FFE6CC
+  BackgroundColor<<JpaKey>> #FFF2CC
+  BackgroundColor<<JpaRepository>> #C0C0C0
+  BackgroundColor<<NonDomain>> #EAEAEA
+  BackgroundColor<<OutboundService>> #C0C0C0
+  BackgroundColor<<Query>> #FFB266
+  BackgroundColor<<QueryHandler>> #C0C0C0
+  BackgroundColor<<ReadModel>> #FFCCE5
+  BackgroundColor<<Repository>> #C0C0C0
+  BackgroundColor<<Table>> #FFF2CC
+  BackgroundColor<<ValueObject>> #FFFFCC
+}
+package "Callers" as F_Callers <<Layer>> {
+  class "⟦workers:c2cd⟧ ChargePaymentMethodWorker" as C_Callers__ChargePaymentMethodWorker <<Controller>>
+  class "⟦workers:c2cd⟧ CreateOrderWorker" as C_Callers__CreateOrderWorker <<Controller>>
+  class "⟦workers:c2cd⟧ PrepareShippingWorker" as C_Callers__PrepareShippingWorker <<Controller>>
+}
+package "Application" as F_Application <<Layer>> {
+  class "⟦services:c2cd⟧ OrderDatabaseService" as C_Application__OrderDatabaseService <<ApplicationService>>
+}
+package "Domain" as F_Domain <<Layer>> {
+  class "⟦model:c2cd⟧ Order" as C_Domain__Order <<AggregateRoot>>
+  class "⟦model:c2cd⟧ OrderItem" as C_Domain__OrderItem <<Entity>>
+}
+package "Outbound ports" as F_Outbound_ports <<Layer>> {
+  class "⟦repositories:c2cd⟧ CustomerRepository" as C_Outbound_ports__CustomerRepository <<Repository>>
+  class "⟦repositories:c2cd⟧ OrderRepository" as C_Outbound_ports__OrderRepository <<Repository>>
+  class "⟦repositories:c2cd⟧ RobotRepository" as C_Outbound_ports__RobotRepository <<Repository>>
+  class "⟦repositories:c2cd⟧ UpgradeRepository" as C_Outbound_ports__UpgradeRepository <<Repository>>
+}
+C_Outbound_ports__CustomerRepository ..> C_open__CustomerRepository___port_without_adapter
+C_Outbound_ports__OrderRepository ..> C_open__OrderRepository___port_without_adapter
+C_Outbound_ports__RobotRepository ..> C_open__RobotRepository___port_without_adapter
+C_Outbound_ports__UpgradeRepository ..> C_open__UpgradeRepository___port_without_adapter
+C_Application__OrderDatabaseService --> C_Domain__Order
+C_Application__OrderDatabaseService --> C_Domain__OrderItem
+C_Application__OrderDatabaseService --> C_Outbound_ports__CustomerRepository
+C_Application__OrderDatabaseService --> C_Outbound_ports__OrderRepository
+C_Application__OrderDatabaseService --> C_Outbound_ports__RobotRepository
+C_Application__OrderDatabaseService --> C_Outbound_ports__UpgradeRepository
+C_Callers__ChargePaymentMethodWorker --> C_Application__OrderDatabaseService
+C_Callers__CreateOrderWorker --> C_Application__OrderDatabaseService
+C_Callers__PrepareShippingWorker --> C_Application__OrderDatabaseService
+legend top left
+<b>Legend</b>
+|= Roles |= Layers |= Modules |
+|<#88FF88> AggregateRoot | model — model | c2cd — ccon-2026-cpt-demo |
+|<#88AAFF> Entity | repositories — repositories |  |
+|<#EEE8D5> ApplicationService | services — services |  |
+|<#C0C0C0> Repository | workers — workers |  |
+|<#D5E8D4> Controller |  |  |
+|<#FFFFFF> open |  |  |
+endlegend
+right footer ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+@enduml
