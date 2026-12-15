@@ -34,7 +34,7 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <h1>cargotracker – architecture</h1>
 <nav class="toc"><a href="#overview">Overview</a> · <a href="#domain">Domain</a> · <a href="#use-cases">Use cases</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#persistence">Persistence</a> · <a href="#findings">Findings</a></nav>
 <h2 id="overview">Overview</h2>
-<p>cargotracker 3.1-SNAPSHOT · dddlens 0.3.0-SNAPSHOT</p>
+<p>cargotracker 3.1-SNAPSHOT · dddlens 0.4.0</p>
 <table>
 <thead><tr><th>Metric</th><th>Value</th></tr></thead>
 <tbody>
@@ -120,6 +120,22 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <tr><td><code>application.HandlingEventService</code></td><td><code>infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer</code></td><td></td></tr>
 </tbody>
 </table>
+<h4 id="adapter-in-inbound-adapter-cargohandledconsumer">Adapter Inbound adapter CargoHandledConsumer</h4>
+<figure><a href="adapter-in/adapter-in-CargoHandledConsumer.html"><img src="adapter-in/adapter-in-CargoHandledConsumer.plantuml.svg" alt="Adapter Inbound adapter CargoHandledConsumer" loading="lazy"></a><figcaption>Adapter Inbound adapter CargoHandledConsumer</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-defaultbookingservicefacade">Adapter Inbound adapter DefaultBookingServiceFacade</h4>
+<figure><a href="adapter-in/adapter-in-DefaultBookingServiceFacade.html"><img src="adapter-in/adapter-in-DefaultBookingServiceFacade.plantuml.svg" alt="Adapter Inbound adapter DefaultBookingServiceFacade" loading="lazy"></a><figcaption>Adapter Inbound adapter DefaultBookingServiceFacade</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-deliveredcargoconsumer">Adapter Inbound adapter DeliveredCargoConsumer</h4>
+<figure><a href="adapter-in/adapter-in-DeliveredCargoConsumer.html"><img src="adapter-in/adapter-in-DeliveredCargoConsumer.plantuml.svg" alt="Adapter Inbound adapter DeliveredCargoConsumer" loading="lazy"></a><figcaption>Adapter Inbound adapter DeliveredCargoConsumer</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-handlingeventregistrationattemptconsumer">Adapter Inbound adapter HandlingEventRegistrationAttemptConsumer</h4>
+<figure><a href="adapter-in/adapter-in-HandlingEventRegistrationAttemptConsumer.html"><img src="adapter-in/adapter-in-HandlingEventRegistrationAttemptConsumer.plantuml.svg" alt="Adapter Inbound adapter HandlingEventRegistrationAttemptConsumer" loading="lazy"></a><figcaption>Adapter Inbound adapter HandlingEventRegistrationAttemptConsumer</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-handlingreportservice">Adapter Inbound adapter HandlingReportService</h4>
+<figure><a href="adapter-in/adapter-in-HandlingReportService.html"><img src="adapter-in/adapter-in-HandlingReportService.plantuml.svg" alt="Adapter Inbound adapter HandlingReportService" loading="lazy"></a><figcaption>Adapter Inbound adapter HandlingReportService</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-misdirectedcargoconsumer">Adapter Inbound adapter MisdirectedCargoConsumer</h4>
+<figure><a href="adapter-in/adapter-in-MisdirectedCargoConsumer.html"><img src="adapter-in/adapter-in-MisdirectedCargoConsumer.plantuml.svg" alt="Adapter Inbound adapter MisdirectedCargoConsumer" loading="lazy"></a><figcaption>Adapter Inbound adapter MisdirectedCargoConsumer</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-realtimecargotrackingservice">Adapter Inbound adapter RealtimeCargoTrackingService</h4>
+<figure><a href="adapter-in/adapter-in-RealtimeCargoTrackingService.html"><img src="adapter-in/adapter-in-RealtimeCargoTrackingService.plantuml.svg" alt="Adapter Inbound adapter RealtimeCargoTrackingService" loading="lazy"></a><figcaption>Adapter Inbound adapter RealtimeCargoTrackingService</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-rejectedregistrationattemptsconsumer">Adapter Inbound adapter RejectedRegistrationAttemptsConsumer</h4>
+<figure><a href="adapter-in/adapter-in-RejectedRegistrationAttemptsConsumer.html"><img src="adapter-in/adapter-in-RejectedRegistrationAttemptsConsumer.plantuml.svg" alt="Adapter Inbound adapter RejectedRegistrationAttemptsConsumer" loading="lazy"></a><figcaption>Adapter Inbound adapter RejectedRegistrationAttemptsConsumer</figcaption></figure>
 <h3 id="outbound">Outbound</h3>
 <figure><a href="adapter-out/adapter-out-overview.html"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" loading="lazy"></a><figcaption>Outbound adapter overview</figcaption></figure>
 <table>

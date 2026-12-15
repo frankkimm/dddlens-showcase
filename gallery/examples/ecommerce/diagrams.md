@@ -1,6 +1,6 @@
 # ecommerce – diagrams
 
-ecommerce 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+ecommerce 1.0-SNAPSHOT · dddlens 0.4.0
 
 - [Domain model](#domain-model)
   - [Domain model](#domain-model-1)

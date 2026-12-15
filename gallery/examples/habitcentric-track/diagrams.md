@@ -1,6 +1,6 @@
 # habitcentric-track – diagrams
 
-habitcentric-track unspecified · dddlens 0.3.0-SNAPSHOT
+habitcentric-track unspecified · dddlens 0.4.0
 
 - [Domain model](#domain-model)
   - [Overview](#overview)

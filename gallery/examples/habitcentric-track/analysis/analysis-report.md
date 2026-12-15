@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | habitcentric-track unspecified |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | partial |
 | Profile | layered (determined) |
 | Base package | `de.codecentric.habitcentric.track` |

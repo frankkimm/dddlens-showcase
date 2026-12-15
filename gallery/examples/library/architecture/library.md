@@ -7,7 +7,7 @@
 
 ## Overview
 
-library · dddlens 0.3.0-SNAPSHOT
+library · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -152,6 +152,12 @@ library · dddlens 0.3.0-SNAPSHOT
 | `lending.patron.application.hold.CancelingHold` | `lending.patronprofile.web.PatronProfileController` |  |
 | `lending.patron.application.hold.PlacingOnHold` | `lending.patronprofile.web.PatronProfileController` |  |
 
+<a id="adapter-in-inbound-adapter-patronprofilecontroller"></a>
+
+#### Adapter Inbound adapter PatronProfileController
+
+![Adapter Inbound adapter PatronProfileController](../adapter-in/adapter-in-PatronProfileController.plantuml.svg)
+
 <a id="outbound"></a>
 
 ### Outbound
@@ -162,6 +168,12 @@ library · dddlens 0.3.0-SNAPSHOT
 |---|---|---|---|
 | `lending.patron.application.hold.FindAvailableBook` | Secondary port | `lending.book.infrastructure.BookDatabaseRepository` |  |
 | `lending.patron.application.hold.FindBookOnHold` | Secondary port | `lending.book.infrastructure.BookDatabaseRepository` |  |
+
+<a id="adapter-out-outbound-adapter-other"></a>
+
+#### Adapter Outbound adapter other
+
+![Adapter Outbound adapter other](../adapter-out/adapter-out-other.plantuml.svg)
 
 <a id="interfaces"></a>
 

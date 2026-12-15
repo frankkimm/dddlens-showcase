@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | jmolecules-jpa 1.0.0-SNAPSHOT |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | partial |
 | Profile | hexagonal (determined) |
 | Base package | `org.jmolecules.examples.jpa` |

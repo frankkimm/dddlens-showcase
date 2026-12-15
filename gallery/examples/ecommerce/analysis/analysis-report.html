@@ -26,14 +26,14 @@
 <table>
 <tr><th></th><th></th></tr>
 <tr><td>Application</td><td>ecommerce 1.0-SNAPSHOT</td></tr>
-<tr><td>dddlens</td><td>0.3.0-SNAPSHOT</td></tr>
+<tr><td>dddlens</td><td>0.4.0</td></tr>
 <tr><td>Status</td><td>partial</td></tr>
 <tr><td>Profile</td><td>hexagonal-application (determined)</td></tr>
 <tr><td>Base package</td><td><code>com.ttulka.ecommerce</code></td></tr>
-<tr><td>Types in scope</td><td>56</td></tr>
-<tr><td>with a role from the proposal</td><td>13</td></tr>
+<tr><td>Types in scope</td><td>65</td></tr>
+<tr><td>with a role from the proposal</td><td>20</td></tr>
 <tr><td>with a role from the code</td><td>0</td></tr>
-<tr><td>without a role (open)</td><td>43</td></tr>
+<tr><td>without a role (open)</td><td>45</td></tr>
 <tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
 </table>
 <h2>Profiles</h2>
@@ -49,16 +49,20 @@
 <tr><th>Id</th><th>Pattern</th><th>Role</th><th>Priority</th><th>Matches</th><th>Confidence</th><th>Evidence</th></tr>
 <tr><td><code>events</code></td><td><code>shipping.. class extends DomainEvent</code></td><td>DOMAIN_EVENT</td><td>0</td><td>2: DeliveryPrepared, DeliveryDispatched</td><td>high</td><td>SUPERTYPE own marker (DomainEvent); TYPE_KIND class</td></tr>
 <tr><td><code>events-2</code></td><td><code>warehouse.. class extends DomainEvent</code></td><td>DOMAIN_EVENT</td><td>0</td><td>2: GoodsFetched, GoodsMissed</td><td>high</td><td>SUPERTYPE own marker (DomainEvent); TYPE_KIND class; PACKAGE warehouse..</td></tr>
+<tr><td><code>primary-adapters</code></td><td><code>portal.web.. class *Controller</code></td><td>PRIMARY_ADAPTER</td><td>0</td><td>3: CartController, CatalogController, OrderController</td><td>high</td><td>ANNOTATION inbound annotation outside the adapter packages; PACKAGE portal.web..</td></tr>
 </table>
 <h2>Single assignments</h2>
 <table>
 <tr><th>Class</th><th>Role</th><th>Details</th><th>Confidence</th><th>Evidence</th></tr>
 <tr><td><code>com.ttulka.ecommerce.billing.payment.PaymentCollected</code></td><td>DOMAIN_EVENT</td><td></td><td>high</td><td>SUPERTYPE own marker (DomainEvent); TYPE_KIND class; PACKAGE billing.payment..</td></tr>
+<tr><td><code>com.ttulka.ecommerce.billing.payment.rest.PaymentController</code></td><td>PRIMARY_ADAPTER</td><td></td><td>high</td><td>ANNOTATION inbound annotation outside the adapter packages; PACKAGE billing.payment.rest..</td></tr>
 <tr><td><code>com.ttulka.ecommerce.sales.order.OrderPlaced</code></td><td>DOMAIN_EVENT</td><td></td><td>high</td><td>SUPERTYPE own marker (DomainEvent); TYPE_KIND class; PACKAGE sales.order..</td></tr>
+<tr><td><code>com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController</code></td><td>PRIMARY_ADAPTER</td><td></td><td>high</td><td>ANNOTATION inbound annotation outside the adapter packages; PACKAGE shipping.delivery.rest..</td></tr>
+<tr><td><code>com.ttulka.ecommerce.warehouse.rest.WarehouseController</code></td><td>PRIMARY_ADAPTER</td><td></td><td>high</td><td>ANNOTATION inbound annotation outside the adapter packages; PACKAGE warehouse.rest..</td></tr>
 </table>
 <h2>Scope and adapters</h2>
 <ul>
-<li>Scope: <code>billing..</code>, <code>sales..</code>, <code>shipping..</code>, <code>warehouse..</code></li>
+<li>Scope: <code>billing..</code>, <code>portal..</code>, <code>sales..</code>, <code>shipping..</code>, <code>warehouse..</code></li>
 <li>Roles inherited by implementations: no</li>
 <li>Adapter section: none</li>
 <li>Ignored packages:</li>
@@ -92,7 +96,11 @@
 <li><code>com.ttulka.ecommerce.billing.payment.Payments</code></li>
 <li><code>com.ttulka.ecommerce.billing.payment.ReferenceId</code></li>
 <li><code>com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener</code></li>
-<li><code>com.ttulka.ecommerce.billing.payment.rest.PaymentController</code></li>
+<li><code>com.ttulka.ecommerce.portal.PlaceOrderFromCart</code></li>
+<li><code>com.ttulka.ecommerce.portal.PortalConfig</code></li>
+<li><code>com.ttulka.ecommerce.portal.PrepareOrderDelivery</code></li>
+<li><code>com.ttulka.ecommerce.portal.web.CartIdFromCookies</code></li>
+<li><code>com.ttulka.ecommerce.portal.web.PortalWebConfig</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.FindOrders</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.Order</code></li>
 <li><code>com.ttulka.ecommerce.sales.order.OrderId</code></li>
@@ -112,7 +120,6 @@
 <li><code>com.ttulka.ecommerce.shipping.delivery.Place</code></li>
 <li><code>com.ttulka.ecommerce.shipping.delivery.PrepareDelivery</code></li>
 <li><code>com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener</code></li>
-<li><code>com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController</code></li>
 <li><code>com.ttulka.ecommerce.shipping.dispatching.Dispatching</code></li>
 <li><code>com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga</code></li>
 <li><code>com.ttulka.ecommerce.shipping.dispatching.OrderId</code></li>
@@ -127,7 +134,6 @@
 <li><code>com.ttulka.ecommerce.warehouse.Warehouse</code></li>
 <li><code>com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener</code></li>
 <li><code>com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener</code></li>
-<li><code>com.ttulka.ecommerce.warehouse.rest.WarehouseController</code></li>
 </ul>
 <p>Findings of the self-check:</p>
 <ul>
@@ -138,7 +144,11 @@
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payments has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.ReferenceId has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role.</li>
+<li>WARNING DDDLENS-103 com.ttulka.ecommerce.portal.PlaceOrderFromCart has no role.</li>
+<li>WARNING DDDLENS-103 com.ttulka.ecommerce.portal.PortalConfig has no role.</li>
+<li>WARNING DDDLENS-103 com.ttulka.ecommerce.portal.PrepareOrderDelivery has no role.</li>
+<li>WARNING DDDLENS-103 com.ttulka.ecommerce.portal.web.CartIdFromCookies has no role.</li>
+<li>WARNING DDDLENS-103 com.ttulka.ecommerce.portal.web.PortalWebConfig has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.FindOrders has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.Order has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.OrderId has no role.</li>
@@ -158,7 +168,6 @@
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Place has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.PrepareDelivery has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.Dispatching has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.OrderId has no role.</li>
@@ -173,15 +182,14 @@
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.warehouse.Warehouse has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener has no role.</li>
 <li>WARNING DDDLENS-103 com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener has no role.</li>
-<li>WARNING DDDLENS-103 com.ttulka.ecommerce.warehouse.rest.WarehouseController has no role.</li>
 </ul>
 <h2>Deviations</h2>
-<p>Agreement with the existing configuration: 100.0 % (113 of 113 types).</p>
+<p>Agreement with the existing configuration: 100.0 % (123 of 123 types).</p>
 <h2>Conventions</h2>
 <table>
 <tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
-<tr><td><code>profileRules</code></td><td>6</td><td><code>DeliveryDispatched</code>, <code>DeliveryPrepared</code>, <code>GoodsFetched</code>, <code>GoodsMissed</code>, <code>OrderPlaced</code></td></tr>
-<tr><td><code>nestedTypes</code></td><td>7</td><td><code>Delivery.DeliveryAlreadyDispatchedException</code>, <code>Delivery.DeliveryAlreadyPreparedException</code>, <code>Order.OrderHasNoItemsException</code>, <code>Payment.PaymentAlreadyCollectedException</code>, <code>Payment.PaymentAlreadyRequestedException</code></td></tr>
+<tr><td><code>profileRules</code></td><td>12</td><td><code>CartController</code>, <code>CatalogController</code>, <code>DeliveryController</code>, <code>DeliveryDispatched</code>, <code>DeliveryPrepared</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>9</td><td><code>Delivery.DeliveryAlreadyDispatchedException</code>, <code>Delivery.DeliveryAlreadyPreparedException</code>, <code>Order.OrderHasNoItemsException</code>, <code>Payment.PaymentAlreadyCollectedException</code>, <code>Payment.PaymentAlreadyRequestedException</code></td></tr>
 </table>
 <h2>Next steps</h2>
 <ul>

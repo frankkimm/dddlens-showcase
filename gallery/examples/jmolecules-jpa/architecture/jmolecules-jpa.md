@@ -7,7 +7,7 @@
 
 ## Overview
 
-jmolecules-jpa · dddlens 0.3.0-SNAPSHOT
+jmolecules-jpa · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|

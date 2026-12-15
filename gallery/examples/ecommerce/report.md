@@ -5,9 +5,10 @@
 | DDD role / Hexagonal role | Count |
 |---|---:|
 | DOMAIN_EVENT | 6 |
+| PRIMARY_ADAPTER | 6 |
 | ERROR | 0 |
-| WARNING | 45 |
-| INFO | 0 |
+| WARNING | 47 |
+| INFO | 6 |
 | Source files | 120 |
 | Lines of code (without blank lines) | 3328 |
 | Largest classes (lines) | `com.ttulka.ecommerce.billing.payment.jdbc.PaymentJdbc` (89), `com.ttulka.ecommerce.sales.cart.jdbc.CartJdbc` (85), `com.ttulka.ecommerce.sales.order.jdbc.OrderJdbc` (78), `com.ttulka.ecommerce.shipping.delivery.jdbc.DeliveryJdbc` (77), `com.ttulka.ecommerce.portal.web.OrderController` (73) |
@@ -17,11 +18,17 @@
 | Type | DDD role | Hexagonal role | Source | Overruled | Bounded context |
 |---|---|---|---|---|---|
 | `com.ttulka.ecommerce.billing.payment.PaymentCollected` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | billing (package com.ttulka.ecommerce.billing..) |
+| `com.ttulka.ecommerce.billing.payment.rest.PaymentController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  | – |
+| `com.ttulka.ecommerce.portal.web.CartController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  | – |
+| `com.ttulka.ecommerce.portal.web.CatalogController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  | – |
+| `com.ttulka.ecommerce.portal.web.OrderController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  | – |
 | `com.ttulka.ecommerce.sales.order.OrderPlaced` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | – |
 | `com.ttulka.ecommerce.shipping.delivery.DeliveryPrepared` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | shipping (package com.ttulka.ecommerce.shipping..) |
+| `com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  | – |
 | `com.ttulka.ecommerce.shipping.dispatching.DeliveryDispatched` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | shipping (package com.ttulka.ecommerce.shipping..) |
 | `com.ttulka.ecommerce.warehouse.GoodsFetched` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | warehouse (package com.ttulka.ecommerce.warehouse..) |
 | `com.ttulka.ecommerce.warehouse.GoodsMissed` | DOMAIN_EVENT |  | CONVENTION profileRules:hexagonal-application |  | warehouse (package com.ttulka.ecommerce.warehouse..) |
+| `com.ttulka.ecommerce.warehouse.rest.WarehouseController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  | – |
 
 ## Bounded contexts
 
@@ -60,7 +67,11 @@
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payments has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.ReferenceId has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role. |
+| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.portal.PlaceOrderFromCart has no role. |
+| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.portal.PortalConfig has no role. |
+| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.portal.PrepareOrderDelivery has no role. |
+| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.portal.web.CartIdFromCookies has no role. |
+| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.portal.web.PortalWebConfig has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.FindOrders has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.Order has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.sales.order.OrderId has no role. |
@@ -80,7 +91,6 @@
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Place has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.PrepareDelivery has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.Dispatching has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.OrderId has no role. |
@@ -95,9 +105,14 @@
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.warehouse.Warehouse has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener has no role. |
-| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 com.ttulka.ecommerce.warehouse.rest.WarehouseController has no role. |
 | WARNING | PARTITION_MISSING | DDDLENS-119 com.ttulka.ecommerce.sales.order.OrderPlaced belongs to no part. |
 | WARNING | PARTITION_EMPTY | DDDLENS-124 Part portal contains no type. |
+| INFO | ADAPTER_OUTSIDE_PACKAGE | DDDLENS-153 com.ttulka.ecommerce.billing.payment.rest.PaymentController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| INFO | ADAPTER_OUTSIDE_PACKAGE | DDDLENS-153 com.ttulka.ecommerce.portal.web.CartController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| INFO | ADAPTER_OUTSIDE_PACKAGE | DDDLENS-153 com.ttulka.ecommerce.portal.web.CatalogController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| INFO | ADAPTER_OUTSIDE_PACKAGE | DDDLENS-153 com.ttulka.ecommerce.portal.web.OrderController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| INFO | ADAPTER_OUTSIDE_PACKAGE | DDDLENS-153 com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| INFO | ADAPTER_OUTSIDE_PACKAGE | DDDLENS-153 com.ttulka.ecommerce.warehouse.rest.WarehouseController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
 
 
 ## Basis
@@ -115,5 +130,5 @@
 
 | Convention | Decided | Examples |
 |---|---|---|
-| `profileRules` | 6 | `DeliveryDispatched`, `DeliveryPrepared`, `GoodsFetched`, `GoodsMissed`, `OrderPlaced` |
-| `nestedTypes` | 7 | `Delivery.DeliveryAlreadyDispatchedException`, `Delivery.DeliveryAlreadyPreparedException`, `Order.OrderHasNoItemsException`, `Payment.PaymentAlreadyCollectedException`, `Payment.PaymentAlreadyRequestedException` |
+| `profileRules` | 12 | `CartController`, `CatalogController`, `DeliveryController`, `DeliveryDispatched`, `DeliveryPrepared` |
+| `nestedTypes` | 9 | `Delivery.DeliveryAlreadyDispatchedException`, `Delivery.DeliveryAlreadyPreparedException`, `Order.OrderHasNoItemsException`, `Payment.PaymentAlreadyCollectedException`, `Payment.PaymentAlreadyRequestedException` |

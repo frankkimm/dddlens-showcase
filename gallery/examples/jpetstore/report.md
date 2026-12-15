@@ -5,8 +5,9 @@
 | DDD role / Hexagonal role | Count |
 |---|---:|
 | DOMAIN_SERVICE | 1 |
+| PRIMARY_ADAPTER | 5 |
 | ERROR | 0 |
-| WARNING | 8 |
+| WARNING | 9 |
 | INFO | 0 |
 | Source files | 25 |
 | Lines of code (without blank lines) | 3481 |
@@ -17,6 +18,11 @@
 | Type | DDD role | Hexagonal role | Source | Overruled |
 |---|---|---|---|---|
 | `org.mybatis.jpetstore.domain.Cart` | DOMAIN_SERVICE |  | CONVENTION profileRules:hexagonal-application |  |
+| `org.mybatis.jpetstore.web.controllers.AccountController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  |
+| `org.mybatis.jpetstore.web.controllers.CartController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  |
+| `org.mybatis.jpetstore.web.controllers.CatalogController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  |
+| `org.mybatis.jpetstore.web.controllers.OrderController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  |
+| `org.mybatis.jpetstore.web.controllers.RootController` |  | PRIMARY_ADAPTER | CONVENTION profileRules:hexagonal-application |  |
 
 ## Findings
 
@@ -30,6 +36,7 @@
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 org.mybatis.jpetstore.domain.Order has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 org.mybatis.jpetstore.domain.Product has no role. |
 | WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 org.mybatis.jpetstore.domain.Sequence has no role. |
+| WARNING | UNASSIGNED_IN_SCOPE | DDDLENS-103 org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener has no role. |
 
 
 ## Basis
@@ -42,5 +49,6 @@
 
 | Convention | Decided | Examples |
 |---|---|---|
-| `profileRules` | 1 | `Cart` |
+| `profileRules` | 6 | `AccountController`, `Cart`, `CartController`, `CatalogController`, `OrderController` |
 | `technicalPackages` | 1 | `mapper..` |
+| `nestedTypes` | 1 | `AccountController.AccountSession` |

@@ -413,14 +413,16 @@ class ShowcaseIT {
      */
     private static String table(final List<Outcome> outcomes, final boolean gallery) {
         final StringBuilder out = new StringBuilder();
-        out.append("| Application | Set | Repository | Commit | Profile (expected) | Types in scope | With role |"
-            + " Expected roles | Interfaces | Channels | Database | Contexts | Expected system | Use cases"
+        out.append("| Application | Pages | System | Set | Repository | Commit | Profile (expected) | Types in scope |"
+            + " With role | Expected roles | Interfaces | Channels | Database | Contexts | Expected system | Use cases"
             + " | Expected use cases | Time | Status |\n");
-        out.append("|---|---|---|---|---|---:|---:|---|---:|---:|---|---|---|---:|---|---:|---|\n");
+        out.append("|---|---|---|---|---|---|---|---:|---:|---|---:|---:|---|---|---|---:|---|---:|---|\n");
         for (final Outcome outcome : outcomes) {
             final String name = gallery && outcome.gallery() && outcome.documented()
                 ? "[" + outcome.name() + "](" + outcome.name() + "/index.html)" : outcome.name();
-            out.append("| " + name + " | " + outcome.set() + " | [" + repositoryLabel(outcome.url()) + "]("
+            out.append("| " + name + " | " + pageLinks(outcome, gallery) + " | " + systemLink(outcome, gallery) + " | "
+                + outcome.set() + " | ["
+                + repositoryLabel(outcome.url()) + "]("
                 + outcome.url() + ") | `"
                 + outcome.commit().substring(0, 12) + "` | " + outcome.profile()
                 + (outcome.expectedProfile().isEmpty() ? "" : " (" + outcome.expectedProfile() + ")") + " | "
@@ -428,7 +430,7 @@ class ShowcaseIT {
                 + " | " + (outcome.wrongRoles().isEmpty() ? "ok" : String.join("; ", outcome.wrongRoles())) + " | "
                 + outcome.found().interfaces() + " (+" + outcome.found().clients() + " used) | "
                 + outcome.found().channels() + " | " + outcome.found().database() + " | " + outcome.found().contexts()
-                + " | " + systemCell(outcome, gallery) + " | "
+                + " | " + systemCell(outcome) + " | "
                 + outcome.useCases() + " | " + (outcome.useCaseDeviations().isEmpty() ? "ok"
                     : String.join("; ", outcome.useCaseDeviations())) + " | "
                 + outcome.duration().toSeconds() + " s | " + (outcome.documented() ? "documented"
@@ -438,15 +440,41 @@ class ShowcaseIT {
     }
 
     /**
-     * The cell of the expected system: {@code ok} or the deviations; in the overview of the gallery linked to the
-     * system overview of the application, when it was written.
+     * The cell of the system view: in the overview of the gallery a link to the system overview of the application,
+     * when it was written; otherwise {@code -}.
      */
-    private static String systemCell(final Outcome outcome, final boolean gallery) {
-        final String text = outcome.systemDeviations().isEmpty() ? "ok"
+    private static String systemLink(final Outcome outcome, final boolean gallery) {
+        if (!gallery || !outcome.gallery() || !outcome.documented() || !hasSystem(outcome)) {
+            return "-";
+        }
+        final String export = Files.isRegularFile(outcome.output().resolve("system/system.json"))
+            ? " · [export](" + outcome.name() + "/system/system.json)" : "";
+        return "[system view](" + outcome.name() + "/system/index.html)" + export;
+    }
+
+    /** The pages of an application in the gallery and the file each lives in, in the order of the column Pages. */
+    private static final List<Map.Entry<String, String>> PAGES = List.of(Map.entry("documentation", "index.html"),
+        Map.entry("architecture", "architecture.html"), Map.entry("report", "report.html"),
+        Map.entry("analysis", "analysis/analysis-report.html"), Map.entry("export", "model.json"));
+
+    /**
+     * The cell of the pages: in the overview of the gallery links to documentation, architecture, report, analysis and
+     * export, each only when the run wrote its file; otherwise {@code -}.
+     */
+    private static String pageLinks(final Outcome outcome, final boolean gallery) {
+        if (!gallery || !outcome.gallery() || !outcome.documented()) {
+            return "-";
+        }
+        final List<String> links = PAGES.stream()
+            .filter(page -> Files.isRegularFile(outcome.output().resolve(page.getValue())))
+            .map(page -> "[" + page.getKey() + "](" + outcome.name() + "/" + page.getValue() + ")").toList();
+        return links.isEmpty() ? "-" : String.join(" · ", links);
+    }
+
+    /** The cell of the expected system: {@code ok} or the deviations, as plain text. */
+    private static String systemCell(final Outcome outcome) {
+        return outcome.systemDeviations().isEmpty() ? "ok"
             : String.join("; ", outcome.systemDeviations()).replace("|", "\\|");
-        return gallery && outcome.gallery() && outcome.documented() && hasSystem(outcome)
-            ? "[" + text.replace("[", "\\[").replace("]", "\\]") + "](" + outcome.name() + "/system/index.html)"
-            : text;
     }
 
     /** Whether the run of the application wrote its system overview. */
@@ -495,7 +523,9 @@ class ShowcaseIT {
             Files.writeString(GALLERY.resolve("README.md"), "# Public examples\n\n"
                 + "Public DDD and hexagonal repositories, fetched by dddlens at the commit named here and documented"
                 + " from their sources without a build, with the configuration dddlens proposed (" + version()
-                + ").\nApplications with an open licence link to their diagrams and reports.\n\n" + table(outcomes, true),
+                + ").\nApplications with an open licence link to their diagrams and reports: the column Pages to"
+                + " documentation, architecture, report, analysis and export (`model.json`), the column System to"
+                + " their system view and its export (`system/system.json`).\n\n" + table(outcomes, true),
                 StandardCharsets.UTF_8);
         }
         for (final Outcome outcome : outcomes) {

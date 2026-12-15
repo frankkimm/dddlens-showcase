@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | springwolf-amqp unspecified |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | partial |
 | Profile | hexagonal (determined) |
 | Base package | `io.github.springwolf.examples.amqp` |

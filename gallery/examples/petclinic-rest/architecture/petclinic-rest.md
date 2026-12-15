@@ -7,7 +7,7 @@
 
 ## Overview
 
-petclinic-rest · dddlens 0.3.0-SNAPSHOT
+petclinic-rest · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -121,6 +121,66 @@ petclinic-rest · dddlens 0.3.0-SNAPSHOT
 | `service.ClinicService` | `rest.controller.v2.OwnerRestControllerV2` |  |
 | `service.ClinicService` | `rest.controller.v2.PetRestControllerV2` |  |
 | `service.UserService` | `rest.controller.v1.UserRestControllerV1` |  |
+
+<a id="adapter-in-inbound-adapter-ownerrestcontrollerv1"></a>
+
+#### Adapter Inbound adapter OwnerRestControllerV1
+
+![Adapter Inbound adapter OwnerRestControllerV1](../adapter-in/adapter-in-OwnerRestControllerV1.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-ownerrestcontrollerv2"></a>
+
+#### Adapter Inbound adapter OwnerRestControllerV2
+
+![Adapter Inbound adapter OwnerRestControllerV2](../adapter-in/adapter-in-OwnerRestControllerV2.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-petrestcontrollerv1"></a>
+
+#### Adapter Inbound adapter PetRestControllerV1
+
+![Adapter Inbound adapter PetRestControllerV1](../adapter-in/adapter-in-PetRestControllerV1.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-petrestcontrollerv2"></a>
+
+#### Adapter Inbound adapter PetRestControllerV2
+
+![Adapter Inbound adapter PetRestControllerV2](../adapter-in/adapter-in-PetRestControllerV2.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-pettyperestcontrollerv1"></a>
+
+#### Adapter Inbound adapter PetTypeRestControllerV1
+
+![Adapter Inbound adapter PetTypeRestControllerV1](../adapter-in/adapter-in-PetTypeRestControllerV1.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-rootrestcontrollerv1"></a>
+
+#### Adapter Inbound adapter RootRestControllerV1
+
+![Adapter Inbound adapter RootRestControllerV1](../adapter-in/adapter-in-RootRestControllerV1.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-specialtyrestcontrollerv1"></a>
+
+#### Adapter Inbound adapter SpecialtyRestControllerV1
+
+![Adapter Inbound adapter SpecialtyRestControllerV1](../adapter-in/adapter-in-SpecialtyRestControllerV1.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-userrestcontrollerv1"></a>
+
+#### Adapter Inbound adapter UserRestControllerV1
+
+![Adapter Inbound adapter UserRestControllerV1](../adapter-in/adapter-in-UserRestControllerV1.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-vetrestcontrollerv1"></a>
+
+#### Adapter Inbound adapter VetRestControllerV1
+
+![Adapter Inbound adapter VetRestControllerV1](../adapter-in/adapter-in-VetRestControllerV1.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-visitrestcontrollerv1"></a>
+
+#### Adapter Inbound adapter VisitRestControllerV1
+
+![Adapter Inbound adapter VisitRestControllerV1](../adapter-in/adapter-in-VisitRestControllerV1.plantuml.svg)
 
 <a id="outbound"></a>
 

@@ -1,6 +1,6 @@
 # petclinic – diagrams
 
-petclinic 4.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+petclinic 4.0.0-SNAPSHOT · dddlens 0.4.0
 
 - [Domain model](#domain-model)
   - [Overview](#overview)

@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Application | jpetstore 6.4.1-SNAPSHOT |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | partial |
 | Profile | hexagonal-application (determined) |
 | Base package | `org.mybatis.jpetstore` |
-| Types in scope | 9 |
-| with a role from the proposal | 1 |
+| Types in scope | 16 |
+| with a role from the proposal | 7 |
 | with a role from the code | 0 |
-| without a role (open) | 8 |
+| without a role (open) | 9 |
 | Files written | `dddlens.proposed.yaml`, `analysis-report.md`, `analysis.json` |
 
 ## Profiles
@@ -27,7 +27,9 @@ Reason: No profile reaches 0.60 with a lead of 0.05; the best one applies, but o
 
 ## Rules
 
-none
+| Id | Pattern | Role | Priority | Matches | Confidence | Evidence |
+|---|---|---|---|---|---|---|
+| `primary-adapters` | `web.controllers.. class *Controller` | PRIMARY_ADAPTER | 0 | 5: AccountController, CartController, CatalogController, OrderController, RootController | high | ANNOTATION inbound annotation outside the adapter packages; PACKAGE web.controllers.. |
 
 ## Single assignments
 
@@ -37,9 +39,9 @@ none
 
 ## Scope and adapters
 
-- Scope: `domain..`
+- Scope: `domain..`, `web..`
 - Roles inherited by implementations: no
-- Adapter section: none
+- Adapter section: `in.package: web.controllers..`
 - Ignored packages: none
 
 ## Partitioning
@@ -57,6 +59,7 @@ Types without a role:
 - `org.mybatis.jpetstore.domain.Order`
 - `org.mybatis.jpetstore.domain.Product`
 - `org.mybatis.jpetstore.domain.Sequence`
+- `org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener`
 
 Findings of the self-check:
 - WARNING DDDLENS-103 org.mybatis.jpetstore.domain.Account has no role.
@@ -67,17 +70,19 @@ Findings of the self-check:
 - WARNING DDDLENS-103 org.mybatis.jpetstore.domain.Order has no role.
 - WARNING DDDLENS-103 org.mybatis.jpetstore.domain.Product has no role.
 - WARNING DDDLENS-103 org.mybatis.jpetstore.domain.Sequence has no role.
+- WARNING DDDLENS-103 org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener has no role.
 
 ## Deviations
 
-Agreement with the existing configuration: 100.0 % (9 of 9 types).
+Agreement with the existing configuration: 100.0 % (16 of 16 types).
 
 ## Conventions
 
 | Convention | Decided | Examples |
 |---|---|---|
-| `profileRules` | 1 | `Cart` |
+| `profileRules` | 6 | `AccountController`, `Cart`, `CartController`, `CatalogController`, `OrderController` |
 | `technicalPackages` | 1 | `mapper..` |
+| `nestedTypes` | 1 | `AccountController.AccountSession` |
 
 ## Next steps
 

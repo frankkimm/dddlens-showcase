@@ -7,7 +7,7 @@
 
 ## Overview
 
-habitcentric-habit · dddlens 0.3.0-SNAPSHOT
+habitcentric-habit · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -49,6 +49,12 @@ habitcentric-habit · dddlens 0.3.0-SNAPSHOT
 | Port | Adapter | Interface |
 |---|---|---|
 |  | `habits.HabitController` |  |
+
+<a id="adapter-in-inbound-adapter-habitcontroller"></a>
+
+#### Adapter Inbound adapter HabitController
+
+![Adapter Inbound adapter HabitController](../adapter-in/adapter-in-HabitController.plantuml.svg)
 
 <a id="outbound"></a>
 

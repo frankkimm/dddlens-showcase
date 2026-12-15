@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generator": {
     "name": "dddlens",
-    "version": "0.3.0-SNAPSHOT"
+    "version": "0.4.0"
   },
   "application": {
     "name": "jpetstore",
@@ -107,13 +107,51 @@
   ],
   "structure": {
     "scopePackages": [
-      "domain.."
+      "domain..",
+      "web.."
     ],
     "ignorePackages": [],
     "inheritRoleToSubtypes": false,
-    "adapters": null
+    "adapters": {
+      "apiModelPackage": null,
+      "inPackage": "web.controllers..",
+      "outPackage": null,
+      "portPackage": null,
+      "liquibaseChangelogs": null
+    }
   },
-  "rules": [],
+  "rules": [
+    {
+      "id": "primary-adapters",
+      "package": "web.controllers..",
+      "kind": "class",
+      "nameSuffix": "Controller",
+      "supertype": null,
+      "roles": [
+        "PRIMARY_ADAPTER"
+      ],
+      "query": false,
+      "priority": 0,
+      "confidence": "high",
+      "matches": [
+        "org.mybatis.jpetstore.web.controllers.AccountController",
+        "org.mybatis.jpetstore.web.controllers.CartController",
+        "org.mybatis.jpetstore.web.controllers.CatalogController",
+        "org.mybatis.jpetstore.web.controllers.OrderController",
+        "org.mybatis.jpetstore.web.controllers.RootController"
+      ],
+      "evidence": [
+        {
+          "kind": "ANNOTATION",
+          "value": "inbound annotation outside the adapter packages"
+        },
+        {
+          "kind": "PACKAGE",
+          "value": "web.controllers.."
+        }
+      ]
+    }
+  ],
   "classes": [
     {
       "class": "org.mybatis.jpetstore.domain.Cart",
@@ -146,9 +184,10 @@
     "org.mybatis.jpetstore.domain.LineItem",
     "org.mybatis.jpetstore.domain.Order",
     "org.mybatis.jpetstore.domain.Product",
-    "org.mybatis.jpetstore.domain.Sequence"
+    "org.mybatis.jpetstore.domain.Sequence",
+    "org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener"
   ],
-  "typesInScope": 9,
+  "typesInScope": 16,
   "codeRoles": 0,
   "findings": [
     {
@@ -214,6 +253,14 @@
       "arguments": [
         "org.mybatis.jpetstore.domain.Sequence"
       ]
+    },
+    {
+      "code": "DDDLENS-103",
+      "severity": "WARNING",
+      "type": "org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener",
+      "arguments": [
+        "org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener"
+      ]
     }
   ],
   "files": {
@@ -222,8 +269,8 @@
   },
   "existingProblem": null,
   "comparison": {
-    "population": 9,
-    "matching": 9,
+    "population": 16,
+    "matching": 16,
     "agreement": 1,
     "deviations": [],
     "detailDeviations": []

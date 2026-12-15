@@ -1,6 +1,6 @@
 # jmolecules-jpa – diagrams
 
-jmolecules-jpa 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+jmolecules-jpa 1.0.0-SNAPSHOT · dddlens 0.4.0
 
 - [Domain model](#domain-model)
   - [Overview](#overview)

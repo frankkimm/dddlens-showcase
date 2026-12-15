@@ -7,7 +7,7 @@
 
 ## Overview
 
-jpetstore · dddlens 0.3.0-SNAPSHOT
+jpetstore · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -16,8 +16,8 @@ jpetstore · dddlens 0.3.0-SNAPSHOT
 | Use cases | 0 |
 | Inbound / outbound ports | 0 / 0 |
 | Inbound / outbound adapters | 5 / 0 |
-| Types / with role | 26 / 1 |
-| Findings (error / warning / info) | 0 / 8 / 0 |
+| Types / with role | 26 / 6 |
+| Findings (error / warning / info) | 0 / 9 / 0 |
 | Source files | 25 |
 | Lines of code (without blank lines) | 3481 |
 | Largest classes (lines) | Order (613), Account (366), Item (257), AccountController (223), OrderController (221) |
@@ -40,6 +40,8 @@ jpetstore · dddlens 0.3.0-SNAPSHOT
 
 ### Inbound
 
+![Inbound adapter overview](../adapter-in/adapter-in-overview.plantuml.svg)
+
 | Port | Adapter | Interface |
 |---|---|---|
 |  | `web.controllers.AccountController` |  |
@@ -47,6 +49,42 @@ jpetstore · dddlens 0.3.0-SNAPSHOT
 |  | `web.controllers.CatalogController` |  |
 |  | `web.controllers.OrderController` |  |
 |  | `web.controllers.RootController` |  |
+
+<a id="adapter-in-inbound-adapter-accountcontroller"></a>
+
+#### Adapter Inbound adapter AccountController
+
+![Adapter Inbound adapter AccountController](../adapter-in/adapter-in-AccountController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-cartcontroller"></a>
+
+#### Adapter Inbound adapter CartController
+
+![Adapter Inbound adapter CartController](../adapter-in/adapter-in-CartController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-catalogcontroller"></a>
+
+#### Adapter Inbound adapter CatalogController
+
+![Adapter Inbound adapter CatalogController](../adapter-in/adapter-in-CatalogController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-ordercontroller"></a>
+
+#### Adapter Inbound adapter OrderController
+
+![Adapter Inbound adapter OrderController](../adapter-in/adapter-in-OrderController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-rootcontroller"></a>
+
+#### Adapter Inbound adapter RootController
+
+![Adapter Inbound adapter RootController](../adapter-in/adapter-in-RootController.plantuml.svg)
+
+<a id="outbound"></a>
+
+### Outbound
+
+![Outbound adapter overview](../adapter-out/adapter-out-overview.plantuml.svg)
 
 <a id="interfaces"></a>
 
@@ -141,3 +179,4 @@ jpetstore · dddlens 0.3.0-SNAPSHOT
 | warning | `DDDLENS-103` | `domain.Order` | org.mybatis.jpetstore.domain.Order has no role. |
 | warning | `DDDLENS-103` | `domain.Product` | org.mybatis.jpetstore.domain.Product has no role. |
 | warning | `DDDLENS-103` | `domain.Sequence` | org.mybatis.jpetstore.domain.Sequence has no role. |
+| warning | `DDDLENS-103` | `web.configuration.StaxFactoryInitializationListener` | org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener has no role. |

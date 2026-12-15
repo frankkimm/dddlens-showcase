@@ -1,6 +1,6 @@
 # dddsample – diagrams
 
-dddsample 2.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+dddsample 2.0-SNAPSHOT · dddlens 0.4.0
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence BookingServiceImpl](#sequence-bookingserviceimpl)

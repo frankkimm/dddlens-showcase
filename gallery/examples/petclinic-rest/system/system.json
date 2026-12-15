@@ -624,6 +624,556 @@
       "description": "found in the code: JPA, Spring Data, JDBC"
     }
   ],
+  "apiContracts": [
+    {
+      "name": "Spring PetClinic",
+      "source": "https://raw.githubusercontent.com/spring-petclinic/spring-petclinic-rest/3c1dadd3bcc6a1f2280382244d3681e6a23802a1/src/main/resources/openapi.yml",
+      "base": "/petclinic/api",
+      "version": "1.0",
+      "operations": [
+        {
+          "operationId": "failingRequest",
+          "method": "GET",
+          "path": "/petclinic/api/oops"
+        },
+        {
+          "operationId": "addOwner",
+          "method": "POST",
+          "path": "/petclinic/api/owners"
+        },
+        {
+          "operationId": "listOwners",
+          "method": "GET",
+          "path": "/petclinic/api/owners"
+        },
+        {
+          "operationId": "listOwnersPage",
+          "method": "GET",
+          "path": "/petclinic/api/v2/owners"
+        },
+        {
+          "operationId": "getOwner",
+          "method": "GET",
+          "path": "/petclinic/api/owners/{ownerId}"
+        },
+        {
+          "operationId": "updateOwner",
+          "method": "PUT",
+          "path": "/petclinic/api/owners/{ownerId}"
+        },
+        {
+          "operationId": "deleteOwner",
+          "method": "DELETE",
+          "path": "/petclinic/api/owners/{ownerId}"
+        },
+        {
+          "operationId": "addPetToOwner",
+          "method": "POST",
+          "path": "/petclinic/api/owners/{ownerId}/pets"
+        },
+        {
+          "operationId": "getOwnersPet",
+          "method": "GET",
+          "path": "/petclinic/api/owners/{ownerId}/pets/{petId}"
+        },
+        {
+          "operationId": "updateOwnersPet",
+          "method": "PUT",
+          "path": "/petclinic/api/owners/{ownerId}/pets/{petId}"
+        },
+        {
+          "operationId": "addVisitToOwner",
+          "method": "POST",
+          "path": "/petclinic/api/owners/{ownerId}/pets/{petId}/visits"
+        },
+        {
+          "operationId": "listPetTypes",
+          "method": "GET",
+          "path": "/petclinic/api/pettypes"
+        },
+        {
+          "operationId": "addPetType",
+          "method": "POST",
+          "path": "/petclinic/api/pettypes"
+        },
+        {
+          "operationId": "getPetType",
+          "method": "GET",
+          "path": "/petclinic/api/pettypes/{petTypeId}"
+        },
+        {
+          "operationId": "updatePetType",
+          "method": "PUT",
+          "path": "/petclinic/api/pettypes/{petTypeId}"
+        },
+        {
+          "operationId": "deletePetType",
+          "method": "DELETE",
+          "path": "/petclinic/api/pettypes/{petTypeId}"
+        },
+        {
+          "operationId": "listPets",
+          "method": "GET",
+          "path": "/petclinic/api/pets"
+        },
+        {
+          "operationId": "listPetsPage",
+          "method": "GET",
+          "path": "/petclinic/api/v2/pets"
+        },
+        {
+          "operationId": "getPet",
+          "method": "GET",
+          "path": "/petclinic/api/pets/{petId}"
+        },
+        {
+          "operationId": "updatePet",
+          "method": "PUT",
+          "path": "/petclinic/api/pets/{petId}"
+        },
+        {
+          "operationId": "deletePet",
+          "method": "DELETE",
+          "path": "/petclinic/api/pets/{petId}"
+        },
+        {
+          "operationId": "listVisits",
+          "method": "GET",
+          "path": "/petclinic/api/visits"
+        },
+        {
+          "operationId": "addVisit",
+          "method": "POST",
+          "path": "/petclinic/api/visits"
+        },
+        {
+          "operationId": "getVisit",
+          "method": "GET",
+          "path": "/petclinic/api/visits/{visitId}"
+        },
+        {
+          "operationId": "updateVisit",
+          "method": "PUT",
+          "path": "/petclinic/api/visits/{visitId}"
+        },
+        {
+          "operationId": "deleteVisit",
+          "method": "DELETE",
+          "path": "/petclinic/api/visits/{visitId}"
+        },
+        {
+          "operationId": "listSpecialties",
+          "method": "GET",
+          "path": "/petclinic/api/specialties"
+        },
+        {
+          "operationId": "addSpecialty",
+          "method": "POST",
+          "path": "/petclinic/api/specialties"
+        },
+        {
+          "operationId": "getSpecialty",
+          "method": "GET",
+          "path": "/petclinic/api/specialties/{specialtyId}"
+        },
+        {
+          "operationId": "updateSpecialty",
+          "method": "PUT",
+          "path": "/petclinic/api/specialties/{specialtyId}"
+        },
+        {
+          "operationId": "deleteSpecialty",
+          "method": "DELETE",
+          "path": "/petclinic/api/specialties/{specialtyId}"
+        },
+        {
+          "operationId": "listVets",
+          "method": "GET",
+          "path": "/petclinic/api/vets"
+        },
+        {
+          "operationId": "addVet",
+          "method": "POST",
+          "path": "/petclinic/api/vets"
+        },
+        {
+          "operationId": "getVet",
+          "method": "GET",
+          "path": "/petclinic/api/vets/{vetId}"
+        },
+        {
+          "operationId": "updateVet",
+          "method": "PUT",
+          "path": "/petclinic/api/vets/{vetId}"
+        },
+        {
+          "operationId": "deleteVet",
+          "method": "DELETE",
+          "path": "/petclinic/api/vets/{vetId}"
+        },
+        {
+          "operationId": "addUser",
+          "method": "POST",
+          "path": "/petclinic/api/users"
+        }
+      ],
+      "origins": [
+        {
+          "type": "frontend",
+          "frontend": "petclinic-angular"
+        }
+      ],
+      "providers": [
+        {
+          "application": "petclinic-rest",
+          "declared": false,
+          "analysed": true,
+          "operations": [
+            {
+              "operationId": "failingRequest",
+              "method": "GET",
+              "path": "/petclinic/api/oops"
+            },
+            {
+              "operationId": "addOwner",
+              "method": "POST",
+              "path": "/petclinic/api/owners",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addOwner",
+              "endpointPath": "POST /api/owners",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "listOwners",
+              "method": "GET",
+              "path": "/petclinic/api/owners",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#listOwners",
+              "endpointPath": "GET /api/owners",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "listOwnersPage",
+              "method": "GET",
+              "path": "/petclinic/api/v2/owners",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2#listOwnersPage",
+              "endpointPath": "GET /api/v2/owners",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "getOwner",
+              "method": "GET",
+              "path": "/petclinic/api/owners/{ownerId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#getOwner",
+              "endpointPath": "GET /api/owners/{ownerId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "updateOwner",
+              "method": "PUT",
+              "path": "/petclinic/api/owners/{ownerId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#updateOwner",
+              "endpointPath": "PUT /api/owners/{ownerId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "deleteOwner",
+              "method": "DELETE",
+              "path": "/petclinic/api/owners/{ownerId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#deleteOwner",
+              "endpointPath": "DELETE /api/owners/{ownerId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "addPetToOwner",
+              "method": "POST",
+              "path": "/petclinic/api/owners/{ownerId}/pets",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addPetToOwner",
+              "endpointPath": "POST /api/owners/{ownerId}/pets",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "getOwnersPet",
+              "method": "GET",
+              "path": "/petclinic/api/owners/{ownerId}/pets/{petId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#getOwnersPet",
+              "endpointPath": "GET /api/owners/{ownerId}/pets/{petId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "updateOwnersPet",
+              "method": "PUT",
+              "path": "/petclinic/api/owners/{ownerId}/pets/{petId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#updateOwnersPet",
+              "endpointPath": "PUT /api/owners/{ownerId}/pets/{petId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "addVisitToOwner",
+              "method": "POST",
+              "path": "/petclinic/api/owners/{ownerId}/pets/{petId}/visits",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1#addVisitToOwner",
+              "endpointPath": "POST /api/owners/{ownerId}/pets/{petId}/visits",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "listPetTypes",
+              "method": "GET",
+              "path": "/petclinic/api/pettypes",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#listPetTypes",
+              "endpointPath": "GET /api/pettypes",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "addPetType",
+              "method": "POST",
+              "path": "/petclinic/api/pettypes",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#addPetType",
+              "endpointPath": "POST /api/pettypes",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "getPetType",
+              "method": "GET",
+              "path": "/petclinic/api/pettypes/{petTypeId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#getPetType",
+              "endpointPath": "GET /api/pettypes/{petTypeId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "updatePetType",
+              "method": "PUT",
+              "path": "/petclinic/api/pettypes/{petTypeId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#updatePetType",
+              "endpointPath": "PUT /api/pettypes/{petTypeId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "deletePetType",
+              "method": "DELETE",
+              "path": "/petclinic/api/pettypes/{petTypeId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1#deletePetType",
+              "endpointPath": "DELETE /api/pettypes/{petTypeId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "listPets",
+              "method": "GET",
+              "path": "/petclinic/api/pets",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#listPets",
+              "endpointPath": "GET /api/pets",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "listPetsPage",
+              "method": "GET",
+              "path": "/petclinic/api/v2/pets",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2#listPetsPage",
+              "endpointPath": "GET /api/v2/pets",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "getPet",
+              "method": "GET",
+              "path": "/petclinic/api/pets/{petId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#getPet",
+              "endpointPath": "GET /api/pets/{petId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "updatePet",
+              "method": "PUT",
+              "path": "/petclinic/api/pets/{petId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#updatePet",
+              "endpointPath": "PUT /api/pets/{petId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "deletePet",
+              "method": "DELETE",
+              "path": "/petclinic/api/pets/{petId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1#deletePet",
+              "endpointPath": "DELETE /api/pets/{petId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "listVisits",
+              "method": "GET",
+              "path": "/petclinic/api/visits",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#listVisits",
+              "endpointPath": "GET /api/visits",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "addVisit",
+              "method": "POST",
+              "path": "/petclinic/api/visits",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#addVisit",
+              "endpointPath": "POST /api/visits",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "getVisit",
+              "method": "GET",
+              "path": "/petclinic/api/visits/{visitId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#getVisit",
+              "endpointPath": "GET /api/visits/{visitId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "updateVisit",
+              "method": "PUT",
+              "path": "/petclinic/api/visits/{visitId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#updateVisit",
+              "endpointPath": "PUT /api/visits/{visitId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "deleteVisit",
+              "method": "DELETE",
+              "path": "/petclinic/api/visits/{visitId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1#deleteVisit",
+              "endpointPath": "DELETE /api/visits/{visitId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "listSpecialties",
+              "method": "GET",
+              "path": "/petclinic/api/specialties",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#listSpecialties",
+              "endpointPath": "GET /api/specialties",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "addSpecialty",
+              "method": "POST",
+              "path": "/petclinic/api/specialties",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#addSpecialty",
+              "endpointPath": "POST /api/specialties",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "getSpecialty",
+              "method": "GET",
+              "path": "/petclinic/api/specialties/{specialtyId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#getSpecialty",
+              "endpointPath": "GET /api/specialties/{specialtyId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "updateSpecialty",
+              "method": "PUT",
+              "path": "/petclinic/api/specialties/{specialtyId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#updateSpecialty",
+              "endpointPath": "PUT /api/specialties/{specialtyId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "deleteSpecialty",
+              "method": "DELETE",
+              "path": "/petclinic/api/specialties/{specialtyId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1#deleteSpecialty",
+              "endpointPath": "DELETE /api/specialties/{specialtyId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "listVets",
+              "method": "GET",
+              "path": "/petclinic/api/vets",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#listVets",
+              "endpointPath": "GET /api/vets",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "addVet",
+              "method": "POST",
+              "path": "/petclinic/api/vets",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#addVet",
+              "endpointPath": "POST /api/vets",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "getVet",
+              "method": "GET",
+              "path": "/petclinic/api/vets/{vetId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#getVet",
+              "endpointPath": "GET /api/vets/{vetId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "updateVet",
+              "method": "PUT",
+              "path": "/petclinic/api/vets/{vetId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#updateVet",
+              "endpointPath": "PUT /api/vets/{vetId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "deleteVet",
+              "method": "DELETE",
+              "path": "/petclinic/api/vets/{vetId}",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1#deleteVet",
+              "endpointPath": "DELETE /api/vets/{vetId}",
+              "stage": "operationId"
+            },
+            {
+              "operationId": "addUser",
+              "method": "POST",
+              "path": "/petclinic/api/users",
+              "endpoint": "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1#addUser",
+              "endpointPath": "POST /api/users",
+              "stage": "operationId"
+            }
+          ]
+        }
+      ],
+      "users": [
+        {
+          "participant": "petclinic-angular",
+          "declared": false,
+          "via": {
+            "type": "frontend",
+            "frontend": "petclinic-angular"
+          },
+          "operations": [
+            "addOwner",
+            "listOwners",
+            "getOwner",
+            "updateOwner",
+            "deleteOwner",
+            "listPetTypes",
+            "addPetType",
+            "getPetType",
+            "updatePetType",
+            "deletePetType",
+            "listPets",
+            "getPet",
+            "updatePet",
+            "deletePet",
+            "listVisits",
+            "getVisit",
+            "updateVisit",
+            "deleteVisit",
+            "listSpecialties",
+            "addSpecialty",
+            "getSpecialty",
+            "updateSpecialty",
+            "deleteSpecialty",
+            "listVets",
+            "addVet",
+            "getVet",
+            "updateVet",
+            "deleteVet"
+          ]
+        }
+      ],
+      "deviations": [
+        {
+          "kind": "operationWithoutEndpoint",
+          "application": "petclinic-rest",
+          "subject": "failingRequest"
+        }
+      ]
+    }
+  ],
   "interfaceRelations": [
     {
       "from": {
@@ -928,6 +1478,69 @@
       "participant": "petclinic-angular",
       "subject": "petclinic-angular -> petclinic-rest",
       "message": "neither declared nor suggested"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1",
+      "message": "OwnerRestControllerV1 implements the missing type OwnersApi; its interface cannot be recognised - add the artifact of OwnersApi to the class path"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1",
+      "message": "PetRestControllerV1 implements the missing type PetsApi; its interface cannot be recognised - add the artifact of PetsApi to the class path"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1",
+      "message": "PetTypeRestControllerV1 implements the missing type PettypesApi; its interface cannot be recognised - add the artifact of PettypesApi to the class path"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1",
+      "message": "SpecialtyRestControllerV1 implements the missing type SpecialtiesApi; its interface cannot be recognised - add the artifact of SpecialtiesApi to the class path"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1",
+      "message": "UserRestControllerV1 implements the missing type UsersApi; its interface cannot be recognised - add the artifact of UsersApi to the class path"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1",
+      "message": "VetRestControllerV1 implements the missing type VetsApi; its interface cannot be recognised - add the artifact of VetsApi to the class path"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1",
+      "message": "VisitRestControllerV1 implements the missing type VisitsApi; its interface cannot be recognised - add the artifact of VisitsApi to the class path"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2",
+      "message": "OwnerRestControllerV2 implements the missing type OwnerV2Api; its interface cannot be recognised - add the artifact of OwnerV2Api to the class path"
+    },
+    {
+      "severity": "info",
+      "category": "interface-unresolved",
+      "participant": "petclinic-rest",
+      "subject": "org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2",
+      "message": "PetRestControllerV2 implements the missing type PetV2Api; its interface cannot be recognised - add the artifact of PetV2Api to the class path"
     }
   ],
   "operations": [

@@ -7,7 +7,7 @@
 
 ## Overview
 
-habitcentric-track · dddlens 0.3.0-SNAPSHOT
+habitcentric-track · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -49,6 +49,12 @@ habitcentric-track · dddlens 0.3.0-SNAPSHOT
 | Port | Adapter | Interface |
 |---|---|---|
 |  | `habit.HabitTrackingController` |  |
+
+<a id="adapter-in-inbound-adapter-habittrackingcontroller"></a>
+
+#### Adapter Inbound adapter HabitTrackingController
+
+![Adapter Inbound adapter HabitTrackingController](../adapter-in/adapter-in-HabitTrackingController.plantuml.svg)
 
 <a id="outbound"></a>
 

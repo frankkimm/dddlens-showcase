@@ -6,11 +6,11 @@ basePackage: org.mybatis.jpetstore
 profile: hexagonal-application
 
 scope:
-  packages: [domain..]
+  packages: [domain.., web..]
 
-diagrams:
-  adapters: true
-  sequences: true
+adapters:
+  in:
+    package: web.controllers..
 
 output:
   documentation:

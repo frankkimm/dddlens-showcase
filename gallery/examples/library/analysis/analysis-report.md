@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | library 0.0.1-SNAPSHOT |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | partial |
 | Profile | hexagonal (determined) |
 | Base package | `io.pillopl.library` |
@@ -62,7 +62,7 @@ Reason: No profile reaches 0.60 with a lead of 0.05; the best one applies, but o
 
 - Scope: `catalogue..`, `lending.book.application..`, `lending.book.model..`, `lending.dailysheet.model..`, `lending.librarybranch.model..`, `lending.patron.application..`, `lending.patron.model..`, `lending.patronprofile.model..`
 - Roles inherited by implementations: no
-- Adapter section: `out.package: lending.book.infrastructure..`, `out.portPackage: lending.patron.application.hold..`
+- Adapter section: `in.package: lending.patronprofile.web..`, `out.package: lending.book.infrastructure..`, `out.portPackage: lending.patron.application.hold..`
 - Ignored packages: none
 
 ## Partitioning

@@ -781,9 +781,9 @@
               "mountedConfigs": [],
               "selectorLabels": {
                 "app.kubernetes.io/component": "report",
-                "release": "stable",
+                "app.kubernetes.io/instance": "report-default",
                 "app.kubernetes.io/name": "report",
-                "app.kubernetes.io/instance": "report-default"
+                "release": "stable"
               },
               "job": false
             },
@@ -809,8 +809,8 @@
               "type": "service",
               "selector": {
                 "app.kubernetes.io/component": "report",
-                "app.kubernetes.io/name": "report",
-                "app.kubernetes.io/instance": "report-default"
+                "app.kubernetes.io/instance": "report-default",
+                "app.kubernetes.io/name": "report"
               },
               "ports": [
                 {
@@ -1559,9 +1559,9 @@
               "mountedConfigs": [],
               "selectorLabels": {
                 "app.kubernetes.io/component": "report",
-                "release": "stable",
+                "app.kubernetes.io/instance": "report-istio",
                 "app.kubernetes.io/name": "report",
-                "app.kubernetes.io/instance": "report-istio"
+                "release": "stable"
               },
               "job": false
             },
@@ -1587,8 +1587,8 @@
               "type": "service",
               "selector": {
                 "app.kubernetes.io/component": "report",
-                "app.kubernetes.io/name": "report",
-                "app.kubernetes.io/instance": "report-istio"
+                "app.kubernetes.io/instance": "report-istio",
+                "app.kubernetes.io/name": "report"
               },
               "ports": [
                 {
@@ -1831,7 +1831,7 @@
             "variable": "AUTH_TYPE",
             "holder": "",
             "origins": [],
-            "place": "application.yml:59",
+            "place": "services/gateway/src/main/resources/application.yml:59",
             "entries": [
               {
                 "repository": "https://github.com/codecentric/habitcentric",
@@ -1858,7 +1858,7 @@
             "variable": "AUTH_URI",
             "holder": "",
             "origins": [],
-            "place": "application.yml:62",
+            "place": "services/gateway/src/main/resources/application.yml:62",
             "entries": [
               {
                 "repository": "https://github.com/codecentric/habitcentric",
@@ -1885,7 +1885,7 @@
             "variable": "HABIT_URI",
             "holder": "",
             "origins": [],
-            "place": "application.yml:63",
+            "place": "services/gateway/src/main/resources/application.yml:63",
             "entries": [
               {
                 "repository": "https://github.com/codecentric/habitcentric",
@@ -1912,7 +1912,7 @@
             "variable": "REPORT_URI",
             "holder": "",
             "origins": [],
-            "place": "application.yml:65",
+            "place": "services/gateway/src/main/resources/application.yml:65",
             "entries": [
               {
                 "repository": "https://github.com/codecentric/habitcentric",
@@ -1939,7 +1939,7 @@
             "variable": "TRACK_URI",
             "holder": "",
             "origins": [],
-            "place": "application.yml:64",
+            "place": "services/gateway/src/main/resources/application.yml:64",
             "entries": [
               {
                 "repository": "https://github.com/codecentric/habitcentric",
@@ -1966,7 +1966,7 @@
             "variable": "UI_URI",
             "holder": "",
             "origins": [],
-            "place": "application.yml:66",
+            "place": "services/gateway/src/main/resources/application.yml:66",
             "entries": [
               {
                 "repository": "https://github.com/codecentric/habitcentric",
@@ -2101,7 +2101,7 @@
             "variable": "",
             "holder": "",
             "origins": [],
-            "place": "application.yml:45",
+            "place": "services/gateway/src/main/resources/application.yml:45",
             "entries": []
           }
         ],
@@ -2120,7 +2120,7 @@
             "variable": "",
             "holder": "",
             "origins": [],
-            "place": "application.yml:49",
+            "place": "services/gateway/src/main/resources/application.yml:49",
             "entries": []
           }
         ],
@@ -2139,7 +2139,7 @@
             "variable": "",
             "holder": "",
             "origins": [],
-            "place": "application.yml:46",
+            "place": "services/gateway/src/main/resources/application.yml:46",
             "entries": []
           }
         ],
@@ -2158,7 +2158,7 @@
             "variable": "",
             "holder": "",
             "origins": [],
-            "place": "application.yml:47",
+            "place": "services/gateway/src/main/resources/application.yml:47",
             "entries": []
           }
         ],
@@ -2177,7 +2177,7 @@
             "variable": "",
             "holder": "",
             "origins": [],
-            "place": "application.yml:52",
+            "place": "services/gateway/src/main/resources/application.yml:52",
             "entries": []
           }
         ],
@@ -2196,7 +2196,7 @@
             "variable": "",
             "holder": "",
             "origins": [],
-            "place": "application.yml:53",
+            "place": "services/gateway/src/main/resources/application.yml:53",
             "entries": []
           }
         ],

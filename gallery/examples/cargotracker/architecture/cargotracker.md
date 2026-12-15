@@ -7,7 +7,7 @@
 
 ## Overview
 
-cargotracker · dddlens 0.3.0-SNAPSHOT
+cargotracker · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -144,6 +144,54 @@ cargotracker · dddlens 0.3.0-SNAPSHOT
 | `application.BookingService` | `interfaces.booking.facade.internal.DefaultBookingServiceFacade` | `interfaces.booking.facade.BookingServiceFacade` |
 | `application.CargoInspectionService` | `infrastructure.messaging.jms.CargoHandledConsumer` |  |
 | `application.HandlingEventService` | `infrastructure.messaging.jms.HandlingEventRegistrationAttemptConsumer` |  |
+
+<a id="adapter-in-inbound-adapter-cargohandledconsumer"></a>
+
+#### Adapter Inbound adapter CargoHandledConsumer
+
+![Adapter Inbound adapter CargoHandledConsumer](../adapter-in/adapter-in-CargoHandledConsumer.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-defaultbookingservicefacade"></a>
+
+#### Adapter Inbound adapter DefaultBookingServiceFacade
+
+![Adapter Inbound adapter DefaultBookingServiceFacade](../adapter-in/adapter-in-DefaultBookingServiceFacade.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-deliveredcargoconsumer"></a>
+
+#### Adapter Inbound adapter DeliveredCargoConsumer
+
+![Adapter Inbound adapter DeliveredCargoConsumer](../adapter-in/adapter-in-DeliveredCargoConsumer.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-handlingeventregistrationattemptconsumer"></a>
+
+#### Adapter Inbound adapter HandlingEventRegistrationAttemptConsumer
+
+![Adapter Inbound adapter HandlingEventRegistrationAttemptConsumer](../adapter-in/adapter-in-HandlingEventRegistrationAttemptConsumer.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-handlingreportservice"></a>
+
+#### Adapter Inbound adapter HandlingReportService
+
+![Adapter Inbound adapter HandlingReportService](../adapter-in/adapter-in-HandlingReportService.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-misdirectedcargoconsumer"></a>
+
+#### Adapter Inbound adapter MisdirectedCargoConsumer
+
+![Adapter Inbound adapter MisdirectedCargoConsumer](../adapter-in/adapter-in-MisdirectedCargoConsumer.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-realtimecargotrackingservice"></a>
+
+#### Adapter Inbound adapter RealtimeCargoTrackingService
+
+![Adapter Inbound adapter RealtimeCargoTrackingService](../adapter-in/adapter-in-RealtimeCargoTrackingService.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-rejectedregistrationattemptsconsumer"></a>
+
+#### Adapter Inbound adapter RejectedRegistrationAttemptsConsumer
+
+![Adapter Inbound adapter RejectedRegistrationAttemptsConsumer](../adapter-in/adapter-in-RejectedRegistrationAttemptsConsumer.plantuml.svg)
 
 <a id="outbound"></a>
 

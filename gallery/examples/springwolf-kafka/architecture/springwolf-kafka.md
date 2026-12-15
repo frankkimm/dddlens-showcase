@@ -7,7 +7,7 @@
 
 ## Overview
 
-springwolf-kafka · dddlens 0.3.0-SNAPSHOT
+springwolf-kafka · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|

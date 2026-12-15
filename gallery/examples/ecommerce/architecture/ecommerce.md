@@ -7,7 +7,7 @@
 
 ## Overview
 
-ecommerce · dddlens 0.3.0-SNAPSHOT
+ecommerce · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -16,8 +16,8 @@ ecommerce · dddlens 0.3.0-SNAPSHOT
 | Use cases | 0 |
 | Inbound / outbound ports | 0 / 0 |
 | Inbound / outbound adapters | 6 / 0 |
-| Types / with role | 131 / 6 |
-| Findings (error / warning / info) | 0 / 45 / 0 |
+| Types / with role | 131 / 12 |
+| Findings (error / warning / info) | 0 / 47 / 6 |
 | Source files | 120 |
 | Lines of code (without blank lines) | 3328 |
 | Largest classes (lines) | PaymentJdbc (89), CartJdbc (85), OrderJdbc (78), DeliveryJdbc (77), OrderController (73) |
@@ -138,7 +138,7 @@ ecommerce · dddlens 0.3.0-SNAPSHOT
 
 ## Findings
 
-<details><summary>45 rows</summary>
+<details><summary>53 rows</summary>
 
 | Severity | Code | Type | Message |
 |---|---|---|---|
@@ -149,7 +149,11 @@ ecommerce · dddlens 0.3.0-SNAPSHOT
 | warning | `DDDLENS-103` | `billing.payment.Payments` | com.ttulka.ecommerce.billing.payment.Payments has no role. |
 | warning | `DDDLENS-103` | `billing.payment.ReferenceId` | com.ttulka.ecommerce.billing.payment.ReferenceId has no role. |
 | warning | `DDDLENS-103` | `billing.payment.listeners.OrderPlacedListener` | com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener has no role. |
-| warning | `DDDLENS-103` | `billing.payment.rest.PaymentController` | com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role. |
+| warning | `DDDLENS-103` | `portal.PlaceOrderFromCart` | com.ttulka.ecommerce.portal.PlaceOrderFromCart has no role. |
+| warning | `DDDLENS-103` | `portal.PortalConfig` | com.ttulka.ecommerce.portal.PortalConfig has no role. |
+| warning | `DDDLENS-103` | `portal.PrepareOrderDelivery` | com.ttulka.ecommerce.portal.PrepareOrderDelivery has no role. |
+| warning | `DDDLENS-103` | `portal.web.CartIdFromCookies` | com.ttulka.ecommerce.portal.web.CartIdFromCookies has no role. |
+| warning | `DDDLENS-103` | `portal.web.PortalWebConfig` | com.ttulka.ecommerce.portal.web.PortalWebConfig has no role. |
 | warning | `DDDLENS-103` | `sales.order.FindOrders` | com.ttulka.ecommerce.sales.order.FindOrders has no role. |
 | warning | `DDDLENS-103` | `sales.order.Order` | com.ttulka.ecommerce.sales.order.Order has no role. |
 | warning | `DDDLENS-103` | `sales.order.OrderId` | com.ttulka.ecommerce.sales.order.OrderId has no role. |
@@ -169,7 +173,6 @@ ecommerce · dddlens 0.3.0-SNAPSHOT
 | warning | `DDDLENS-103` | `shipping.delivery.Place` | com.ttulka.ecommerce.shipping.delivery.Place has no role. |
 | warning | `DDDLENS-103` | `shipping.delivery.PrepareDelivery` | com.ttulka.ecommerce.shipping.delivery.PrepareDelivery has no role. |
 | warning | `DDDLENS-103` | `shipping.delivery.listeners.DeliveryDispatchedListener` | com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener has no role. |
-| warning | `DDDLENS-103` | `shipping.delivery.rest.DeliveryController` | com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController has no role. |
 | warning | `DDDLENS-103` | `shipping.dispatching.Dispatching` | com.ttulka.ecommerce.shipping.dispatching.Dispatching has no role. |
 | warning | `DDDLENS-103` | `shipping.dispatching.DispatchingSaga` | com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga has no role. |
 | warning | `DDDLENS-103` | `shipping.dispatching.OrderId` | com.ttulka.ecommerce.shipping.dispatching.OrderId has no role. |
@@ -184,8 +187,13 @@ ecommerce · dddlens 0.3.0-SNAPSHOT
 | warning | `DDDLENS-103` | `warehouse.Warehouse` | com.ttulka.ecommerce.warehouse.Warehouse has no role. |
 | warning | `DDDLENS-103` | `warehouse.listeners.DeliveryDispatchedListener` | com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener has no role. |
 | warning | `DDDLENS-103` | `warehouse.listeners.OrderPlacedListener` | com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener has no role. |
-| warning | `DDDLENS-103` | `warehouse.rest.WarehouseController` | com.ttulka.ecommerce.warehouse.rest.WarehouseController has no role. |
 | warning | `DDDLENS-119` | `sales.order.OrderPlaced` | com.ttulka.ecommerce.sales.order.OrderPlaced belongs to no part. |
 | warning | `DDDLENS-124` |  | Part portal contains no type. |
+| info | `DDDLENS-153` | `billing.payment.rest.PaymentController` | com.ttulka.ecommerce.billing.payment.rest.PaymentController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| info | `DDDLENS-153` | `portal.web.CartController` | com.ttulka.ecommerce.portal.web.CartController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| info | `DDDLENS-153` | `portal.web.CatalogController` | com.ttulka.ecommerce.portal.web.CatalogController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| info | `DDDLENS-153` | `portal.web.OrderController` | com.ttulka.ecommerce.portal.web.OrderController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| info | `DDDLENS-153` | `shipping.delivery.rest.DeliveryController` | com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
+| info | `DDDLENS-153` | `warehouse.rest.WarehouseController` | com.ttulka.ecommerce.warehouse.rest.WarehouseController offers an interface but lies outside the package of inbound adapters; set adapters.in.package to classify it explicitly. |
 
 </details>

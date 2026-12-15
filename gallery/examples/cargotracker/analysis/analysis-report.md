@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | cargotracker 3.1-SNAPSHOT |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | partial |
 | Profile | layered (determined) |
 | Base package | `org.eclipse.cargotracker` |

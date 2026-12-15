@@ -7,7 +7,7 @@
 
 ## Overview
 
-dddsample · dddlens 0.3.0-SNAPSHOT
+dddsample · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -107,6 +107,36 @@ dddsample · dddlens 0.3.0-SNAPSHOT
 |  | `interfaces.tracking.CargoTrackingController` |  |
 |  | `interfaces.tracking.ws.CargoTrackingRestService` |  |
 | `application.BookingService` | `interfaces.booking.facade.internal.BookingServiceFacadeImpl` | `interfaces.booking.facade.BookingServiceFacade` |
+
+<a id="adapter-in-inbound-adapter-bookingservicefacadeimpl"></a>
+
+#### Adapter Inbound adapter BookingServiceFacadeImpl
+
+![Adapter Inbound adapter BookingServiceFacadeImpl](../adapter-in/adapter-in-BookingServiceFacadeImpl.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-cargoadmincontroller"></a>
+
+#### Adapter Inbound adapter CargoAdminController
+
+![Adapter Inbound adapter CargoAdminController](../adapter-in/adapter-in-CargoAdminController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-cargotrackingcontroller"></a>
+
+#### Adapter Inbound adapter CargoTrackingController
+
+![Adapter Inbound adapter CargoTrackingController](../adapter-in/adapter-in-CargoTrackingController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-cargotrackingrestservice"></a>
+
+#### Adapter Inbound adapter CargoTrackingRestService
+
+![Adapter Inbound adapter CargoTrackingRestService](../adapter-in/adapter-in-CargoTrackingRestService.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-handlingreportserviceimpl"></a>
+
+#### Adapter Inbound adapter HandlingReportServiceImpl
+
+![Adapter Inbound adapter HandlingReportServiceImpl](../adapter-in/adapter-in-HandlingReportServiceImpl.plantuml.svg)
 
 <a id="outbound"></a>
 

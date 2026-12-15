@@ -22,7 +22,7 @@
 <body>
 <h1>System – report</h1>
 <h2>Summary</h2>
-<p>2 application(s), 1 external system(s), 6 connection(s), 1 relationship(s), 0 error(s), 0 warning(s), 5 note(s)</p>
+<p>2 application(s), 1 external system(s), 6 connection(s), 1 relationship(s), 0 error(s), 0 warning(s), 14 note(s)</p>
 <h2>Diagrams</h2>
 <p class="switch">Rendering: <label><input type="radio" name="rendering" value="default" checked> PlantUML</label> <label><input type="radio" name="rendering" value="alternative"> nomnoml</label></p>
 <h3>System – components</h3>
@@ -86,6 +86,19 @@
 <tr><th>from</th><th>to</th><th>Kind</th><th>Origin</th><th>Evidence</th><th>overridden</th></tr>
 <tr><td>petclinic-angular (D)</td><td>petclinic-rest (U)</td><td></td><td>none</td><td></td><td></td></tr>
 </table>
+<h2>Open</h2>
+<table>
+<tr><th>application</th><th>Location</th><th>Message</th></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</td><td>OwnerRestControllerV1 implements the missing type OwnersApi; its interface cannot be recognised - add the artifact of OwnersApi to the class path</td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</td><td>PetRestControllerV1 implements the missing type PetsApi; its interface cannot be recognised - add the artifact of PetsApi to the class path</td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</td><td>PetTypeRestControllerV1 implements the missing type PettypesApi; its interface cannot be recognised - add the artifact of PettypesApi to the class path</td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</td><td>SpecialtyRestControllerV1 implements the missing type SpecialtiesApi; its interface cannot be recognised - add the artifact of SpecialtiesApi to the class path</td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</td><td>UserRestControllerV1 implements the missing type UsersApi; its interface cannot be recognised - add the artifact of UsersApi to the class path</td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</td><td>VetRestControllerV1 implements the missing type VetsApi; its interface cannot be recognised - add the artifact of VetsApi to the class path</td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</td><td>VisitRestControllerV1 implements the missing type VisitsApi; its interface cannot be recognised - add the artifact of VisitsApi to the class path</td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</td><td>OwnerRestControllerV2 implements the missing type OwnerV2Api; its interface cannot be recognised - add the artifact of OwnerV2Api to the class path</td></tr>
+<tr><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</td><td>PetRestControllerV2 implements the missing type PetV2Api; its interface cannot be recognised - add the artifact of PetV2Api to the class path</td></tr>
+</table>
 <h2>Frontends</h2>
 <h3>petclinic-angular</h3>
 <p>Overview of the frontend: <a href="frontend-petclinic-angular.html">nomnoml</a> · <a href="frontend-petclinic-angular.plantuml.svg">PlantUML</a></p>
@@ -147,6 +160,15 @@
 <tr><td>info</td><td>interface-without-consumer</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</td><td>petclinic-rest offers org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2, but no relation of the system reaches it</td></tr>
 <tr><td>info</td><td>interface-without-consumer</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</td><td>petclinic-rest offers org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2, but no relation of the system reaches it</td></tr>
 <tr><td>info</td><td>relation-without-kind</td><td>petclinic-angular</td><td>petclinic-angular -&gt; petclinic-rest</td><td>neither declared nor suggested</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.OwnerRestControllerV1</td><td>OwnerRestControllerV1 implements the missing type OwnersApi; its interface cannot be recognised - add the artifact of OwnersApi to the class path</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.PetRestControllerV1</td><td>PetRestControllerV1 implements the missing type PetsApi; its interface cannot be recognised - add the artifact of PetsApi to the class path</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.PetTypeRestControllerV1</td><td>PetTypeRestControllerV1 implements the missing type PettypesApi; its interface cannot be recognised - add the artifact of PettypesApi to the class path</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.SpecialtyRestControllerV1</td><td>SpecialtyRestControllerV1 implements the missing type SpecialtiesApi; its interface cannot be recognised - add the artifact of SpecialtiesApi to the class path</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.UserRestControllerV1</td><td>UserRestControllerV1 implements the missing type UsersApi; its interface cannot be recognised - add the artifact of UsersApi to the class path</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.VetRestControllerV1</td><td>VetRestControllerV1 implements the missing type VetsApi; its interface cannot be recognised - add the artifact of VetsApi to the class path</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v1.VisitRestControllerV1</td><td>VisitRestControllerV1 implements the missing type VisitsApi; its interface cannot be recognised - add the artifact of VisitsApi to the class path</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.OwnerRestControllerV2</td><td>OwnerRestControllerV2 implements the missing type OwnerV2Api; its interface cannot be recognised - add the artifact of OwnerV2Api to the class path</td></tr>
+<tr><td>info</td><td>interface-unresolved</td><td>petclinic-rest</td><td>org.springframework.samples.petclinic.rest.controller.v2.PetRestControllerV2</td><td>PetRestControllerV2 implements the missing type PetV2Api; its interface cannot be recognised - add the artifact of PetV2Api to the class path</td></tr>
 </table>
 
 </body>

@@ -21,6 +21,8 @@ classes:
   - { class: lending.patron.model.PatronInformation, role: AGGREGATE_ROOT, identity: patronId }
 
 adapters:
+  in:
+    package: lending.patronprofile.web..
   out:
     package: lending.book.infrastructure..
     portPackage: lending.patron.application.hold..

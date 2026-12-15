@@ -7,7 +7,7 @@
 
 ## Overview
 
-springwolf-amqp · dddlens 0.3.0-SNAPSHOT
+springwolf-amqp · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|

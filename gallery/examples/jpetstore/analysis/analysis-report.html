@@ -26,14 +26,14 @@
 <table>
 <tr><th></th><th></th></tr>
 <tr><td>Application</td><td>jpetstore 6.4.1-SNAPSHOT</td></tr>
-<tr><td>dddlens</td><td>0.3.0-SNAPSHOT</td></tr>
+<tr><td>dddlens</td><td>0.4.0</td></tr>
 <tr><td>Status</td><td>partial</td></tr>
 <tr><td>Profile</td><td>hexagonal-application (determined)</td></tr>
 <tr><td>Base package</td><td><code>org.mybatis.jpetstore</code></td></tr>
-<tr><td>Types in scope</td><td>9</td></tr>
-<tr><td>with a role from the proposal</td><td>1</td></tr>
+<tr><td>Types in scope</td><td>16</td></tr>
+<tr><td>with a role from the proposal</td><td>7</td></tr>
 <tr><td>with a role from the code</td><td>0</td></tr>
-<tr><td>without a role (open)</td><td>8</td></tr>
+<tr><td>without a role (open)</td><td>9</td></tr>
 <tr><td>Files written</td><td><code>dddlens.proposed.yaml</code>, <code>analysis-report.md</code>, <code>analysis.json</code></td></tr>
 </table>
 <h2>Profiles</h2>
@@ -45,7 +45,10 @@
 </table>
 <p>Reason: No profile reaches 0.60 with a lead of 0.05; the best one applies, but only candidates with high confidence were taken over.</p>
 <h2>Rules</h2>
-<p>none</p>
+<table>
+<tr><th>Id</th><th>Pattern</th><th>Role</th><th>Priority</th><th>Matches</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td><code>primary-adapters</code></td><td><code>web.controllers.. class *Controller</code></td><td>PRIMARY_ADAPTER</td><td>0</td><td>5: AccountController, CartController, CatalogController, OrderController, RootController</td><td>high</td><td>ANNOTATION inbound annotation outside the adapter packages; PACKAGE web.controllers..</td></tr>
+</table>
 <h2>Single assignments</h2>
 <table>
 <tr><th>Class</th><th>Role</th><th>Details</th><th>Confidence</th><th>Evidence</th></tr>
@@ -53,9 +56,9 @@
 </table>
 <h2>Scope and adapters</h2>
 <ul>
-<li>Scope: <code>domain..</code></li>
+<li>Scope: <code>domain..</code>, <code>web..</code></li>
 <li>Roles inherited by implementations: no</li>
-<li>Adapter section: none</li>
+<li>Adapter section: <code>in.package: web.controllers..</code></li>
 <li>Ignored packages: none</li>
 </ul>
 <h2>Partitioning</h2>
@@ -71,6 +74,7 @@
 <li><code>org.mybatis.jpetstore.domain.Order</code></li>
 <li><code>org.mybatis.jpetstore.domain.Product</code></li>
 <li><code>org.mybatis.jpetstore.domain.Sequence</code></li>
+<li><code>org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener</code></li>
 </ul>
 <p>Findings of the self-check:</p>
 <ul>
@@ -82,14 +86,16 @@
 <li>WARNING DDDLENS-103 org.mybatis.jpetstore.domain.Order has no role.</li>
 <li>WARNING DDDLENS-103 org.mybatis.jpetstore.domain.Product has no role.</li>
 <li>WARNING DDDLENS-103 org.mybatis.jpetstore.domain.Sequence has no role.</li>
+<li>WARNING DDDLENS-103 org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener has no role.</li>
 </ul>
 <h2>Deviations</h2>
-<p>Agreement with the existing configuration: 100.0 % (9 of 9 types).</p>
+<p>Agreement with the existing configuration: 100.0 % (16 of 16 types).</p>
 <h2>Conventions</h2>
 <table>
 <tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
-<tr><td><code>profileRules</code></td><td>1</td><td><code>Cart</code></td></tr>
+<tr><td><code>profileRules</code></td><td>6</td><td><code>AccountController</code>, <code>Cart</code>, <code>CartController</code>, <code>CatalogController</code>, <code>OrderController</code></td></tr>
 <tr><td><code>technicalPackages</code></td><td>1</td><td><code>mapper..</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>1</td><td><code>AccountController.AccountSession</code></td></tr>
 </table>
 <h2>Next steps</h2>
 <ul>

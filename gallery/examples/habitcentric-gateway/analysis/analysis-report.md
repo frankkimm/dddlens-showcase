@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | habitcentric-gateway unspecified |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | partial |
 | Profile | hexagonal (determined) |
 | Base package | `de.codecentric.hc.gateway` |

@@ -34,7 +34,7 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <h1>jpetstore – architecture</h1>
 <nav class="toc"><a href="#overview">Overview</a> · <a href="#domain">Domain</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#persistence">Persistence</a> · <a href="#findings">Findings</a></nav>
 <h2 id="overview">Overview</h2>
-<p>jpetstore 6.4.1-SNAPSHOT · dddlens 0.3.0-SNAPSHOT</p>
+<p>jpetstore 6.4.1-SNAPSHOT · dddlens 0.4.0</p>
 <table>
 <thead><tr><th>Metric</th><th>Value</th></tr></thead>
 <tbody>
@@ -43,8 +43,8 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <tr><td>Use cases</td><td>0</td></tr>
 <tr><td>Inbound / outbound ports</td><td>0 / 0</td></tr>
 <tr><td>Inbound / outbound adapters</td><td>5 / 0</td></tr>
-<tr><td>Types / with role</td><td>26 / 1</td></tr>
-<tr><td>Findings (error / warning / info)</td><td>0 / 8 / 0</td></tr>
+<tr><td>Types / with role</td><td>26 / 6</td></tr>
+<tr><td>Findings (error / warning / info)</td><td>0 / 9 / 0</td></tr>
 <tr><td>Source files</td><td>25</td></tr>
 <tr><td>Lines of code (without blank lines)</td><td>3481</td></tr>
 <tr><td>Largest classes (lines)</td><td>Order (613), Account (366), Item (257), AccountController (223), OrderController (221)</td></tr>
@@ -60,6 +60,7 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 </table>
 <h2 id="ports-and-adapters">Ports and adapters</h2>
 <h3 id="inbound">Inbound</h3>
+<figure><a href="adapter-in/adapter-in-overview.html"><img src="adapter-in/adapter-in-overview.plantuml.svg" alt="Inbound adapter overview" loading="lazy"></a><figcaption>Inbound adapter overview</figcaption></figure>
 <table>
 <thead><tr><th>Port</th><th>Adapter</th><th>Interface</th></tr></thead>
 <tbody>
@@ -70,6 +71,18 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <tr><td></td><td><code>web.controllers.RootController</code></td><td></td></tr>
 </tbody>
 </table>
+<h4 id="adapter-in-inbound-adapter-accountcontroller">Adapter Inbound adapter AccountController</h4>
+<figure><a href="adapter-in/adapter-in-AccountController.html"><img src="adapter-in/adapter-in-AccountController.plantuml.svg" alt="Adapter Inbound adapter AccountController" loading="lazy"></a><figcaption>Adapter Inbound adapter AccountController</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-cartcontroller">Adapter Inbound adapter CartController</h4>
+<figure><a href="adapter-in/adapter-in-CartController.html"><img src="adapter-in/adapter-in-CartController.plantuml.svg" alt="Adapter Inbound adapter CartController" loading="lazy"></a><figcaption>Adapter Inbound adapter CartController</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-catalogcontroller">Adapter Inbound adapter CatalogController</h4>
+<figure><a href="adapter-in/adapter-in-CatalogController.html"><img src="adapter-in/adapter-in-CatalogController.plantuml.svg" alt="Adapter Inbound adapter CatalogController" loading="lazy"></a><figcaption>Adapter Inbound adapter CatalogController</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-ordercontroller">Adapter Inbound adapter OrderController</h4>
+<figure><a href="adapter-in/adapter-in-OrderController.html"><img src="adapter-in/adapter-in-OrderController.plantuml.svg" alt="Adapter Inbound adapter OrderController" loading="lazy"></a><figcaption>Adapter Inbound adapter OrderController</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-rootcontroller">Adapter Inbound adapter RootController</h4>
+<figure><a href="adapter-in/adapter-in-RootController.html"><img src="adapter-in/adapter-in-RootController.plantuml.svg" alt="Adapter Inbound adapter RootController" loading="lazy"></a><figcaption>Adapter Inbound adapter RootController</figcaption></figure>
+<h3 id="outbound">Outbound</h3>
+<figure><a href="adapter-out/adapter-out-overview.html"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" loading="lazy"></a><figcaption>Outbound adapter overview</figcaption></figure>
 <h2 id="interfaces">Interfaces</h2>
 <h3 id="interface-accountcontroller">Offered: AccountController</h3>
 <table>
@@ -137,6 +150,7 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.Order</code></td><td>org.mybatis.jpetstore.domain.Order has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.Product</code></td><td>org.mybatis.jpetstore.domain.Product has no role.</td></tr>
 <tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>domain.Sequence</code></td><td>org.mybatis.jpetstore.domain.Sequence has no role.</td></tr>
+<tr><td>warning</td><td><code>DDDLENS-103</code></td><td><code>web.configuration.StaxFactoryInitializationListener</code></td><td>org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener has no role.</td></tr>
 </tbody>
 </table>
 </body>

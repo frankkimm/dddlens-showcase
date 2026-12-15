@@ -1,6 +1,6 @@
 # springwolf-jms – diagrams
 
-springwolf-jms unspecified · dddlens 0.3.0-SNAPSHOT
+springwolf-jms unspecified · dddlens 0.4.0
 
 - [Use cases](#use-cases)
   - [Use case ExampleConsumer](#use-case-exampleconsumer)

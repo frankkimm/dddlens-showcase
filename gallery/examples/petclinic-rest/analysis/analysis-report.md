@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | petclinic-rest 4.0.2 |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | complete |
 | Profile | layered (determined) |
 | Base package | `org.springframework.samples.petclinic` |

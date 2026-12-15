@@ -845,9 +845,9 @@
               "mountedConfigs": [],
               "selectorLabels": {
                 "app.kubernetes.io/component": "report",
-                "release": "stable",
+                "app.kubernetes.io/instance": "report-default",
                 "app.kubernetes.io/name": "report",
-                "app.kubernetes.io/instance": "report-default"
+                "release": "stable"
               },
               "job": false
             },
@@ -873,8 +873,8 @@
               "type": "service",
               "selector": {
                 "app.kubernetes.io/component": "report",
-                "app.kubernetes.io/name": "report",
-                "app.kubernetes.io/instance": "report-default"
+                "app.kubernetes.io/instance": "report-default",
+                "app.kubernetes.io/name": "report"
               },
               "ports": [
                 {
@@ -1623,9 +1623,9 @@
               "mountedConfigs": [],
               "selectorLabels": {
                 "app.kubernetes.io/component": "report",
-                "release": "stable",
+                "app.kubernetes.io/instance": "report-istio",
                 "app.kubernetes.io/name": "report",
-                "app.kubernetes.io/instance": "report-istio"
+                "release": "stable"
               },
               "job": false
             },
@@ -1651,8 +1651,8 @@
               "type": "service",
               "selector": {
                 "app.kubernetes.io/component": "report",
-                "app.kubernetes.io/name": "report",
-                "app.kubernetes.io/instance": "report-istio"
+                "app.kubernetes.io/instance": "report-istio",
+                "app.kubernetes.io/name": "report"
               },
               "ports": [
                 {

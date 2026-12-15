@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Application | ccon-cpt-demo 1.0.0-SNAPSHOT |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | complete |
 | Profile | layered (determined) |
 | Base package | `io.camunda.demo` |

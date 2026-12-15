@@ -1,6 +1,6 @@
 # ccon-cpt-demo – diagrams
 
-ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+ccon-cpt-demo 1.0.0-SNAPSHOT · dddlens 0.4.0
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence OrderDatabase](#sequence-orderdatabase)

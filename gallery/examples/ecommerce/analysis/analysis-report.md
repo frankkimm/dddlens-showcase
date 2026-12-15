@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Application | ecommerce 1.0-SNAPSHOT |
-| dddlens | 0.3.0-SNAPSHOT |
+| dddlens | 0.4.0 |
 | Status | partial |
 | Profile | hexagonal-application (determined) |
 | Base package | `com.ttulka.ecommerce` |
-| Types in scope | 56 |
-| with a role from the proposal | 13 |
+| Types in scope | 65 |
+| with a role from the proposal | 20 |
 | with a role from the code | 0 |
-| without a role (open) | 43 |
+| without a role (open) | 45 |
 | Files written | `dddlens.proposed.yaml`, `analysis-report.md`, `analysis.json` |
 
 ## Profiles
@@ -31,17 +31,21 @@ Reason: No profile reaches 0.60 with a lead of 0.05; the best one applies, but o
 |---|---|---|---|---|---|---|
 | `events` | `shipping.. class extends DomainEvent` | DOMAIN_EVENT | 0 | 2: DeliveryPrepared, DeliveryDispatched | high | SUPERTYPE own marker (DomainEvent); TYPE_KIND class |
 | `events-2` | `warehouse.. class extends DomainEvent` | DOMAIN_EVENT | 0 | 2: GoodsFetched, GoodsMissed | high | SUPERTYPE own marker (DomainEvent); TYPE_KIND class; PACKAGE warehouse.. |
+| `primary-adapters` | `portal.web.. class *Controller` | PRIMARY_ADAPTER | 0 | 3: CartController, CatalogController, OrderController | high | ANNOTATION inbound annotation outside the adapter packages; PACKAGE portal.web.. |
 
 ## Single assignments
 
 | Class | Role | Details | Confidence | Evidence |
 |---|---|---|---|---|
 | `com.ttulka.ecommerce.billing.payment.PaymentCollected` | DOMAIN_EVENT |  | high | SUPERTYPE own marker (DomainEvent); TYPE_KIND class; PACKAGE billing.payment.. |
+| `com.ttulka.ecommerce.billing.payment.rest.PaymentController` | PRIMARY_ADAPTER |  | high | ANNOTATION inbound annotation outside the adapter packages; PACKAGE billing.payment.rest.. |
 | `com.ttulka.ecommerce.sales.order.OrderPlaced` | DOMAIN_EVENT |  | high | SUPERTYPE own marker (DomainEvent); TYPE_KIND class; PACKAGE sales.order.. |
+| `com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController` | PRIMARY_ADAPTER |  | high | ANNOTATION inbound annotation outside the adapter packages; PACKAGE shipping.delivery.rest.. |
+| `com.ttulka.ecommerce.warehouse.rest.WarehouseController` | PRIMARY_ADAPTER |  | high | ANNOTATION inbound annotation outside the adapter packages; PACKAGE warehouse.rest.. |
 
 ## Scope and adapters
 
-- Scope: `billing..`, `sales..`, `shipping..`, `warehouse..`
+- Scope: `billing..`, `portal..`, `sales..`, `shipping..`, `warehouse..`
 - Roles inherited by implementations: no
 - Adapter section: none
 - Ignored packages:
@@ -77,7 +81,11 @@ Types without a role:
 - `com.ttulka.ecommerce.billing.payment.Payments`
 - `com.ttulka.ecommerce.billing.payment.ReferenceId`
 - `com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener`
-- `com.ttulka.ecommerce.billing.payment.rest.PaymentController`
+- `com.ttulka.ecommerce.portal.PlaceOrderFromCart`
+- `com.ttulka.ecommerce.portal.PortalConfig`
+- `com.ttulka.ecommerce.portal.PrepareOrderDelivery`
+- `com.ttulka.ecommerce.portal.web.CartIdFromCookies`
+- `com.ttulka.ecommerce.portal.web.PortalWebConfig`
 - `com.ttulka.ecommerce.sales.order.FindOrders`
 - `com.ttulka.ecommerce.sales.order.Order`
 - `com.ttulka.ecommerce.sales.order.OrderId`
@@ -97,7 +105,6 @@ Types without a role:
 - `com.ttulka.ecommerce.shipping.delivery.Place`
 - `com.ttulka.ecommerce.shipping.delivery.PrepareDelivery`
 - `com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener`
-- `com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController`
 - `com.ttulka.ecommerce.shipping.dispatching.Dispatching`
 - `com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga`
 - `com.ttulka.ecommerce.shipping.dispatching.OrderId`
@@ -112,7 +119,6 @@ Types without a role:
 - `com.ttulka.ecommerce.warehouse.Warehouse`
 - `com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener`
 - `com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener`
-- `com.ttulka.ecommerce.warehouse.rest.WarehouseController`
 
 Findings of the self-check:
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.CollectPayment has no role.
@@ -122,7 +128,11 @@ Findings of the self-check:
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.Payments has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.ReferenceId has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.listeners.OrderPlacedListener has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.billing.payment.rest.PaymentController has no role.
+- WARNING DDDLENS-103 com.ttulka.ecommerce.portal.PlaceOrderFromCart has no role.
+- WARNING DDDLENS-103 com.ttulka.ecommerce.portal.PortalConfig has no role.
+- WARNING DDDLENS-103 com.ttulka.ecommerce.portal.PrepareOrderDelivery has no role.
+- WARNING DDDLENS-103 com.ttulka.ecommerce.portal.web.CartIdFromCookies has no role.
+- WARNING DDDLENS-103 com.ttulka.ecommerce.portal.web.PortalWebConfig has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.FindOrders has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.Order has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.sales.order.OrderId has no role.
@@ -142,7 +152,6 @@ Findings of the self-check:
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.Place has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.PrepareDelivery has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.listeners.DeliveryDispatchedListener has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.delivery.rest.DeliveryController has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.Dispatching has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.DispatchingSaga has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.shipping.dispatching.OrderId has no role.
@@ -157,18 +166,17 @@ Findings of the self-check:
 - WARNING DDDLENS-103 com.ttulka.ecommerce.warehouse.Warehouse has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.warehouse.listeners.DeliveryDispatchedListener has no role.
 - WARNING DDDLENS-103 com.ttulka.ecommerce.warehouse.listeners.OrderPlacedListener has no role.
-- WARNING DDDLENS-103 com.ttulka.ecommerce.warehouse.rest.WarehouseController has no role.
 
 ## Deviations
 
-Agreement with the existing configuration: 100.0 % (113 of 113 types).
+Agreement with the existing configuration: 100.0 % (123 of 123 types).
 
 ## Conventions
 
 | Convention | Decided | Examples |
 |---|---|---|
-| `profileRules` | 6 | `DeliveryDispatched`, `DeliveryPrepared`, `GoodsFetched`, `GoodsMissed`, `OrderPlaced` |
-| `nestedTypes` | 7 | `Delivery.DeliveryAlreadyDispatchedException`, `Delivery.DeliveryAlreadyPreparedException`, `Order.OrderHasNoItemsException`, `Payment.PaymentAlreadyCollectedException`, `Payment.PaymentAlreadyRequestedException` |
+| `profileRules` | 12 | `CartController`, `CatalogController`, `DeliveryController`, `DeliveryDispatched`, `DeliveryPrepared` |
+| `nestedTypes` | 9 | `Delivery.DeliveryAlreadyDispatchedException`, `Delivery.DeliveryAlreadyPreparedException`, `Order.OrderHasNoItemsException`, `Payment.PaymentAlreadyCollectedException`, `Payment.PaymentAlreadyRequestedException` |
 
 ## Next steps
 

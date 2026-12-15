@@ -7,7 +7,7 @@
 
 ## Overview
 
-springwolf-jms · dddlens 0.3.0-SNAPSHOT
+springwolf-jms · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|

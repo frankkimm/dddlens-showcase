@@ -1,6 +1,6 @@
 # miragon-training – diagrams
 
-miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+miragon-training 1.0-SNAPSHOT · dddlens 0.4.0
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence StartBikeSubscription](#sequence-startbikesubscription)

@@ -1,6 +1,6 @@
 # cargotracker – diagrams
 
-cargotracker 3.1-SNAPSHOT · dddlens 0.3.0-SNAPSHOT
+cargotracker 3.1-SNAPSHOT · dddlens 0.4.0
 
 - [Sequence diagrams](#sequence-diagrams)
   - [Sequence DefaultBooking](#sequence-defaultbooking)

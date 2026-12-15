@@ -7,7 +7,7 @@
 
 ## Overview
 
-petclinic · dddlens 0.3.0-SNAPSHOT
+petclinic · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|

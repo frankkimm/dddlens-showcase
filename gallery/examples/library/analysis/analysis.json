@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generator": {
     "name": "dddlens",
-    "version": "0.3.0-SNAPSHOT"
+    "version": "0.4.0"
   },
   "application": {
     "name": "library",
@@ -328,7 +328,7 @@
     "inheritRoleToSubtypes": false,
     "adapters": {
       "apiModelPackage": null,
-      "inPackage": null,
+      "inPackage": "lending.patronprofile.web..",
       "outPackage": "lending.book.infrastructure..",
       "portPackage": "lending.patron.application.hold..",
       "liquibaseChangelogs": null

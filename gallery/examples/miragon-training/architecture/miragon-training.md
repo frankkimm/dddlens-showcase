@@ -7,7 +7,7 @@
 
 ## Overview
 
-miragon-training · dddlens 0.3.0-SNAPSHOT
+miragon-training · dddlens 0.4.0
 
 | Metric | Value |
 |---|---|
@@ -169,6 +169,96 @@ miragon-training · dddlens 0.3.0-SNAPSHOT
 | `application.port.inbound.newsletter.SendWelcomeMailUseCase` | `adapter.inbound.zeebe.newsletter.SendWelcomeMailWorker` |  |
 | `application.port.inbound.newsletter.SubscribeToNewsletterUseCase` | `adapter.inbound.rest.newsletter.SubscribeToNewsletterController` |  |
 
+<a id="adapter-in-inbound-adapter-abortregistrationworker"></a>
+
+#### Adapter Inbound adapter AbortRegistrationWorker
+
+![Adapter Inbound adapter AbortRegistrationWorker](../adapter-in/adapter-in-AbortRegistrationWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-bikesubscriptionmessagecontroller"></a>
+
+#### Adapter Inbound adapter BikeSubscriptionMessageController
+
+![Adapter Inbound adapter BikeSubscriptionMessageController](../adapter-in/adapter-in-BikeSubscriptionMessageController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-checkbikeavailabilityworker"></a>
+
+#### Adapter Inbound adapter CheckBikeAvailabilityWorker
+
+![Adapter Inbound adapter CheckBikeAvailabilityWorker](../adapter-in/adapter-in-CheckBikeAvailabilityWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-confirmsubscriptioncontroller"></a>
+
+#### Adapter Inbound adapter ConfirmSubscriptionController
+
+![Adapter Inbound adapter ConfirmSubscriptionController](../adapter-in/adapter-in-ConfirmSubscriptionController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-notifybikecancelationworker"></a>
+
+#### Adapter Inbound adapter NotifyBikeCancelationWorker
+
+![Adapter Inbound adapter NotifyBikeCancelationWorker](../adapter-in/adapter-in-NotifyBikeCancelationWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-searchprocessinstancescontroller"></a>
+
+#### Adapter Inbound adapter SearchProcessInstancesController
+
+![Adapter Inbound adapter SearchProcessInstancesController](../adapter-in/adapter-in-SearchProcessInstancesController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-sendbikeconfirmationmailworker"></a>
+
+#### Adapter Inbound adapter SendBikeConfirmationMailWorker
+
+![Adapter Inbound adapter SendBikeConfirmationMailWorker](../adapter-in/adapter-in-SendBikeConfirmationMailWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-sendbikewelcomemailworker"></a>
+
+#### Adapter Inbound adapter SendBikeWelcomeMailWorker
+
+![Adapter Inbound adapter SendBikeWelcomeMailWorker](../adapter-in/adapter-in-SendBikeWelcomeMailWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-sendconfirmationmailworker"></a>
+
+#### Adapter Inbound adapter SendConfirmationMailWorker
+
+![Adapter Inbound adapter SendConfirmationMailWorker](../adapter-in/adapter-in-SendConfirmationMailWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-sendpaymentreminderworker"></a>
+
+#### Adapter Inbound adapter SendPaymentReminderWorker
+
+![Adapter Inbound adapter SendPaymentReminderWorker](../adapter-in/adapter-in-SendPaymentReminderWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-sendrejectionmailworker"></a>
+
+#### Adapter Inbound adapter SendRejectionMailWorker
+
+![Adapter Inbound adapter SendRejectionMailWorker](../adapter-in/adapter-in-SendRejectionMailWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-sendwelcomemailworker"></a>
+
+#### Adapter Inbound adapter SendWelcomeMailWorker
+
+![Adapter Inbound adapter SendWelcomeMailWorker](../adapter-in/adapter-in-SendWelcomeMailWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-shipbikeworker"></a>
+
+#### Adapter Inbound adapter ShipBikeWorker
+
+![Adapter Inbound adapter ShipBikeWorker](../adapter-in/adapter-in-ShipBikeWorker.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-startbikesubscriptioncontroller"></a>
+
+#### Adapter Inbound adapter StartBikeSubscriptionController
+
+![Adapter Inbound adapter StartBikeSubscriptionController](../adapter-in/adapter-in-StartBikeSubscriptionController.plantuml.svg)
+
+<a id="adapter-in-inbound-adapter-subscribetonewslettercontroller"></a>
+
+#### Adapter Inbound adapter SubscribeToNewsletterController
+
+![Adapter Inbound adapter SubscribeToNewsletterController](../adapter-in/adapter-in-SubscribeToNewsletterController.plantuml.svg)
+
 <a id="outbound"></a>
 
 ### Outbound
@@ -181,6 +271,24 @@ miragon-training · dddlens 0.3.0-SNAPSHOT
 | `application.port.outbound.bike.BikeSubscriptionRepository` | Repository | `adapter.outbound.db.bike.BikeSubscriptionPersistenceAdapter` | tables bike_subscriptions |
 | `application.port.outbound.newsletter.NewsletterSubscriptionProcess` | Outbound service | `adapter.outbound.zeebe.newsletter.NewsletterSubscriptionProcessAdapter` |  |
 | `application.port.outbound.newsletter.NewsletterSubscriptionRepository` | Repository | `adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter` | tables newslettersubscriptionentity |
+
+<a id="adapter-out-outbound-adapter-bikesubscription"></a>
+
+#### Adapter Outbound adapter BikeSubscription
+
+![Adapter Outbound adapter BikeSubscription](../adapter-out/adapter-out-BikeSubscription.plantuml.svg)
+
+<a id="adapter-out-outbound-adapter-newslettersubscription"></a>
+
+#### Adapter Outbound adapter NewsletterSubscription
+
+![Adapter Outbound adapter NewsletterSubscription](../adapter-out/adapter-out-NewsletterSubscription.plantuml.svg)
+
+<a id="adapter-out-outbound-adapter-other"></a>
+
+#### Adapter Outbound adapter other
+
+![Adapter Outbound adapter other](../adapter-out/adapter-out-other.plantuml.svg)
 
 <a id="interfaces"></a>
 

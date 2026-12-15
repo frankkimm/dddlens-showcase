@@ -34,7 +34,7 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <h1>miragon-training – architecture</h1>
 <nav class="toc"><a href="#overview">Overview</a> · <a href="#domain">Domain</a> · <a href="#use-cases">Use cases</a> · <a href="#ports-and-adapters">Ports and adapters</a> · <a href="#interfaces">Interfaces</a> · <a href="#persistence">Persistence</a> · <a href="#processes">Processes</a> · <a href="#findings">Findings</a></nav>
 <h2 id="overview">Overview</h2>
-<p>miragon-training 1.0-SNAPSHOT · dddlens 0.3.0-SNAPSHOT</p>
+<p>miragon-training 1.0-SNAPSHOT · dddlens 0.4.0</p>
 <table>
 <thead><tr><th>Metric</th><th>Value</th></tr></thead>
 <tbody>
@@ -130,6 +130,36 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <tr><td><code>application.port.inbound.newsletter.SubscribeToNewsletterUseCase</code></td><td><code>adapter.inbound.rest.newsletter.SubscribeToNewsletterController</code></td><td></td></tr>
 </tbody>
 </table>
+<h4 id="adapter-in-inbound-adapter-abortregistrationworker">Adapter Inbound adapter AbortRegistrationWorker</h4>
+<figure><a href="adapter-in/adapter-in-AbortRegistrationWorker.html"><img src="adapter-in/adapter-in-AbortRegistrationWorker.plantuml.svg" alt="Adapter Inbound adapter AbortRegistrationWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter AbortRegistrationWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-bikesubscriptionmessagecontroller">Adapter Inbound adapter BikeSubscriptionMessageController</h4>
+<figure><a href="adapter-in/adapter-in-BikeSubscriptionMessageController.html"><img src="adapter-in/adapter-in-BikeSubscriptionMessageController.plantuml.svg" alt="Adapter Inbound adapter BikeSubscriptionMessageController" loading="lazy"></a><figcaption>Adapter Inbound adapter BikeSubscriptionMessageController</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-checkbikeavailabilityworker">Adapter Inbound adapter CheckBikeAvailabilityWorker</h4>
+<figure><a href="adapter-in/adapter-in-CheckBikeAvailabilityWorker.html"><img src="adapter-in/adapter-in-CheckBikeAvailabilityWorker.plantuml.svg" alt="Adapter Inbound adapter CheckBikeAvailabilityWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter CheckBikeAvailabilityWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-confirmsubscriptioncontroller">Adapter Inbound adapter ConfirmSubscriptionController</h4>
+<figure><a href="adapter-in/adapter-in-ConfirmSubscriptionController.html"><img src="adapter-in/adapter-in-ConfirmSubscriptionController.plantuml.svg" alt="Adapter Inbound adapter ConfirmSubscriptionController" loading="lazy"></a><figcaption>Adapter Inbound adapter ConfirmSubscriptionController</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-notifybikecancelationworker">Adapter Inbound adapter NotifyBikeCancelationWorker</h4>
+<figure><a href="adapter-in/adapter-in-NotifyBikeCancelationWorker.html"><img src="adapter-in/adapter-in-NotifyBikeCancelationWorker.plantuml.svg" alt="Adapter Inbound adapter NotifyBikeCancelationWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter NotifyBikeCancelationWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-searchprocessinstancescontroller">Adapter Inbound adapter SearchProcessInstancesController</h4>
+<figure><a href="adapter-in/adapter-in-SearchProcessInstancesController.html"><img src="adapter-in/adapter-in-SearchProcessInstancesController.plantuml.svg" alt="Adapter Inbound adapter SearchProcessInstancesController" loading="lazy"></a><figcaption>Adapter Inbound adapter SearchProcessInstancesController</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-sendbikeconfirmationmailworker">Adapter Inbound adapter SendBikeConfirmationMailWorker</h4>
+<figure><a href="adapter-in/adapter-in-SendBikeConfirmationMailWorker.html"><img src="adapter-in/adapter-in-SendBikeConfirmationMailWorker.plantuml.svg" alt="Adapter Inbound adapter SendBikeConfirmationMailWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter SendBikeConfirmationMailWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-sendbikewelcomemailworker">Adapter Inbound adapter SendBikeWelcomeMailWorker</h4>
+<figure><a href="adapter-in/adapter-in-SendBikeWelcomeMailWorker.html"><img src="adapter-in/adapter-in-SendBikeWelcomeMailWorker.plantuml.svg" alt="Adapter Inbound adapter SendBikeWelcomeMailWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter SendBikeWelcomeMailWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-sendconfirmationmailworker">Adapter Inbound adapter SendConfirmationMailWorker</h4>
+<figure><a href="adapter-in/adapter-in-SendConfirmationMailWorker.html"><img src="adapter-in/adapter-in-SendConfirmationMailWorker.plantuml.svg" alt="Adapter Inbound adapter SendConfirmationMailWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter SendConfirmationMailWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-sendpaymentreminderworker">Adapter Inbound adapter SendPaymentReminderWorker</h4>
+<figure><a href="adapter-in/adapter-in-SendPaymentReminderWorker.html"><img src="adapter-in/adapter-in-SendPaymentReminderWorker.plantuml.svg" alt="Adapter Inbound adapter SendPaymentReminderWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter SendPaymentReminderWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-sendrejectionmailworker">Adapter Inbound adapter SendRejectionMailWorker</h4>
+<figure><a href="adapter-in/adapter-in-SendRejectionMailWorker.html"><img src="adapter-in/adapter-in-SendRejectionMailWorker.plantuml.svg" alt="Adapter Inbound adapter SendRejectionMailWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter SendRejectionMailWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-sendwelcomemailworker">Adapter Inbound adapter SendWelcomeMailWorker</h4>
+<figure><a href="adapter-in/adapter-in-SendWelcomeMailWorker.html"><img src="adapter-in/adapter-in-SendWelcomeMailWorker.plantuml.svg" alt="Adapter Inbound adapter SendWelcomeMailWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter SendWelcomeMailWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-shipbikeworker">Adapter Inbound adapter ShipBikeWorker</h4>
+<figure><a href="adapter-in/adapter-in-ShipBikeWorker.html"><img src="adapter-in/adapter-in-ShipBikeWorker.plantuml.svg" alt="Adapter Inbound adapter ShipBikeWorker" loading="lazy"></a><figcaption>Adapter Inbound adapter ShipBikeWorker</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-startbikesubscriptioncontroller">Adapter Inbound adapter StartBikeSubscriptionController</h4>
+<figure><a href="adapter-in/adapter-in-StartBikeSubscriptionController.html"><img src="adapter-in/adapter-in-StartBikeSubscriptionController.plantuml.svg" alt="Adapter Inbound adapter StartBikeSubscriptionController" loading="lazy"></a><figcaption>Adapter Inbound adapter StartBikeSubscriptionController</figcaption></figure>
+<h4 id="adapter-in-inbound-adapter-subscribetonewslettercontroller">Adapter Inbound adapter SubscribeToNewsletterController</h4>
+<figure><a href="adapter-in/adapter-in-SubscribeToNewsletterController.html"><img src="adapter-in/adapter-in-SubscribeToNewsletterController.plantuml.svg" alt="Adapter Inbound adapter SubscribeToNewsletterController" loading="lazy"></a><figcaption>Adapter Inbound adapter SubscribeToNewsletterController</figcaption></figure>
 <h3 id="outbound">Outbound</h3>
 <figure><a href="adapter-out/adapter-out-overview.html"><img src="adapter-out/adapter-out-overview.plantuml.svg" alt="Outbound adapter overview" loading="lazy"></a><figcaption>Outbound adapter overview</figcaption></figure>
 <table>
@@ -141,6 +171,12 @@ details.group > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 <tr><td><code>application.port.outbound.newsletter.NewsletterSubscriptionRepository</code></td><td>Repository</td><td><code>adapter.outbound.db.newsletter.NewsletterSubscriptionPersistenceAdapter</code></td><td>tables newslettersubscriptionentity</td></tr>
 </tbody>
 </table>
+<h4 id="adapter-out-outbound-adapter-bikesubscription">Adapter Outbound adapter BikeSubscription</h4>
+<figure><a href="adapter-out/adapter-out-BikeSubscription.html"><img src="adapter-out/adapter-out-BikeSubscription.plantuml.svg" alt="Adapter Outbound adapter BikeSubscription" loading="lazy"></a><figcaption>Adapter Outbound adapter BikeSubscription</figcaption></figure>
+<h4 id="adapter-out-outbound-adapter-newslettersubscription">Adapter Outbound adapter NewsletterSubscription</h4>
+<figure><a href="adapter-out/adapter-out-NewsletterSubscription.html"><img src="adapter-out/adapter-out-NewsletterSubscription.plantuml.svg" alt="Adapter Outbound adapter NewsletterSubscription" loading="lazy"></a><figcaption>Adapter Outbound adapter NewsletterSubscription</figcaption></figure>
+<h4 id="adapter-out-outbound-adapter-other">Adapter Outbound adapter other</h4>
+<figure><a href="adapter-out/adapter-out-other.html"><img src="adapter-out/adapter-out-other.plantuml.svg" alt="Adapter Outbound adapter other" loading="lazy"></a><figcaption>Adapter Outbound adapter other</figcaption></figure>
 <h2 id="interfaces">Interfaces</h2>
 <h3 id="interface-bikesubscriptionmessagecontroller">Offered: BikeSubscriptionMessageController</h3>
 <table>

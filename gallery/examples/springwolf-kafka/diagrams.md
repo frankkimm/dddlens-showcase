@@ -1,6 +1,6 @@
 # springwolf-kafka – diagrams
 
-springwolf-kafka unspecified · dddlens 0.3.0-SNAPSHOT
+springwolf-kafka unspecified · dddlens 0.4.0
 
 - [Use cases](#use-cases)
   - [Use case AvroConsumer](#use-case-avroconsumer)

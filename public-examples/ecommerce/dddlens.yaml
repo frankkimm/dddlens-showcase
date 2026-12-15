@@ -6,7 +6,7 @@ basePackage: com.ttulka.ecommerce
 profile: hexagonal-application
 
 scope:
-  packages: [billing.., sales.., shipping.., warehouse..]
+  packages: [billing.., portal.., sales.., shipping.., warehouse..]
   ignorePackages:
     - billing.payment.jdbc..  # uncertain: 5 types without a role
     - sales.cart..  # uncertain: 11 types without a role

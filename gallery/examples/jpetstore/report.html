@@ -26,8 +26,9 @@
 <table>
 <tr><th>DDD role / Hexagonal role</th><th style="text-align: right">Count</th></tr>
 <tr><td>DOMAIN_SERVICE</td><td style="text-align: right">1</td></tr>
+<tr><td>PRIMARY_ADAPTER</td><td style="text-align: right">5</td></tr>
 <tr><td>ERROR</td><td style="text-align: right">0</td></tr>
-<tr><td>WARNING</td><td style="text-align: right">8</td></tr>
+<tr><td>WARNING</td><td style="text-align: right">9</td></tr>
 <tr><td>INFO</td><td style="text-align: right">0</td></tr>
 <tr><td>Source files</td><td style="text-align: right">25</td></tr>
 <tr><td>Lines of code (without blank lines)</td><td style="text-align: right">3481</td></tr>
@@ -37,6 +38,11 @@
 <table>
 <tr><th>Type</th><th>DDD role</th><th>Hexagonal role</th><th>Source</th><th>Overruled</th></tr>
 <tr><td><code>org.mybatis.jpetstore.domain.Cart</code></td><td>DOMAIN_SERVICE</td><td></td><td>CONVENTION profileRules:hexagonal-application</td><td></td></tr>
+<tr><td><code>org.mybatis.jpetstore.web.controllers.AccountController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:hexagonal-application</td><td></td></tr>
+<tr><td><code>org.mybatis.jpetstore.web.controllers.CartController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:hexagonal-application</td><td></td></tr>
+<tr><td><code>org.mybatis.jpetstore.web.controllers.CatalogController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:hexagonal-application</td><td></td></tr>
+<tr><td><code>org.mybatis.jpetstore.web.controllers.OrderController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:hexagonal-application</td><td></td></tr>
+<tr><td><code>org.mybatis.jpetstore.web.controllers.RootController</code></td><td></td><td>PRIMARY_ADAPTER</td><td>CONVENTION profileRules:hexagonal-application</td><td></td></tr>
 </table>
 <h2>Findings</h2>
 <table>
@@ -49,6 +55,7 @@
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Order has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Product has no role.</td></tr>
 <tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.domain.Sequence has no role.</td></tr>
+<tr><td>WARNING</td><td>UNASSIGNED_IN_SCOPE</td><td>DDDLENS-103 org.mybatis.jpetstore.web.configuration.StaxFactoryInitializationListener has no role.</td></tr>
 </table>
 <h2>Basis</h2>
 <ul>
@@ -59,8 +66,9 @@
 <h2>Conventions</h2>
 <table>
 <tr><th>Convention</th><th>Decided</th><th>Examples</th></tr>
-<tr><td><code>profileRules</code></td><td>1</td><td><code>Cart</code></td></tr>
+<tr><td><code>profileRules</code></td><td>6</td><td><code>AccountController</code>, <code>Cart</code>, <code>CartController</code>, <code>CatalogController</code>, <code>OrderController</code></td></tr>
 <tr><td><code>technicalPackages</code></td><td>1</td><td><code>mapper..</code></td></tr>
+<tr><td><code>nestedTypes</code></td><td>1</td><td><code>AccountController.AccountSession</code></td></tr>
 </table>
 
 </body>
